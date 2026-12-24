@@ -144,11 +144,11 @@ window.JYOTIRLINGA_DATA = {
           "Combine seamlessly with Nageshwar (Dwarka) on a 4-day Gujarat coastal loop."
         ]
       },
-      heroImage: "assets/img_coast_temple.jpg",
+      heroImage: "assets/temples/somnath_2.jpg",
       gallery: [
-        { src: "assets/img_coast_temple.jpg", title: "Arabian Sea Facade", caption: "Golden-sandstone shikhar spires catching twilight over the Arabian Sea.", tag: "Architecture" },
-        { src: "assets/img_hero_jyotirlinga.jpg", title: "Dawn Pilgrimage Glow", caption: "Quiet first light illuminating carved pillared mandapas and stone steps.", tag: "Atmosphere" },
-        { src: "assets/img_ghats_aarti.jpg", title: "Evening Aarti Lamps", caption: "Sacred lamps lit during dusk Sandhya prayers overlooking tranquil waters.", tag: "Ritual" }
+        {"src": "assets/temples/somnath_2.jpg", "title": "Arabian Sea Coastline", "caption": "Elevated aerial view of Somnath standing beside the Arabian Sea.", "tag": "Aerial", "credit": "Ms Sarah Welch", "license": "CC0", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3A%22Aerial_view_of_Somnath_temple_01%2C_Prabhas_Patan_Gujarat.jpg"},
+        {"src": "assets/temples/somnath_1.jpg", "title": "Somnath Main Facade", "caption": "Front view of the Kailash Mahameru Prasad sandstone temple at Prabhas Patan.", "tag": "Temple", "credit": "Bibhas87", "license": "CC BY-SA 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3A%22_Somnath_Temple%2C_Gujarat_%22.jpg"},
+        {"src": "assets/temples/somnath_3.jpg", "title": "Moonset Over Somnath", "caption": "Golden twilight and moonset reflecting behind the Somnath spires.", "tag": "Twilight", "credit": "Manishgarg57", "license": "CC BY-SA 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMoonset_at_Somnath_Temple.jpg"}
       ],
       audioChapters: [
         { number: 1, title: "Legend of the Moon", duration: "2 min", script: "Welcome to Somnath, the first among the twelve Jyotirlingas. Long before history was carved in stone, the Shiva Purana tells us that Chandra, the Moon God, found solace on this very coastline. Cursed to lose his radiance by his father-in-law Daksha, Chandra performed deep penance beside the Arabian Sea. Lord Shiva appeared as a boundless pillar of light and promised Chandra that his light would always return in waxing fortnights." },
@@ -229,11 +229,11 @@ window.JYOTIRLINGA_DATA = {
           "Visit Sakshi Ganapathi first as tradition holds he witnesses your pilgrimage."
         ]
       },
-      heroImage: "assets/img_hero_jyotirlinga.jpg",
+      heroImage: "assets/temples/mallikarjuna_1.jpg",
       gallery: [
-        { src: "assets/img_hero_jyotirlinga.jpg", title: "Sacred Nallamala Sanctuary", caption: "Carved stone shrines bathed in morning light amid serene waters and hills.", tag: "Architecture" },
-        { src: "assets/img_himalaya_temple.jpg", title: "Hilltop Temple Courtyard", caption: "Elevated mountain shrine echoes with morning bells and crisp forest breeze.", tag: "Setting" },
-        { src: "assets/img_ghats_aarti.jpg", title: "Twilight Devotion", caption: "Evening lamps glowing across stone steps honoring Shiva and Bhramaramba.", tag: "Ritual" }
+        {"src": "assets/temples/mallikarjuna_1.jpg", "title": "West Gopuram & Complex", "caption": "Srisailam Mallikarjuna and Bhramaramba Devi temple complex.", "tag": "Gopuram", "credit": "Adityamadhav83", "license": "CC BY 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3A2025_West_Gopuram_and_Bhramaramba_Devi_temple_view_in_Srisailam.jpg"},
+        {"src": "assets/temples/mallikarjuna_2.jpg", "title": "Gopuram Kalasas", "caption": "Golden finials crowning the sculpted Dravidian tower at Srisailam.", "tag": "Architecture", "credit": "Anand t83", "license": "CC BY-SA 3.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AKalasas_on_Bhramaramba_Mallikarjuna_Temple%27s_Gopuram.JPG"},
+        {"src": "assets/temples/mallikarjuna_3.jpg", "title": "Illuminated South Gopuram", "caption": "Night view of the towering South Gopuram at Srisailam.", "tag": "Night", "credit": "Adityamadhav83", "license": "CC BY 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ANight_view_of_Srisailam_Temple_South_Gopuram.jpg"}
       ],
       audioChapters: [
         { number: 1, title: "Shiva & Shakti United", duration: "2 min", script: "High in the emerald Nallamala hills stands Srisailam, celebrated as both the second Jyotirlinga and a Maha Shakti Peetha. Here Lord Mallikarjuna and Goddess Bhramaramba reside side by side, fulfilling a legend born of parental love when Shiva and Parvati came to comfort their son Kartikeya." },
@@ -313,11 +313,11 @@ window.JYOTIRLINGA_DATA = {
           "Combine Mahakaleshwar with Omkareshwar in a single unforgettable 3-day Malwa road trip."
         ]
       },
-      heroImage: "assets/img_ghats_aarti.jpg",
+      heroImage: "assets/temples/mahakaleshwar_2.jpg",
       gallery: [
-        { src: "assets/img_ghats_aarti.jpg", title: "Evening Aarti on Shipra", caption: "Golden brass lamps shimmering along ancient sandstone river ghats at twilight.", tag: "Ritual" },
-        { src: "assets/img_hero_jyotirlinga.jpg", title: "Dawn Spire Silhouette", caption: "First light spreading across multi-tiered carved spires overlooking calm water.", tag: "Architecture" },
-        { src: "assets/img_coast_temple.jpg", title: "Sandstone Grandeur", caption: "Warm ochre stone terraces inspired by classic Central Indian craftsmanship.", tag: "Heritage" }
+        {"src": "assets/temples/mahakaleshwar_2.jpg", "title": "Night Illumination", "caption": "Mahakaleshwar temple glowing softly after evening Sandhya Aarti.", "tag": "Night", "credit": "Gyanendra_Singh_Chau…", "license": "CC BY 3.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AShri_Mahakaleshwer_Temple_at_Night_ujjain_-_panoramio.jpg"},
+        {"src": "assets/temples/mahakaleshwar_1.jpg", "title": "Mahakaleshwar Complex", "caption": "Daylight view of the Shri Mahakaleshwar Jyotirlinga shrine in Ujjain.", "tag": "Temple", "credit": "Gyanendra_Singh_Chau…", "license": "CC BY 3.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AShri_Mahakaleshwar_Temple_Ujjain_-_panoramio_%282%29.jpg"},
+        {"src": "assets/temples/mahakaleshwar_3.jpg", "title": "Shikhar & Courtyard", "caption": "View of the tiered spires and sacred precinct of Mahakaleshwar.", "tag": "Architecture", "credit": "Ssriram mt at English Wikipedia", "license": "Public domain", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMahabelshwar_Ujjain.jpg"}
       ],
       audioChapters: [
         { number: 1, title: "Lord of Infinite Time", duration: "2 min", script: "In ancient Avantika, modern Ujjain, dwells Mahakaleshwar—the sovereign beyond time itself. Unlike every other Jyotirlinga, this self-manifested lingam faces south, making it Dakshinamurti. In tantric and classical traditions alike, facing south signifies unwavering fearlessness in the face of mortality." },
@@ -397,11 +397,11 @@ window.JYOTIRLINGA_DATA = {
           "Start the 7-km island Parikrama before 7:00 AM to beat the afternoon heat."
         ]
       },
-      heroImage: "assets/img_hero_jyotirlinga.jpg",
+      heroImage: "assets/temples/omkareshwar_1.jpg",
       gallery: [
-        { src: "assets/img_hero_jyotirlinga.jpg", title: "Narmada Dawn Reflections", caption: "Mist drifting across sacred waters beneath ancient sandstone temple steps.", tag: "Landscape" },
-        { src: "assets/img_ghats_aarti.jpg", title: "Evening River Aarti", caption: "Glowing brass lamps reflecting across the quiet Narmada at nightfall.", tag: "Ritual" },
-        { src: "assets/img_coast_temple.jpg", title: "Island Temple Spires", caption: "Sunlit carved shikhar rising dramatically above calm water.", tag: "Architecture" }
+        {"src": "assets/temples/omkareshwar_1.jpg", "title": "Mandhata Island Shrine", "caption": "Omkareshwar temple rising above the stone steps along the Narmada.", "tag": "Temple", "credit": "Bernard Gagnon", "license": "CC BY-SA 3.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AOmkareshwar_Temple_01.jpg"},
+        {"src": "assets/temples/omkareshwar_2.jpg", "title": "Narmada Riverfront", "caption": "Pilgrims and traditional boats along the sacred Narmada at Omkareshwar.", "tag": "River", "credit": "Jean-Pierre Dalbéra", "license": "CC BY 2.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ALe_fleuve_Narmada_%C3%A0_Omkareshwar_temple_Madhya_Pradesh_India.jpg"},
+        {"src": "assets/temples/omkareshwar_3.jpg", "title": "Aerial Om Island", "caption": "Sweeping aerial view of Mandhata Island embraced by the Narmada.", "tag": "Aerial", "credit": "Ms Sarah Welch", "license": "CC0", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3A0102621_Aerial_view_of_Mandhata%2C_Narmada_river_and_Godarpura%2C_Omakareshwar_01.jpg"}
       ],
       audioChapters: [
         { number: 1, title: "The Island Shaped as Om", duration: "2 min", script: "Floating softly between two arms of the sacred Narmada lies Mandhata Island. Viewed from above, the river loops naturally around its rocky ridge in the exact form of Om—the primordial sound of creation. Here sits Omkareshwar, the fourth Jyotirlinga." },
@@ -482,11 +482,11 @@ window.JYOTIRLINGA_DATA = {
           "Book helicopter tickets strictly through the official IRCTC HeliYatra website to avoid scams."
         ]
       },
-      heroImage: "assets/img_himalaya_temple.jpg",
+      heroImage: "assets/temples/kedarnath_1.jpg",
       gallery: [
-        { src: "assets/img_himalaya_temple.jpg", title: "Alpenglow Over Kedarnath", caption: "Towering Himalayan peaks catching golden sunrise behind ancient dry-stone walls.", tag: "Landscape" },
-        { src: "assets/img_hero_jyotirlinga.jpg", title: "Sacred Dawn Light", caption: "Warm amber skies recalling centuries of unbroken Himalayan devotion.", tag: "Atmosphere" },
-        { src: "assets/img_ghats_aarti.jpg", title: "Evening Aarti Chants", caption: "Lantern glow echoing stillness across sacred pilgrimage spaces.", tag: "Ritual" }
+        {"src": "assets/temples/kedarnath_1.jpg", "title": "Kedarnath in the Himalayas", "caption": "The ancient granite shrine framed by snow-capped Garhwal peaks.", "tag": "Temple", "credit": "Shaq774 at en.wikipedia", "license": "Public domain", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AKedarnath_Temple.jpg"},
+        {"src": "assets/temples/kedarnath_2.jpg", "title": "Mist Over Kedarnath", "caption": "Alpine mist drifting across the stone temple courtyard.", "tag": "Atmosphere", "credit": "Tanusree Das", "license": "CC BY-SA 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AKedar_shrouded_by_Fog.jpg"},
+        {"src": "assets/temples/kedarnath_3.jpg", "title": "Sacred Bhim Shila", "caption": "The revered boulder resting behind Kedarnath temple.", "tag": "Heritage", "credit": "Rohit Sharma", "license": "CC BY-SA 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABhim_shila%2C_Kedarnath_temple%2C_Uttrakhand.jpg"}
       ],
       audioChapters: [
         { number: 1, title: "Where Earth Meets Sky", duration: "2 min", script: "At nearly twelve thousand feet, Kedarnath rises out of mist and glacial granite like a prayer carved into stone. Surrounded by the majestic Kedar Dome and Meru peaks, this fifth Jyotirlinga rewards every slow breath and steady step on the mountain path from Gaurikund." },
@@ -565,11 +565,11 @@ window.JYOTIRLINGA_DATA = {
           "Watch quietly in the canopy for Maharashtra's state animal, the giant Malabar squirrel."
         ]
       },
-      heroImage: "assets/img_himalaya_temple.jpg",
+      heroImage: "assets/temples/bhimashankar_1.jpg",
       gallery: [
-        { src: "assets/img_himalaya_temple.jpg", title: "Sahyadri Stone Sanctuary", caption: "Dark basalt temple framed by mist, ancient courtyard bells, and mountain ridges.", tag: "Setting" },
-        { src: "assets/img_hero_jyotirlinga.jpg", title: "Carved Nagara Heritage", caption: "Timeless morning shadows across finely sculpted sandstone and basalt arches.", tag: "Architecture" },
-        { src: "assets/img_ghats_aarti.jpg", title: "Twilight Temple Lamps", caption: "Soft golden lamps lighting evening chants in peaceful hill stillness.", tag: "Ritual" }
+        {"src": "assets/temples/bhimashankar_1.jpg", "title": "Bhimashankar Entrance", "caption": "Front view of the historic black-basalt temple in the Sahyadri hills.", "tag": "Temple", "credit": "Mechatron00", "license": "CC BY-SA 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABhimashankar_temple_front.jpg"},
+        {"src": "assets/temples/bhimashankar_2.jpg", "title": "Nagara-Style Sanctuary", "caption": "Historic carved stone shikhara of Bhimashankar set in the Sahyadri hills.", "tag": "Architecture", "credit": "ସୁରଥ କୁମାର ପାଢ଼ୀ", "license": "CC BY-SA 3.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABhimashankar_temple%2C_Maharashtra.JPG"},
+        {"src": "assets/temples/bhimashankar_3.jpg", "title": "Temple Precinct", "caption": "Pilgrims gathering at the courtyard of Bhimashankar Jyotirlinga.", "tag": "Heritage", "credit": "Pradeep245", "license": "CC BY-SA 3.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABhimashankar_temple.JPG"}
       ],
       audioChapters: [
         { number: 1, title: "Sanctuary in the Clouds", duration: "2 min", script: "Hidden within the emerald folds of Maharashtra's Sahyadri range lies Bhimashankar, the sixth Jyotirlinga. Ancient trees drape the valley in mist during monsoon months, creating an atmosphere of hushed devotion far from urban clamor." },
@@ -648,11 +648,11 @@ window.JYOTIRLINGA_DATA = {
           "Attend the timeless 7:00 PM Sapt Rishi Aarti for unforgettable Vedic chanting."
         ]
       },
-      heroImage: "assets/img_ghats_aarti.jpg",
+      heroImage: "assets/temples/kashi_vishwanath_1.jpg",
       gallery: [
-        { src: "assets/img_ghats_aarti.jpg", title: "Evening Ganga Aarti", caption: "Glowing brass lamps and luminous golden temple spires mirroring across the sacred Ganges.", tag: "Ritual" },
-        { src: "assets/img_hero_jyotirlinga.jpg", title: "Dawn on the Riverbank", caption: "First morning mist drifting past carved stone steps and wooden pilgrim boats.", tag: "Landscape" },
-        { src: "assets/img_coast_temple.jpg", title: "Golden Shikhar Heritage", caption: "Warm ochre spires glowing beneath an amber dusk sky.", tag: "Architecture" }
+        {"src": "assets/temples/kashi_vishwanath_1.jpg", "title": "Kashi Vishwanath Dham — Ganga Dwar", "caption": "Grand sandstone gateway of the Kashi Vishwanath Corridor overlooking the Ganga in Varanasi.", "tag": "Corridor", "credit": "Ashvin Kaitabhya, clicked by Abhishek Pandey", "license": "CC BY-SA 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AGanga_Dwar%2C_Gateway_of_Corridor_of_Kashi_Vishwanath_Temple%2C_Varanasi_2.webp"},
+        {"src": "assets/temples/kashi_vishwanath_2.jpg", "title": "Boats at Dashashwamedh Ghat", "caption": "Evening wooden pilgrim boats gathering on the Ganga before Aarti.", "tag": "River", "credit": "Sujay25", "license": "CC BY-SA 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AAssembly_of_boats_in_Dasashwamedh_Ghat_in_the_evening_before_Arati%2C_Varanasi.jpg"},
+        {"src": "assets/temples/kashi_vishwanath_3.jpg", "title": "Evening Ganga Aarti", "caption": "Twilight preparation for the renowned Ganga Aarti in Varanasi.", "tag": "Ritual", "credit": "Sujay25", "license": "CC BY-SA 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ADasashwamedh_Ghat_in_the_evening_before_Arati%2C_Varanasi.jpg"}
       ],
       audioChapters: [
         { number: 1, title: "City Older Than History", duration: "2 min", script: "Step gently into Kashi, called older than history and older than tradition. Rising beside the timeless Ganga stands Kashi Vishwanath—the seventh Jyotirlinga, whose golden spires catch the very first rays of sunrise drifting across the river ghats." },
@@ -731,11 +731,11 @@ window.JYOTIRLINGA_DATA = {
           "Plan a classic Maharashtra Jyotirlinga Triad road trip linking Trimbakeshwar, Bhimashankar & Grishneshwar."
         ]
       },
-      heroImage: "assets/img_hero_jyotirlinga.jpg",
+      heroImage: "assets/temples/trimbakeshwar_1.jpg",
       gallery: [
-        { src: "assets/img_hero_jyotirlinga.jpg", title: "Sacred Godavari Dawn", caption: "Ancient carved temple silhouettes greeting misty mountain sunrise.", tag: "Architecture" },
-        { src: "assets/img_himalaya_temple.jpg", title: "Brahmagiri Backdrop", caption: "Towering volcanic cliffs cradling the serene pilgrimage town below.", tag: "Setting" },
-        { src: "assets/img_ghats_aarti.jpg", title: "Evening Aarti Reflection", caption: "Warm golden lamps illuminating evening chants beside sacred stone steps.", tag: "Ritual" }
+        {"src": "assets/temples/trimbakeshwar_1.jpg", "title": "Trimbakeshwar Facade", "caption": "Black basalt Peshwa architecture at Trimbakeshwar Jyotirlinga.", "tag": "Temple", "credit": "Akshatha Inamdar", "license": "CC BY-SA 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ANashik_temple_02.jpg"},
+        {"src": "assets/temples/trimbakeshwar_2.jpg", "title": "Kushavarta Sacred Kund", "caption": "Stepped stone tank revered as the symbolic origin of the Godavari.", "tag": "Kund", "credit": "K.Venkataramana", "license": "CC0", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AKusavarta_kund_%28symbolic_origin_of_the_Godavari%29%2C_Nashik.jpg"},
+        {"src": "assets/temples/trimbakeshwar_3.jpg", "title": "Basalt Temple Carvings", "caption": "Intricate sculpted stonework near Kushavarta Kund in Trimbak.", "tag": "Architecture", "credit": "K.Venkataramana", "license": "CC0", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ACarvings_at_Kedareswara_Mahadev_Mandir_near_Kusavarta_kund%2C_Nashik.jpg"}
       ],
       audioChapters: [
         { number: 1, title: "Three Faces of the Divine", duration: "2 min", script: "Resting beneath the volcanic silhouette of Brahmagiri stands Trimbakeshwar, the eighth Jyotirlinga. Inside its hallowed garbhagriha lies a feature found nowhere else: a hollow stone holding three delicate lingams symbolizing Brahma, Vishnu, and Shiva in indivisible unity." },
@@ -814,11 +814,11 @@ window.JYOTIRLINGA_DATA = {
           "Use the brand-new Deoghar Airport for effortless weekend pilgrimage flights."
         ]
       },
-      heroImage: "assets/img_hero_jyotirlinga.jpg",
+      heroImage: "assets/temples/baidyanath_2.jpg",
       gallery: [
-        { src: "assets/img_hero_jyotirlinga.jpg", title: "Deoghar Morning Light", caption: "Ancient ochre temple towers glowing peacefully in dawn mist.", tag: "Architecture" },
-        { src: "assets/img_ghats_aarti.jpg", title: "Shravan Lamp Devotion", caption: "Vibrant twilight courtyard glow evoking Babadham's evening Shringar chants.", tag: "Ritual" },
-        { src: "assets/img_himalaya_temple.jpg", title: "Courtyard Bells", caption: "Time-worn stone paving echoed by generations of pilgrim bells.", tag: "Heritage" }
+        {"src": "assets/temples/baidyanath_2.jpg", "title": "Temple Complex View", "caption": "Cluster of 22 sacred shrines within the Deoghar courtyard.", "tag": "Complex", "credit": "Pinakpani", "license": "CC BY 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABaidyanath_temple_and_temple_complex%2C_Deoghar_09.jpg"},
+        {"src": "assets/temples/baidyanath_1.jpg", "title": "Baba Baidyanath Dham", "caption": "Main pyramidal spires and courtyard of Baidyanath Jyotirlinga in Deoghar.", "tag": "Temple", "credit": "Pinakpani", "license": "CC BY 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABaidyanath_temple_and_temple_complex%2C_Deoghar_02.jpg"},
+        {"src": "assets/temples/baidyanath_3.jpg", "title": "Courtyard Architecture", "caption": "Pilgrims walking beneath the carved towers of Babadham.", "tag": "Heritage", "credit": "Pinakpani", "license": "CC BY 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABaidyanath_temple_and_temple_complex%2C_Deoghar_01.jpg"}
       ],
       audioChapters: [
         { number: 1, title: "Ravana's Boon & Babadham", duration: "2 min", script: "Welcome to Deoghar, cherished across eastern India as Baba Baidyanath Dham. Legend tells that Ravana tried to carry Lord Shiva's Jyotirlinga home to Lanka, only to have it anchored permanently to this sacred soil through the playful intervention of the gods." },
@@ -898,11 +898,11 @@ window.JYOTIRLINGA_DATA = {
           "Combine with Somnath for an unforgettable 4-day Saurashtra coastal Jyotirlinga road trip."
         ]
       },
-      heroImage: "assets/img_coast_temple.jpg",
+      heroImage: "assets/temples/nageshwar_2.jpg",
       gallery: [
-        { src: "assets/img_coast_temple.jpg", title: "Saurashtra Coastal Glow", caption: "Golden temple spires gleaming against turquoise waters of western Gujarat.", tag: "Landscape" },
-        { src: "assets/img_hero_jyotirlinga.jpg", title: "Quiet Courtyard Dawn", caption: "Warm early sunlight reflecting across stone mandapas before midday recess.", tag: "Architecture" },
-        { src: "assets/img_ghats_aarti.jpg", title: "Evening Aarti Chants", caption: "Soft brass lamps welcoming dusk devotion across western India.", tag: "Ritual" }
+        {"src": "assets/temples/nageshwar_2.jpg", "title": "Nageshwar Temple Facade", "caption": "Front elevation of Shree Nageshwar Jyotirlinga temple near Dwarka.", "tag": "Architecture", "credit": "Bkjit", "license": "CC BY-SA 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ANageshwar_Front.JPG"},
+        {"src": "assets/temples/nageshwar_1.jpg", "title": "Temple & Colossal Shiva", "caption": "Nageshwar Jyotirlinga shrine beside its iconic seated Shiva statue.", "tag": "Temple", "credit": "TeshTesh", "license": "CC BY-SA 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ANageshvara_temple_and_colossal_Shiva_statue_Gujarat_India.jpg"},
+        {"src": "assets/temples/nageshwar_3.jpg", "title": "Sandstone Entrance", "caption": "Vibrant Saurashtra architecture of Nageshwar Jyotirlinga.", "tag": "Architecture", "credit": "TeshTesh", "license": "CC BY-SA 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ANageshvar_jyotirlinga_temple_Dwarka_Gujarat.jpg"}
       ],
       audioChapters: [
         { number: 1, title: "Supriya & Daarukavanam", duration: "2 min", script: "Just beyond the historic city of Dwarka rises the calm shrine of Nageshwar—the tenth Jyotirlinga. The Shiva Purana recounts the courage of Supriya, a simple devotee who remained steadfast in chanting Shiva's name even when imprisoned by the demon Daruka, inspiring Shiva's radiant intervention." },
@@ -981,11 +981,11 @@ window.JYOTIRLINGA_DATA = {
           "Take an afternoon drive out to Dhanushkodi where the Bay of Bengal meets the Indian Ocean."
         ]
       },
-      heroImage: "assets/img_coast_temple.jpg",
+      heroImage: "assets/temples/rameshwaram_2.jpg",
       gallery: [
-        { src: "assets/img_coast_temple.jpg", title: "Ocean Sanctuary Dawn", caption: "Golden coastal temple glowing beside tranquil turquoise southern waters.", tag: "Landscape" },
-        { src: "assets/img_ghats_aarti.jpg", title: "Evening Lamp Reflection", caption: "Warm ceremonial lights flickering at dusk along ancient sacred steps.", tag: "Ritual" },
-        { src: "assets/img_hero_jyotirlinga.jpg", title: "Timeless Heritage Stone", caption: "Architectural silhouettes celebrating millennia of pilgrimage across India.", tag: "Architecture" }
+        {"src": "assets/temples/rameshwaram_2.jpg", "title": "Dravidian Gopuram", "caption": "Sculpted multi-tiered tower of Ramanathaswamy Temple.", "tag": "Gopuram", "credit": "Vinayaraj", "license": "CC BY-SA 3.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ARameswaram_temple_%2811%29.jpg"},
+        {"src": "assets/temples/rameshwaram_1.jpg", "title": "Ramanathaswamy Temple", "caption": "Sacred gopurams and outer walls of Ramanathaswamy Jyotirlinga in Rameswaram.", "tag": "Temple", "credit": "Ssriram mt", "license": "CC BY-SA 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ARamanathaswamy_temple1.JPG"},
+        {"src": "assets/temples/rameshwaram_3.jpg", "title": "World-Famous 3rd Corridor", "caption": "The iconic painted pillared corridor stretching over 1,200 meters.", "tag": "Corridor", "credit": "SUDEEP PRAMANIK", "license": "CC BY-SA 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3A3rd_Corridor%2C_Ramnath_Swamy_Temple%2C_Rameswarm.jpg"}
       ],
       audioChapters: [
         { number: 1, title: "Where Rama Bowed to Shiva", duration: "2 min", script: "Connected to mainland India by the sweeping Pamban Sea Bridge lies Rameswaram—the southern crown of the twelve Jyotirlingas and one of the four Char Dhams. Here Lord Rama worshipped Shiva after returning from Lanka, uniting Shaiva and Vaishnava devotion in one enduring shrine." },
@@ -1064,11 +1064,11 @@ window.JYOTIRLINGA_DATA = {
           "Note: Shiwad, Rajasthan also honors a revered shrine named Ghushmeshwar Jyotirlinga."
         ]
       },
-      heroImage: "assets/img_hero_jyotirlinga.jpg",
+      heroImage: "assets/temples/grishneshwar_1.jpg",
       gallery: [
-        { src: "assets/img_hero_jyotirlinga.jpg", title: "Warm Sandstone Sanctum", caption: "Carved red-ochre temple architecture glowing peacefully beneath golden dawn.", tag: "Architecture" },
-        { src: "assets/img_himalaya_temple.jpg", title: "Deccan Courtyard Calm", caption: "Time-honored stone flagstones and ringing brass bells greeting morning visitors.", tag: "Atmosphere" },
-        { src: "assets/img_ghats_aarti.jpg", title: "Evening Aarti Light", caption: "Flickering brass lamps celebrating the completion of the 12-shrine journey.", tag: "Ritual" }
+        {"src": "assets/temples/grishneshwar_1.jpg", "title": "Grishneshwar Temple Complex", "caption": "Red stone walls and sculpted facade of Grishneshwar Jyotirlinga at Verul.", "tag": "Temple", "credit": "Rashmi.parab", "license": "CC BY-SA 3.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AGrishneshwar_temple_in_Aurangabad_district.jpg"},
+        {"src": "assets/temples/grishneshwar_2.jpg", "title": "Carved Temple Spire", "caption": "Five-tiered Maratha-Dravidian shikhara rebuilt by Ahilyabai Holkar.", "tag": "Architecture", "credit": "Amitabha Gupta", "license": "CC BY 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AGrishneshwar_Jyotirlinga_Temple%2C_Verul_villag%2C_Aurangabad_district%2C_Maharashtra%2C_India_02.jpg"},
+        {"src": "assets/temples/grishneshwar_3.jpg", "title": "Sanctuary & Carvings", "caption": "Intricate stone carvings and gateway details of Grishneshwar near Ellora.", "tag": "Heritage", "credit": "Amitabha Gupta", "license": "CC BY 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AGrishneshwar_Jyotirlinga_Temple%2C_Verul_villag%2C_Aurangabad_district%2C_Maharashtra%2C_India_05.jpg"}
       ],
       audioChapters: [
         { number: 1, title: "Unconditional Faith", duration: "2 min", script: "Welcome to Verul, near the grand Ellora cliffs—home to Grishneshwar, the twelfth and closing hymn of the Dwadasha Jyotirlinga Stotram. Its legend honors Kusuma, whose tranquil faith refused to waiver even through unimaginable sorrow, moving Lord Shiva to grant eternal grace." },

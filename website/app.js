@@ -925,6 +925,11 @@
               el("span", { text: `${g.tag} • ${g.title}` }),
             ])
           )),
+          el("p", {
+            class: "muted",
+            style: "margin:10px 0 0; font-size:0.78rem;",
+            text: "Real temple photographs sourced from Wikimedia Commons. Click any photo to inspect full size and photographer license credit.",
+          }),
         ]),
         el("div", { class: "info-card" }, [
           el("div", { style: "display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;" }, [
@@ -970,6 +975,28 @@
     document.getElementById("lightboxTag").textContent = `${p.tag} • ${state.lightboxIndex + 1}/${state.lightboxPhotos.length}`;
     document.getElementById("lightboxTitle").textContent = p.title;
     document.getElementById("lightboxDesc").textContent = p.caption;
+    const creditHost = document.getElementById("lightboxCredit");
+    if (creditHost) {
+      if (p.credit || p.license) {
+        const label = `Photo: ${p.credit || "Wikimedia Commons contributor"} • ${p.license || "CC BY-SA"}`;
+        if (p.sourceUrl) {
+          creditHost.replaceChildren(
+            el("span", { text: `${label} — ` }),
+            el("a", {
+              href: safeUrl(p.sourceUrl),
+              target: "_blank",
+              rel: "noopener noreferrer",
+              style: "color:#ffd89e; text-decoration:underline;",
+              text: "Wikimedia Commons ↗",
+            })
+          );
+        } else {
+          creditHost.textContent = label;
+        }
+      } else {
+        creditHost.textContent = "";
+      }
+    }
   }
 
   // Bind UI Events
