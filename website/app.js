@@ -67,11 +67,26 @@
       chapterIdx: 0,
       playing: false,
       rate: saved.speechRate || 1,
+      lang: ["en", "hi", "mr"].includes(saved.audioLang) ? saved.audioLang : "en",
       progress: 0,
       ticker: null,
+      el: null,
+      srcKey: null,
       fallbackMode: !("speechSynthesis" in window),
     },
   };
+
+  const AUDIO_LANGS = {
+    en: { label: "English (IN)", short: "EN (IN)", speechLang: "en-IN", voiceNote: "Indian-accent storytelling voice" },
+    hi: { label: "हिन्दी", short: "हिन्दी", speechLang: "hi-IN", voiceNote: "हिन्दी कथावाचन स्वर" },
+    mr: { label: "मराठी", short: "मराठी", speechLang: "mr-IN", voiceNote: "मराठी कथाकथन स्वर" },
+  };
+
+  function chapterText(ch, lang = state.audio.lang) {
+    if (lang === "hi" && ch.hi) return { title: ch.hi.title, script: ch.hi.script, src: ch.audio && ch.audio.hi };
+    if (lang === "mr" && ch.mr) return { title: ch.mr.title, script: ch.mr.script, src: ch.audio && ch.audio.mr };
+    return { title: ch.title, script: ch.script, src: ch.audio && ch.audio.en };
+  }
 
   function persist() {
     try {
@@ -86,6 +101,7 @@
           draftIds: state.draftIds,
           savedTrips: state.savedTrips,
           speechRate: state.audio.rate,
+          audioLang: state.audio.lang,
         })
       );
     } catch {}
@@ -189,12 +205,46 @@
     if (view === "yatra") renderPlanner();
   }
 
-  // Audio Guide Controller (Web Speech API)
+  // Audio Guide Controller (Neural storytelling MP3s in EN-IN / Hindi / Marathi with Web Speech fallback)
   function stopSpeechTicker() {
     if (state.audio.ticker) {
       clearInterval(state.audio.ticker);
       state.audio.ticker = null;
     }
+  }
+  function ensureAudioEl() {
+    if (state.audio.el) return state.audio.el;
+    const a = new Audio();
+    a.preload = "auto";
+    a.addEventListener("timeupdate", () => {
+      if (!a.duration || !Number.isFinite(a.duration)) return;
+      state.audio.progress = Math.min(1, a.currentTime / a.duration);
+      updateMiniPlayer();
+    });
+    a.addEventListener("ended", () => {
+      if (!state.audio.playing) return;
+      const temple = BY_ID[state.audio.templeId];
+      if (temple && state.audio.chapterIdx < temple.audioChapters.length - 1) {
+        state.audio.chapterIdx++;
+        state.audio.srcKey = null;
+        speakCurrent(true);
+      } else {
+        state.audio.playing = false;
+        state.audio.progress = 1;
+        state.audio.srcKey = null;
+        updateMiniPlayer();
+        if (state.view === "live") renderLiveAudio();
+        if (state.modalTempleId) renderModalTab();
+      }
+    });
+    a.addEventListener("error", () => {
+      if (!state.audio.playing) return;
+      const temple = BY_ID[state.audio.templeId];
+      const ch = temple && temple.audioChapters[state.audio.chapterIdx];
+      if (temple && ch) fallbackSpeech(temple, ch);
+    });
+    state.audio.el = a;
+    return a;
   }
   function startProgressTicker(script, advanceOnEnd = false) {
     stopSpeechTicker();
@@ -212,41 +262,52 @@
       }
     }, 200);
   }
-  function speakCurrent() {
+  function fallbackSpeech(temple, ch) {
+    const loc = chapterText(ch);
+    const meta = AUDIO_LANGS[state.audio.lang] || AUDIO_LANGS.en;
+    if ("speechSynthesis" in window) {
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(`${loc.title}. ${loc.script}`);
+        utter.lang = meta.speechLang;
+        utter.rate = state.audio.rate;
+        utter.onend = () => {
+          if (state.audio.playing && state.audio.templeId === temple.id) nextChapter();
+        };
+        utter.onerror = () => startProgressTicker(loc.script, true);
+        window.speechSynthesis.speak(utter);
+        startProgressTicker(loc.script, false);
+      } catch {
+        startProgressTicker(loc.script, true);
+      }
+    } else {
+      startProgressTicker(loc.script, true);
+    }
+  }
+  function speakCurrent(forceReload = false) {
     const temple = BY_ID[state.audio.templeId];
     if (!temple) return;
     const ch = temple.audioChapters[state.audio.chapterIdx];
     if (!ch) return;
+    const loc = chapterText(ch);
+    const key = `${temple.id}_${ch.number}_${state.audio.lang}`;
     state.audio.playing = true;
-    state.audio.progress = 0;
-
+    stopSpeechTicker();
     if ("speechSynthesis" in window) {
-      try {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(`${temple.name}. Chapter ${ch.number}: ${ch.title}. ${ch.script}`);
-        utter.lang = "en-IN";
-        utter.rate = state.audio.rate;
-        utter.onend = () => {
-          if (state.audio.playing && state.audio.templeId === temple.id) {
-            if (state.audio.chapterIdx < temple.audioChapters.length - 1) {
-              state.audio.chapterIdx++;
-              speakCurrent();
-            } else {
-              state.audio.playing = false;
-              state.audio.progress = 1;
-              updateMiniPlayer();
-              if (state.modalTempleId) renderModalTab();
-            }
-          }
-        };
-        utter.onerror = () => startProgressTicker(ch.script, true);
-        window.speechSynthesis.speak(utter);
-        startProgressTicker(ch.script, false);
-      } catch {
-        startProgressTicker(ch.script, true);
+      try { window.speechSynthesis.cancel(); } catch {}
+    }
+
+    if (loc.src) {
+      const a = ensureAudioEl();
+      if (forceReload || state.audio.srcKey !== key) {
+        state.audio.srcKey = key;
+        state.audio.progress = 0;
+        a.src = loc.src;
       }
+      a.playbackRate = state.audio.rate;
+      a.play().catch(() => fallbackSpeech(temple, ch));
     } else {
-      startProgressTicker(ch.script, true);
+      fallbackSpeech(temple, ch);
     }
     updateMiniPlayer();
     if (state.view === "live") renderLiveAudio();
@@ -257,13 +318,17 @@
       pauseAudio();
       return;
     }
+    const resuming = state.audio.templeId === templeId && state.audio.chapterIdx === chapterIdx;
     state.audio.templeId = templeId;
     state.audio.chapterIdx = chapterIdx;
-    speakCurrent();
+    speakCurrent(!resuming);
   }
   function pauseAudio() {
     state.audio.playing = false;
     stopSpeechTicker();
+    if (state.audio.el) {
+      try { state.audio.el.pause(); } catch {}
+    }
     if ("speechSynthesis" in window) {
       try { window.speechSynthesis.cancel(); } catch {}
     }
@@ -273,6 +338,10 @@
   }
   function stopAudio() {
     pauseAudio();
+    if (state.audio.el) {
+      try { state.audio.el.currentTime = 0; } catch {}
+    }
+    state.audio.srcKey = null;
     state.audio.templeId = null;
     state.audio.progress = 0;
     updateMiniPlayer();
@@ -284,7 +353,8 @@
     if (!t) return;
     if (state.audio.chapterIdx < t.audioChapters.length - 1) {
       state.audio.chapterIdx++;
-      speakCurrent();
+      state.audio.srcKey = null;
+      speakCurrent(true);
     } else {
       state.audio.playing = false;
       state.audio.progress = 1;
@@ -294,14 +364,37 @@
   function prevChapter() {
     if (!BY_ID[state.audio.templeId]) return;
     state.audio.chapterIdx = Math.max(0, state.audio.chapterIdx - 1);
-    speakCurrent();
+    state.audio.srcKey = null;
+    speakCurrent(true);
   }
   function cycleSpeed() {
     state.audio.rate = state.audio.rate === 0.85 ? 1 : state.audio.rate === 1 ? 1.25 : 0.85;
     persist();
     document.getElementById("hubSpeedBtn").textContent = `Speed: ${state.audio.rate}×`;
-    if (state.audio.playing) speakCurrent();
-    else if (state.modalTempleId) renderModalTab();
+    if (state.audio.el) state.audio.el.playbackRate = state.audio.rate;
+    updateMiniPlayer();
+    if (state.modalTempleId) renderModalTab();
+  }
+  function syncLangSwitchers() {
+    document.querySelectorAll(".lang-pill[data-lang]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.lang === state.audio.lang);
+      btn.setAttribute("aria-pressed", String(btn.dataset.lang === state.audio.lang));
+    });
+  }
+  function setAudioLang(lang) {
+    if (!AUDIO_LANGS[lang] || lang === state.audio.lang) return;
+    state.audio.lang = lang;
+    state.audio.srcKey = null;
+    persist();
+    syncLangSwitchers();
+    updateMiniPlayer();
+    if (state.audio.playing && state.audio.templeId) {
+      speakCurrent(true);
+    } else {
+      if (state.view === "live") renderLiveAudio();
+      if (state.modalTempleId && state.modalTab === "media") renderModalTab();
+    }
+    showToast(`Audio language: ${AUDIO_LANGS[lang].label}`);
   }
   function updateMiniPlayer() {
     const bar = document.getElementById("miniPlayer");
@@ -311,9 +404,11 @@
       return;
     }
     const ch = t.audioChapters[state.audio.chapterIdx];
+    const loc = chapterText(ch);
+    const meta = AUDIO_LANGS[state.audio.lang] || AUDIO_LANGS.en;
     bar.classList.add("visible");
-    document.getElementById("miniPlayerSub").textContent = `${t.name} • Ch. ${ch.number} (${state.audio.rate}×)`;
-    document.getElementById("miniPlayerTitle").textContent = ch.title;
+    document.getElementById("miniPlayerSub").textContent = `${t.name} • Ch. ${ch.number} • ${meta.short} • ${state.audio.rate}×`;
+    document.getElementById("miniPlayerTitle").textContent = loc.title;
     document.getElementById("miniPlayBtn").textContent = state.audio.playing ? "⏸" : "▶";
     document.getElementById("miniProgressFill").style.width = `${Math.round(state.audio.progress * 100)}%`;
   }
@@ -585,6 +680,7 @@
     document.getElementById("segLiveBtn").classList.toggle("active", state.liveSubTab === "live");
     document.getElementById("segAudioBtn").classList.toggle("active", state.liveSubTab === "audio");
     document.getElementById("hubSpeedBtn").textContent = `Speed: ${state.audio.rate}×`;
+    syncLangSwitchers();
 
     const grid = document.getElementById("liveAudioGrid");
     if (state.liveSubTab === "live") {
@@ -623,11 +719,13 @@
         )
       );
     } else {
+      const isDev = state.audio.lang === "hi" || state.audio.lang === "mr";
       grid.replaceChildren(
         ...TEMPLES.map((t) => {
           const isActive = state.audio.templeId === t.id;
           const isPlaying = isActive && state.audio.playing;
           const ch = t.audioChapters[isActive ? state.audio.chapterIdx : 0];
+          const loc = chapterText(ch);
           return el("div", { class: "list-card", style: isActive ? "border-color:var(--primary);" : "" }, [
             el("div", { class: "list-card-head" }, [
               el("button", {
@@ -639,7 +737,11 @@
               }),
               el("div", { style: "flex:1; min-width:0;" }, [
                 el("h3", { style: "margin:0; font-size:1.4rem;", text: `${String(t.order).padStart(2, "0")} • ${t.name}` }),
-                el("div", { class: "muted", style: "font-size:0.84rem;", text: isActive ? `Ch. ${ch.number}: ${ch.title}` : `${t.audioChapters.length} chapters • ${t.city}, ${t.state}` }),
+                el("div", {
+                  class: `muted${isDev ? " chapter-devanagari" : ""}`,
+                  style: "font-size:0.84rem;",
+                  text: isActive ? `Ch. ${ch.number}: ${loc.title}` : `${t.audioChapters.length} chapters • ${AUDIO_LANGS[state.audio.lang].short} • ${t.city}`,
+                }),
               ]),
               el("button", { class: "text-btn", text: "Chapters →", onclick: () => openModal(t.id, "media") }),
             ]),
@@ -932,27 +1034,49 @@
           }),
         ]),
         el("div", { class: "info-card" }, [
-          el("div", { style: "display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;" }, [
-            el("h4", { style: "margin:0;", text: "Narrated Audio Guide" }),
-            el("button", { class: "btn btn-outline", text: `Speed: ${state.audio.rate}×`, onclick: cycleSpeed }),
+          el("div", { style: "display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;" }, [
+            el("div", {}, [
+              el("h4", { style: "margin:0;", text: "Narrated Audio Guide" }),
+              el("div", { class: "muted", style: "font-size:0.78rem; margin-top:2px;", text: AUDIO_LANGS[state.audio.lang].voiceNote }),
+            ]),
+            el("div", { class: "audio-controls-row" }, [
+              el("div", { class: "lang-switcher", role: "group", "aria-label": "Chapter language" }, [
+                ...["en", "hi", "mr"].map((code) =>
+                  el("button", {
+                    class: `lang-pill${state.audio.lang === code ? " active" : ""}`,
+                    "data-lang": code,
+                    text: AUDIO_LANGS[code].label,
+                    onclick: () => setAudioLang(code),
+                  })
+                ),
+              ]),
+              el("button", { class: "btn btn-outline", text: `Speed: ${state.audio.rate}×`, onclick: cycleSpeed }),
+            ]),
           ]),
           ...t.audioChapters.map((ch, idx) => {
             const active = state.audio.templeId === t.id && state.audio.chapterIdx === idx;
             const playing = active && state.audio.playing;
+            const loc = chapterText(ch);
+            const isDev = state.audio.lang === "hi" || state.audio.lang === "mr";
             return el("div", { class: `chapter-card${active ? " active" : ""}` }, [
               el("div", { style: "display:flex; align-items:center; gap:12px; margin-bottom:6px;" }, [
                 el("button", {
                   class: "icon-btn",
-                  style: `background:${playing ? "var(--primary)" : "var(--surface-elevated)"}; color:${playing ? "var(--primary-on)" : "var(--primary)"};`,
+                  style: `background:${playing ? "var(--primary)" : "var(--surface-elevated)"}; color:${playing ? "var(--primary-on)" : "var(--primary)"}; flex-shrink:0;`,
                   text: playing ? "⏸" : "▶",
+                  "aria-label": playing ? `Pause ${loc.title}` : `Play ${loc.title}`,
                   onclick: () => playTempleChapter(t.id, idx),
                 }),
                 el("div", {}, [
-                  el("div", { class: "section-eyebrow", text: `Chapter ${ch.number} • ${ch.duration}` }),
-                  el("div", { style: "font-weight:700;", text: ch.title }),
+                  el("div", { class: "section-eyebrow", text: `Chapter ${ch.number} • ${ch.duration} • ${AUDIO_LANGS[state.audio.lang].short}` }),
+                  el("div", { class: isDev ? "chapter-devanagari" : "", style: "font-weight:700;", text: loc.title }),
                 ]),
               ]),
-              el("p", { class: "muted", style: "margin:0; font-size:0.88rem;", text: ch.script }),
+              el("p", {
+                class: `muted${isDev ? " chapter-devanagari" : ""}`,
+                style: "margin:0; font-size:0.9rem; line-height:1.65;",
+                text: loc.script,
+              }),
             ]);
           }),
         ])
@@ -1018,6 +1142,9 @@
   document.getElementById("segLiveBtn").addEventListener("click", () => { state.liveSubTab = "live"; renderLiveAudio(); });
   document.getElementById("segAudioBtn").addEventListener("click", () => { state.liveSubTab = "audio"; renderLiveAudio(); });
   document.getElementById("hubSpeedBtn").addEventListener("click", cycleSpeed);
+  document.querySelectorAll("#hubLangGroup .lang-pill").forEach((btn) => {
+    btn.addEventListener("click", () => setAudioLang(btn.dataset.lang));
+  });
   document.getElementById("tripTitleInput").addEventListener("input", (e) => {
     state.draftTitle = e.target.value;
     persist();
@@ -1131,6 +1258,7 @@
 
   // Boot
   applyTheme();
+  syncLangSwitchers();
   updateHeroStats();
   renderExplore();
   updateMiniPlayer();

@@ -102,12 +102,19 @@
           <div class="section-eyebrow">Devotion &amp; Listening</div>
           <h2>Live Darshan &amp; Audio Guides</h2>
         </div>
-        <button class="btn btn-outline" id="hubSpeedBtn">Speed: 1×</button>
+        <div class="audio-controls-row">
+          <div class="lang-switcher" id="hubLangGroup" role="group" aria-label="Audio guide language">
+            <button class="lang-pill active" data-lang="en">English (IN)</button>
+            <button class="lang-pill" data-lang="hi">हिन्दी</button>
+            <button class="lang-pill" data-lang="mr">मराठी</button>
+          </div>
+          <button class="btn btn-outline" id="hubSpeedBtn">Speed: 1×</button>
+        </div>
       </div>
 
       <div class="segmented" role="tablist">
         <button class="seg-btn active" id="segLiveBtn" role="tab" aria-selected="true">Live Darshan</button>
-        <button class="seg-btn" id="segAudioBtn" role="tab" aria-selected="false">Audio Guides (48 Ch.)</button>
+        <button class="seg-btn" id="segAudioBtn" role="tab" aria-selected="false">Audio Guides (EN • हिन्दी • मराठी)</button>
       </div>
 
       <div class="two-col-grid" id="liveAudioGrid"></div>

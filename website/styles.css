@@ -687,6 +687,37 @@ img { max-width: 100%; display: block; }
   border-color: var(--primary);
   background: color-mix(in srgb, var(--primary-soft) 45%, var(--surface-elevated));
 }
+.audio-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--outline-soft);
+}
+.lang-pill {
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 7px 13px;
+  border-radius: 999px;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.lang-pill:hover { color: var(--text); background: var(--surface-variant); }
+.lang-pill.active { background: var(--primary); color: var(--primary-on); }
+.lang-pill[data-lang="hi"], .lang-pill[data-lang="mr"], .chapter-devanagari {
+  font-family: "Noto Serif Devanagari", "Plus Jakarta Sans", system-ui, sans-serif;
+}
 .portal-link {
   display: flex;
   justify-content: space-between;
