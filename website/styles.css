@@ -422,11 +422,13 @@ img { max-width: 100%; display: block; }
   text-align: center;
 }
 .stotram-verse {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-style: italic;
-  font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+  font-family: "Noto Serif Devanagari", "Cormorant Garamond", Georgia, serif;
+  font-style: normal;
+  font-weight: 500;
+  font-size: clamp(1.2rem, 2.3vw, 1.65rem);
+  line-height: 1.75;
   white-space: pre-line;
-  margin: 10px 0;
+  margin: 12px 0;
 }
 
 /* Map Layout */

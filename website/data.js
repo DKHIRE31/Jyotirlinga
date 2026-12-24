@@ -1,7 +1,7 @@
 /* Verified catalog of the 12 Jyotirlingas — mirrors the Jyotirlinga Android app */
 window.JYOTIRLINGA_DATA = {
   stotramInvocation:
-    "Saurāṣṭre Somanāthaṁ ca Śrīśaile Mallikārjunam |\nUjjayinyāṁ Mahākālam Oṁkāramamaleśvaram ||",
+    "सौराष्ट्रे सोमनाथं च श्रीशैले मल्लिकार्जुनम् ।\nउज्जयिन्यां महाकालमोङ्कारममलेश्वरम् ॥",
 
   indiaOutline: [
     [37.0, 74.6], [35.8, 76.2], [35.4, 78.0], [34.4, 79.1], [32.8, 79.0],
