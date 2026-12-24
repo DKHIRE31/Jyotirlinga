@@ -1233,6 +1233,62 @@
       );
     }
 
+    // Subtab switcher: Rituals & Scripture | Temple Fees (12 Jyotirlingas)
+    const hasFees = Array.isArray(rData.templeFees) && rData.templeFees.length > 0;
+    const ritualsPane = el("div", { class: "rudra-subpane", id: "rudraPaneRituals", role: "tabpanel", "aria-labelledby": "rudraTabRituals" });
+    const feesPane = el("div", { class: "rudra-subpane", id: "rudraPaneFees", role: "tabpanel", "aria-labelledby": "rudraTabFees", hidden: "hidden" });
+
+    if (hasFees) {
+      let activeSubtab = "rituals";
+      const subtabBtns = {};
+      function setSubtab(key) {
+        activeSubtab = key;
+        Object.entries(subtabBtns).forEach(([k, btn]) => {
+          const isActive = k === activeSubtab;
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-selected", isActive ? "true" : "false");
+        });
+        if (key === "rituals") {
+          ritualsPane.removeAttribute("hidden");
+          feesPane.setAttribute("hidden", "hidden");
+        } else {
+          feesPane.removeAttribute("hidden");
+          ritualsPane.setAttribute("hidden", "hidden");
+        }
+      }
+
+      subtabBtns.rituals = el("button", {
+        class: "rudra-subtab-btn active",
+        id: "rudraTabRituals",
+        type: "button",
+        role: "tab",
+        "aria-selected": "true",
+        "aria-controls": "rudraPaneRituals",
+        text: "Rituals & Scripture",
+        onclick: () => setSubtab("rituals"),
+      });
+      subtabBtns.fees = el("button", {
+        class: "rudra-subtab-btn",
+        id: "rudraTabFees",
+        type: "button",
+        role: "tab",
+        "aria-selected": "false",
+        "aria-controls": "rudraPaneFees",
+        text: `Temple Fees (${rData.templeFees.length} Jyotirlingas)`,
+        onclick: () => setSubtab("fees"),
+      });
+
+      host.appendChild(
+        el("div", { class: "rudra-subtabs", role: "tablist", "aria-label": "Rudrabhishek sections" }, [
+          subtabBtns.rituals,
+          subtabBtns.fees,
+        ])
+      );
+    }
+
+    host.appendChild(ritualsPane);
+    if (hasFees) host.appendChild(feesPane);
+
     // 3. 11^n Scale Jump Strip
     const strip = el("div", { class: "rudra-scale-strip", role: "navigation", "aria-label": "Jump to Rudrabhishek scale" });
     rData.scales.forEach((s) => {
@@ -1251,7 +1307,7 @@
         ])
       );
     });
-    host.appendChild(strip);
+    ritualsPane.appendChild(strip);
 
     // 4. Four Interactive 3D Tilt Cards
     const cardsGrid = el("div", { class: "rudra-cards-grid" });
@@ -1295,10 +1351,10 @@
       attach3DTilt(card);
       cardsGrid.appendChild(card);
     });
-    host.appendChild(cardsGrid);
+    ritualsPane.appendChild(cardsGrid);
 
     // 5. Comparison Matrix Table
-    host.appendChild(
+    ritualsPane.appendChild(
       el("div", { class: "rudra-subhead" }, [
         el("div", { class: "rudra-eyebrow", text: "At a Glance" }),
         el("h3", { text: "Comparison of the Four Rudra Scales" }),
@@ -1317,7 +1373,7 @@
         ])
       );
     });
-    host.appendChild(
+    ritualsPane.appendChild(
       el("div", { class: "rudra-table-wrap" }, [
         el("table", { class: "rudra-table" }, [
           el("thead", {}, [
@@ -1336,7 +1392,7 @@
     );
 
     // 6. Verified Scriptural & Puranic References
-    host.appendChild(
+    ritualsPane.appendChild(
       el("div", { class: "rudra-subhead" }, [
         el("div", { class: "rudra-eyebrow", text: "Primary Sources" }),
         el("h3", { text: "Exact Vedic, Upanishadic & Puranic References" }),
@@ -1353,8 +1409,8 @@
         ])
       );
     });
-    host.appendChild(refsGrid);
-    host.appendChild(
+    ritualsPane.appendChild(refsGrid);
+    ritualsPane.appendChild(
       el("div", {
         class: "rudra-note-box",
         text: "Scholarly note: The Śrī Rudram (Namakam & Chamakam) comes directly from the Yajurveda (Śruti), while Abhiṣeka rules and liquid offerings are detailed in the Śiva Purāṇa, Liṅga Purāṇa, and Vāyu Purāṇa. The geometric 11ⁿ ritual counts (11, 121, 1,331, and 14,641) are codified in classical Yajurvedic liturgical manuals (Rudrānuṣṭhāna Paddhatis) that apply those Vedic hymns across household, temple, and grand Mahāyajña observances.",
@@ -1362,7 +1418,7 @@
     );
 
     // 7. Sacred Abhisheka Dravyas Grid
-    host.appendChild(
+    ritualsPane.appendChild(
       el("div", { class: "rudra-subhead" }, [
         el("div", { class: "rudra-eyebrow", text: "Sacred Offerings" }),
         el("h3", { text: "Traditional Abhisheka Dravyas" }),
@@ -1381,12 +1437,12 @@
         ])
       );
     });
-    host.appendChild(dravyasGrid);
+    ritualsPane.appendChild(dravyasGrid);
 
     // 8. Temple-by-Temple Rudrabhishek & Monetary Details (All 12 Jyotirlingas)
-    if (Array.isArray(rData.templeFees) && rData.templeFees.length > 0) {
-      host.appendChild(
-        el("div", { class: "rudra-subhead", id: "rudra-temple-fees" }, [
+    if (hasFees) {
+      feesPane.appendChild(
+        el("div", { class: "rudra-subhead", id: "rudra-temple-fees", style: "margin-top:4px;" }, [
           el("div", { class: "rudra-eyebrow", text: "Official Trust Tariffs & Customary Estimates (INR)" }),
           el("h3", { text: "Rudrabhishek Details & Monetary Guide Across All 12 Jyotirlingas" }),
         ])
@@ -1430,7 +1486,7 @@
           ])
         );
       });
-      host.appendChild(
+      feesPane.appendChild(
         el("div", { class: "rudra-table-wrap", style: "margin-bottom:20px;" }, [
           el("table", { class: "rudra-table", style: "min-width:920px;" }, [
             el("thead", {}, [
@@ -1556,11 +1612,11 @@
 
       controls.appendChild(pillsWrap);
       controls.appendChild(searchInput);
-      host.appendChild(controls);
-      host.appendChild(feeGrid);
+      feesPane.appendChild(controls);
+      feesPane.appendChild(feeGrid);
       renderFeeCards();
 
-      host.appendChild(
+      feesPane.appendChild(
         el("div", {
           class: "rudra-disclaimer-box",
           text: "Important payment & verification notice: INR amounts shown above reflect publicly listed official temple trust tariffs or customary on-site purohit estimates (clearly noted per shrine). Temple committees revise fees periodically, especially during Shravan Maas and Maha Shivaratri. Always verify live charges directly on the official trust website or physical counter — never send UPI/transfers to unverified WhatsApp or third-party middlemen.",
