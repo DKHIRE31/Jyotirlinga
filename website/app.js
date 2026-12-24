@@ -1201,9 +1201,19 @@
 
     host.textContent = "";
 
-    // 1. Hero header
-    const header = el("header", { class: "rudra-hero-header" }, [
-      el("div", {}, [
+    // 1. Hero split: Title & intro on left, unobstructed 3D Abhishek art showcase on right
+    const artShowcase = el("figure", { class: "rudra-art-showcase" }, [
+      el("img", {
+        src: "assets/rudrabhishek_3d_bg.jpg",
+        alt: "3D sacred Rudrabhishek scene showing a golden stream pouring from a hanging brass Kalash onto a black basalt Shiva Lingam surrounded by glowing diyas and bilva leaves",
+        loading: "eager",
+      }),
+      el("figcaption", { class: "rudra-art-caption", text: "Rudrābhiṣeka — Sacred Golden Dhārā & Śivaliṅgam" }),
+    ]);
+    attach3DTilt(artShowcase);
+
+    const header = el("header", { class: "rudra-hero-split" }, [
+      el("div", { class: "rudra-hero-copy" }, [
         el("div", { class: "rudra-eyebrow", text: "Vedic & Puranic Abhiṣeka Vidhi" }),
         el("h2", { class: "rudra-title", text: "Rudrabhishek" }),
         el("div", { class: "rudra-sanskrit-sub", text: rData.sanskritHeading }),
@@ -1211,13 +1221,16 @@
           class: "rudra-intro",
           text: "A sacred guide to the four classical Yajurvedic scales of Rudra recitation and liquid abhisheka — rising in powers of eleven from Ekadasha Rudra (11) to the grand Ati Rudra Mahāyajña (14,641) — with verified citations from the Vedas, Upaniṣads, and Purāṇas.",
         }),
+        el("div", { style: "margin-top:16px;" }, [
+          el("button", {
+            class: "rudra-cta-btn",
+            type: "button",
+            text: "Explore 12 Jyotirlingas →",
+            onclick: () => switchView("explore"),
+          }),
+        ]),
       ]),
-      el("button", {
-        class: "rudra-cta-btn",
-        type: "button",
-        text: "Explore 12 Jyotirlingas →",
-        onclick: () => switchView("explore"),
-      }),
+      artShowcase,
     ]);
     host.appendChild(header);
 
