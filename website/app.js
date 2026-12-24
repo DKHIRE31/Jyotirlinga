@@ -77,9 +77,9 @@
   };
 
   const AUDIO_LANGS = {
-    en: { label: "English (IN)", short: "EN (IN)", speechLang: "en-IN", voiceNote: "Indian-accent storytelling voice" },
-    hi: { label: "हिन्दी", short: "हिन्दी", speechLang: "hi-IN", voiceNote: "हिन्दी कथावाचन स्वर" },
-    mr: { label: "मराठी", short: "मराठी", speechLang: "mr-IN", voiceNote: "मराठी कथाकथन स्वर" },
+    en: { label: "English (IN)", short: "EN (IN)", speechLang: "en-IN", voiceNote: "Male Indian storyteller • Tanpura ambience" },
+    hi: { label: "हिन्दी", short: "हिन्दी", speechLang: "hi-IN", voiceNote: "हिन्दी पुरुष कथावाचक • तानपुरा संगत" },
+    mr: { label: "मराठी", short: "मराठी", speechLang: "mr-IN", voiceNote: "मराठी पुरुष कथाकथन • तानपुरा साथ" },
   };
 
   function chapterText(ch, lang = state.audio.lang) {
