@@ -508,16 +508,17 @@
     );
   }
 
-  // Render SVG India Map
+  // Render SVG India Map (official composite boundary + Andaman & Nicobar + Lakshadweep + state lines)
   function projectSvg(lat, lon) {
-    const minLon = 67.2, maxLon = 97.6, minLat = 6.5, maxLat = 37.3;
-    const w = 700, h = 680, pad = 28;
-    const geoW = maxLon - minLon;
-    const geoH = (maxLat - minLat) * 1.08;
+    const geo = window.INDIA_MAP_GEO;
+    const b = geo ? geo.bounds : { minLon: 67.4, maxLon: 98.2, minLat: 5.6, maxLat: 37.6 };
+    const w = 740, h = 740, pad = 24;
+    const geoW = b.maxLon - b.minLon;
+    const geoH = (b.maxLat - b.minLat) * 1.07;
     const scale = Math.min((w - pad * 2) / geoW, (h - pad * 2) / geoH);
     const ox = (w - geoW * scale) / 2;
     const oy = (h - geoH * scale) / 2;
-    return [ox + (lon - minLon) * scale, oy + (maxLat - lat) * 1.08 * scale];
+    return [ox + (lon - b.minLon) * scale, oy + (b.maxLat - lat) * 1.07 * scale];
   }
 
   function svgEl(tag, attrs = {}, children = []) {
@@ -559,7 +560,7 @@
 
     // Graticule lines
     [10, 15, 20, 25, 30, 35].forEach((lat) => {
-      const [x1, y1] = projectSvg(lat, 65);
+      const [x1, y1] = projectSvg(lat, 66);
       const [x2, y2] = projectSvg(lat, 99);
       svg.appendChild(svgEl("line", { x1, y1, x2, y2, class: "map-grid" }));
     });
@@ -569,9 +570,53 @@
       svg.appendChild(svgEl("line", { x1, y1, x2, y2, class: "map-grid" }));
     });
 
-    const ptsStr = (arr) => arr.map(([lat, lon]) => projectSvg(lat, lon).join(",")).join(" ");
-    svg.appendChild(svgEl("polygon", { points: ptsStr(DATA.indiaOutline), class: "map-land" }));
-    svg.appendChild(svgEl("polygon", { points: ptsStr(DATA.sriLankaOutline), class: "map-land", "fill-opacity": "0.8" }));
+    const ptsStr = (arr) => arr.map(([lat, lon]) => {
+      const [x, y] = projectSvg(lat, lon);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(" ");
+
+    const geo = window.INDIA_MAP_GEO;
+    if (geo) {
+      // Sri Lanka
+      (geo.sriLanka || []).forEach((ring) => {
+        svg.appendChild(svgEl("polygon", { points: ptsStr(ring), class: "map-land", "fill-opacity": "0.78" }));
+      });
+      // India Mainland Fill
+      (geo.mainland || []).forEach((ring) => {
+        svg.appendChild(svgEl("polygon", { points: ptsStr(ring), class: "map-land", stroke: "none" }));
+      });
+      // Internal State & UT Borders (incl. Ladakh & J&K)
+      (geo.stateLines || []).forEach((line) => {
+        svg.appendChild(svgEl("polyline", { points: ptsStr(line), class: "map-state-line" }));
+      });
+      // Crisp India Outer Boundary Overlay
+      (geo.mainland || []).forEach((ring) => {
+        svg.appendChild(svgEl("polygon", { points: ptsStr(ring), class: "map-land-border" }));
+      });
+      // Andaman & Nicobar, Lakshadweep & Coastal Islands
+      (geo.islands || []).forEach((isl) => {
+        if (isl.length === 1) {
+          const [cx, cy] = projectSvg(isl[0][0], isl[0][1]);
+          svg.appendChild(svgEl("circle", { cx: cx.toFixed(1), cy: cy.toFixed(1), r: "1.9", class: "map-island-dot" }));
+        } else {
+          svg.appendChild(svgEl("polygon", { points: ptsStr(isl), class: "map-island" }));
+        }
+      });
+      // Subtle archipelago labels
+      [
+        { label: "Lakshadweep", lat: 9.25, lon: 71.1, anchor: "middle" },
+        { label: "Andaman &", lat: 12.1, lon: 94.7, anchor: "middle" },
+        { label: "Nicobar Islands", lat: 11.45, lon: 94.7, anchor: "middle" },
+      ].forEach((lbl) => {
+        const [x, y] = projectSvg(lbl.lat, lbl.lon);
+        const node = svgEl("text", { x: x.toFixed(1), y: y.toFixed(1), "text-anchor": lbl.anchor, class: "map-region-label" });
+        node.textContent = lbl.label;
+        svg.appendChild(node);
+      });
+    } else {
+      svg.appendChild(svgEl("polygon", { points: ptsStr(DATA.indiaOutline), class: "map-land" }));
+      svg.appendChild(svgEl("polygon", { points: ptsStr(DATA.sriLankaOutline), class: "map-land", "fill-opacity": "0.8" }));
+    }
 
     // Route lines
     if (state.draftIds.length >= 2) {
