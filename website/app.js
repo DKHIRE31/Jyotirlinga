@@ -1,0 +1,1110 @@
+(() => {
+  "use strict";
+
+  const DATA = window.JYOTIRLINGA_DATA;
+  const TEMPLES = DATA.temples;
+  const BY_ID = Object.fromEntries(TEMPLES.map((t) => [t.id, t]));
+  const REGIONS = ["All", "West", "Central", "North", "East", "South"];
+  const STORAGE_KEY = "jyotirlinga_web_state_v1";
+
+  // Safe DOM factory preventing raw HTML injection
+  function el(tag, attrs = {}, children = []) {
+    const node = document.createElement(tag);
+    Object.entries(attrs).forEach(([k, v]) => {
+      if (v === null || v === undefined || v === false) return;
+      if (k === "class") node.className = v;
+      else if (k === "text") node.textContent = String(v);
+      else if (k === "style") node.setAttribute("style", v);
+      else if (k.startsWith("on") && typeof v === "function") node.addEventListener(k.slice(2), v);
+      else node.setAttribute(k, String(v));
+    });
+    (Array.isArray(children) ? children : [children]).forEach((child) => {
+      if (child === null || child === undefined || child === false) return;
+      node.appendChild(typeof child === "string" ? document.createTextNode(child) : child);
+    });
+    return node;
+  }
+
+  function safeUrl(url) {
+    if (!url || typeof url !== "string") return "#";
+    try {
+      const parsed = new URL(url);
+      return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.href : "#";
+    } catch {
+      return "#";
+    }
+  }
+
+  function loadPersisted() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch {}
+    return {};
+  }
+
+  const saved = loadPersisted();
+  const state = {
+    view: "explore",
+    theme: saved.theme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
+    search: "",
+    region: "All",
+    mapRegion: "All",
+    selectedMapId: "somnath",
+    liveSubTab: "live",
+    visited: new Set(saved.visited || []),
+    bookmarked: new Set(saved.bookmarked || []),
+    notes: saved.notes || {},
+    draftTitle: saved.draftTitle || "My Jyotirlinga Yatra",
+    draftIds: Array.isArray(saved.draftIds) ? saved.draftIds.filter((id) => BY_ID[id]) : ["mahakaleshwar", "omkareshwar"],
+    savedTrips: Array.isArray(saved.savedTrips) ? saved.savedTrips : [],
+    modalTempleId: null,
+    modalTab: "overview",
+    lightboxPhotos: [],
+    lightboxIndex: 0,
+    audio: {
+      templeId: null,
+      chapterIdx: 0,
+      playing: false,
+      rate: saved.speechRate || 1,
+      progress: 0,
+      ticker: null,
+      fallbackMode: !("speechSynthesis" in window),
+    },
+  };
+
+  function persist() {
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({
+          theme: state.theme,
+          visited: [...state.visited],
+          bookmarked: [...state.bookmarked],
+          notes: state.notes,
+          draftTitle: state.draftTitle,
+          draftIds: state.draftIds,
+          savedTrips: state.savedTrips,
+          speechRate: state.audio.rate,
+        })
+      );
+    } catch {}
+  }
+
+  // Geo utilities (mirrors GeoUtils.kt)
+  function airKm(a, b) {
+    const toRad = (d) => (d * Math.PI) / 180;
+    const dLat = toRad(b.lat - a.lat);
+    const dLon = toRad(b.lon - a.lon);
+    const h =
+      Math.sin(dLat / 2) ** 2 +
+      Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLon / 2) ** 2;
+    return 6371 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+  }
+  function roadKm(a, b) {
+    return Math.max(1, Math.round(airKm(a, b) * 1.28));
+  }
+  function formatHours(km) {
+    const mins = Math.round((km / 54) * 60);
+    const h = Math.floor(mins / 60);
+    const m = mins % 60;
+    if (h <= 0) return `${m}m`;
+    return m === 0 ? `${h}h` : `${h}h ${m}m`;
+  }
+  function totalRouteKm(ids) {
+    const stops = ids.map((id) => BY_ID[id]).filter(Boolean);
+    let sum = 0;
+    for (let i = 0; i < stops.length - 1; i++) sum += roadKm(stops[i], stops[i + 1]);
+    return sum;
+  }
+  function optimizeOrder(ids) {
+    const remaining = ids.map((id) => BY_ID[id]).filter(Boolean);
+    if (remaining.length <= 2) return remaining.map((t) => t.id);
+    const ordered = [remaining.shift()];
+    while (remaining.length) {
+      const curr = ordered[ordered.length - 1];
+      let bestIdx = 0;
+      let bestDist = Infinity;
+      remaining.forEach((cand, i) => {
+        const d = airKm(curr, cand);
+        if (d < bestDist) {
+          bestDist = d;
+          bestIdx = i;
+        }
+      });
+      ordered.push(remaining.splice(bestIdx, 1)[0]);
+    }
+    return ordered.map((t) => t.id);
+  }
+  function googleMapsRouteUrl(ids) {
+    const stops = ids.map((id) => BY_ID[id]).filter(Boolean);
+    if (!stops.length) return "#";
+    if (stops.length === 1) {
+      return `https://www.google.com/maps/search/?api=1&query=${stops[0].lat},${stops[0].lon}`;
+    }
+    const origin = stops[0];
+    const dest = stops[stops.length - 1];
+    const wp = stops.slice(1, -1).map((s) => `${s.lat},${s.lon}`).join("|");
+    return `https://www.google.com/maps/dir/?api=1&origin=${origin.lat},${origin.lon}&destination=${dest.lat},${dest.lon}${wp ? `&waypoints=${encodeURIComponent(wp)}` : ""}&travelmode=driving`;
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+  }
+
+  function liveBadgeEl(temple, dark = false) {
+    const s = temple.liveDarshan.status;
+    const cls = ["live-badge"];
+    if (dark) cls.push("dark");
+    if (s === "LIVE_24X7") cls.push("is-live");
+    else if (s === "SEASONAL") cls.push("is-seasonal");
+    return el("span", { class: cls.join(" ") }, [
+      el("span", { class: "dot" }),
+      el("span", { text: s === "LIVE_24X7" ? "Live" : temple.liveDarshan.label }),
+    ]);
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", state.theme);
+    const btn = document.getElementById("themeToggle");
+    btn.textContent = state.theme === "dark" ? "☀" : "◐";
+  }
+
+  function switchView(view) {
+    state.view = view;
+    document.querySelectorAll(".view-panel").forEach((p) => p.classList.remove("active"));
+    document.getElementById(`view-${view}`).classList.add("active");
+    document.querySelectorAll(".nav-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.nav === view);
+    });
+    document.getElementById("heroBanner").style.display = view === "explore" ? "flex" : "none";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (view === "map") renderMap();
+    if (view === "live") renderLiveAudio();
+    if (view === "yatra") renderPlanner();
+  }
+
+  // Audio Guide Controller (Web Speech API)
+  function stopSpeechTicker() {
+    if (state.audio.ticker) {
+      clearInterval(state.audio.ticker);
+      state.audio.ticker = null;
+    }
+  }
+  function startProgressTicker(script, advanceOnEnd = false) {
+    stopSpeechTicker();
+    const words = Math.max(15, script.trim().split(/\s+/).length);
+    const durationMs = Math.max(5000, (words / (2.4 * state.audio.rate)) * 1000);
+    const start = Date.now();
+    state.audio.ticker = setInterval(() => {
+      if (!state.audio.playing) return;
+      const frac = Math.min(advanceOnEnd ? 1 : 0.97, (Date.now() - start) / durationMs);
+      state.audio.progress = frac;
+      updateMiniPlayer();
+      if (advanceOnEnd && frac >= 1) {
+        stopSpeechTicker();
+        nextChapter();
+      }
+    }, 200);
+  }
+  function speakCurrent() {
+    const temple = BY_ID[state.audio.templeId];
+    if (!temple) return;
+    const ch = temple.audioChapters[state.audio.chapterIdx];
+    if (!ch) return;
+    state.audio.playing = true;
+    state.audio.progress = 0;
+
+    if ("speechSynthesis" in window) {
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(`${temple.name}. Chapter ${ch.number}: ${ch.title}. ${ch.script}`);
+        utter.lang = "en-IN";
+        utter.rate = state.audio.rate;
+        utter.onend = () => {
+          if (state.audio.playing && state.audio.templeId === temple.id) {
+            if (state.audio.chapterIdx < temple.audioChapters.length - 1) {
+              state.audio.chapterIdx++;
+              speakCurrent();
+            } else {
+              state.audio.playing = false;
+              state.audio.progress = 1;
+              updateMiniPlayer();
+              if (state.modalTempleId) renderModalTab();
+            }
+          }
+        };
+        utter.onerror = () => startProgressTicker(ch.script, true);
+        window.speechSynthesis.speak(utter);
+        startProgressTicker(ch.script, false);
+      } catch {
+        startProgressTicker(ch.script, true);
+      }
+    } else {
+      startProgressTicker(ch.script, true);
+    }
+    updateMiniPlayer();
+    if (state.view === "live") renderLiveAudio();
+    if (state.modalTempleId === temple.id && state.modalTab === "media") renderModalTab();
+  }
+  function playTempleChapter(templeId, chapterIdx = 0) {
+    if (state.audio.templeId === templeId && state.audio.chapterIdx === chapterIdx && state.audio.playing) {
+      pauseAudio();
+      return;
+    }
+    state.audio.templeId = templeId;
+    state.audio.chapterIdx = chapterIdx;
+    speakCurrent();
+  }
+  function pauseAudio() {
+    state.audio.playing = false;
+    stopSpeechTicker();
+    if ("speechSynthesis" in window) {
+      try { window.speechSynthesis.cancel(); } catch {}
+    }
+    updateMiniPlayer();
+    if (state.view === "live") renderLiveAudio();
+    if (state.modalTempleId) renderModalTab();
+  }
+  function stopAudio() {
+    pauseAudio();
+    state.audio.templeId = null;
+    state.audio.progress = 0;
+    updateMiniPlayer();
+    if (state.view === "live") renderLiveAudio();
+    if (state.modalTempleId) renderModalTab();
+  }
+  function nextChapter() {
+    const t = BY_ID[state.audio.templeId];
+    if (!t) return;
+    if (state.audio.chapterIdx < t.audioChapters.length - 1) {
+      state.audio.chapterIdx++;
+      speakCurrent();
+    } else {
+      state.audio.playing = false;
+      state.audio.progress = 1;
+      updateMiniPlayer();
+    }
+  }
+  function prevChapter() {
+    if (!BY_ID[state.audio.templeId]) return;
+    state.audio.chapterIdx = Math.max(0, state.audio.chapterIdx - 1);
+    speakCurrent();
+  }
+  function cycleSpeed() {
+    state.audio.rate = state.audio.rate === 0.85 ? 1 : state.audio.rate === 1 ? 1.25 : 0.85;
+    persist();
+    document.getElementById("hubSpeedBtn").textContent = `Speed: ${state.audio.rate}×`;
+    if (state.audio.playing) speakCurrent();
+    else if (state.modalTempleId) renderModalTab();
+  }
+  function updateMiniPlayer() {
+    const bar = document.getElementById("miniPlayer");
+    const t = BY_ID[state.audio.templeId];
+    if (!t) {
+      bar.classList.remove("visible");
+      return;
+    }
+    const ch = t.audioChapters[state.audio.chapterIdx];
+    bar.classList.add("visible");
+    document.getElementById("miniPlayerSub").textContent = `${t.name} • Ch. ${ch.number} (${state.audio.rate}×)`;
+    document.getElementById("miniPlayerTitle").textContent = ch.title;
+    document.getElementById("miniPlayBtn").textContent = state.audio.playing ? "⏸" : "▶";
+    document.getElementById("miniProgressFill").style.width = `${Math.round(state.audio.progress * 100)}%`;
+  }
+
+  function updateHeroStats() {
+    document.getElementById("heroVisitedBtn").textContent = `✓ ${state.visited.size}/12 Visited`;
+    const liveCount = TEMPLES.filter((t) => t.liveDarshan.status === "LIVE_24X7" || t.liveDarshan.status === "SEASONAL").length;
+    document.getElementById("heroLiveBtn").textContent = `● ${liveCount} Live / Seasonal Feeds`;
+  }
+
+  // Render Explore
+  function renderExplore() {
+    const chipWrap = document.getElementById("regionChips");
+    chipWrap.replaceChildren(
+      ...REGIONS.map((r) =>
+        el("button", {
+          class: `chip${state.region === r ? " active" : ""}`,
+          text: r,
+          onclick: () => { state.region = r; renderExplore(); },
+        })
+      )
+    );
+
+    const q = state.search.trim().toLowerCase();
+    const filtered = TEMPLES.filter((t) => {
+      const okR = state.region === "All" || t.region === state.region;
+      const okQ = !q || [t.name, t.city, t.state, t.tagline, t.subtitle].some((s) => s.toLowerCase().includes(q));
+      return okR && okQ;
+    });
+
+    document.getElementById("exploreHeading").textContent =
+      state.region === "All" ? "The Twelve Sacred Shrines" : `${state.region} India Shrines`;
+    document.getElementById("templeCountLabel").textContent = `${filtered.length} shrine${filtered.length === 1 ? "" : "s"}`;
+    document.getElementById("stotramVerse").textContent = DATA.stotramInvocation;
+
+    const grid = document.getElementById("templeGrid");
+    if (!filtered.length) {
+      grid.replaceChildren(
+        el("div", { class: "panel-card", style: "grid-column:1/-1; text-align:center; padding:48px 20px;" }, [
+          el("h3", { text: "No matching shrines", style: "margin:0 0 8px; font-size:1.7rem;" }),
+          el("p", { class: "muted", text: "Clear your search or choose 'All' regions to view all 12 Jyotirlingas." }),
+        ])
+      );
+      return;
+    }
+
+    grid.replaceChildren(
+      ...filtered.map((t) => {
+        const isVis = state.visited.has(t.id);
+        const isBm = state.bookmarked.has(t.id);
+        const playingThis = state.audio.templeId === t.id && state.audio.playing;
+        return el("article", { class: "temple-card", onclick: () => openModal(t.id) }, [
+          el("div", { class: "card-media" }, [
+            el("img", { src: t.heroImage, alt: `${t.name} Jyotirlinga temple in ${t.city}, ${t.state}`, loading: "lazy" }),
+            el("div", { class: "card-media-scrim" }),
+            el("div", { class: "card-top-badges" }, [
+              el("span", { class: "seq-badge", text: String(t.order).padStart(2, "0") }),
+              el("div", { style: "display:flex; gap:6px; align-items:center;" }, [
+                (t.liveDarshan.status === "LIVE_24X7" || t.liveDarshan.status === "SEASONAL") && liveBadgeEl(t, true),
+                isVis && el("span", { class: "seq-badge", style: "background:var(--live); color:#fff;", text: "✓" }),
+              ]),
+            ]),
+            el("div", { class: "card-title-overlay" }, [
+              el("div", { class: "stotram-mini", text: t.stotramLine }),
+              el("h3", { text: t.name }),
+            ]),
+          ]),
+          el("div", { class: "card-body" }, [
+            el("div", { class: "card-meta-row" }, [
+              el("span", { text: `⌖ ${t.city}, ${t.state}` }),
+              el("span", { class: "region-tag", text: t.region }),
+            ]),
+            el("p", { class: "card-tagline", text: t.tagline }),
+            el("div", { class: "card-actions" }, [
+              el("button", {
+                class: "text-btn",
+                text: playingThis ? "⏸ Playing guide..." : `♪ ${t.audioChapters.length} chapters • ${t.gallery.length} photos`,
+                onclick: (e) => { e.stopPropagation(); playTempleChapter(t.id, 0); },
+              }),
+              el("button", {
+                class: "text-btn",
+                "aria-label": isBm ? "Remove bookmark" : "Bookmark shrine",
+                text: isBm ? "★ Saved" : "☆ Save",
+                onclick: (e) => {
+                  e.stopPropagation();
+                  if (state.bookmarked.has(t.id)) state.bookmarked.delete(t.id);
+                  else state.bookmarked.add(t.id);
+                  persist();
+                  renderExplore();
+                  updateHeroStats();
+                },
+              }),
+            ]),
+          ]),
+        ]);
+      })
+    );
+  }
+
+  // Render SVG India Map
+  function projectSvg(lat, lon) {
+    const minLon = 67.2, maxLon = 97.6, minLat = 6.5, maxLat = 37.3;
+    const w = 700, h = 680, pad = 28;
+    const geoW = maxLon - minLon;
+    const geoH = (maxLat - minLat) * 1.08;
+    const scale = Math.min((w - pad * 2) / geoW, (h - pad * 2) / geoH);
+    const ox = (w - geoW * scale) / 2;
+    const oy = (h - geoH * scale) / 2;
+    return [ox + (lon - minLon) * scale, oy + (maxLat - lat) * 1.08 * scale];
+  }
+
+  function svgEl(tag, attrs = {}, children = []) {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, String(v)));
+    children.forEach((c) => node.appendChild(c));
+    return node;
+  }
+
+  function renderMap() {
+    document.getElementById("mapRegionChips").replaceChildren(
+      ...REGIONS.map((r) =>
+        el("button", {
+          class: `chip${state.mapRegion === r ? " active" : ""}`,
+          text: r,
+          onclick: () => { state.mapRegion = r; renderMap(); },
+        })
+      )
+    );
+    document.getElementById("mapPresetChips").replaceChildren(
+      ...DATA.presets.map((p) =>
+        el("button", {
+          class: "chip",
+          text: `${p.title} (${p.templeIds.length})`,
+          onclick: () => {
+            state.draftTitle = p.title;
+            state.draftIds = [...p.templeIds];
+            state.selectedMapId = p.templeIds[0];
+            persist();
+            showToast(`Loaded ${p.title}`);
+            renderMap();
+          },
+        })
+      )
+    );
+
+    const svg = document.getElementById("indiaMapSvg");
+    svg.replaceChildren();
+
+    // Graticule lines
+    [10, 15, 20, 25, 30, 35].forEach((lat) => {
+      const [x1, y1] = projectSvg(lat, 65);
+      const [x2, y2] = projectSvg(lat, 99);
+      svg.appendChild(svgEl("line", { x1, y1, x2, y2, class: "map-grid" }));
+    });
+    [70, 75, 80, 85, 90, 95].forEach((lon) => {
+      const [x1, y1] = projectSvg(5, lon);
+      const [x2, y2] = projectSvg(38, lon);
+      svg.appendChild(svgEl("line", { x1, y1, x2, y2, class: "map-grid" }));
+    });
+
+    const ptsStr = (arr) => arr.map(([lat, lon]) => projectSvg(lat, lon).join(",")).join(" ");
+    svg.appendChild(svgEl("polygon", { points: ptsStr(DATA.indiaOutline), class: "map-land" }));
+    svg.appendChild(svgEl("polygon", { points: ptsStr(DATA.sriLankaOutline), class: "map-land", "fill-opacity": "0.8" }));
+
+    // Route lines
+    if (state.draftIds.length >= 2) {
+      const routePts = state.draftIds
+        .map((id) => BY_ID[id])
+        .filter(Boolean)
+        .map((t) => projectSvg(t.lat, t.lon).join(","))
+        .join(" ");
+      svg.appendChild(svgEl("polyline", { points: routePts, class: "map-route-glow" }));
+      svg.appendChild(svgEl("polyline", { points: routePts, class: "map-route-line" }));
+    }
+
+    // Pins
+    TEMPLES.forEach((t) => {
+      const [x, y] = projectSvg(t.lat, t.lon);
+      const isSel = t.id === state.selectedMapId;
+      const inRoute = state.draftIds.includes(t.id);
+      const isVis = state.visited.has(t.id);
+      const dimmed = state.mapRegion !== "All" && t.region !== state.mapRegion && !isSel && !inRoute;
+      const color = isSel ? "var(--primary)" : inRoute ? "var(--secondary)" : isVis ? "var(--live)" : "var(--gold)";
+      const r = isSel ? 11 : inRoute ? 9.5 : 8;
+
+      const g = svgEl("g", { class: `map-pin${isSel ? " map-pin-selected" : ""}`, opacity: dimmed ? "0.28" : "1" });
+      g.addEventListener("click", () => { state.selectedMapId = t.id; renderMap(); });
+      if (isSel) g.appendChild(svgEl("circle", { cx: x, cy: y, r: 10, fill: "var(--primary)", class: "pulse" }));
+      g.appendChild(svgEl("circle", { cx: x, cy: y, r: r + 2.5, fill: "#fff" }));
+      g.appendChild(svgEl("circle", { cx: x, cy: y, r, fill: color }));
+      if (inRoute) {
+        const seq = state.draftIds.indexOf(t.id) + 1;
+        const num = svgEl("text", { x, y: y + 3.5, "text-anchor": "middle", style: "fill:#fff; font-size:9.5px; font-weight:700;" }, [
+          document.createTextNode(String(seq)),
+        ]);
+        g.appendChild(num);
+      }
+      const [dx, dy] = t.labelOffset;
+      const anchor = dx < 0 ? "end" : "start";
+      const lbl = svgEl(
+        "text",
+        { x: x + dx, y: y + dy, "text-anchor": anchor, style: isSel ? "fill:var(--primary); font-size:12px;" : "" },
+        [document.createTextNode(t.name)]
+      );
+      g.appendChild(lbl);
+      svg.appendChild(g);
+    });
+
+    // Side preview panel
+    const sel = BY_ID[state.selectedMapId] || TEMPLES[0];
+    const inRoute = state.draftIds.includes(sel.id);
+    const totalKm = totalRouteKm(state.draftIds);
+    const panel = document.getElementById("mapSelectedPanel");
+    panel.replaceChildren(
+      el("img", { src: sel.heroImage, alt: sel.name, style: "width:100%; height:170px; object-fit:cover; border-radius:14px; margin-bottom:14px;" }),
+      el("div", { style: "display:flex; justify-content:space-between; align-items:center; gap:8px;" }, [
+        el("span", { class: "seq-badge light", text: String(sel.order).padStart(2, "0") }),
+        liveBadgeEl(sel),
+      ]),
+      el("h3", { style: "margin:10px 0 2px; font-size:1.85rem;", text: sel.name }),
+      el("div", { class: "muted", style: "font-size:0.9rem; margin-bottom:8px;", text: `${sel.city}, ${sel.state} • ${sel.region} India` }),
+      el("p", { style: "margin:0 0 12px; font-size:0.92rem;", text: sel.tagline }),
+      el("div", { class: "info-card", style: "margin-bottom:10px; background:var(--surface);" }, [
+        el("div", { class: "section-eyebrow", text: "Active Route Summary" }),
+        el("div", { style: "font-weight:700;", text: state.draftTitle }),
+        el("div", { class: "muted", style: "font-size:0.86rem;", text: state.draftIds.length >= 2 ? `${state.draftIds.length} stops • ~${totalKm} km • ${formatHours(totalKm)} driving` : `${state.draftIds.length} stop selected` }),
+      ]),
+      el("div", { class: "btn-row" }, [
+        el("button", { class: "btn btn-primary", style: "flex:1;", text: "Open Full Guide", onclick: () => openModal(sel.id) }),
+        el("button", {
+          class: "btn btn-secondary",
+          style: "flex:1;",
+          text: inRoute ? "✓ In Route" : "+ Add to Route",
+          onclick: () => toggleInDraft(sel.id),
+        }),
+      ]),
+      el("div", { class: "btn-row" }, [
+        el("a", {
+          class: "btn btn-outline btn-block",
+          href: safeUrl(state.draftIds.length >= 2 && inRoute ? googleMapsRouteUrl(state.draftIds) : `https://www.google.com/maps/search/?api=1&query=${sel.lat},${sel.lon}`),
+          target: "_blank",
+          rel: "noopener noreferrer",
+          text: state.draftIds.length >= 2 && inRoute ? "Open Multi-Stop Route in Google Maps ↗" : "Navigate to Temple in Google Maps ↗",
+        }),
+      ])
+    );
+  }
+
+  function toggleInDraft(templeId) {
+    const t = BY_ID[templeId];
+    if (!t) return;
+    if (state.draftIds.includes(templeId)) {
+      state.draftIds = state.draftIds.filter((id) => id !== templeId);
+      showToast(`Removed ${t.name} from route`);
+    } else {
+      state.draftIds.push(templeId);
+      showToast(`Added ${t.name} to route`);
+    }
+    persist();
+    if (state.view === "map") renderMap();
+    if (state.view === "yatra") renderPlanner();
+    if (state.modalTempleId === templeId) {
+      document.getElementById("modalTripBtn").textContent = state.draftIds.includes(templeId) ? "✓ In Road Trip" : "+ Add to Road Trip";
+    }
+  }
+
+  // Render Live & Audio Hub
+  function renderLiveAudio() {
+    document.getElementById("segLiveBtn").classList.toggle("active", state.liveSubTab === "live");
+    document.getElementById("segAudioBtn").classList.toggle("active", state.liveSubTab === "audio");
+    document.getElementById("hubSpeedBtn").textContent = `Speed: ${state.audio.rate}×`;
+
+    const grid = document.getElementById("liveAudioGrid");
+    if (state.liveSubTab === "live") {
+      const rank = { LIVE_24X7: 0, SEASONAL: 1, FESTIVAL_ONLY: 2, UNAVAILABLE: 3 };
+      const sorted = [...TEMPLES].sort((a, b) => rank[a.liveDarshan.status] - rank[b.liveDarshan.status]);
+      grid.replaceChildren(
+        ...sorted.map((t) =>
+          el("div", { class: "list-card" }, [
+            el("div", { class: "list-card-head" }, [
+              el("img", { src: t.heroImage, alt: t.name, class: "thumb-sm" }),
+              el("div", { style: "flex:1; min-width:0;" }, [
+                el("div", { style: "display:flex; gap:6px; align-items:center; flex-wrap:wrap;" }, [
+                  el("span", { class: "seq-badge light", text: String(t.order).padStart(2, "0") }),
+                  liveBadgeEl(t),
+                ]),
+                el("h3", { style: "margin:4px 0 0; font-size:1.45rem;", text: t.name }),
+                el("div", { class: "muted", style: "font-size:0.82rem;", text: `${t.city}, ${t.state}` }),
+              ]),
+            ]),
+            el("div", { style: "font-size:0.88rem; font-weight:600;", text: t.liveDarshan.timingNote }),
+            el("div", { class: "muted", style: "font-size:0.84rem;", text: t.liveDarshan.channelNote }),
+            el("div", { class: "btn-row", style: "margin-top:4px;" }, [
+              t.liveDarshan.streamUrl
+                ? el("a", {
+                    class: "btn btn-primary",
+                    style: "flex:1;",
+                    href: safeUrl(t.liveDarshan.streamUrl),
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                    text: t.liveDarshan.status === "LIVE_24X7" ? "Watch Official Live ↗" : "Official Portal ↗",
+                  })
+                : el("span", { class: "muted", style: "font-size:0.83rem;", text: "No continuous official webcam stream" }),
+              el("button", { class: "btn btn-outline", text: "Details", onclick: () => openModal(t.id) }),
+            ]),
+          ])
+        )
+      );
+    } else {
+      grid.replaceChildren(
+        ...TEMPLES.map((t) => {
+          const isActive = state.audio.templeId === t.id;
+          const isPlaying = isActive && state.audio.playing;
+          const ch = t.audioChapters[isActive ? state.audio.chapterIdx : 0];
+          return el("div", { class: "list-card", style: isActive ? "border-color:var(--primary);" : "" }, [
+            el("div", { class: "list-card-head" }, [
+              el("button", {
+                class: "icon-btn",
+                style: `width:48px; height:48px; flex-shrink:0; background:${isPlaying ? "var(--primary)" : "var(--secondary-soft)"}; color:${isPlaying ? "var(--primary-on)" : "var(--secondary-on)"};`,
+                text: isPlaying ? "⏸" : "▶",
+                "aria-label": isPlaying ? `Pause ${t.name}` : `Play ${t.name}`,
+                onclick: () => playTempleChapter(t.id, isActive ? state.audio.chapterIdx : 0),
+              }),
+              el("div", { style: "flex:1; min-width:0;" }, [
+                el("h3", { style: "margin:0; font-size:1.4rem;", text: `${String(t.order).padStart(2, "0")} • ${t.name}` }),
+                el("div", { class: "muted", style: "font-size:0.84rem;", text: isActive ? `Ch. ${ch.number}: ${ch.title}` : `${t.audioChapters.length} chapters • ${t.city}, ${t.state}` }),
+              ]),
+              el("button", { class: "text-btn", text: "Chapters →", onclick: () => openModal(t.id, "media") }),
+            ]),
+          ]);
+        })
+      );
+    }
+  }
+
+  // Render Yatra Planner
+  function renderPlanner() {
+    const pct = Math.round((state.visited.size / 12) * 100);
+    document.getElementById("progressTitle").textContent = `${state.visited.size} of 12 Jyotirlingas Visited`;
+    document.getElementById("progressSub").textContent = `${state.bookmarked.size} bookmarked for future yatras`;
+    document.getElementById("progressPct").textContent = `${pct}%`;
+    document.getElementById("progressBar").style.width = `${pct}%`;
+    document.getElementById("tripTitleInput").value = state.draftTitle;
+
+    const totalKm = totalRouteKm(state.draftIds);
+    document.getElementById("draftTripSummary").textContent =
+      state.draftIds.length >= 2
+        ? `${state.draftIds.length} stops • Est. ~${totalKm} km • ${formatHours(totalKm)} driving`
+        : state.draftIds.length === 1
+          ? "1 stop selected — add another temple to compute driving distance."
+          : "No stops yet — load a curated circuit below or add from Explore / Map.";
+
+    const stopsWrap = document.getElementById("draftStopsList");
+    stopsWrap.replaceChildren();
+    state.draftIds.forEach((id, idx) => {
+      const t = BY_ID[id];
+      if (!t) return;
+      stopsWrap.appendChild(
+        el("div", { class: "stop-row" }, [
+          el("span", { class: "stop-num", text: String(idx + 1) }),
+          el("div", { style: "flex:1; min-width:0; cursor:pointer;", onclick: () => openModal(t.id) }, [
+            el("div", { style: "font-weight:700;", text: t.name }),
+            el("div", { class: "muted", style: "font-size:0.82rem;", text: `${t.city}, ${t.state}` }),
+          ]),
+          el("button", { class: "icon-btn", style: "width:34px; height:34px;", text: "↑", disabled: idx === 0, onclick: () => moveStop(idx, -1), "aria-label": "Move up" }),
+          el("button", { class: "icon-btn", style: "width:34px; height:34px;", text: "↓", disabled: idx === state.draftIds.length - 1, onclick: () => moveStop(idx, 1), "aria-label": "Move down" }),
+          el("button", { class: "icon-btn", style: "width:34px; height:34px;", text: "✕", onclick: () => toggleInDraft(t.id), "aria-label": "Remove stop" }),
+        ])
+      );
+      if (idx < state.draftIds.length - 1) {
+        const next = BY_ID[state.draftIds[idx + 1]];
+        if (next) {
+          const leg = roadKm(t, next);
+          stopsWrap.appendChild(el("div", { class: "leg-indicator", text: `↓ ~${leg} km • ${formatHours(leg)} estimate` }));
+        }
+      }
+    });
+
+    document.getElementById("presetsList").replaceChildren(
+      ...DATA.presets.map((p) =>
+        el("div", { class: "portal-link", style: "cursor:pointer;", onclick: () => {
+          state.draftTitle = p.title;
+          state.draftIds = [...p.templeIds];
+          persist();
+          showToast(`Loaded ${p.title}`);
+          renderPlanner();
+        } }, [
+          el("div", {}, [
+            el("div", { class: "section-eyebrow", text: p.durationLabel }),
+            el("div", { style: "font-weight:700;", text: p.title }),
+            el("div", { class: "muted", style: "font-size:0.83rem;", text: p.subtitle }),
+          ]),
+          el("span", { style: "color:var(--primary); font-weight:700;", text: "Load →" }),
+        ])
+      )
+    );
+
+    const savedWrap = document.getElementById("savedTripsList");
+    if (!state.savedTrips.length) {
+      savedWrap.replaceChildren(el("p", { class: "muted", style: "margin:0; font-size:0.9rem;", text: "Save your custom route above to keep it in your browser." }));
+    } else {
+      savedWrap.replaceChildren(
+        ...state.savedTrips.map((trip) =>
+          el("div", { class: "portal-link" }, [
+            el("div", { style: "flex:1; cursor:pointer;", onclick: () => {
+              state.draftTitle = trip.title;
+              state.draftIds = [...trip.stopIds];
+              persist();
+              showToast(`Loaded '${trip.title}'`);
+              renderPlanner();
+            } }, [
+              el("div", { style: "font-weight:700;", text: trip.title }),
+              el("div", { class: "muted", style: "font-size:0.82rem;", text: `${trip.stopIds.length} stops • ~${totalRouteKm(trip.stopIds)} km` }),
+            ]),
+            el("button", { class: "text-btn", style: "color:var(--danger);", text: "Delete", onclick: () => {
+              state.savedTrips = state.savedTrips.filter((s) => s.id !== trip.id);
+              persist();
+              renderPlanner();
+            } }),
+          ])
+        )
+      );
+    }
+
+    document.getElementById("checklistContainer").replaceChildren(
+      ...TEMPLES.map((t) => {
+        const isVis = state.visited.has(t.id);
+        return el("div", {
+          class: `checklist-row${isVis ? " visited" : ""}`,
+          onclick: () => {
+            if (state.visited.has(t.id)) state.visited.delete(t.id);
+            else state.visited.add(t.id);
+            persist();
+            updateHeroStats();
+            renderPlanner();
+          },
+        }, [
+          el("span", { style: `font-weight:700; color:${isVis ? "var(--live)" : "var(--text-muted)"}; font-size:1.1rem;`, text: isVis ? "✓" : "○" }),
+          el("span", { class: "seq-badge light", text: String(t.order).padStart(2, "0") }),
+          el("div", { style: "flex:1;" }, [
+            el("div", { style: "font-weight:600; font-size:0.92rem;", text: t.name }),
+            el("div", { class: "muted", style: "font-size:0.78rem;", text: `${t.city}, ${t.state}` }),
+          ]),
+          state.bookmarked.has(t.id) && el("span", { style: "color:var(--primary);", text: "★" }),
+        ]);
+      })
+    );
+  }
+
+  function moveStop(idx, dir) {
+    const target = idx + dir;
+    if (target < 0 || target >= state.draftIds.length) return;
+    const copy = [...state.draftIds];
+    const [item] = copy.splice(idx, 1);
+    copy.splice(target, 0, item);
+    state.draftIds = copy;
+    persist();
+    renderPlanner();
+  }
+
+  // Detail Modal
+  function openModal(templeId, tab = "overview") {
+    const t = BY_ID[templeId];
+    if (!t) return;
+    state.modalTempleId = templeId;
+    state.modalTab = tab;
+
+    document.getElementById("modalHeroImg").src = t.heroImage;
+    document.getElementById("modalHeroImg").alt = t.name;
+    document.getElementById("modalHeroImg").onclick = () => openLightbox(t.gallery, 0);
+    document.getElementById("modalBadges").replaceChildren(
+      el("span", { class: "seq-badge", style: "background:#f4a843; color:#2b1600;", text: String(t.order).padStart(2, "0") }),
+      liveBadgeEl(t, true)
+    );
+    document.getElementById("modalStotram").textContent = t.stotramLine;
+    document.getElementById("modalTempleTitle").textContent = t.name;
+    document.getElementById("modalSubtitle").textContent = `${t.city}, ${t.state} • ${t.architectureStyle}`;
+    document.getElementById("modalMapsLink").href = safeUrl(`https://www.google.com/maps/search/?api=1&query=${t.lat},${t.lon}`);
+    document.getElementById("modalTripBtn").textContent = state.draftIds.includes(t.id) ? "✓ In Road Trip" : "+ Add to Road Trip";
+    document.getElementById("modalVisitedBtn").style.background = state.visited.has(t.id) ? "var(--live)" : "";
+    document.getElementById("modalBookmarkBtn").textContent = state.bookmarked.has(t.id) ? "★" : "☆";
+
+    document.getElementById("detailModal").classList.add("open");
+    renderModalTab();
+  }
+  function closeModal() {
+    document.getElementById("detailModal").classList.remove("open");
+    state.modalTempleId = null;
+  }
+
+  function renderModalTab() {
+    const t = BY_ID[state.modalTempleId];
+    if (!t) return;
+    document.querySelectorAll("#modalTabs .chip").forEach((b) => {
+      b.classList.toggle("active", b.dataset.dtab === state.modalTab);
+    });
+    const host = document.getElementById("modalTabContent");
+
+    if (state.modalTab === "overview") {
+      const noteInput = el("textarea", {
+        class: "search-input",
+        rows: 3,
+        style: "width:100%; resize:vertical;",
+        placeholder: "Save priest contacts, locker gates, or personal reflections...",
+      });
+      noteInput.value = state.notes[t.id] || "";
+      host.replaceChildren(
+        el("div", { class: "info-card" }, [
+          el("h4", { text: "Sacred Significance" }),
+          el("p", { style: "color:var(--primary); font-weight:600; margin:0 0 8px;", text: t.presidingDeityNote }),
+          el("p", { style: "margin:0;", text: t.historySummary }),
+        ]),
+        el("div", { class: "info-card" }, [
+          el("h4", { text: "Puranic Legend" }),
+          el("p", { style: "margin:0;", text: t.legendStory }),
+        ]),
+        el("div", { class: "info-card" }, [
+          el("h4", { text: "Historical Highlights" }),
+          el("ul", { style: "margin:0; padding-left:20px;" }, t.historicalHighlights.map((h) => el("li", { text: h, style: "margin-bottom:6px;" }))),
+        ]),
+        el("div", { class: "info-card" }, [
+          el("h4", { text: "Personal Yatra Notes" }),
+          noteInput,
+          el("div", { class: "btn-row" }, [
+            el("button", { class: "btn btn-secondary", text: "Save Note", onclick: () => {
+              state.notes[t.id] = noteInput.value.trim();
+              persist();
+              showToast("Note saved locally in browser");
+            } }),
+          ]),
+        ])
+      );
+    } else if (state.modalTab === "travel") {
+      const g = t.travelGuide;
+      const b = t.bhaktanivas;
+      host.replaceChildren(
+        el("div", { class: "info-card" }, [
+          el("h4", { text: "How to Reach" }),
+          el("p", { style: "margin:0 0 6px;" }, [el("strong", { text: "Airport: " }), g.nearestAirport]),
+          el("p", { style: "margin:0 0 6px;" }, [el("strong", { text: "Railway: " }), g.nearestRailway]),
+          el("p", { style: "margin:0;" }, [el("strong", { text: "Road: " }), g.roadAccess]),
+        ]),
+        el("div", { class: "info-card" }, [
+          el("h4", { text: "Timings, Aarti & Dress Code" }),
+          el("p", { style: "margin:0 0 6px;" }, [el("strong", { text: "Best Season: " }), g.bestSeason]),
+          el("p", { style: "margin:0 0 6px;" }, [el("strong", { text: "Darshan Hours: " }), g.darshanTimings]),
+          el("p", { style: "margin:0 0 6px;" }, [el("strong", { text: "Aarti Schedule: " }), g.aartiSchedule]),
+          el("p", { style: "margin:0 0 6px;" }, [el("strong", { text: "Dress Code: " }), g.dressCode]),
+          el("p", { style: "margin:0;" }, [el("strong", { text: "Recommended Stay: " }), g.recommendedStayDays]),
+        ]),
+        el("div", { class: "info-card" }, [
+          el("h4", { text: "Bhaktanivas & Official Stays" }),
+          el("p", { style: "margin:0 0 8px;", text: b.summary }),
+          el("ul", { style: "margin:0 0 8px; padding-left:20px;" }, b.properties.map((p) => el("li", { text: p }))),
+          el("p", { style: "margin:0 0 4px;" }, [el("strong", { text: "Approx. Tariff: " }), b.approxTariff]),
+          el("p", { class: "muted", style: "margin:0; font-size:0.86rem;", text: b.checkInTips }),
+          b.bookingPortalUrl && el("div", { class: "btn-row" }, [
+            el("a", { class: "btn btn-primary", href: safeUrl(b.bookingPortalUrl), target: "_blank", rel: "noopener noreferrer", text: `${b.bookingLabel} ↗` }),
+          ]),
+        ]),
+        el("div", { class: "info-card" }, [
+          el("h4", { text: "Nearby Places & Pilgrim Tips" }),
+          el("div", { class: "chip-row", style: "margin-bottom:10px;" }, g.nearbyPlaces.map((p) => el("span", { class: "region-tag", text: p }))),
+          el("ul", { style: "margin:0; padding-left:20px;" }, g.pilgrimTips.map((tip) => el("li", { text: tip, style: "margin-bottom:5px;" }))),
+        ])
+      );
+    } else if (state.modalTab === "booking") {
+      host.replaceChildren(
+        el("div", { class: "info-card" }, [
+          el("h4", { text: "Live Darshan Stream" }),
+          el("div", { style: "display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;" }, [
+            liveBadgeEl(t),
+            el("span", { class: "muted", style: "font-size:0.88rem;", text: t.liveDarshan.timingNote }),
+          ]),
+          el("p", { style: "margin:0;", text: t.liveDarshan.channelNote }),
+          t.liveDarshan.streamUrl && el("div", { class: "btn-row" }, [
+            el("a", { class: "btn btn-primary", href: safeUrl(t.liveDarshan.streamUrl), target: "_blank", rel: "noopener noreferrer", text: "Watch Official Live Darshan ↗" }),
+          ]),
+        ]),
+        el("div", { class: "info-card" }, [
+          el("h4", { text: "Abhishek & Seva Booking" }),
+          el("span", { class: "region-tag", text: t.abhishekAvailabilityLabel }),
+          el("ul", { style: "margin:10px 0 0; padding-left:20px;" }, t.abhishekRituals.map((r) => el("li", { text: r }))),
+          el("div", { class: "notice-box", text: `⚠ ${t.abhishekNotice}` }),
+          t.abhishekBookingUrl && el("div", { class: "btn-row" }, [
+            el("a", { class: "btn btn-primary", href: safeUrl(t.abhishekBookingUrl), target: "_blank", rel: "noopener noreferrer", text: "Open Abhishek Booking Portal ↗" }),
+          ]),
+        ]),
+        el("div", { class: "info-card" }, [
+          el("h4", { text: "Verified Portals" }),
+          ...t.extraPortals.map((p) =>
+            el("a", { class: "portal-link", href: safeUrl(p.url), target: "_blank", rel: "noopener noreferrer" }, [
+              el("div", {}, [
+                el("div", { style: "font-weight:700;", text: p.label }),
+                el("div", { class: "muted", style: "font-size:0.83rem;", text: p.description }),
+              ]),
+              el("span", { style: "color:var(--primary); font-weight:700;", text: "Open ↗" }),
+            ])
+          ),
+        ])
+      );
+    } else {
+      host.replaceChildren(
+        el("div", { class: "info-card" }, [
+          el("h4", { text: "Photo Gallery" }),
+          el("div", { class: "gallery-strip" }, t.gallery.map((g, idx) =>
+            el("div", { class: "gallery-item", onclick: () => openLightbox(t.gallery, idx) }, [
+              el("img", { src: g.src, alt: g.caption }),
+              el("span", { text: `${g.tag} • ${g.title}` }),
+            ])
+          )),
+        ]),
+        el("div", { class: "info-card" }, [
+          el("div", { style: "display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;" }, [
+            el("h4", { style: "margin:0;", text: "Narrated Audio Guide" }),
+            el("button", { class: "btn btn-outline", text: `Speed: ${state.audio.rate}×`, onclick: cycleSpeed }),
+          ]),
+          ...t.audioChapters.map((ch, idx) => {
+            const active = state.audio.templeId === t.id && state.audio.chapterIdx === idx;
+            const playing = active && state.audio.playing;
+            return el("div", { class: `chapter-card${active ? " active" : ""}` }, [
+              el("div", { style: "display:flex; align-items:center; gap:12px; margin-bottom:6px;" }, [
+                el("button", {
+                  class: "icon-btn",
+                  style: `background:${playing ? "var(--primary)" : "var(--surface-elevated)"}; color:${playing ? "var(--primary-on)" : "var(--primary)"};`,
+                  text: playing ? "⏸" : "▶",
+                  onclick: () => playTempleChapter(t.id, idx),
+                }),
+                el("div", {}, [
+                  el("div", { class: "section-eyebrow", text: `Chapter ${ch.number} • ${ch.duration}` }),
+                  el("div", { style: "font-weight:700;", text: ch.title }),
+                ]),
+              ]),
+              el("p", { class: "muted", style: "margin:0; font-size:0.88rem;", text: ch.script }),
+            ]);
+          }),
+        ])
+      );
+    }
+  }
+
+  // Lightbox
+  function openLightbox(photos, idx) {
+    state.lightboxPhotos = photos;
+    state.lightboxIndex = idx;
+    updateLightbox();
+    document.getElementById("lightbox").classList.add("open");
+  }
+  function updateLightbox() {
+    const p = state.lightboxPhotos[state.lightboxIndex];
+    if (!p) return;
+    document.getElementById("lightboxImg").src = p.src;
+    document.getElementById("lightboxImg").alt = p.caption;
+    document.getElementById("lightboxTag").textContent = `${p.tag} • ${state.lightboxIndex + 1}/${state.lightboxPhotos.length}`;
+    document.getElementById("lightboxTitle").textContent = p.title;
+    document.getElementById("lightboxDesc").textContent = p.caption;
+  }
+
+  // Bind UI Events
+  document.querySelectorAll("[data-nav]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      switchView(btn.dataset.nav);
+    });
+  });
+  document.getElementById("themeToggle").addEventListener("click", () => {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    applyTheme();
+    persist();
+  });
+  document.getElementById("searchInput").addEventListener("input", (e) => {
+    state.search = e.target.value;
+    renderExplore();
+  });
+  document.getElementById("segLiveBtn").addEventListener("click", () => { state.liveSubTab = "live"; renderLiveAudio(); });
+  document.getElementById("segAudioBtn").addEventListener("click", () => { state.liveSubTab = "audio"; renderLiveAudio(); });
+  document.getElementById("hubSpeedBtn").addEventListener("click", cycleSpeed);
+  document.getElementById("tripTitleInput").addEventListener("input", (e) => {
+    state.draftTitle = e.target.value;
+    persist();
+  });
+  document.getElementById("clearTripBtn").addEventListener("click", () => {
+    state.draftIds = [];
+    persist();
+    renderPlanner();
+  });
+  document.getElementById("optimizeBtn").addEventListener("click", () => {
+    state.draftIds = optimizeOrder(state.draftIds);
+    persist();
+    showToast("Optimized route for shortest leg distance");
+    renderPlanner();
+  });
+  document.getElementById("saveTripBtn").addEventListener("click", () => {
+    if (!state.draftIds.length) { showToast("Add at least one temple first"); return; }
+    state.savedTrips.unshift({
+      id: Date.now(),
+      title: state.draftTitle.trim() || "Custom Jyotirlinga Yatra",
+      stopIds: [...state.draftIds],
+    });
+    persist();
+    showToast("Road trip saved locally");
+    renderPlanner();
+  });
+  document.getElementById("openMapsRouteBtn").addEventListener("click", () => {
+    if (!state.draftIds.length) { showToast("Add stops to open route"); return; }
+    window.open(safeUrl(googleMapsRouteUrl(state.draftIds)), "_blank", "noopener,noreferrer");
+  });
+  document.getElementById("copyItineraryBtn").addEventListener("click", () => {
+    if (!state.draftIds.length) return;
+    const km = totalRouteKm(state.draftIds);
+    const lines = [
+      `Jyotirlinga Road Trip: ${state.draftTitle}`,
+      `${state.draftIds.length} stops • Est. ~${km} km (~${formatHours(km)} driving)`,
+      "",
+      ...state.draftIds.map((id, i) => {
+        const t = BY_ID[id];
+        return `${i + 1}. ${t.name} (${t.city}, ${t.state})`;
+      }),
+      "",
+      `Google Maps: ${googleMapsRouteUrl(state.draftIds)}`,
+    ];
+    navigator.clipboard?.writeText(lines.join("\n")).then(
+      () => showToast("Itinerary copied to clipboard"),
+      () => showToast("Could not copy automatically")
+    );
+  });
+
+  // Modal & Lightbox events
+  document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+  document.getElementById("detailModal").addEventListener("click", (e) => {
+    if (e.target.id === "detailModal") closeModal();
+  });
+  document.getElementById("modalTabs").addEventListener("click", (e) => {
+    const tab = e.target.dataset?.dtab;
+    if (tab) { state.modalTab = tab; renderModalTab(); }
+  });
+  document.getElementById("modalTripBtn").addEventListener("click", () => {
+    if (state.modalTempleId) toggleInDraft(state.modalTempleId);
+  });
+  document.getElementById("modalVisitedBtn").addEventListener("click", () => {
+    const id = state.modalTempleId;
+    if (!id) return;
+    if (state.visited.has(id)) state.visited.delete(id);
+    else state.visited.add(id);
+    persist();
+    document.getElementById("modalVisitedBtn").style.background = state.visited.has(id) ? "var(--live)" : "";
+    updateHeroStats();
+    renderExplore();
+  });
+  document.getElementById("modalBookmarkBtn").addEventListener("click", () => {
+    const id = state.modalTempleId;
+    if (!id) return;
+    if (state.bookmarked.has(id)) state.bookmarked.delete(id);
+    else state.bookmarked.add(id);
+    persist();
+    document.getElementById("modalBookmarkBtn").textContent = state.bookmarked.has(id) ? "★" : "☆";
+    updateHeroStats();
+    renderExplore();
+  });
+
+  document.getElementById("lightboxClose").addEventListener("click", () => document.getElementById("lightbox").classList.remove("open"));
+  document.getElementById("lightboxPrev").addEventListener("click", () => {
+    state.lightboxIndex = (state.lightboxIndex - 1 + state.lightboxPhotos.length) % state.lightboxPhotos.length;
+    updateLightbox();
+  });
+  document.getElementById("lightboxNext").addEventListener("click", () => {
+    state.lightboxIndex = (state.lightboxIndex + 1) % state.lightboxPhotos.length;
+    updateLightbox();
+  });
+
+  document.getElementById("miniPlayerOpenTemple").addEventListener("click", () => {
+    if (state.audio.templeId) openModal(state.audio.templeId, "media");
+  });
+  document.getElementById("miniPlayBtn").addEventListener("click", () => {
+    if (state.audio.playing) pauseAudio();
+    else speakCurrent();
+  });
+  document.getElementById("miniPrevBtn").addEventListener("click", prevChapter);
+  document.getElementById("miniNextBtn").addEventListener("click", nextChapter);
+  document.getElementById("miniStopBtn").addEventListener("click", stopAudio);
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      document.getElementById("lightbox").classList.remove("open");
+      closeModal();
+    }
+  });
+
+  // Boot
+  applyTheme();
+  updateHeroStats();
+  renderExplore();
+  updateMiniPlayer();
+})();

@@ -1,0 +1,1081 @@
+/* Verified catalog of the 12 Jyotirlingas — mirrors the Jyotirlinga Android app */
+window.JYOTIRLINGA_DATA = {
+  stotramInvocation:
+    "Saurāṣṭre Somanāthaṁ ca Śrīśaile Mallikārjunam |\nUjjayinyāṁ Mahākālam Oṁkāramamaleśvaram ||",
+
+  indiaOutline: [
+    [37.0, 74.6], [35.8, 76.2], [35.4, 78.0], [34.4, 79.1], [32.8, 79.0],
+    [31.5, 78.9], [30.8, 79.9], [30.2, 80.9], [29.0, 80.2], [28.4, 81.4],
+    [27.6, 83.2], [26.8, 85.4], [26.5, 87.9], [27.9, 88.2], [27.2, 89.0],
+    [26.8, 90.0], [27.3, 91.6], [28.1, 93.8], [29.2, 95.8], [28.0, 97.2],
+    [26.8, 95.5], [25.6, 94.6], [24.0, 93.8], [22.8, 92.8], [24.1, 92.2],
+    [25.2, 91.8], [25.2, 89.9], [24.2, 89.0], [22.3, 89.1], [21.7, 88.2],
+    [21.4, 87.0], [20.1, 86.3], [19.2, 84.8], [17.7, 83.3], [16.5, 82.2],
+    [15.8, 80.6], [13.8, 80.3], [12.1, 79.9], [10.3, 79.9], [9.2, 79.2],
+    [8.1, 77.5], [8.9, 76.5], [10.8, 75.9], [12.9, 74.8], [15.4, 73.8],
+    [17.4, 73.1], [19.1, 72.8], [20.9, 72.9], [21.6, 72.5], [21.9, 72.1],
+    [20.7, 70.9], [20.9, 70.4], [21.6, 69.6], [22.3, 68.9], [23.0, 68.5],
+    [23.8, 68.3], [24.2, 69.6], [24.8, 71.0], [26.8, 70.1], [28.0, 70.6],
+    [29.5, 72.9], [31.1, 74.5], [32.6, 74.7], [34.1, 74.0], [35.6, 74.1]
+  ],
+
+  sriLankaOutline: [
+    [9.8, 80.2], [9.0, 80.9], [7.8, 81.8], [6.0, 81.1],
+    [6.1, 80.1], [7.3, 79.8], [8.7, 79.8]
+  ],
+
+  presets: [
+    {
+      id: "maharashtra_triad",
+      title: "Maharashtra Triad",
+      subtitle: "Bhimashankar • Trimbakeshwar • Grishneshwar",
+      durationLabel: "4 Days • ~620 km",
+      templeIds: ["bhimashankar", "trimbakeshwar", "grishneshwar"],
+      bestFor: "Ideal weekend-plus road trip from Pune or Mumbai"
+    },
+    {
+      id: "gujarat_coast",
+      title: "Gujarat Coastal Loop",
+      subtitle: "Somnath • Nageshwar (with Dwarka)",
+      durationLabel: "4 Days • ~300 km",
+      templeIds: ["somnath", "nageshwar"],
+      bestFor: "Ocean views, sunsets & smooth coastal highways"
+    },
+    {
+      id: "malwa_mp",
+      title: "Central Malwa Loop",
+      subtitle: "Mahakaleshwar • Omkareshwar",
+      durationLabel: "3 Days • ~180 km",
+      templeIds: ["mahakaleshwar", "omkareshwar"],
+      bestFor: "Easy road trip via Indore combining Bhasma Aarti & Narmada"
+    },
+    {
+      id: "panch_jyotirlinga",
+      title: "Western Heartland Five",
+      subtitle: "Somnath → Nageshwar → Trimbak → Bhimashankar → Grishneshwar",
+      durationLabel: "9 Days • ~1,900 km",
+      templeIds: ["somnath", "nageshwar", "trimbakeshwar", "bhimashankar", "grishneshwar"],
+      bestFor: "Grand West India self-drive pilgrimage"
+    },
+    {
+      id: "full_dwadasha",
+      title: "Complete 12 Jyotirlingas",
+      subtitle: "All 12 sacred shrines in an optimized pan-India loop",
+      durationLabel: "25–30 Days • Grand Yatra",
+      templeIds: [
+        "somnath", "nageshwar", "mahakaleshwar", "omkareshwar",
+        "trimbakeshwar", "bhimashankar", "grishneshwar",
+        "mallikarjuna", "rameshwaram", "baidyanath",
+        "kashi_vishwanath", "kedarnath"
+      ],
+      bestFor: "Lifetime cross-country pilgrimage circuit"
+    }
+  ],
+
+  temples: [
+    {
+      id: "somnath",
+      order: 1,
+      name: "Somnath",
+      subtitle: "First Jyotirlinga • Prabhas Patan",
+      city: "Veraval",
+      state: "Gujarat",
+      region: "West",
+      lat: 20.8880,
+      lon: 70.4012,
+      labelOffset: [-6, 18],
+      stotramLine: "Saurāṣṭre Somanāthaṁ ca",
+      architectureStyle: "Chaulukya / Maru-Gurjara",
+      presidingDeityNote: "Lord of the Moon (Someshwara) at the confluence of Hiran, Kapila, and Saraswati rivers.",
+      tagline: "The eternal coastal shrine standing unbowed before the Arabian Sea.",
+      historySummary: "Revered as the very first of the twelve Jyotirlingas, Somnath sits on the southern shore of Saurashtra where no landmass lies between the temple and Antarctica. Destroyed and rebuilt several times over a millennium, the present towering Kailash Mahameru Prasad sandstone temple was completed in May 1951 under the vision of Sardar Vallabhbhai Patel.",
+      legendStory: "According to the Shiva Purana, Chandra (the Moon God) married the 27 daughters of Daksha Prajapati but favored Rohini above all. Angered, Daksha cursed Chandra to lose his luster and fade away. Seeking deliverance, Chandra installed a lingam at Prabhas Tirtha and worshipped Lord Shiva with unwavering penance. Moved by his devotion, Shiva blessed Chandra to wax and wane in rhythmic cycles rather than vanish, manifesting here eternally as Somanatha.",
+      historicalHighlights: [
+        "Mentioned in the Rigveda and Skanda Purana as Prabhas Kshetra.",
+        "Current Chaulukya-style sandstone edifice was inaugurated in 1951.",
+        "The Baan Stambh pillar points straight south to the South Pole with zero land in between.",
+        "Nightly 'Jay Somnath' sound-and-light show illuminates the sea-facing facade."
+      ],
+      abhishekAvailability: "ONLINE_OFFICIAL",
+      abhishekAvailabilityLabel: "Online Official Portal",
+      abhishekRituals: [
+        "Dhwajarohan (Sacred Flag Hoisting)",
+        "Bilva Pooja & Rudrabhishek",
+        "Mahamrityunjaya Jaap",
+        "Prata / Sandhya Aarti Yajman"
+      ],
+      abhishekBookingUrl: "https://somnath.org",
+      abhishekNotice: "Book poojas and prasad exclusively on somnath.org. Shree Somnath Trust warns devotees against unverified agents.",
+      extraPortals: [
+        { label: "Official Somnath Trust", url: "https://somnath.org", description: "Pooja, prasad, donations & announcements", isOfficialTrust: true }
+      ],
+      bhaktanivas: {
+        summary: "Well-maintained sea-facing and town guest houses operated directly by Shree Somnath Trust.",
+        properties: [
+          "Sagar Darshan Atithi Gruh (Sea-facing AC suites)",
+          "Lilavati Atithi Bhavan (Family AC/Non-AC rooms)",
+          "Maheshwari & Tanman Atithi Gruh (Budget pilgrim stays)"
+        ],
+        bookingPortalUrl: "https://somnath.org",
+        bookingLabel: "Book Trust Atithi Gruh",
+        approxTariff: "₹500 – ₹3,500 / night",
+        checkInTips: "Carry original photo ID for every adult guest. Advance online booking opens weeks prior to Shravan and Mahashivratri."
+      },
+      liveDarshan: {
+        status: "LIVE_24X7",
+        label: "Live 24×7",
+        streamUrl: "https://somnath.org/somnath-live-darshan",
+        timingNote: "Live Sanctum Feed 6:00 AM – 10:00 PM IST",
+        channelNote: "Streamed officially by Shree Somnath Trust."
+      },
+      travelGuide: {
+        nearestAirport: "Diu Airport (85 km) • Rajkot Hirasar (190 km)",
+        nearestRailway: "Somnath Junction (SMNH, 2 km) • Veraval Jn (7 km)",
+        roadAccess: "Well-connected via NH-51 along the coastal highway from Dwarka (235 km) and Diu (85 km).",
+        bestSeason: "October to March (pleasant sea breeze; Shravan & Shivratri are vibrant but crowded)",
+        darshanTimings: "6:00 AM – 10:00 PM daily",
+        aartiSchedule: "7:00 AM (Prata) • 12:00 PM (Madhyahna) • 7:00 PM (Sandhya)",
+        dressCode: "Traditional modest attire encouraged. Mobiles, smartwatches & leather items go in free lockers.",
+        recommendedStayDays: "1.5 – 2 Days",
+        nearbyPlaces: ["Triveni Sangam Ghat", "Bhalka Tirth", "Gir National Park (45 km)", "Diu Fort (85 km)"],
+        pilgrimTips: [
+          "Reserve free locker tokens early before evening Sandhya Aarti.",
+          "Watch the sunset from the sea promenade before the 7:45 PM light show.",
+          "Combine seamlessly with Nageshwar (Dwarka) on a 4-day Gujarat coastal loop."
+        ]
+      },
+      heroImage: "assets/img_coast_temple.jpg",
+      gallery: [
+        { src: "assets/img_coast_temple.jpg", title: "Arabian Sea Facade", caption: "Golden-sandstone shikhar spires catching twilight over the Arabian Sea.", tag: "Architecture" },
+        { src: "assets/img_hero_jyotirlinga.jpg", title: "Dawn Pilgrimage Glow", caption: "Quiet first light illuminating carved pillared mandapas and stone steps.", tag: "Atmosphere" },
+        { src: "assets/img_ghats_aarti.jpg", title: "Evening Aarti Lamps", caption: "Sacred lamps lit during dusk Sandhya prayers overlooking tranquil waters.", tag: "Ritual" }
+      ],
+      audioChapters: [
+        { number: 1, title: "Legend of the Moon", duration: "2 min", script: "Welcome to Somnath, the first among the twelve Jyotirlingas. Long before history was carved in stone, the Shiva Purana tells us that Chandra, the Moon God, found solace on this very coastline. Cursed to lose his radiance by his father-in-law Daksha, Chandra performed deep penance beside the Arabian Sea. Lord Shiva appeared as a boundless pillar of light and promised Chandra that his light would always return in waxing fortnights." },
+        { number: 2, title: "Stone & Resilience", duration: "2 min", script: "Look upward at the soaring Kailash Mahameru Prasad spire rising over one hundred and fifty feet. Built in the Chaulukya style from pale gold sandstone, the temple stands where generations repeatedly rebuilt after invasions across a millennium. The present structure was completed in 1951, embodying timeless cultural resilience." },
+        { number: 3, title: "Baan Stambh & Sea", duration: "1 min", script: "Behind the temple courtyard stands the intriguing Baan Stambh, or Arrow Pillar. Its ancient Sanskrit inscription declares that from this exact meridian southwards, there is no landmass anywhere across the ocean until Antarctica. Stand silently beside the waves and feel the rhythmic pulse of sea and chant together." },
+        { number: 4, title: "Aarti & Pilgrim Tips", duration: "1 min", script: "Deposit phones and bags at the complimentary cloakroom near the main plaza before entering the sanctum queue. Morning Aarti begins at seven o'clock, midday at twelve, and evening Sandhya Aarti at seven. If you stay past dusk, don't miss the illuminated sound-and-light narration recounting Somnath's thousand-year saga." }
+      ]
+    },
+    {
+      id: "mallikarjuna",
+      order: 2,
+      name: "Mallikarjuna",
+      subtitle: "Second Jyotirlinga • Srisailam",
+      city: "Srisailam",
+      state: "Andhra Pradesh",
+      region: "South",
+      lat: 16.0738,
+      lon: 78.8682,
+      labelOffset: [12, 6],
+      stotramLine: "Śrīśaile Mallikārjunam",
+      architectureStyle: "Vijayanagara & Kakatiya Dravidian",
+      presidingDeityNote: "Rare sacred shrine uniting both a Jyotirlinga (Shiva) and a Shakti Peetha (Bhramaramba Devi).",
+      tagline: "Forest-cradled mountain sanctuary above the winding Krishna River gorge.",
+      historySummary: "Perched atop the lush Nallamala hills in Andhra Pradesh, Srisailam is uniquely revered as both one of the twelve Jyotirlingas and one of the eighteen Maha Shakti Peethas. Patronized by the Satavahanas, Kakatiyas, and the mighty Vijayanagara Empire—whose emperor Krishnadevaraya built the grand outer Prakaram walls—the temple glows with centuries of intricate stone reliefs.",
+      legendStory: "When Kartikeya grew upset after losing a friendly race around the universe to his brother Ganesha, he withdrew to the serene Krauncha mountain. Heartbroken, Shiva and Parvati descended to Srisailam to console him, staying permanently beside the sacred Krishna River. 'Mallika' refers to Goddess Parvati (jasmine) and 'Arjuna' to Lord Shiva, celebrating their inseparable grace.",
+      historicalHighlights: [
+        "One of the rarest pilgrimage complexes combining a Jyotirlinga and Shakti Peetha.",
+        "Carved Vijayanagara-era Prakaram perimeter wall depicts epics and yogic postures.",
+        "Ancient inscriptions link patronage back to the 2nd century CE Satavahana period.",
+        "Surrounded by the Amrabad and Nagarjunasagar-Srisailam Tiger Reserve."
+      ],
+      abhishekAvailability: "ONLINE_OFFICIAL",
+      abhishekAvailabilityLabel: "Online Official Portal",
+      abhishekRituals: [
+        "Abhishekam (Morning & Afternoon)",
+        "Sparsha Darshan (Restricted slots)",
+        "Seeghra & Ati-Seeghra Darshan",
+        "Kumkumarchana at Bhramaramba Devi"
+      ],
+      abhishekBookingUrl: "https://tms.ap.gov.in",
+      abhishekNotice: "Darshan and Seva tickets are officially issued through the AP Government portal tms.ap.gov.in and Devasthanam site.",
+      extraPortals: [
+        { label: "Devasthanam Portal", url: "https://www.srisailadevasthanam.org", description: "Temple updates, rituals & donor info", isOfficialTrust: true },
+        { label: "AP Temple Ticketing", url: "https://tms.ap.gov.in", description: "Official Seva, Sparsha Darshan & Abhishekam booking", isOfficialTrust: true }
+      ],
+      bhaktanivas: {
+        summary: "Extensive Devasthanam-run cottages, AC suites, and pilgrim choultries across Srisailam hill town.",
+        properties: [
+          "Mallikarjuna Sadan & Shiva Sadan",
+          "Ganga Sadan & Gowri Sadan Guest Houses",
+          "Devasthanam Independent Cottages"
+        ],
+        bookingPortalUrl: "https://www.srisailadevasthanam.org",
+        bookingLabel: "Book Devasthanam Rooms",
+        approxTariff: "₹300 – ₹2,800 / night",
+        checkInTips: "Check-in generally closes late evening; plan your forest ghat drive before dusk as tiger reserve gates close around 9:00 PM."
+      },
+      liveDarshan: {
+        status: "LIVE_24X7",
+        label: "Live 24×7",
+        streamUrl: "https://www.srisailadevasthanam.org",
+        timingNote: "Daily live broadcasts & official temple channel",
+        channelNote: "Hosted via Sri Bhramaramba Mallikarjuna Swamy Devasthanam."
+      },
+      travelGuide: {
+        nearestAirport: "Rajiv Gandhi Intl Airport, Hyderabad (210 km)",
+        nearestRailway: "Markapur Road (85 km) • Kurnool City (180 km)",
+        roadAccess: "Scenic 4.5-hour drive from Hyderabad through Nallamala forest ghats (daylight travel advised).",
+        bestSeason: "October to February (lush post-monsoon forest & cool hill evenings)",
+        darshanTimings: "4:30 AM – 3:30 PM & 6:00 PM – 10:00 PM",
+        aartiSchedule: "4:30 AM (Suprabhatam) • 6:30 PM (Pradosha) • 9:00 PM (Ekanta Seva)",
+        dressCode: "Mandatory traditional Indian attire for Sparsha Darshan and inner Abhishekam (dhoti/kurta or saree/salwar).",
+        recommendedStayDays: "2 Days",
+        nearbyPlaces: ["Pathala Ganga Ropeway", "Srisailam Dam Viewpoint", "Akka Mahadevi Caves", "Sakshi Ganapathi"],
+        pilgrimTips: [
+          "Tiger Reserve forest highway shuts roughly 9:00 PM – 6:00 AM — time your departure carefully.",
+          "Book Sparsha Darshan online well ahead during weekends and Karthika Maasam.",
+          "Visit Sakshi Ganapathi first as tradition holds he witnesses your pilgrimage."
+        ]
+      },
+      heroImage: "assets/img_hero_jyotirlinga.jpg",
+      gallery: [
+        { src: "assets/img_hero_jyotirlinga.jpg", title: "Sacred Nallamala Sanctuary", caption: "Carved stone shrines bathed in morning light amid serene waters and hills.", tag: "Architecture" },
+        { src: "assets/img_himalaya_temple.jpg", title: "Hilltop Temple Courtyard", caption: "Elevated mountain shrine echoes with morning bells and crisp forest breeze.", tag: "Setting" },
+        { src: "assets/img_ghats_aarti.jpg", title: "Twilight Devotion", caption: "Evening lamps glowing across stone steps honoring Shiva and Bhramaramba.", tag: "Ritual" }
+      ],
+      audioChapters: [
+        { number: 1, title: "Shiva & Shakti United", duration: "2 min", script: "High in the emerald Nallamala hills stands Srisailam, celebrated as both the second Jyotirlinga and a Maha Shakti Peetha. Here Lord Mallikarjuna and Goddess Bhramaramba reside side by side, fulfilling a legend born of parental love when Shiva and Parvati came to comfort their son Kartikeya." },
+        { number: 2, title: "Vijayanagara Stone Art", duration: "2 min", script: "Walk slowly around the magnificent outer Prakaram wall. Commissioned during the golden era of the Vijayanagara Empire, hundreds of granite panels depict elephants, hunters, dancers, and scenes from the Mahabharata and Shiva Purana carved directly into the fortified stone." },
+        { number: 3, title: "Ghat Drive & Reserve", duration: "1 min", script: "Approaching Srisailam feels like entering a sacred sanctuary from another century. Winding roads dip toward the shimmering Krishna gorge before ascending through protected forest. Remember that highway gates inside the reserve close at night to safeguard wildlife." },
+        { number: 4, title: "Darshan Planning", duration: "1 min", script: "Wear traditional attire if you hold a Sparsha Darshan or Abhishekam pass. Begin with a quiet visit to Sakshi Ganapathi on the way in, offer prayers at both main shrines, and descend via the ropeway to Pathala Ganga if time permits." }
+      ]
+    },
+    {
+      id: "mahakaleshwar",
+      order: 3,
+      name: "Mahakaleshwar",
+      subtitle: "Third Jyotirlinga • Ujjain",
+      city: "Ujjain",
+      state: "Madhya Pradesh",
+      region: "Central",
+      lat: 23.1828,
+      lon: 75.7682,
+      labelOffset: [-10, -14],
+      stotramLine: "Ujjayinyāṁ Mahākālam",
+      architectureStyle: "Bhumija, Chalukya & Maratha",
+      presidingDeityNote: "The only south-facing (Dakshinamurti) Jyotirlinga, Lord of Time and Eternity.",
+      tagline: "Ancient guardian of Ujjain renowned for the transcendent pre-dawn Bhasma Aarti.",
+      historySummary: "Rising beside the sacred Rudra Sagar lake in historic Ujjain (Avantika), Mahakaleshwar is unique among all twelve Jyotirlingas for being Dakshinamurti—facing south, the direction of Yama, symbolizing Shiva's mastery over time and death. Its five-tiered structure blends Bhumija, Chalukya, and Maratha craftsmanship, now linked to the expansive Sri Mahakal Lok corridor.",
+      legendStory: "When the demon Dushana terrorized the devout Brahmins of Avantika, they prayed desperately to Lord Shiva. Bursting forth from the earth in a terrifying blaze of light, Shiva vanquished Dushana and agreed to stay permanently as Mahakala—the eternal sovereign of cosmic time—protecting Ujjain for all ages.",
+      historicalHighlights: [
+        "Unique Dakshinamurti (south-facing) self-manifested Swayambhu Jyotirlinga.",
+        "World-famous 4:00 AM Bhasma Aarti performed with sacred ash.",
+        "Ujjain lies near the historic prime meridian of ancient Indian astronomy.",
+        "Newly inaugurated 900-meter Sri Mahakal Lok corridor showcases 108 sculpted pillars."
+      ],
+      abhishekAvailability: "ONLINE_OFFICIAL",
+      abhishekAvailabilityLabel: "Online Official Portal",
+      abhishekRituals: [
+        "Bhasma Aarti (4:00 AM • Advance pass mandatory)",
+        "Sheeghra Darshan Pass",
+        "Laghurudra & Panchamrit Abhishek",
+        "Sandhya & Shayan Aarti Passes"
+      ],
+      abhishekBookingUrl: "https://www.shrimahakaleshwar.mp.gov.in",
+      abhishekNotice: "Official Temple Management Committee portal (Helpdesk: 1800-233-1008). Bhasma Aarti slots open strictly online in advance.",
+      extraPortals: [
+        { label: "Mahakal Official Portal", url: "https://www.shrimahakaleshwar.mp.gov.in", description: "Bhasma Aarti, Sheeghra Darshan & donations", isOfficialTrust: true }
+      ],
+      bhaktanivas: {
+        summary: "Committee-run Atithi Niwas / Dharmshalas near the temple complex plus MP Tourism hotels.",
+        properties: [
+          "Mahakaleshwar Atithi Niwas (Official Committee stay)",
+          "Harisiddhi Dharmshala & Ramghat pilgrim lodges",
+          "MPT Shipra Residency (State tourism hotel)"
+        ],
+        bookingPortalUrl: "https://www.shrimahakaleshwar.mp.gov.in",
+        bookingLabel: "Official Portal & Stay Info",
+        approxTariff: "₹400 – ₹3,200 / night",
+        checkInTips: "Rooms near Mahakal Lok fill quickly during Shravan Mondays, Nag Panchami, and Simhastha cycles—book 30+ days ahead."
+      },
+      liveDarshan: {
+        status: "LIVE_24X7",
+        label: "Live 24×7",
+        streamUrl: "https://www.shrimahakaleshwar.mp.gov.in",
+        timingNote: "Live Sanctum Stream including Bhasma Aarti (4:00 AM IST)",
+        channelNote: "Official Shri Mahakaleshwar Temple Management Committee feed."
+      },
+      travelGuide: {
+        nearestAirport: "Devi Ahilyabai Holkar Airport, Indore (55 km)",
+        nearestRailway: "Ujjain Junction (UJN, 2.5 km)",
+        roadAccess: "Smooth 4-lane highway from Indore (1.5 hrs) and seamless 3.5-hour road link to Omkareshwar (140 km).",
+        bestSeason: "October to March (pleasant evenings along Mahakal Lok and Ram Ghat)",
+        darshanTimings: "4:00 AM – 11:00 PM daily",
+        aartiSchedule: "4:00 AM (Bhasma) • 7:30 AM (Dadyodak) • 10:30 AM (Bhog) • 6:30 PM (Sandhya) • 10:30 PM (Shayan)",
+        dressCode: "Bhasma Aarti requires strict traditional attire: unstitched dhoti-sola for men, saree for women.",
+        recommendedStayDays: "2 Days",
+        nearbyPlaces: ["Sri Mahakal Lok Corridor", "Kal Bhairav Temple", "Ram Ghat (Shipra River)", "Harsiddhi Mata Shakti Peetha"],
+        pilgrimTips: [
+          "For Bhasma Aarti, arrive at the gate by 2:30 AM with printed approval and original Aadhaar/ID.",
+          "Walk the Mahakal Lok corridor after sunset when the sandstone murals are softly lit.",
+          "Combine Mahakaleshwar with Omkareshwar in a single unforgettable 3-day Malwa road trip."
+        ]
+      },
+      heroImage: "assets/img_ghats_aarti.jpg",
+      gallery: [
+        { src: "assets/img_ghats_aarti.jpg", title: "Evening Aarti on Shipra", caption: "Golden brass lamps shimmering along ancient sandstone river ghats at twilight.", tag: "Ritual" },
+        { src: "assets/img_hero_jyotirlinga.jpg", title: "Dawn Spire Silhouette", caption: "First light spreading across multi-tiered carved spires overlooking calm water.", tag: "Architecture" },
+        { src: "assets/img_coast_temple.jpg", title: "Sandstone Grandeur", caption: "Warm ochre stone terraces inspired by classic Central Indian craftsmanship.", tag: "Heritage" }
+      ],
+      audioChapters: [
+        { number: 1, title: "Lord of Infinite Time", duration: "2 min", script: "In ancient Avantika, modern Ujjain, dwells Mahakaleshwar—the sovereign beyond time itself. Unlike every other Jyotirlinga, this self-manifested lingam faces south, making it Dakshinamurti. In tantric and classical traditions alike, facing south signifies unwavering fearlessness in the face of mortality." },
+        { number: 2, title: "The Bhasma Aarti", duration: "2 min", script: "Every morning before the sky lightens, rhythmic conches and drums awaken the sanctum for the sacred Bhasma Aarti. Sacred ash is offered to the deity in a solemn meditation reminding pilgrims that while all outward forms dissolve, pure awareness remains luminous." },
+        { number: 3, title: "Mahakal Lok Corridor", duration: "1 min", script: "Stroll along Rudra Sagar lake through the grand Nandi Dwar into Sri Mahakal Lok. Over a hundred intricately carved sandstone pillars and murals recount Shiva's cosmic dances, wedding procession, and the legends of Ujjain." },
+        { number: 4, title: "Preparing Your Visit", duration: "1 min", script: "Ensure your Bhasma Aarti permit is reserved online weeks before arrival, and pack traditional dhoti or saree attire specifically for the ritual. Later in the day, visit Kal Bhairav, Harsiddhi Mata, and pause at Ram Ghat for the serene evening Shipra Aarti." }
+      ]
+    },
+    {
+      id: "omkareshwar",
+      order: 4,
+      name: "Omkareshwar",
+      subtitle: "Fourth Jyotirlinga • Mandhata Island",
+      city: "Omkareshwar",
+      state: "Madhya Pradesh",
+      region: "Central",
+      lat: 22.2456,
+      lon: 76.1510,
+      labelOffset: [12, 12],
+      stotramLine: "Oṁkāramamaleśvaram",
+      architectureStyle: "Nagara & Malwa Sandstone",
+      presidingDeityNote: "Situated on Mandhata Island naturally shaped like the sacred syllable 'Om' (ॐ) inside the Narmada River.",
+      tagline: "A serene river island sculpted by the Narmada into the living geometry of 'Om'.",
+      historySummary: "Nestled on the emerald Mandhata (Shivapuri) island formed where the sacred Narmada divides into two shimmering streams, Omkareshwar holds both the Omkareshwar shrine on the island and the ancient Mamleshwar (Amareshwar) temple on the opposite bank. Pilgrims traditionally bow to both halves to complete the fourth Jyotirlinga darshan.",
+      legendStory: "Legend honors King Mandhata of the Ikshvaku dynasty who performed fierce penance here until Shiva blessed the island with his presence. Another cherished account recalls Vindhya Parvat worshipping a lingam crafted from sand and clay; pleased, Lord Shiva divided into two forms—Omkara and Amaleshwara—permanently blessing the banks of the Narmada.",
+      historicalHighlights: [
+        "Mandhata Island's natural aerial contour resembles the sacred Devanagari 'Om'.",
+        "Revered pair includes both Omkareshwar (island) and Mamleshwar (south bank).",
+        "Suspended pedestrian bridges and traditional wooden boats connect the riverbanks.",
+        "Historic 7-km Om Parikrama trail circles the entire sacred island."
+      ],
+      abhishekAvailability: "ONLINE_OFFICIAL",
+      abhishekAvailabilityLabel: "Online Official Portal",
+      abhishekRituals: [
+        "Shighra Darshan Ticket Slots",
+        "Panchamrit Pujan & Abhishek",
+        "Narmada Aarti & Boat Sankalp",
+        "Prasadalaya Annadanam Seva"
+      ],
+      abhishekBookingUrl: "https://shriomkareshwar.org",
+      abhishekNotice: "Official Shri Omkareshwar Mandir Trust portal supports Shighra Darshan and Panchamrit Pujan reservations.",
+      extraPortals: [
+        { label: "Omkareshwar Trust", url: "https://shriomkareshwar.org", description: "Shighra Darshan, Abhishek & Prasadalaya", isOfficialTrust: true }
+      ],
+      bhaktanivas: {
+        summary: "Trust-managed dormitory/stay facilities and serene riverfront dharamshalas on both Narmada banks.",
+        properties: [
+          "Shreeji Vishramalaya (Official Trust stay)",
+          "Shri Gajanan Maharaj Sansthan Bhakt Niwas",
+          "MPT Sailani Island Resort & Narmada Retreat"
+        ],
+        bookingPortalUrl: "https://shriomkareshwar.org",
+        bookingLabel: "Trust Stay & Portal",
+        approxTariff: "₹250 – ₹2,500 / night",
+        checkInTips: "Stay near Mamleshwar side for easier vehicle parking; walk across the iconic Jhula bridge to reach the island shrine."
+      },
+      liveDarshan: {
+        status: "LIVE_24X7",
+        label: "Live 24×7",
+        streamUrl: "https://shriomkareshwar.org",
+        timingNote: "Live Darshan available via official trust portal",
+        channelNote: "Streamed by Shri Omkareshwar Jyotirlinga Mandir Trust."
+      },
+      travelGuide: {
+        nearestAirport: "Devi Ahilyabai Holkar Airport, Indore (78 km)",
+        nearestRailway: "Omkareshwar Road / Mortakka (12 km) • Khandwa Jn (70 km)",
+        roadAccess: "2.5 hours south of Indore via NH-347C; 3.5 hours from Ujjain.",
+        bestSeason: "October to March (ideal river levels for boat rides and Parikrama walk)",
+        darshanTimings: "5:00 AM – 9:30 PM (brief mid-day closing around 12:20 – 1:15 PM)",
+        aartiSchedule: "5:30 AM (Mangala) • 12:20 PM (Madhyahna) • 8:30 PM (Shayan)",
+        dressCode: "Modest traditional attire recommended. Respectful silence inside the compact garbhagriha.",
+        recommendedStayDays: "1 – 1.5 Days",
+        nearbyPlaces: ["Mamleshwar Temple", "Narmada Parikrama Path", "Siddhanath Temple Ruin", "Maheshwar Fort (65 km)"],
+        pilgrimTips: [
+          "Always visit Mamleshwar Temple on the south bank to complete your traditional darshan.",
+          "Take an early morning wooden boat ride beneath the hanging bridge for breathtaking views.",
+          "Start the 7-km island Parikrama before 7:00 AM to beat the afternoon heat."
+        ]
+      },
+      heroImage: "assets/img_hero_jyotirlinga.jpg",
+      gallery: [
+        { src: "assets/img_hero_jyotirlinga.jpg", title: "Narmada Dawn Reflections", caption: "Mist drifting across sacred waters beneath ancient sandstone temple steps.", tag: "Landscape" },
+        { src: "assets/img_ghats_aarti.jpg", title: "Evening River Aarti", caption: "Glowing brass lamps reflecting across the quiet Narmada at nightfall.", tag: "Ritual" },
+        { src: "assets/img_coast_temple.jpg", title: "Island Temple Spires", caption: "Sunlit carved shikhar rising dramatically above calm water.", tag: "Architecture" }
+      ],
+      audioChapters: [
+        { number: 1, title: "The Island Shaped as Om", duration: "2 min", script: "Floating softly between two arms of the sacred Narmada lies Mandhata Island. Viewed from above, the river loops naturally around its rocky ridge in the exact form of Om—the primordial sound of creation. Here sits Omkareshwar, the fourth Jyotirlinga." },
+        { number: 2, title: "Twin Shrines of Grace", duration: "2 min", script: "Do not rush away after leaving the island shrine. Walk back across the river to Mamleshwar, formerly called Amareshwar. Scriptural tradition teaches that Shiva manifested in dual harmony here, so true completion of the pilgrimage honors both temples." },
+        { number: 3, title: "Narmada & Parikrama", duration: "1 min", script: "Along the gentle 7-kilometer Parikrama trail winding over Mandhata hill, you'll pass weathered Jain temples, the grand stone pillars of Siddhanath, and quiet overlooks where pilgrims simply whisper Narmade Har to the emerald current below." },
+        { number: 4, title: "Local Journey Tips", duration: "1 min", script: "Park on the south bank near Mamleshwar, take a traditional ferry boat across for a magical morning angle, and time your return for the calm twilight Narmada Aarti. If you're driving to Indore or Ujjain, Maheshwar's heritage fort makes a sublime detour." }
+      ]
+    },
+    {
+      id: "kedarnath",
+      order: 5,
+      name: "Kedarnath",
+      subtitle: "Fifth Jyotirlinga • Garhwal Himalayas",
+      city: "Rudraprayag",
+      state: "Uttarakhand",
+      region: "North",
+      lat: 30.7352,
+      lon: 79.0669,
+      labelOffset: [12, 4],
+      stotramLine: "Himālaye ca Kedāram",
+      architectureStyle: "Katyuri Himalayan Dry-Stone Masonry",
+      presidingDeityNote: "Highest Jyotirlinga (3,583 m / 11,755 ft), cradled beside the glacial Mandakini River.",
+      tagline: "A timeless granite citadel amid towering snow peaks and crisp alpine silence.",
+      historySummary: "Standing at an awe-inspiring 3,583 meters in the Garhwal Himalayas with the towering Kedarnath peak behind it, this dark grey ashlar-stone temple is open roughly six months a year from Akshaya Tritiya (April/May) until Bhai Dooj (October/November). Built without mortar using interlocking massive stone slabs, it miraculously withstood the catastrophic 2013 flash floods.",
+      legendStory: "Following the Kurukshetra war, the remorseful Pandavas climbed the Himalayas seeking Lord Shiva's forgiveness. Wishing to test their resolve, Shiva took the form of a divine bull and vanished into the earth when Bhima tried to hold him. The hump remained at Kedarnath, while other parts manifested at the four companion shrines of the Panch Kedar.",
+      historicalHighlights: [
+        "Highest of the twelve Jyotirlingas at 3,583 meters elevation.",
+        "Ancient stone architecture revitalized by Adi Shankaracharya in the 8th century CE.",
+        "Seasonal temple: winter worship shifts to Omkareshwar Temple in Ukhimath.",
+        "16–18 km scenic alpine trek from Gaurikund (or authorized helicopter services)."
+      ],
+      abhishekAvailability: "ONLINE_OFFICIAL",
+      abhishekAvailabilityLabel: "Online Official Portal",
+      abhishekRituals: [
+        "Rudrabhishek & Mahashivratri Puja",
+        "Laghurudrabhishek & Shodasopchar",
+        "Online Sankalp Puja (for remote devotees)",
+        "Mandatory Char Dham Yatra Registration"
+      ],
+      abhishekBookingUrl: "https://badrinath-kedarnath.gov.in",
+      abhishekNotice: "Mandatory biometric/QR pilgrim registration is free and strictly required at registrationandtouristcare.uk.gov.in before travel.",
+      extraPortals: [
+        { label: "BKTC Official Portal", url: "https://badrinath-kedarnath.gov.in", description: "Official puja bookings & shrine calendar", isOfficialTrust: true },
+        { label: "Uttarakhand Yatra Reg.", url: "https://registrationandtouristcare.uk.gov.in", description: "Mandatory free Char Dham tourist registration", isOfficialTrust: true }
+      ],
+      bhaktanivas: {
+        summary: "Government-managed GMVN cottages, heated tents, and BKTC lodges at Kedarnath base, Sonprayag, and Guptkashi.",
+        properties: [
+          "GMVN Kedarnath Cottages & Swargarohini Camps",
+          "BKTC Guest Houses (Guptkashi / Sonprayag / Kedarnath)",
+          "Birla & Bharat Sevashram Sangha Dharamshalas"
+        ],
+        bookingPortalUrl: "https://badrinath-kedarnath.gov.in",
+        bookingLabel: "BKTC Stay Information",
+        approxTariff: "₹600 – ₹4,500 / night (seasonal)",
+        checkInTips: "Temperatures plunge below freezing at night even in May/September. Book thermal-lined lodging weeks in advance."
+      },
+      liveDarshan: {
+        status: "SEASONAL",
+        label: "Seasonal Stream",
+        streamUrl: "https://badrinath-kedarnath.gov.in",
+        timingNote: "Active May – November (Shrine closed in deep winter)",
+        channelNote: "Updates & seasonal broadcasts by Badarinath-Kedarnath Mandir Samiti."
+      },
+      travelGuide: {
+        nearestAirport: "Jolly Grant Airport, Dehradun (238 km to Gaurikund)",
+        nearestRailway: "Rishikesh / Yog Nagari Rishikesh (216 km)",
+        roadAccess: "Drive to Sonprayag via Rishikesh–Rudraprayag, shuttle to Gaurikund, then 16–18 km trek / pony / heli.",
+        bestSeason: "May–June & September–October (avoid heavy July–August monsoon slides)",
+        darshanTimings: "4:00 AM – 3:00 PM & 5:00 PM – 9:00 PM (seasonal opening)",
+        aartiSchedule: "4:00 AM (Maha Abhishek) • 7:00 PM (Sandhya Aarti)",
+        dressCode: "Heavy layered woollens, windproof jacket, thermals & waterproof trekking shoes essential.",
+        recommendedStayDays: "3 – 4 Days (incl. trek & acclimatization)",
+        nearbyPlaces: ["Adi Shankaracharya Samadhi", "Bhairav Nath Shrine", "Vasuki Tal Trek", "Triyuginarayan Temple"],
+        pilgrimTips: [
+          "Complete mandatory Yatra registration before boarding flights or trains to Rishikesh.",
+          "Acclimatize overnight at Guptkashi or Sonprayag and start trekking by 4:30 AM.",
+          "Book helicopter tickets strictly through the official IRCTC HeliYatra website to avoid scams."
+        ]
+      },
+      heroImage: "assets/img_himalaya_temple.jpg",
+      gallery: [
+        { src: "assets/img_himalaya_temple.jpg", title: "Alpenglow Over Kedarnath", caption: "Towering Himalayan peaks catching golden sunrise behind ancient dry-stone walls.", tag: "Landscape" },
+        { src: "assets/img_hero_jyotirlinga.jpg", title: "Sacred Dawn Light", caption: "Warm amber skies recalling centuries of unbroken Himalayan devotion.", tag: "Atmosphere" },
+        { src: "assets/img_ghats_aarti.jpg", title: "Evening Aarti Chants", caption: "Lantern glow echoing stillness across sacred pilgrimage spaces.", tag: "Ritual" }
+      ],
+      audioChapters: [
+        { number: 1, title: "Where Earth Meets Sky", duration: "2 min", script: "At nearly twelve thousand feet, Kedarnath rises out of mist and glacial granite like a prayer carved into stone. Surrounded by the majestic Kedar Dome and Meru peaks, this fifth Jyotirlinga rewards every slow breath and steady step on the mountain path from Gaurikund." },
+        { number: 2, title: "The Pandavas' Quest", duration: "2 min", script: "According to sacred lore, the Pandavas journeyed to these snowy heights seeking redemption after the epic battle of Kurukshetra. Shiva eluded them in the guise of a divine bull until finally revealing his grace as the sacred conical rock mound honored inside the sanctum today." },
+        { number: 3, title: "Shankaracharya & Resilience", duration: "1 min", script: "Just behind the temple rests the serene Samadhi of Adi Shankaracharya, who revived the shrine's grandeur in the eighth century. Look closely at the massive dark stone slabs fitted tightly without mortar—crafted to endure blizzards, earthquakes, and the roar of mountain floods." },
+        { number: 4, title: "High-Altitude Preparation", duration: "1 min", script: "Always complete the free Uttarakhand Yatra Registration before starting upward. Carry thermals, rain gear, trekking poles, and dry snacks even in bright summer sunlight. Pace yourself gently along the Mandakini valley—and pause for the mesmerizing evening Sandhya Aarti." }
+      ]
+    },
+    {
+      id: "bhimashankar",
+      order: 6,
+      name: "Bhimashankar",
+      subtitle: "Sixth Jyotirlinga • Sahyadri Hills",
+      city: "Khed (Pune)",
+      state: "Maharashtra",
+      region: "West",
+      lat: 19.0720,
+      lon: 73.5356,
+      labelOffset: [-12, 16],
+      stotramLine: "Ḍākinyāṁ Bhīmaśaṅkaram",
+      architectureStyle: "Nagara & Hemadpanthi Basalt",
+      presidingDeityNote: "Source of the sacred Bhima River nestled inside an ancient emerald cloud forest.",
+      tagline: "Misty Sahyadri forest shrine cradling the birthplace of the Bhima River.",
+      historySummary: "Tucked deep within the biodiversity-rich Bhimashankar Wildlife Sanctuary of the Western Ghats, this tranquil black-basalt temple marks the origin of the Bhima River. Built in the traditional Nagara style and expanded in the 18th century under Peshwa minister Nana Phadnavis, its graceful spire and massive antique Portuguese bell resonate through swirling monsoon clouds.",
+      legendStory: "The mighty demon Bhima, son of Kumbhakarna, obtained fearsome powers and began persecuting sages and devotees. When the gods prayed for refuge, Lord Shiva blazed forth from the Sahyadri ridge in radiant splendor and reduced Bhima to ashes. Drops of sweat from Shiva's cosmic battle formed the sacred Bhima River, and Shiva remained as Bhimashankar.",
+      historicalHighlights: [
+        "Graceful black basalt Shikhar commissioned by Nana Phadnavis in the 18th century.",
+        "Houses a historic Roman-scripted bronze bell donated by Chimaji Appa in 1739.",
+        "Set inside a protected rainforest home to the endangered Indian Giant Squirrel (Shekru).",
+        "Favorite monsoon pilgrimage trek across lush Sahyadri valleys."
+      ],
+      abhishekAvailability: "COUNTER_AND_PORTAL",
+      abhishekAvailabilityLabel: "Portal + Temple Counter",
+      abhishekRituals: [
+        "Abhishek & Rudrabhishek",
+        "Laghurudra Puja",
+        "Shringar & Bhog Seva"
+      ],
+      abhishekBookingUrl: "https://bhimashankar.in",
+      abhishekNotice: "Check official trust timings & pooja information on bhimashankar.in; verify slot confirmations directly at the temple office.",
+      extraPortals: [
+        { label: "Bhimashankar Trust", url: "https://bhimashankar.in", description: "Official temple info, pooja & schedule", isOfficialTrust: true }
+      ],
+      bhaktanivas: {
+        summary: "Modest trust-run rooms near the temple steps plus cozy forest eco-resorts and MTDC lodges nearby.",
+        properties: [
+          "Bhimashankar Temple Trust Bhaktniwas",
+          "MTDC & Forest Eco-Lodges (near Ghodegaon / Manchar)",
+          "Blue Mormon & nearby Sahyadri hill stays"
+        ],
+        bookingPortalUrl: "https://bhimashankar.in",
+        bookingLabel: "Trust Info & Stay Guide",
+        approxTariff: "₹500 – ₹3,500 / night",
+        checkInTips: "Most pilgrims visit as a scenic day trip from Pune (110 km) or stay in Manchar/Ghodegaon for wider hotel options."
+      },
+      liveDarshan: {
+        status: "FESTIVAL_ONLY",
+        label: "Festival / Trust Updates",
+        streamUrl: "https://bhimashankar.in",
+        timingNote: "Check official trust portal for Shravan & Mahashivratri broadcasts",
+        channelNote: "Periodic updates published by Shree Bhimashankar Devasthan Trust."
+      },
+      travelGuide: {
+        nearestAirport: "Pune International Airport (110 km)",
+        nearestRailway: "Pune Junction (110 km) • Karjat (base for Ganesh Ghat trek)",
+        roadAccess: "Well-paved mountain drive from Pune (3.5 hrs via Rajgurunagar) or Mumbai (220 km / 5.5 hrs).",
+        bestSeason: "October to February for crisp views; July–September for dramatic cloud-forest beauty",
+        darshanTimings: "4:30 AM – 9:30 PM daily",
+        aartiSchedule: "4:30 AM (Kakad) • 12:00 PM (Madhyahna) • 7:30 PM (Sandhya)",
+        dressCode: "Modest temple wear; carry rain ponchos & non-slip sandals during monsoon.",
+        recommendedStayDays: "1 Day",
+        nearbyPlaces: ["Gupt Bhimashankar", "Hanuman Lake", "Nagphani (Duke's Nose) Point", "Bombay Point Sunset"],
+        pilgrimTips: [
+          "Start early from Pune to reach before 8:30 AM, avoiding Shravan/weekend queue peaks.",
+          "Walk 1.5 km along the shaded forest path to Gupt Bhimashankar where the river emerges.",
+          "Watch quietly in the canopy for Maharashtra's state animal, the giant Malabar squirrel."
+        ]
+      },
+      heroImage: "assets/img_himalaya_temple.jpg",
+      gallery: [
+        { src: "assets/img_himalaya_temple.jpg", title: "Sahyadri Stone Sanctuary", caption: "Dark basalt temple framed by mist, ancient courtyard bells, and mountain ridges.", tag: "Setting" },
+        { src: "assets/img_hero_jyotirlinga.jpg", title: "Carved Nagara Heritage", caption: "Timeless morning shadows across finely sculpted sandstone and basalt arches.", tag: "Architecture" },
+        { src: "assets/img_ghats_aarti.jpg", title: "Twilight Temple Lamps", caption: "Soft golden lamps lighting evening chants in peaceful hill stillness.", tag: "Ritual" }
+      ],
+      audioChapters: [
+        { number: 1, title: "Sanctuary in the Clouds", duration: "2 min", script: "Hidden within the emerald folds of Maharashtra's Sahyadri range lies Bhimashankar, the sixth Jyotirlinga. Ancient trees drape the valley in mist during monsoon months, creating an atmosphere of hushed devotion far from urban clamor." },
+        { number: 2, title: "The Bell & Basalt Spire", duration: "1 min", script: "Notice the massive antique bell hanging in front of the temple—captured from the Portuguese fort at Vasai by Chimaji Appa in 1739. Step inward to admire the black basalt craftsmanship crowned by Nana Phadnavis's graceful eighteenth-century Nagara spire." },
+        { number: 3, title: "Birth of the Bhima River", duration: "1 min", script: "According to legend, after Lord Shiva defeated the mighty demon Bhima here, his divine energy cooled into the clear spring that gives birth to the Bhima River. A short forest walk brings you to Gupt Bhimashankar, where water trickles quietly between mossy roots." },
+        { number: 4, title: "Sahyadri Trail Tips", duration: "1 min", script: "Expect roughly two hundred stone steps descending from the parking ridge into the temple valley. Carry light rain gear during July to September, savor hot kanda bhaji and tea after darshan, and look up gently for the shy Indian Giant Squirrel among the jamun trees." }
+      ]
+    },
+    {
+      id: "kashi_vishwanath",
+      order: 7,
+      name: "Kashi Vishwanath",
+      subtitle: "Seventh Jyotirlinga • Varanasi",
+      city: "Varanasi",
+      state: "Uttar Pradesh",
+      region: "North",
+      lat: 25.3109,
+      lon: 83.0107,
+      labelOffset: [-6, -15],
+      stotramLine: "Vārāṇasyāṁ tu Viśveśam",
+      architectureStyle: "Nagara with Gold-Plated Spires",
+      presidingDeityNote: "Sovereign of the Universe residing beside the immortal Ganges in one of the world's oldest living cities.",
+      tagline: "Golden spires rising over the eternal river ghats of ancient Kashi.",
+      historySummary: "Perched along the western bank of the sacred Ganga in Varanasi, Kashi Vishwanath is the spiritual heart of eternal Kashi. Rebuilt in 1780 by Maharani Ahilyabai Holkar and adorned with pure gold plating by Maharaja Ranjit Singh in 1835, the temple now opens grandly onto the Ganga through the magnificent Shri Kashi Vishwanath Dham Corridor.",
+      legendStory: "Scriptures recount that when Brahma and Vishnu disputed supremacy, Lord Shiva manifested as an infinite pillar of radiant light—the original Jyotirlinga—piercing all three worlds. That luminous beam descended upon Kashi, the city said to rest on Shiva's trident, promising liberation (moksha) to every soul who seeks truth here.",
+      historicalHighlights: [
+        "Current Nagara structure built by Maharani Ahilyabai Holkar in 1780.",
+        "Twin domes and pinnacle plated with ~800 kg of gold donated by Maharaja Ranjit Singh.",
+        "Shri Kashi Vishwanath Dham Corridor connects the sanctum directly to Lalita Ghat.",
+        "Immortal evening Ganga Aarti at nearby Dashashwamedh Ghat draws thousands daily."
+      ],
+      abhishekAvailability: "ONLINE_OFFICIAL",
+      abhishekAvailabilityLabel: "Online Official Portal",
+      abhishekRituals: [
+        "Sugam Darshan (Express Assisted Pass)",
+        "Mangla, Bhog, Sapt Rishi & Shringar Aarti",
+        "Rudrabhishek & Mahamrityunjaya Jaap"
+      ],
+      abhishekBookingUrl: "https://shrikashivishwanath.org",
+      abhishekNotice: "Always book Sugam Darshan, Aarti, and Rudrabhishek strictly on shrikashivishwanath.org or authorized temple helpdesks.",
+      extraPortals: [
+        { label: "Official Trust Portal", url: "https://shrikashivishwanath.org", description: "Sugam Darshan, Aarti, Rudrabhishek & Prasad", isOfficialTrust: true }
+      ],
+      bhaktanivas: {
+        summary: "Modern trust-run guest houses right inside the Vishwanath Dham Corridor and historic Varanasi town.",
+        properties: [
+          "Ganga Darshan Guest House (Trust-managed)",
+          "Southern Grand Guest House (Inside Dham complex)",
+          "Kashi Annapurna & UPSTDC Tourist Bungalows"
+        ],
+        bookingPortalUrl: "https://shrikashivishwanath.org",
+        bookingLabel: "Book Trust Guest Houses",
+        approxTariff: "₹1,200 – ₹4,500 / night",
+        checkInTips: "Vehicles cannot enter the inner ghat lanes; park near Godowlia/Maidagin and walk or take e-rickshaws."
+      },
+      liveDarshan: {
+        status: "LIVE_24X7",
+        label: "Live 24×7",
+        streamUrl: "https://shrikashivishwanath.org",
+        timingNote: "24×7 Live Sanctum Broadcast (excluding brief ritual screens)",
+        channelNote: "Official Shri Kashi Vishwanath Temple Trust livestream."
+      },
+      travelGuide: {
+        nearestAirport: "Lal Bahadur Shastri Airport, Varanasi (25 km)",
+        nearestRailway: "Varanasi Junction (BSB, 4 km) • Banaras Station (5 km)",
+        roadAccess: "Connected by Purvanchal Expressway & NH-19 from Lucknow (315 km) and Prayagraj (125 km).",
+        bestSeason: "October to March (crisp dawn boat rides and joyful Dev Deepawali in Nov)",
+        darshanTimings: "3:00 AM – 11:00 PM daily",
+        aartiSchedule: "3:00 AM (Mangla) • 11:15 AM (Bhog) • 7:00 PM (Sapt Rishi) • 9:00 PM (Shringar) • 10:30 PM (Shayan)",
+        dressCode: "Modest traditional attire strongly advised. Mobile phones, belts & metal items kept in Dham lockers.",
+        recommendedStayDays: "2 – 3 Days",
+        nearbyPlaces: ["Dashashwamedh Ghat", "Kal Bhairav Temple", "Sarnath (10 km)", "Assi Ghat Subah-e-Banaras"],
+        pilgrimTips: [
+          "Book Sugam Darshan online ahead if visiting on Mondays, Shravan, or holidays.",
+          "Arrive via Lalita Ghat after a sunrise boat ride to stroll straight through the serene corridor.",
+          "Attend the timeless 7:00 PM Sapt Rishi Aarti for unforgettable Vedic chanting."
+        ]
+      },
+      heroImage: "assets/img_ghats_aarti.jpg",
+      gallery: [
+        { src: "assets/img_ghats_aarti.jpg", title: "Evening Ganga Aarti", caption: "Glowing brass lamps and luminous golden temple spires mirroring across the sacred Ganges.", tag: "Ritual" },
+        { src: "assets/img_hero_jyotirlinga.jpg", title: "Dawn on the Riverbank", caption: "First morning mist drifting past carved stone steps and wooden pilgrim boats.", tag: "Landscape" },
+        { src: "assets/img_coast_temple.jpg", title: "Golden Shikhar Heritage", caption: "Warm ochre spires glowing beneath an amber dusk sky.", tag: "Architecture" }
+      ],
+      audioChapters: [
+        { number: 1, title: "City Older Than History", duration: "2 min", script: "Step gently into Kashi, called older than history and older than tradition. Rising beside the timeless Ganga stands Kashi Vishwanath—the seventh Jyotirlinga, whose golden spires catch the very first rays of sunrise drifting across the river ghats." },
+        { number: 2, title: "Maharani & Golden Dome", duration: "2 min", script: "The temple's refined Nagara architecture owes its rebirth to Maharani Ahilyabai Holkar of Indore in 1780. Half a century later, Maharaja Ranjit Singh offered nearly a ton of pure gold to gild its spires and dome, creating the shimmering landmark devotees recognize across the world." },
+        { number: 3, title: "The Vishwanath Dham Corridor", duration: "1 min", script: "Before you leave, walk downhill through the wide sandstone promenade of Shri Kashi Vishwanath Dham leading straight to Lalita Ghat. For the first time in centuries, the sanctum and the sacred Ganga breathe together without obstruction." },
+        { number: 4, title: "Sapt Rishi Aarti & Tips", duration: "1 min", script: "Use official online booking on shrikashivishwanath.org for Sugam Darshan or Mangla Aarti passes. Leave all electronics safely in your hotel or authorized Dham lockers. At twilight, drift on a quiet wooden boat from Assi Ghat to witness the luminous Dashashwamedh Ganga Aarti." }
+      ]
+    },
+    {
+      id: "trimbakeshwar",
+      order: 8,
+      name: "Trimbakeshwar",
+      subtitle: "Eighth Jyotirlinga • Nashik",
+      city: "Trimbak",
+      state: "Maharashtra",
+      region: "West",
+      lat: 19.9322,
+      lon: 73.5307,
+      labelOffset: [-14, -10],
+      stotramLine: "Tryambakaṁ Gautamītaṭe",
+      architectureStyle: "Classical Hemadpanthi Black Basalt",
+      presidingDeityNote: "Unique three-faced lingam symbolizing the Trimurti: Brahma, Vishnu, and Maheshwara.",
+      tagline: "Black-basalt grace beneath the misty Brahmagiri origin of the Godavari.",
+      historySummary: "At the foot of the dramatic Brahmagiri mountain in Nashik district stands Trimbakeshwar, source of the mighty Godavari River. Constructed in dark sculpted basalt between 1755 and 1786 by Peshwa Balaji Baji Rao (Nana Saheb), its unique sanctum houses three small thumb-sized lingams embodying Brahma, Vishnu, and Shiva together.",
+      legendStory: "When Sage Gautama was falsely accused of killing a cow, he begged Lord Shiva to send the sacred Ganga to purify his hermitage. Pleased by his devotion, Shiva summoned the river as Godavari (Gautami Ganga) descending from Brahmagiri hill, and consented to reside forever beside the holy Kushavarta Kund as Trimbakeshwar.",
+      historicalHighlights: [
+        "Only Jyotirlinga featuring a unique recessed three-faced Trimurti lingam.",
+        "Masterpiece of black basalt Peshwa architecture crowned by a golden Kalash.",
+        "Birthplace of the Godavari River, celebrated as the Ganga of the South.",
+        "Historic crown encrusted with precious jewels displayed on Mondays (4:30 – 5:30 PM)."
+      ],
+      abhishekAvailability: "ONLINE_OFFICIAL",
+      abhishekAvailabilityLabel: "Online Official Portal",
+      abhishekRituals: [
+        "Online Donation / VIP Darshan Pass",
+        "Rudrabhishek & Laghurudra",
+        "Kaal Sarp & Narayan Nagbali (Official scheduling)"
+      ],
+      abhishekBookingUrl: "https://www.trimbakeshwartrust.com",
+      abhishekNotice: "Book Donation Darshan, Rudrabhishek, and Bhaktniwas strictly on trimbakeshwartrust.com.",
+      extraPortals: [
+        { label: "Trimbakeshwar Trust", url: "https://www.trimbakeshwartrust.com", description: "Official Darshan, Pooja & Shivprasad Bhaktniwas", isOfficialTrust: true }
+      ],
+      bhaktanivas: {
+        summary: "Clean, trust-run pilgrim accommodation right near the temple precinct in Trimbak town.",
+        properties: [
+          "Shivprasad Bhaktniwas (Official Trust AC/Non-AC rooms)",
+          "Gajanan Maharaj Sansthan Bhakt Niwas",
+          "MTDC & family hotels along Nashik–Trimbak road"
+        ],
+        bookingPortalUrl: "https://www.trimbakeshwartrust.com",
+        bookingLabel: "Book Shivprasad Bhaktniwas",
+        approxTariff: "₹500 – ₹2,500 / night",
+        checkInTips: "Check-in is smooth with printed trust receipt & photo ID. Nashik city (28 km) offers extensive upscale hotels too."
+      },
+      liveDarshan: {
+        status: "LIVE_24X7",
+        label: "Live 24×7",
+        streamUrl: "https://www.trimbakeshwartrust.com",
+        timingNote: "Live Darshan embedded on official trust homepage",
+        channelNote: "Official Shri Trimbakeshwar Devasthan Trust broadcast."
+      },
+      travelGuide: {
+        nearestAirport: "Nashik Ozar Airport (50 km) • Mumbai Intl (180 km)",
+        nearestRailway: "Nashik Road Station (38 km)",
+        roadAccess: "Easy 45-minute drive from Nashik city; 4 hours from Mumbai via Samruddhi / NH-160.",
+        bestSeason: "October to February; monsoon brings lush waterfalls along Brahmagiri",
+        darshanTimings: "5:30 AM – 9:00 PM daily",
+        aartiSchedule: "5:30 AM (Prabhat) • 12:30 PM (Madhyahna) • 7:00 PM (Sandhya) • 9:00 PM (Shej)",
+        dressCode: "Men entering the inner sanctum for Abhishek must wear traditional wet-free silk/cotton dhoti & angavastram.",
+        recommendedStayDays: "1 – 1.5 Days",
+        nearbyPlaces: ["Kushavarta Sacred Kund", "Brahmagiri Hill Climb", "Anjaneri (Hanuman birthplace)", "Panchavati, Nashik"],
+        pilgrimTips: [
+          "Reserve Donation Darshan online during weekends to cut 3-hour queues down dramatically.",
+          "Pause for a holy dip or sprinkle at the stepped stone tank of Kushavarta Kund nearby.",
+          "Plan a classic Maharashtra Jyotirlinga Triad road trip linking Trimbakeshwar, Bhimashankar & Grishneshwar."
+        ]
+      },
+      heroImage: "assets/img_hero_jyotirlinga.jpg",
+      gallery: [
+        { src: "assets/img_hero_jyotirlinga.jpg", title: "Sacred Godavari Dawn", caption: "Ancient carved temple silhouettes greeting misty mountain sunrise.", tag: "Architecture" },
+        { src: "assets/img_himalaya_temple.jpg", title: "Brahmagiri Backdrop", caption: "Towering volcanic cliffs cradling the serene pilgrimage town below.", tag: "Setting" },
+        { src: "assets/img_ghats_aarti.jpg", title: "Evening Aarti Reflection", caption: "Warm golden lamps illuminating evening chants beside sacred stone steps.", tag: "Ritual" }
+      ],
+      audioChapters: [
+        { number: 1, title: "Three Faces of the Divine", duration: "2 min", script: "Resting beneath the volcanic silhouette of Brahmagiri stands Trimbakeshwar, the eighth Jyotirlinga. Inside its hallowed garbhagriha lies a feature found nowhere else: a hollow stone holding three delicate lingams symbolizing Brahma, Vishnu, and Shiva in indivisible unity." },
+        { number: 2, title: "Peshwa Basalt Craft", duration: "1 min", script: "Pause in the spacious courtyard to admire the jet-black basalt stone carved with garlands, mythical beasts, and lotus motifs. Built during the eighteenth century by Peshwa Nana Saheb, the dark masonry creates a hushed, contemplative glow when oil lamps flicker at dusk." },
+        { number: 3, title: "Kushavarta & Godavari", duration: "1 min", script: "Walk just five minutes east to the tranquil stepped basin of Kushavarta Kund. Legend tells that Sage Gautama held the elusive Godavari river here with sacred kusha grass so that her waters would always remain accessible to bless visiting pilgrims." },
+        { number: 4, title: "Darshan & Circuit Tips", duration: "1 min", script: "Traditional dhoti and angavastram are strictly required for men entering the inner sanctum during morning Abhishek. If you're driving, Trimbakeshwar pairs effortlessly with Grishneshwar near Ellora and Bhimashankar in Pune to complete Maharashtra's cherished three-shrine triangle." }
+      ]
+    },
+    {
+      id: "baidyanath",
+      order: 9,
+      name: "Baidyanath",
+      subtitle: "Ninth Jyotirlinga • Deoghar (Babadham)",
+      city: "Deoghar",
+      state: "Jharkhand",
+      region: "East",
+      lat: 24.4926,
+      lon: 86.7000,
+      labelOffset: [12, 12],
+      stotramLine: "Citābhūmau ca Vaidyanātham",
+      architectureStyle: "Pyramidal Nagara Courtyard Complex",
+      presidingDeityNote: "The 'Divine Physician' Jyotirlinga, also revered as the sacred Harda Shakti Peetha.",
+      tagline: "A vibrant courtyard of 22 temples where faith flows across India during Shravan.",
+      historySummary: "In the historic town of Deoghar ('Abode of Gods'), Baba Baidyanath Dham is uniquely honored both as a Jyotirlinga and as one of the Shakti Peethas where Goddess Sati's heart fell. Its iconic 72-foot lotus-topped main shrine is ringed by twenty-one companion temples linked by sacred crimson threads (gathbandhan).",
+      legendStory: "Ravana performed immense austerities in the Himalayas to carry Shiva's Jyotirlinga home to Lanka. Shiva granted the wish on one strict condition: the lingam could never touch the ground mid-journey. Alarmed, the gods devised a clever pause—when Ravana handed the heavy lingam briefly to a cowherd (actually Lord Vishnu) near Deoghar, it was gently set upon the earth, anchoring eternally as Baba Baidyanath.",
+      historicalHighlights: [
+        "One of the rare shrines honoring both Jyotirlinga and Sati's Harda Shakti Peetha.",
+        "72-foot pyramidal stone shrine surrounded by 21 companion temples.",
+        "Site of the world-famous month-long Shravani Mela (Kanwar Yatra from Sultanganj).",
+        "Panchashula trident crowns the spire instead of the traditional Trishul."
+      ],
+      abhishekAvailability: "COUNTER_ONLY",
+      abhishekAvailabilityLabel: "Temple Counter Only",
+      abhishekRituals: [
+        "General Jalabhishek (Free queue)",
+        "Shighra Darshan (Issued at official temple counter only)",
+        "Gathbandhan & Rudrabhishek via registered Pandas"
+      ],
+      abhishekBookingUrl: null,
+      abhishekNotice: "Important: Babadham Trust & Jharkhand Govt do NOT authorize online websites for individual VIP/ritual tickets. Book only at official physical counters.",
+      extraPortals: [
+        { label: "Official Babadham Info", url: "https://www.babadham.org", description: "Verified trust advisories, notices & timings", isOfficialTrust: true }
+      ],
+      bhaktanivas: {
+        summary: "Jharkhand Tourism (JTDC) lodges, trust dharamshalas, and bustling pilgrim hotels within 1 km of the temple.",
+        properties: [
+          "JTDC Natraj Vihar Tourist Complex",
+          "Traditional Dharamshalas near Tower Chowk & Castairs Town",
+          "Family hotels near Deoghar Junction & Temple Road"
+        ],
+        bookingPortalUrl: "https://www.babadham.org",
+        bookingLabel: "Official Babadham Advisory",
+        approxTariff: "₹400 – ₹3,000 / night",
+        checkInTips: "Rooms surge dramatically during Shravan (July–August). Always carry valid government photo ID."
+      },
+      liveDarshan: {
+        status: "FESTIVAL_ONLY",
+        label: "Festival / Trust Updates",
+        streamUrl: "https://www.babadham.org",
+        timingNote: "Live streams broadcast during Shravan & Mahashivratri",
+        channelNote: "Follow official advisories at babadham.org."
+      },
+      travelGuide: {
+        nearestAirport: "Deoghar Airport (DGH, 9 km)",
+        nearestRailway: "Jasidih Junction (7 km) • Baidyanathdham (1 km)",
+        roadAccess: "Good highway access from Patna (250 km), Ranchi (250 km) and Kolkata (315 km).",
+        bestSeason: "October to March (pleasant & peaceful); July–Aug for the grand Shravani Mela",
+        darshanTimings: "4:00 AM – 3:30 PM & 6:00 PM – 9:00 PM",
+        aartiSchedule: "4:00 AM (Sarkari Puja) • 7:30 PM (Shringar Puja)",
+        dressCode: "Traditional modest wear. Morning hours before 7:00 AM offer the calmest Jalabhishek experience.",
+        recommendedStayDays: "1.5 Days",
+        nearbyPlaces: ["Basukinath Temple (45 km)", "Trikut Parvat Ropeway", "Naulakha Mandir", "Tapovan Caves"],
+        pilgrimTips: [
+          "Never pay third-party sites claiming official online VIP tickets—trust authorizes counters only.",
+          "Tradition encourages visiting Basukinath Dham (45 km away) to complete the pilgrimage.",
+          "Use the brand-new Deoghar Airport for effortless weekend pilgrimage flights."
+        ]
+      },
+      heroImage: "assets/img_hero_jyotirlinga.jpg",
+      gallery: [
+        { src: "assets/img_hero_jyotirlinga.jpg", title: "Deoghar Morning Light", caption: "Ancient ochre temple towers glowing peacefully in dawn mist.", tag: "Architecture" },
+        { src: "assets/img_ghats_aarti.jpg", title: "Shravan Lamp Devotion", caption: "Vibrant twilight courtyard glow evoking Babadham's evening Shringar chants.", tag: "Ritual" },
+        { src: "assets/img_himalaya_temple.jpg", title: "Courtyard Bells", caption: "Time-worn stone paving echoed by generations of pilgrim bells.", tag: "Heritage" }
+      ],
+      audioChapters: [
+        { number: 1, title: "Ravana's Boon & Babadham", duration: "2 min", script: "Welcome to Deoghar, cherished across eastern India as Baba Baidyanath Dham. Legend tells that Ravana tried to carry Lord Shiva's Jyotirlinga home to Lanka, only to have it anchored permanently to this sacred soil through the playful intervention of the gods." },
+        { number: 2, title: "The Panchashula Spire", duration: "1 min", script: "Look carefully at the crown of the seventy-two-foot stone tower. Instead of the familiar three-pronged Trishul, Baidyanath bears the rare five-pronged Panchashula—a sacred shield symbolizing victory over the five human vices." },
+        { number: 3, title: "Shravani Mela Devotion", duration: "1 min", script: "Each monsoon during the sacred month of Shravan, millions of saffron-clad Kanwariyas walk over a hundred kilometers barefoot from Sultanganj carrying holy Ganga water to pour affectionately over Baba Baidyanath." },
+        { number: 4, title: "Honest Pilgrim Advice", duration: "1 min", script: "Remember an important advisory from the temple trust: there is no official online booking website for individual VIP or ritual passes. All Shighra Darshan slips are issued strictly at the physical temple counters. If time allows, complete your journey with a visit to nearby Basukinath Temple." }
+      ]
+    },
+    {
+      id: "nageshwar",
+      order: 10,
+      name: "Nageshwar",
+      subtitle: "Tenth Jyotirlinga • Daarukavanam (Dwarka)",
+      city: "Dwarka",
+      state: "Gujarat",
+      region: "West",
+      lat: 22.3358,
+      lon: 68.9675,
+      labelOffset: [-6, -16],
+      stotramLine: "Nāgeśaṁ Dārukāvane",
+      architectureStyle: "Vibrant Saurashtra Modern-Classic",
+      presidingDeityNote: "Guardian shrine of the legendary forest Daarukavanam, crowned by an 82-foot seated Shiva statue.",
+      tagline: "A serene western shrine between Dwarkadhish and Bet Dwarka island.",
+      historySummary: "Located just 17 km from the sacred Krishna city of Dwarka along the coast of Saurashtra, Nageshwar Jyotirlinga welcomes pilgrims with a monumental 82-foot seated idol of Lord Shiva visible from kilometers away. Revered as the protector against all poison and negativity, the temple invites devotees into a remarkably peaceful sandstone courtyard.",
+      legendStory: "In the ancient forest of Daarukavanam, a devout merchant named Supriya was imprisoned by the cruel demon Daruka. Inside captivity, Supriya taught fellow captives to chant Shiva's mantra fearlessly. When Daruka attacked, Lord Shiva shattered the prison as a dazzling Jyotirlinga, vanquished the demon, and vowed to protect every earnest devotee as Nageshwar.",
+      historicalHighlights: [
+        "Iconic 82-foot (25 m) statue of Lord Shiva in calm meditation greets visitors.",
+        "Swayambhu Mukhi lingam faces south inside an intimate pink-sandstone sanctum.",
+        "Traditional sanctum darshan encourages men in traditional dhoti/pitambar for inner Abhishek.",
+        "Ideal half-day pairing with Dwarkadhish Temple & Bet Dwarka (Sudarshan Setu)."
+      ],
+      abhishekAvailability: "COUNTER_ONLY",
+      abhishekAvailabilityLabel: "Temple Counter Only",
+      abhishekRituals: [
+        "Abhishek & Rudrabhishek (Counter coordination)",
+        "Bilvapatra Archana",
+        "Laghurudra & Shringar Seva"
+      ],
+      abhishekBookingUrl: "https://www.nageshwarjyotirling.org",
+      abhishekNotice: "Primary ritual coordination takes place at the temple premises. Official district tourism info is hosted on devbhumidwarka.nic.in.",
+      extraPortals: [
+        { label: "Devbhumi Dwarka District", url: "https://devbhumidwarka.nic.in", description: "Official district travel & heritage guide", isOfficialTrust: true },
+        { label: "Nageshwar Shrine Portal", url: "https://www.nageshwarjyotirling.org", description: "Community trust ritual details & timings", isOfficialTrust: true }
+      ],
+      bhaktanivas: {
+        summary: "Most pilgrims stay in Dwarka town (17 km away) offering abundant clean dharamshalas and trust atithi gruhs.",
+        properties: [
+          "Birla Dharamshala & Gayatri Shaktipeeth (Dwarka)",
+          "Kokila Dhiraj Dham & Swaminarayan Guest House",
+          "GTDC Toran Tourist Bungalow (Dwarka)"
+        ],
+        bookingPortalUrl: "https://www.nageshwarjyotirling.org",
+        bookingLabel: "Stay & Portal Details",
+        approxTariff: "₹500 – ₹3,000 / night",
+        checkInTips: "Dwarka has far wider clean stay options than Nageshwar village; hire a local cab covering Nageshwar, Gopi Talav & Bet Dwarka."
+      },
+      liveDarshan: {
+        status: "FESTIVAL_ONLY",
+        label: "Festival / Trust Updates",
+        streamUrl: "https://www.nageshwarjyotirling.org",
+        timingNote: "Check portal for periodic & Shravan live broadcasts",
+        channelNote: "Community shrine updates; district site for festival schedules."
+      },
+      travelGuide: {
+        nearestAirport: "Jamnagar Airport (130 km) • Rajkot Hirasar (225 km)",
+        nearestRailway: "Dwarka Railway Station (DWK, 17 km)",
+        roadAccess: "Smooth coastal highway from Somnath (235 km / 4.5 hrs) via Porbandar.",
+        bestSeason: "October to March (cool Arabian Sea evenings; festive Janmashtami & Shivratri)",
+        darshanTimings: "6:00 AM – 12:30 PM & 5:00 PM – 9:30 PM",
+        aartiSchedule: "6:00 AM (Mangala) • 7:00 PM (Sandhya)",
+        dressCode: "Men wishing to enter the inner sanctum for Abhishek are traditionally requested to wear dhoti & angavastram.",
+        recommendedStayDays: "1 – 2 Days (with Dwarka)",
+        nearbyPlaces: ["Dwarkadhish Temple", "Sudarshan Setu & Bet Dwarka", "Gopi Talav (5 km)", "Rukmini Devi Temple"],
+        pilgrimTips: [
+          "Note the midday temple break (12:30 PM – 5:00 PM) when planning your drive from Somnath.",
+          "Cross India's iconic cable-stayed Sudarshan Setu bridge to visit Bet Dwarka after Nageshwar.",
+          "Combine with Somnath for an unforgettable 4-day Saurashtra coastal Jyotirlinga road trip."
+        ]
+      },
+      heroImage: "assets/img_coast_temple.jpg",
+      gallery: [
+        { src: "assets/img_coast_temple.jpg", title: "Saurashtra Coastal Glow", caption: "Golden temple spires gleaming against turquoise waters of western Gujarat.", tag: "Landscape" },
+        { src: "assets/img_hero_jyotirlinga.jpg", title: "Quiet Courtyard Dawn", caption: "Warm early sunlight reflecting across stone mandapas before midday recess.", tag: "Architecture" },
+        { src: "assets/img_ghats_aarti.jpg", title: "Evening Aarti Chants", caption: "Soft brass lamps welcoming dusk devotion across western India.", tag: "Ritual" }
+      ],
+      audioChapters: [
+        { number: 1, title: "Supriya & Daarukavanam", duration: "2 min", script: "Just beyond the historic city of Dwarka rises the calm shrine of Nageshwar—the tenth Jyotirlinga. The Shiva Purana recounts the courage of Supriya, a simple devotee who remained steadfast in chanting Shiva's name even when imprisoned by the demon Daruka, inspiring Shiva's radiant intervention." },
+        { number: 2, title: "The Monumental Shiva", duration: "1 min", script: "Even from miles down the flat Saurashtra road, you'll spot the serene eighty-two-foot statue of Lord Shiva seated in meditation. Unlike grand crowded metros, Nageshwar welcomes pilgrims with uncluttered warmth and expansive coastal skies." },
+        { number: 3, title: "Coastal Gujarat Trail", duration: "1 min", script: "Devotees traveling by road often link Nageshwar with Somnath along Highway 51—a breezy ocean-kissed route passing Porbandar and serene beaches, allowing two sacred Jyotirlingas in a single relaxing long weekend." },
+        { number: 4, title: "Timing Your Visit", duration: "1 min", script: "Keep in mind that the sanctum pauses between twelve-thirty in the afternoon and five in the evening. Arrive early morning before midday or return for glowing evening prayers, then drive across the breathtaking Sudarshan Setu bridge toward Bet Dwarka." }
+      ]
+    },
+    {
+      id: "rameshwaram",
+      order: 11,
+      name: "Ramanathaswamy",
+      subtitle: "Eleventh Jyotirlinga • Rameswaram Island",
+      city: "Rameswaram",
+      state: "Tamil Nadu",
+      region: "South",
+      lat: 9.2881,
+      lon: 79.3174,
+      labelOffset: [-10, 18],
+      stotramLine: "Setubandhe tu Rāmeśam",
+      architectureStyle: "Grand Pandya / Nayaka Dravidian",
+      presidingDeityNote: "Southernmost Jyotirlinga consecrated by Lord Rama, famed for the world's longest pillared corridor.",
+      tagline: "A soaring Dravidian ocean sanctuary linked by the legendary Pamban Sea Bridge.",
+      historySummary: "Sitting on serene Pamban Island near the southern tip of India, Ramanathaswamy Temple bridges the sacred traditions of Shaivism and Vaishnavism. Rebuilt largely by the Pandya dynasty and Sethupathi rulers of Ramnad, its breathtaking third corridor stretches over 1,200 meters, lined with more than 1,200 intricately painted granite pillars.",
+      legendStory: "After returning victorious from Lanka, Lord Rama wished to absolve the sin of slaying Ravana, a learned Brahmin devotee of Shiva. He dispatched Hanuman to fetch a lingam from Mount Kailash; as the auspicious moment approached before Hanuman returned, Goddess Sita lovingly shaped a lingam from coastal sand (Ramalingam). Both Ramalingam and Hanuman's Vishwalingam stand honored here today.",
+      historicalHighlights: [
+        "Boasts the world's longest sculpted temple corridor (~1,220 meters).",
+        "Revered 22 sacred fresh-water Theertham wells inside the temple complex.",
+        "Rarest confluence: part of both the 12 Jyotirlingas and the 4 Char Dham.",
+        "Rare pre-dawn Spatika Linga Darshan conducted from 5:00 – 6:00 AM daily."
+      ],
+      abhishekAvailability: "COUNTER_AND_PORTAL",
+      abhishekAvailabilityLabel: "Portal + Temple Counter",
+      abhishekRituals: [
+        "Spatika Linga Darshan (5:00 – 6:00 AM)",
+        "Special Entry & 22 Theertham Bath Ticket",
+        "Abhishekam & Archana (Temple counter / HR&CE)"
+      ],
+      abhishekBookingUrl: "https://rameswaramramanathar.hrce.tn.gov.in",
+      abhishekNotice: "Administered by Tamil Nadu HR&CE Department. General darshan is free; Special Entry & Theertham tickets are regulated on-site.",
+      extraPortals: [
+        { label: "TN HR&CE Official Portal", url: "https://rameswaramramanathar.hrce.tn.gov.in", description: "Official timings, poojas & department notices", isOfficialTrust: true }
+      ],
+      bhaktanivas: {
+        summary: "Temple-affiliated cottages, TTDC Hotel Tamilnadu near the shore, and peaceful ashram stays across the island.",
+        properties: [
+          "Devasthanam Cottages (Temple administration)",
+          "TTDC Hotel Tamilnadu (Sea-facing state hotel)",
+          "Sri Ramakrishna & Sringeri Sharada Peetham guest houses"
+        ],
+        bookingPortalUrl: "https://rameswaramramanathar.hrce.tn.gov.in",
+        bookingLabel: "HR&CE Official Info",
+        approxTariff: "₹600 – ₹3,800 / night",
+        checkInTips: "Stay within walking distance of the East Gopuram to effortlessly attend the magical 5:00 AM Spatika Linga darshan."
+      },
+      liveDarshan: {
+        status: "UNAVAILABLE",
+        label: "In-Person Only",
+        streamUrl: null,
+        timingNote: "No continuous 24×7 official live sanctum stream",
+        channelNote: "Check HR&CE official notices for annual festival broadcasts."
+      },
+      travelGuide: {
+        nearestAirport: "Madurai Airport (175 km)",
+        nearestRailway: "Rameswaram Station (RMM, 1.5 km via iconic Pamban Bridge)",
+        roadAccess: "Unforgettable ocean-view drive across the Pamban Bridge from Madurai (3.5 hrs via NH-87).",
+        bestSeason: "October to April (pleasant sea breeze; summers can be warm & humid)",
+        darshanTimings: "5:00 AM – 1:00 PM & 3:00 PM – 9:00 PM",
+        aartiSchedule: "5:00 AM (Palliarai & Spatika) • 12:00 PM (Uchikalam) • 8:00 PM (Sayarakshai)",
+        dressCode: "Modest traditional attire; carry a dry change of clothes inside a pouch if performing the 22 Theertham bath.",
+        recommendedStayDays: "2 Days",
+        nearbyPlaces: ["Agni Theertham Beach", "Dhanushkodi Ghost Town (20 km)", "Dr. APJ Abdul Kalam Memorial", "Pamban Bridge"],
+        pilgrimTips: [
+          "Begin at sunrise by dipping at Agni Theertham sea, then complete the 22 sweet-water temple wells.",
+          "Always offer prayers first at Hanuman's Vishwalingam as ordained by Lord Rama.",
+          "Take an afternoon drive out to Dhanushkodi where the Bay of Bengal meets the Indian Ocean."
+        ]
+      },
+      heroImage: "assets/img_coast_temple.jpg",
+      gallery: [
+        { src: "assets/img_coast_temple.jpg", title: "Ocean Sanctuary Dawn", caption: "Golden coastal temple glowing beside tranquil turquoise southern waters.", tag: "Landscape" },
+        { src: "assets/img_ghats_aarti.jpg", title: "Evening Lamp Reflection", caption: "Warm ceremonial lights flickering at dusk along ancient sacred steps.", tag: "Ritual" },
+        { src: "assets/img_hero_jyotirlinga.jpg", title: "Timeless Heritage Stone", caption: "Architectural silhouettes celebrating millennia of pilgrimage across India.", tag: "Architecture" }
+      ],
+      audioChapters: [
+        { number: 1, title: "Where Rama Bowed to Shiva", duration: "2 min", script: "Connected to mainland India by the sweeping Pamban Sea Bridge lies Rameswaram—the southern crown of the twelve Jyotirlingas and one of the four Char Dhams. Here Lord Rama worshipped Shiva after returning from Lanka, uniting Shaiva and Vaishnava devotion in one enduring shrine." },
+        { number: 2, title: "The Thousand-Pillar Corridor", duration: "2 min", script: "Step into the legendary third corridor—an awe-inspiring perspective stretching over twelve hundred meters where over a thousand carved granite pillars fade into soft turquoise and ochre symmetry. Stand in silence for a moment and let the geometry calm the mind." },
+        { number: 3, title: "Twenty-Two Sacred Wells", duration: "1 min", script: "Pilgrims begin with a gentle dip in the calm morning tide at Agni Theertham before entering the temple to bathe in twenty-two distinct sweet-water wells, each miraculously sweet despite sitting mere meters from the salty sea." },
+        { number: 4, title: "Island Excursion Tips", duration: "1 min", script: "Wake early for the deeply serene Spatika Linga Darshan between five and six in the morning. Keep dry clothes ready in a small tote for the Theertham bath, and save the late afternoon to drive to Dhanushkodi—the surreal narrow sandbar extending toward Sri Lanka." }
+      ]
+    },
+    {
+      id: "grishneshwar",
+      order: 12,
+      name: "Grishneshwar",
+      subtitle: "Twelfth Jyotirlinga • Verul (Ellora)",
+      city: "Chhatrapati Sambhajinagar",
+      state: "Maharashtra",
+      region: "West",
+      lat: 20.0250,
+      lon: 75.1706,
+      labelOffset: [12, 4],
+      stotramLine: "Śivālaye ca Ghuśmeśam",
+      architectureStyle: "South-Indian & Maratha Red Sandstone",
+      presidingDeityNote: "The final Jyotirlinga standing gracefully beside the UNESCO World Heritage Ellora Caves.",
+      tagline: "Red-sandstone sanctuary crowning the sacred Dwadasha Jyotirlinga journey.",
+      historySummary: "Mere footsteps from the breathtaking rock-cut Ellora Caves in Maharashtra stands Grishneshwar (Ghushmeshwar), celebrated traditionally as the twelfth and final Jyotirlinga. Thoughtfully rebuilt in the 18th century by Maharani Ahilyabai Holkar using warm red volcanic stone and black basalt, its ornate five-tier shikhar blends classic Maratha and South Indian architectural artistry.",
+      legendStory: "A devout woman named Kusuma faithfully worshipped Shiva daily by submerging an earthen lingam in a nearby pond. Even when jealousy struck her family and her beloved son was lost to the pond, Kusuma refused to abandon her peaceful prayer. Astonished by her unconditional devotion, Lord Shiva restored her son to life and manifested eternally as Grishneshwar.",
+      historicalHighlights: [
+        "Rebuilt by the legendary patron Maharani Ahilyabai Holkar of Indore.",
+        "Only 1 km from UNESCO World Heritage Ellora Caves (Kailasa Temple Cave 16).",
+        "Red stone walls adorned with finely carved Dashavatara reliefs.",
+        "Men enter the inner sanctum bare-chested following age-old regional custom."
+      ],
+      abhishekAvailability: "COUNTER_AND_PORTAL",
+      abhishekAvailabilityLabel: "Portal + Temple Counter",
+      abhishekRituals: [
+        "Jalabhishek & Rudrabhishek",
+        "Laghurudra & Mahamrityunjaya Puja",
+        "Sankalp Coordination"
+      ],
+      abhishekBookingUrl: "https://www.grishneshwartemple.com",
+      abhishekNotice: "Puja details provided via the local Purohit Sangh portal (grishneshwartemple.com). Official counter assistance is available directly outside the shrine.",
+      extraPortals: [
+        { label: "Grishneshwar Portal", url: "https://www.grishneshwartemple.com", description: "Purohit Sangh puja & visiting details", isOfficialTrust: false }
+      ],
+      bhaktanivas: {
+        summary: "Clean local trust lodges and MTDC Ellora resort within walking distance, plus full-range hotels in Chhatrapati Sambhajinagar (30 km).",
+        properties: [
+          "MTDC Ellora Holiday Resort (1 km from temple)",
+          "Local Verul Trust Dharamshalas",
+          "Wide hotel selection in Chhatrapati Sambhajinagar city"
+        ],
+        bookingPortalUrl: "https://www.grishneshwartemple.com",
+        bookingLabel: "Local Stay Guide",
+        approxTariff: "₹500 – ₹3,200 / night",
+        checkInTips: "Most pilgrims combine morning Grishneshwar darshan with a full half-day exploring the extraordinary rock-cut Ellora Caves next door."
+      },
+      liveDarshan: {
+        status: "UNAVAILABLE",
+        label: "In-Person Only",
+        streamUrl: null,
+        timingNote: "No continuous 24×7 official live sanctum stream",
+        channelNote: "Special festival coverage available occasionally via spiritual broadcasts."
+      },
+      travelGuide: {
+        nearestAirport: "Chhatrapati Sambhajinagar Airport (IXU, 36 km)",
+        nearestRailway: "Chhatrapati Sambhajinagar Station (AWB, 30 km)",
+        roadAccess: "Easy 45-minute drive from city; links smoothly via Samruddhi Mahamarg to Trimbakeshwar (195 km).",
+        bestSeason: "October to March (cool, crisp weather ideal for Ellora Caves & forts)",
+        darshanTimings: "5:30 AM – 9:30 PM daily",
+        aartiSchedule: "5:30 AM (Mangala) • 12:00 PM (Madhyahna) • 7:30 PM (Sandhya)",
+        dressCode: "Traditional strict custom: men must remove shirts/t-shirts before entering the inner garbhagriha.",
+        recommendedStayDays: "1.5 Days (with Ellora Caves)",
+        nearbyPlaces: ["Ellora Caves & Kailasa Temple (1 km)", "Daulatabad Fort (15 km)", "Bhadra Maruti Temple", "Ajanta Caves (100 km)"],
+        pilgrimTips: [
+          "Arrive at 6:00 AM for serene darshan, then head straight to Ellora Caves when gates open.",
+          "Remember Ellora Caves stay closed on Tuesdays—plan your itinerary accordingly!",
+          "Note: Shiwad, Rajasthan also honors a revered shrine named Ghushmeshwar Jyotirlinga."
+        ]
+      },
+      heroImage: "assets/img_hero_jyotirlinga.jpg",
+      gallery: [
+        { src: "assets/img_hero_jyotirlinga.jpg", title: "Warm Sandstone Sanctum", caption: "Carved red-ochre temple architecture glowing peacefully beneath golden dawn.", tag: "Architecture" },
+        { src: "assets/img_himalaya_temple.jpg", title: "Deccan Courtyard Calm", caption: "Time-honored stone flagstones and ringing brass bells greeting morning visitors.", tag: "Atmosphere" },
+        { src: "assets/img_ghats_aarti.jpg", title: "Evening Aarti Light", caption: "Flickering brass lamps celebrating the completion of the 12-shrine journey.", tag: "Ritual" }
+      ],
+      audioChapters: [
+        { number: 1, title: "Unconditional Faith", duration: "2 min", script: "Welcome to Verul, near the grand Ellora cliffs—home to Grishneshwar, the twelfth and closing hymn of the Dwadasha Jyotirlinga Stotram. Its legend honors Kusuma, whose tranquil faith refused to waiver even through unimaginable sorrow, moving Lord Shiva to grant eternal grace." },
+        { number: 2, title: "Ahilyabai Holkar's Gift", duration: "1 min", script: "Like Kashi Vishwanath, this handsome five-tiered red volcanic stone shrine was lovingly reconstructed by Maharani Ahilyabai Holkar in the eighteenth century. Pause to examine the delicate carved panels honoring Vishnu's Dashavatara and the sacred floral arches." },
+        { number: 3, title: "Next Door to Ellora", duration: "1 min", script: "Just one kilometer down the lane awaits one of humanity's greatest architectural wonders: Cave 16, the monolithic Kailasa Temple at Ellora, carved top-down from a single basalt cliff without a single block added." },
+        { number: 4, title: "Traditions & Planning", duration: "1 min", script: "Please note the unique local tradition here: men entering the inner sanctum remove their upper garments as a mark of humility. Avoid Tuesdays if you wish to tour the neighboring Ellora Caves immediately after morning darshan." }
+      ]
+    }
+  ]
+};

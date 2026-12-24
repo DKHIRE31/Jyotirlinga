@@ -1,0 +1,6 @@
+{
+  "name": "Jyotirlinga",
+  "description": "Sacred travel companion for the 12 Jyotirlingas of India featuring history, travel guides, official abhishek & bhaktanivas portals, live darshan links, interactive road trip map, audio guides, and photo galleries.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

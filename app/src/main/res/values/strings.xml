@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Jyotirlinga</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_bookmark">Toggle bookmark</string>
+    <string name="cd_visited">Toggle visited status</string>
+    <string name="cd_play_audio">Play audio guide</string>
+    <string name="cd_pause_audio">Pause audio guide</string>
+    <string name="cd_stop_audio">Stop audio guide</string>
+    <string name="cd_next_chapter">Next chapter</string>
+    <string name="cd_prev_chapter">Previous chapter</string>
+    <string name="cd_open_link">Open official website</string>
+    <string name="cd_open_maps">Open in Google Maps</string>
+    <string name="cd_close_gallery">Close photo viewer</string>
+    <string name="cd_share_trip">Share road trip itinerary</string>
+    <string name="cd_reset_map">Reset map view</string>
+</resources>
