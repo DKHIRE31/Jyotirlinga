@@ -201,6 +201,7 @@
     document.getElementById("heroBanner").style.display = view === "explore" ? "flex" : "none";
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (view === "map") renderMap();
+    if (view === "rudra") renderRudrabhishek();
     if (view === "live") renderLiveAudio();
     if (view === "yatra") renderPlanner();
   }
@@ -1166,6 +1167,223 @@
         creditHost.textContent = "";
       }
     }
+  }
+
+  // Rudrabhishek 3D Guide View (Ekadasha, Laghu, Maha & Ati Rudra)
+  let rudraRendered = false;
+  function attach3DTilt(card) {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    card.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const r = card.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      const ry = (x - 0.5) * 9;
+      const rx = (0.5 - y) * 7;
+      card.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
+      card.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
+      card.style.setProperty("--gx", `${(x * 100).toFixed(1)}%`);
+      card.style.setProperty("--gy", `${(y * 100).toFixed(1)}%`);
+    });
+    card.addEventListener("pointerleave", () => {
+      card.style.setProperty("--rx", "0deg");
+      card.style.setProperty("--ry", "0deg");
+    });
+  }
+
+  function renderRudrabhishek() {
+    const host = document.getElementById("rudraContent");
+    const rData = window.RUDRABHISHEK_DATA;
+    if (!host || !rData) return;
+    if (rudraRendered && host.childNodes.length > 0) return;
+
+    host.textContent = "";
+
+    // 1. Hero header
+    const header = el("header", { class: "rudra-hero-header" }, [
+      el("div", {}, [
+        el("div", { class: "rudra-eyebrow", text: "Vedic & Puranic Abhiṣeka Vidhi" }),
+        el("h2", { class: "rudra-title", text: "Rudrabhishek" }),
+        el("div", { class: "rudra-sanskrit-sub", text: rData.sanskritHeading }),
+        el("p", {
+          class: "rudra-intro",
+          text: "A sacred guide to the four classical Yajurvedic scales of Rudra recitation and liquid abhisheka — rising in powers of eleven from Ekadasha Rudra (11) to the grand Ati Rudra Mahāyajña (14,641) — with verified citations from the Vedas, Upaniṣads, and Purāṇas.",
+        }),
+      ]),
+      el("button", {
+        class: "rudra-cta-btn",
+        type: "button",
+        text: "Explore 12 Jyotirlingas →",
+        onclick: () => switchView("explore"),
+      }),
+    ]);
+    host.appendChild(header);
+
+    // 2. Invocation quote card (Jābāla Upaniṣad)
+    const q = rData.invocationQuote;
+    if (q) {
+      host.appendChild(
+        el("blockquote", { class: "rudra-quote-card" }, [
+          el("div", { class: "rudra-quote-sanskrit", text: q.sanskrit }),
+          el("div", { class: "rudra-quote-translit", text: q.transliteration }),
+          el("div", { class: "rudra-quote-meaning", text: `“${q.meaning}”` }),
+          el("footer", { class: "rudra-quote-source", text: `Source: ${q.source}` }),
+        ])
+      );
+    }
+
+    // 3. 11^n Scale Jump Strip
+    const strip = el("div", { class: "rudra-scale-strip", role: "navigation", "aria-label": "Jump to Rudrabhishek scale" });
+    rData.scales.forEach((s) => {
+      strip.appendChild(
+        el("button", {
+          class: "rudra-scale-btn",
+          type: "button",
+          onclick: () => {
+            const target = document.getElementById(`rudra-${s.id}`);
+            if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+          },
+        }, [
+          el("span", { class: "rudra-scale-power", text: `${s.power} SCALE` }),
+          el("span", { class: "rudra-scale-name", text: s.name }),
+          el("span", { class: "rudra-scale-count", text: `${s.namakam} Namakam recitations` }),
+        ])
+      );
+    });
+    host.appendChild(strip);
+
+    // 4. Four Interactive 3D Tilt Cards
+    const cardsGrid = el("div", { class: "rudra-cards-grid" });
+    rData.scales.forEach((s) => {
+      const card = el("article", { class: "rudra-3d-card", id: `rudra-${s.id}`, "data-scale": s.id }, [
+        el("div", { class: "rudra-card-top" }, [
+          el("span", { class: "rudra-power-pill", text: `${s.power}  •  ${s.namakam} Namakams` }),
+          el("span", { class: "rudra-level-badge", text: s.badge }),
+        ]),
+        el("div", { class: "rudra-card-title-row" }, [
+          el("h3", { class: "rudra-card-title", text: s.name }),
+          el("span", { class: "rudra-card-sanskrit", text: s.sanskrit }),
+        ]),
+        el("p", { class: "rudra-card-tagline", text: s.tagline }),
+        el("div", { class: "rudra-meta-grid" }, [
+          el("div", { class: "rudra-meta-item" }, [
+            el("div", { class: "rudra-meta-label", text: "Chamakam" }),
+            el("div", { class: "rudra-meta-val", text: s.chamakam }),
+          ]),
+          el("div", { class: "rudra-meta-item" }, [
+            el("div", { class: "rudra-meta-label", text: "Typical Duration" }),
+            el("div", { class: "rudra-meta-val", text: s.duration }),
+          ]),
+          el("div", { class: "rudra-meta-item" }, [
+            el("div", { class: "rudra-meta-label", text: "Priests (Ṛtviks)" }),
+            el("div", { class: "rudra-meta-val", text: s.priests }),
+          ]),
+          el("div", { class: "rudra-meta-item" }, [
+            el("div", { class: "rudra-meta-label", text: "Formula" }),
+            el("div", { class: "rudra-meta-val", text: s.formula }),
+          ]),
+          el("div", { class: "rudra-meta-item rudra-meta-full" }, [
+            el("div", { class: "rudra-meta-label", text: "Havan & Devotional Intent" }),
+            el("div", { class: "rudra-meta-val", text: `${s.havan} — ${s.intent}` }),
+          ]),
+        ]),
+        el("div", { class: "rudra-steps-label", text: "Ritual Progression" }),
+        el("ol", { class: "rudra-steps" }, s.structure.map((step) => el("li", { text: step }))),
+        el("div", { class: "rudra-card-ref", text: s.reference }),
+      ]);
+      attach3DTilt(card);
+      cardsGrid.appendChild(card);
+    });
+    host.appendChild(cardsGrid);
+
+    // 5. Comparison Matrix Table
+    host.appendChild(
+      el("div", { class: "rudra-subhead" }, [
+        el("div", { class: "rudra-eyebrow", text: "At a Glance" }),
+        el("h3", { text: "Comparison of the Four Rudra Scales" }),
+      ])
+    );
+    const tbody = el("tbody");
+    rData.scales.forEach((s) => {
+      tbody.appendChild(
+        el("tr", {}, [
+          el("td", {}, [el("div", { class: "rudra-tbl-name", text: s.name }), el("span", { style: "font-size:0.78rem; color:#f4a843;", text: s.sanskrit })]),
+          el("td", { text: `${s.power} (${s.formula})` }),
+          el("td", { style: "font-weight:700; color:#ffe3b0;", text: s.namakam }),
+          el("td", { text: s.chamakam }),
+          el("td", { text: s.duration }),
+          el("td", { text: s.priests }),
+        ])
+      );
+    });
+    host.appendChild(
+      el("div", { class: "rudra-table-wrap" }, [
+        el("table", { class: "rudra-table" }, [
+          el("thead", {}, [
+            el("tr", {}, [
+              el("th", { text: "Scale" }),
+              el("th", { text: "Formula" }),
+              el("th", { text: "Namakam" }),
+              el("th", { text: "Chamakam" }),
+              el("th", { text: "Typical Duration" }),
+              el("th", { text: "Priests" }),
+            ]),
+          ]),
+          tbody,
+        ]),
+      ])
+    );
+
+    // 6. Verified Scriptural & Puranic References
+    host.appendChild(
+      el("div", { class: "rudra-subhead" }, [
+        el("div", { class: "rudra-eyebrow", text: "Primary Sources" }),
+        el("h3", { text: "Exact Vedic, Upanishadic & Puranic References" }),
+      ])
+    );
+    const refsGrid = el("div", { class: "rudra-refs-grid" });
+    rData.references.forEach((ref) => {
+      refsGrid.appendChild(
+        el("article", { class: "rudra-ref-card" }, [
+          el("span", { class: "rudra-ref-cat", text: ref.category }),
+          el("h4", { class: "rudra-ref-name", style: "margin:2px 0 0;", text: ref.textName }),
+          el("div", { class: "rudra-ref-cite", text: ref.citation }),
+          el("p", { class: "rudra-ref-detail", text: ref.detail }),
+        ])
+      );
+    });
+    host.appendChild(refsGrid);
+    host.appendChild(
+      el("div", {
+        class: "rudra-note-box",
+        text: "Scholarly note: The Śrī Rudram (Namakam & Chamakam) comes directly from the Yajurveda (Śruti), while Abhiṣeka rules and liquid offerings are detailed in the Śiva Purāṇa, Liṅga Purāṇa, and Vāyu Purāṇa. The geometric 11ⁿ ritual counts (11, 121, 1,331, and 14,641) are codified in classical Yajurvedic liturgical manuals (Rudrānuṣṭhāna Paddhatis) that apply those Vedic hymns across household, temple, and grand Mahāyajña observances.",
+      })
+    );
+
+    // 7. Sacred Abhisheka Dravyas Grid
+    host.appendChild(
+      el("div", { class: "rudra-subhead" }, [
+        el("div", { class: "rudra-eyebrow", text: "Sacred Offerings" }),
+        el("h3", { text: "Traditional Abhisheka Dravyas" }),
+      ])
+    );
+    const dravyasGrid = el("div", { class: "rudra-dravyas-grid" });
+    rData.dravyas.forEach((d) => {
+      dravyasGrid.appendChild(
+        el("article", { class: "rudra-dravya-card" }, [
+          el("div", { class: "rudra-dravya-top" }, [
+            el("span", { class: "rudra-dravya-name", text: d.name }),
+            el("span", { class: "rudra-dravya-sa", text: d.sanskrit }),
+          ]),
+          el("div", { class: "rudra-dravya-sym", text: d.symbol }),
+          el("p", { class: "rudra-dravya-ben", text: d.benefit }),
+        ])
+      );
+    });
+    host.appendChild(dravyasGrid);
+
+    rudraRendered = true;
   }
 
   // Bind UI Events

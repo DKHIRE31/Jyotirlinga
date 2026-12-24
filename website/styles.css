@@ -849,14 +849,654 @@ img { max-width: 100%; display: block; }
 }
 .toast.show { opacity: 1; transform: none; }
 
+/* =========================================================
+   RUDRABHISHEK 3D VIEW
+   ========================================================= */
+.rudra-stage {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #160f0b;
+  border: 1px solid rgba(244, 168, 67, 0.24);
+  box-shadow: 0 28px 70px rgba(10, 6, 4, 0.45);
+  color: #f8efe4;
+}
+
+.rudra-3d-bg-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.rudra-3d-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: min(920px, 100%);
+  object-fit: cover;
+  object-position: center 20%;
+  opacity: 0.62;
+  transform: scale(1.06);
+  filter: saturate(1.12) contrast(1.06);
+  animation: rudraBreath 22s ease-in-out infinite alternate;
+  will-change: transform;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%);
+}
+
+@keyframes rudraBreath {
+  0% { transform: scale(1.05) translate3d(0, 0, 0); }
+  100% { transform: scale(1.12) translate3d(-1.2%, -1.5%, 0); }
+}
+
+.rudra-3d-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 68% 48% at 78% 12%, rgba(244, 168, 67, 0.20), transparent 62%),
+    radial-gradient(ellipse 60% 50% at 14% 24%, rgba(166, 58, 31, 0.22), transparent 64%),
+    radial-gradient(ellipse 58% 45% at 88% 72%, rgba(30, 95, 102, 0.26), transparent 68%),
+    linear-gradient(180deg, rgba(16, 10, 7, 0.55) 0%, rgba(18, 12, 9, 0.78) 42%, rgba(14, 9, 6, 0.92) 100%);
+}
+
+.rudra-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.rudra-particles span {
+  position: absolute;
+  bottom: -24px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe4a3 0%, rgba(244, 168, 67, 0.75) 45%, transparent 100%);
+  box-shadow: 0 0 12px rgba(244, 168, 67, 0.75);
+  opacity: 0;
+  animation: rudraFloat 14s linear infinite;
+}
+
+.rudra-particles span:nth-child(1)  { left: 8%;  width: 4px; height: 4px; animation-duration: 13s; animation-delay: -1s; }
+.rudra-particles span:nth-child(2)  { left: 19%; width: 6px; height: 6px; animation-duration: 17s; animation-delay: -5s; }
+.rudra-particles span:nth-child(3)  { left: 29%; width: 3px; height: 3px; animation-duration: 12s; animation-delay: -8s; }
+.rudra-particles span:nth-child(4)  { left: 41%; width: 5px; height: 5px; animation-duration: 16s; animation-delay: -3s; }
+.rudra-particles span:nth-child(5)  { left: 52%; width: 4px; height: 4px; animation-duration: 14s; animation-delay: -11s; }
+.rudra-particles span:nth-child(6)  { left: 63%; width: 6px; height: 6px; animation-duration: 19s; animation-delay: -6s; }
+.rudra-particles span:nth-child(7)  { left: 72%; width: 3px; height: 3px; animation-duration: 15s; animation-delay: -2s; }
+.rudra-particles span:nth-child(8)  { left: 81%; width: 5px; height: 5px; animation-duration: 18s; animation-delay: -9s; }
+.rudra-particles span:nth-child(9)  { left: 90%; width: 4px; height: 4px; animation-duration: 13s; animation-delay: -4s; }
+.rudra-particles span:nth-child(10) { left: 95%; width: 5px; height: 5px; animation-duration: 20s; animation-delay: -13s; }
+
+@keyframes rudraFloat {
+  0%   { transform: translateY(0) translateX(0) scale(0.7); opacity: 0; }
+  14%  { opacity: 0.72; }
+  55%  { transform: translateY(-48vh) translateX(18px) scale(1.1); opacity: 0.52; }
+  100% { transform: translateY(-98vh) translateX(-14px) scale(0.5); opacity: 0; }
+}
+
+.rudra-inner {
+  position: relative;
+  z-index: 2;
+  padding: clamp(26px, 4vw, 52px);
+}
+
+.rudra-hero-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.rudra-eyebrow {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f4a843;
+  margin-bottom: 8px;
+}
+
+.rudra-title {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.04;
+  color: #fff6ea;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+}
+
+.rudra-sanskrit-sub {
+  margin-top: 8px;
+  font-family: "Noto Serif Devanagari", "Cormorant Garamond", serif;
+  font-size: clamp(1rem, 1.9vw, 1.24rem);
+  color: #ffd596;
+  letter-spacing: 0.01em;
+}
+
+.rudra-intro {
+  max-width: 720px;
+  margin: 12px 0 0;
+  color: rgba(248, 239, 228, 0.86);
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+.rudra-cta-btn {
+  background: rgba(244, 168, 67, 0.16);
+  color: #ffe3b0;
+  border: 1px solid rgba(244, 168, 67, 0.48);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+  white-space: nowrap;
+}
+.rudra-cta-btn:hover {
+  background: rgba(244, 168, 67, 0.28);
+  border-color: #f4a843;
+  transform: translateY(-1px);
+}
+
+.rudra-quote-card {
+  background: linear-gradient(135deg, rgba(35, 21, 14, 0.84) 0%, rgba(20, 31, 33, 0.82) 100%);
+  border: 1px solid rgba(244, 168, 67, 0.34);
+  border-left: 4px solid #f4a843;
+  border-radius: 18px;
+  padding: 20px 24px;
+  margin-bottom: 24px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.3);
+}
+
+.rudra-quote-sanskrit {
+  font-family: "Noto Serif Devanagari", serif;
+  font-size: clamp(1.08rem, 2.2vw, 1.38rem);
+  font-weight: 600;
+  line-height: 1.72;
+  color: #ffe6b8;
+  white-space: pre-line;
+}
+
+.rudra-quote-translit {
+  margin-top: 8px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: rgba(248, 239, 228, 0.88);
+}
+
+.rudra-quote-meaning {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: rgba(248, 239, 228, 0.82);
+}
+
+.rudra-quote-source {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #79cfd8;
+}
+
+/* 11^n Scale Jump Strip */
+.rudra-scale-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.rudra-scale-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(26, 17, 12, 0.72);
+  border: 1px solid rgba(255, 223, 181, 0.22);
+  color: #fff6ea;
+  text-align: left;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rudra-scale-btn:hover {
+  transform: translateY(-3px);
+  border-color: #f4a843;
+  background: rgba(48, 26, 16, 0.86);
+  box-shadow: 0 12px 28px rgba(166, 58, 31, 0.28);
+}
+
+.rudra-scale-power {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #f4a843;
+  letter-spacing: 0.08em;
+}
+
+.rudra-scale-name {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.24rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.rudra-scale-count {
+  font-size: 0.78rem;
+  color: #84d4dc;
+}
+
+/* 3D Interactive Scale Cards */
+.rudra-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 34px;
+  perspective: 1400px;
+}
+
+.rudra-3d-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border-radius: 22px;
+  background: linear-gradient(155deg, rgba(28, 18, 13, 0.86) 0%, rgba(19, 13, 10, 0.84) 68%, rgba(18, 33, 35, 0.82) 100%);
+  border: 1px solid rgba(244, 168, 67, 0.26);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 228, 184, 0.14);
+  backdrop-filter: blur(14px);
+  transform-style: preserve-3d;
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+  transition: transform 0.16s ease-out, box-shadow 0.25s ease, border-color 0.25s ease;
+  scroll-margin-top: 90px;
+  overflow: hidden;
+}
+
+.rudra-3d-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--gx, 80%) var(--gy, 15%),
+    rgba(244, 168, 67, 0.16),
+    transparent 55%
+  );
+  opacity: 0.7;
+  transition: opacity 0.25s ease;
+}
+
+.rudra-3d-card:hover {
+  border-color: rgba(244, 168, 67, 0.62);
+  box-shadow: 0 26px 56px rgba(0, 0, 0, 0.56), 0 0 28px rgba(166, 58, 31, 0.22);
+}
+
+.rudra-3d-card[data-scale="ekadasha"] { border-top: 3px solid #f4a843; }
+.rudra-3d-card[data-scale="laghu"]    { border-top: 3px solid #d96b38; }
+.rudra-3d-card[data-scale="maha"]     { border-top: 3px solid #a63a1f; }
+.rudra-3d-card[data-scale="ati"]      { border-top: 3px solid #69bec7; }
+
+.rudra-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.rudra-power-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(244, 168, 67, 0.18);
+  border: 1px solid rgba(244, 168, 67, 0.45);
+  color: #ffd996;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.rudra-level-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7fd4dd;
+}
+
+.rudra-card-title-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.rudra-card-title {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #fff6ea;
+  line-height: 1.08;
+}
+
+.rudra-card-sanskrit {
+  font-family: "Noto Serif Devanagari", serif;
+  font-size: 1rem;
+  color: #f6c278;
+}
+
+.rudra-card-tagline {
+  position: relative;
+  z-index: 1;
+  margin: 8px 0 16px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: rgba(248, 239, 228, 0.84);
+}
+
+.rudra-meta-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.rudra-meta-item {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 245, 232, 0.05);
+  border: 1px solid rgba(255, 223, 181, 0.12);
+}
+
+.rudra-meta-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(244, 168, 67, 0.88);
+  margin-bottom: 2px;
+}
+
+.rudra-meta-val {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #fff7ec;
+  line-height: 1.35;
+}
+
+.rudra-meta-full {
+  grid-column: 1 / -1;
+}
+
+.rudra-steps-label {
+  position: relative;
+  z-index: 1;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #84d4dc;
+  margin: 4px 0 8px;
+}
+
+.rudra-steps {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 16px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: rgba(248, 239, 228, 0.86);
+  font-size: 0.86rem;
+  line-height: 1.48;
+  flex: 1;
+}
+
+.rudra-steps li::marker {
+  color: #f4a843;
+}
+
+.rudra-card-ref {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 223, 181, 0.14);
+  font-size: 0.79rem;
+  line-height: 1.48;
+  color: rgba(255, 226, 184, 0.82);
+}
+
+/* Sub-section Headings inside Rudrabhishek */
+.rudra-subhead {
+  margin: 34px 0 14px;
+}
+.rudra-subhead .rudra-eyebrow {
+  margin-bottom: 4px;
+}
+.rudra-subhead h3 {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  color: #fff6ea;
+}
+
+/* Comparison Table */
+.rudra-table-wrap {
+  overflow-x: auto;
+  border-radius: 18px;
+  background: rgba(24, 15, 11, 0.84);
+  border: 1px solid rgba(244, 168, 67, 0.24);
+  backdrop-filter: blur(12px);
+}
+
+.rudra-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+  font-size: 0.88rem;
+}
+
+.rudra-table th {
+  text-align: left;
+  padding: 13px 16px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f4a843;
+  background: rgba(166, 58, 31, 0.2);
+  border-bottom: 1px solid rgba(244, 168, 67, 0.26);
+}
+
+.rudra-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255, 223, 181, 0.1);
+  color: rgba(248, 239, 228, 0.9);
+  vertical-align: top;
+}
+
+.rudra-table tr:last-child td {
+  border-bottom: none;
+}
+
+.rudra-table tbody tr:hover {
+  background: rgba(244, 168, 67, 0.07);
+}
+
+.rudra-table .rudra-tbl-name {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #fff6ea;
+}
+
+/* References Grid */
+.rudra-refs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.rudra-ref-card {
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(26, 17, 12, 0.8);
+  border: 1px solid rgba(105, 190, 199, 0.24);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rudra-ref-cat {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(30, 95, 102, 0.42);
+  border: 1px solid rgba(105, 190, 199, 0.4);
+  color: #9be0e7;
+}
+
+.rudra-ref-name {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff6ea;
+  line-height: 1.2;
+}
+
+.rudra-ref-cite {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #f4a843;
+}
+
+.rudra-ref-detail {
+  margin: 2px 0 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: rgba(248, 239, 228, 0.84);
+}
+
+.rudra-note-box {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: rgba(30, 95, 102, 0.2);
+  border: 1px solid rgba(105, 190, 199, 0.3);
+  font-size: 0.83rem;
+  line-height: 1.55;
+  color: rgba(232, 246, 248, 0.88);
+}
+
+/* Sacred Dravyas Grid */
+.rudra-dravyas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.rudra-dravya-card {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(35, 22, 14, 0.8) 0%, rgba(22, 14, 10, 0.82) 100%);
+  border: 1px solid rgba(244, 168, 67, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.rudra-dravya-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rudra-dravya-name {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: #fff6ea;
+}
+
+.rudra-dravya-sa {
+  font-family: "Noto Serif Devanagari", serif;
+  font-size: 0.86rem;
+  color: #f4a843;
+}
+
+.rudra-dravya-sym {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #84d4dc;
+  margin-top: 4px;
+}
+
+.rudra-dravya-ben {
+  margin: 6px 0 0;
+  font-size: 0.83rem;
+  line-height: 1.48;
+  color: rgba(248, 239, 228, 0.82);
+}
+
 /* Responsive */
+@media (max-width: 1024px) {
+  .rudra-refs-grid, .rudra-dravyas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 900px) {
   .map-layout, .planner-grid { grid-template-columns: 1fr; }
   .topbar-inner { padding: 10px 0; }
+  .rudra-scale-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rudra-cards-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
   .hero { min-height: 410px; }
   .nav-btn { padding: 7px 11px; font-size: 0.82rem; }
   .modal-backdrop { padding: 0; align-items: flex-end; }
   .modal-sheet { border-radius: 22px 22px 0 0; max-height: 94vh; }
+  .rudra-stage { border-radius: 18px; }
+  .rudra-refs-grid, .rudra-dravyas-grid, .rudra-meta-grid { grid-template-columns: 1fr; }
+  .rudra-scale-strip { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .rudra-3d-card { padding: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rudra-3d-bg,
+  .rudra-particles span {
+    animation: none;
+  }
+  .rudra-3d-card {
+    transform: none;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  }
 }

@@ -23,6 +23,7 @@
       <nav class="nav-links" aria-label="Primary navigation">
         <button class="nav-btn active" data-nav="explore">Explore</button>
         <button class="nav-btn" data-nav="map">Map</button>
+        <button class="nav-btn" data-nav="rudra">Rudrabhishek</button>
         <button class="nav-btn" data-nav="live">Live &amp; Audio</button>
         <button class="nav-btn" data-nav="yatra">Yatra Planner</button>
         <button class="icon-btn" id="themeToggle" aria-label="Toggle light or dark theme" title="Toggle theme">◐</button>
@@ -95,6 +96,22 @@
           </div>
         </div>
         <aside class="panel-card" id="mapSelectedPanel"></aside>
+      </div>
+    </section>
+
+    <!-- RUDRABHISHEK 3D VIEW -->
+    <section class="view-panel" id="view-rudra" aria-label="Rudrabhishek — Ekadasha, Laghu, Maha and Ati Rudra">
+      <div class="rudra-stage">
+        <div class="rudra-3d-bg-wrap" aria-hidden="true">
+          <img class="rudra-3d-bg" src="assets/rudrabhishek_3d_bg.jpg" alt="" />
+          <div class="rudra-3d-scrim"></div>
+          <div class="rudra-particles">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <div class="rudra-inner" id="rudraContent"></div>
       </div>
     </section>
 
@@ -254,6 +271,7 @@
 
   <script src="data.js"></script>
   <script src="india-map.js"></script>
+  <script src="rudrabhishek-data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
