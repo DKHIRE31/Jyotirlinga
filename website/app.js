@@ -1383,6 +1383,191 @@
     });
     host.appendChild(dravyasGrid);
 
+    // 8. Temple-by-Temple Rudrabhishek & Monetary Details (All 12 Jyotirlingas)
+    if (Array.isArray(rData.templeFees) && rData.templeFees.length > 0) {
+      host.appendChild(
+        el("div", { class: "rudra-subhead", id: "rudra-temple-fees" }, [
+          el("div", { class: "rudra-eyebrow", text: "Official Trust Tariffs & Customary Estimates (INR)" }),
+          el("h3", { text: "Rudrabhishek Details & Monetary Guide Across All 12 Jyotirlingas" }),
+        ])
+      );
+
+      let activeMode = "all";
+      let searchTerm = "";
+
+      const controls = el("div", { class: "rudra-fee-controls" });
+      const pillsWrap = el("div", { class: "rudra-filter-pills", role: "group", "aria-label": "Filter temples by booking mode" });
+      const pillDefs = [
+        { key: "all", label: "All 12 Jyotirlingas" },
+        { key: "online", label: "Online Official Portal" },
+        { key: "counter", label: "On-Site Counter / Purohit" },
+      ];
+      const pillEls = [];
+
+      const searchInput = el("input", {
+        class: "rudra-fee-search",
+        type: "search",
+        placeholder: "Search temple or state…",
+        "aria-label": "Search Jyotirlinga fee details",
+      });
+
+      const feeGrid = el("div", { class: "rudra-fee-grid" });
+
+      // Compact quick-glance INR table for all 12
+      const feeTbody = el("tbody");
+      rData.templeFees.forEach((tf) => {
+        feeTbody.appendChild(
+          el("tr", {}, [
+            el("td", {}, [
+              el("div", { class: "rudra-tbl-name", text: tf.name }),
+              el("span", { style: "font-size:0.75rem; color:rgba(248,239,228,0.68);", text: tf.cityState }),
+            ]),
+            el("td", { text: tf.bookingMode }),
+            el("td", { style: "color:#ffe3b0;", text: tf.ekadasha }),
+            el("td", { text: tf.laghu }),
+            el("td", { text: tf.maha }),
+            el("td", { text: tf.ati }),
+          ])
+        );
+      });
+      host.appendChild(
+        el("div", { class: "rudra-table-wrap", style: "margin-bottom:20px;" }, [
+          el("table", { class: "rudra-table", style: "min-width:920px;" }, [
+            el("thead", {}, [
+              el("tr", {}, [
+                el("th", { text: "Jyotirlinga" }),
+                el("th", { text: "Booking" }),
+                el("th", { text: "Rudrabhishek / Ekadasha" }),
+                el("th", { text: "Laghu Rudra (121)" }),
+                el("th", { text: "Maha Rudra (1,331)" }),
+                el("th", { text: "Ati Rudra (14,641)" }),
+              ]),
+            ]),
+            feeTbody,
+          ]),
+        ])
+      );
+
+      function renderFeeCards() {
+        feeGrid.textContent = "";
+        const q = searchTerm.trim().toLowerCase();
+        const matches = rData.templeFees.filter((tf) => {
+          const modeOk =
+            activeMode === "all" ||
+            (activeMode === "online" && tf.modeKey === "online") ||
+            (activeMode === "counter" && (tf.modeKey === "onsite" || tf.modeKey === "purohit"));
+          if (!modeOk) return false;
+          if (!q) return true;
+          return `${tf.name} ${tf.cityState} ${tf.trustName} ${tf.bookingMode}`.toLowerCase().includes(q);
+        });
+
+        if (!matches.length) {
+          feeGrid.appendChild(
+            el("div", {
+              class: "rudra-fee-empty",
+              text: "No Jyotirlinga matches that search or booking filter. Try clearing the search box.",
+            })
+          );
+          return;
+        }
+
+        matches.forEach((tf) => {
+          const badgeClass =
+            tf.modeKey === "online"
+              ? "mode-online"
+              : tf.modeKey === "purohit"
+              ? "mode-purohit"
+              : "mode-onsite";
+
+          const actions = [
+            el("a", {
+              class: "rudra-link-btn primary",
+              href: safeUrl(tf.officialUrl),
+              target: "_blank",
+              rel: "noopener noreferrer",
+              text: `${tf.officialLabel} ↗`,
+            }),
+          ];
+          if (BY_ID[tf.id]) {
+            actions.push(
+              el("button", {
+                class: "rudra-link-btn secondary",
+                type: "button",
+                text: "Temple Guide",
+                onclick: () => openModal(tf.id, "overview"),
+              })
+            );
+          }
+
+          feeGrid.appendChild(
+            el("article", { class: "rudra-temple-card" }, [
+              el("div", { class: "rudra-temple-head" }, [
+                el("div", {}, [
+                  el("h4", { class: "rudra-temple-name", text: tf.name }),
+                  el("div", { class: "rudra-temple-loc", text: tf.cityState }),
+                  el("div", { class: "rudra-temple-trust", text: tf.trustName }),
+                ]),
+                el("span", { class: `rudra-mode-badge ${badgeClass}`, text: tf.bookingMode }),
+              ]),
+              el("div", { class: "rudra-fee-rows" }, [
+                el("div", { class: "rudra-fee-row" }, [
+                  el("span", { class: "rudra-fee-tier", text: "Ekadasha / Rudra" }),
+                  el("span", { class: "rudra-fee-amt", text: tf.ekadasha }),
+                ]),
+                el("div", { class: "rudra-fee-row" }, [
+                  el("span", { class: "rudra-fee-tier", text: "Laghu Rudra" }),
+                  el("span", { class: "rudra-fee-amt", text: tf.laghu }),
+                ]),
+                el("div", { class: "rudra-fee-row" }, [
+                  el("span", { class: "rudra-fee-tier", text: "Maha Rudra" }),
+                  el("span", { class: "rudra-fee-amt", text: tf.maha }),
+                ]),
+                el("div", { class: "rudra-fee-row" }, [
+                  el("span", { class: "rudra-fee-tier", text: "Ati Rudra" }),
+                  el("span", { class: "rudra-fee-amt", text: tf.ati }),
+                ]),
+              ]),
+              el("p", { class: "rudra-temple-note", text: tf.notes }),
+              el("div", { class: "rudra-temple-actions" }, actions),
+            ])
+          );
+        });
+      }
+
+      pillDefs.forEach((pd) => {
+        const btn = el("button", {
+          class: `rudra-filter-pill${pd.key === activeMode ? " active" : ""}`,
+          type: "button",
+          text: pd.label,
+          onclick: () => {
+            activeMode = pd.key;
+            pillEls.forEach((p) => p.el.classList.toggle("active", p.key === activeMode));
+            renderFeeCards();
+          },
+        });
+        pillEls.push({ key: pd.key, el: btn });
+        pillsWrap.appendChild(btn);
+      });
+
+      searchInput.addEventListener("input", (e) => {
+        searchTerm = e.target.value;
+        renderFeeCards();
+      });
+
+      controls.appendChild(pillsWrap);
+      controls.appendChild(searchInput);
+      host.appendChild(controls);
+      host.appendChild(feeGrid);
+      renderFeeCards();
+
+      host.appendChild(
+        el("div", {
+          class: "rudra-disclaimer-box",
+          text: "Important payment & verification notice: INR amounts shown above reflect publicly listed official temple trust tariffs or customary on-site purohit estimates (clearly noted per shrine). Temple committees revise fees periodically, especially during Shravan Maas and Maha Shivaratri. Always verify live charges directly on the official trust website or physical counter — never send UPI/transfers to unverified WhatsApp or third-party middlemen.",
+        })
+      );
+    }
+
     rudraRendered = true;
   }
 

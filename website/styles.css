@@ -1469,6 +1469,246 @@ img { max-width: 100%; display: block; }
   color: rgba(248, 239, 228, 0.82);
 }
 
+/* 12-Jyotirlinga Rudrabhishek & Monetary Details Directory */
+.rudra-fee-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.rudra-filter-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rudra-filter-pill {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 245, 232, 0.06);
+  border: 1px solid rgba(244, 168, 67, 0.28);
+  color: rgba(248, 239, 228, 0.88);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.rudra-filter-pill:hover {
+  border-color: #f4a843;
+  background: rgba(244, 168, 67, 0.14);
+}
+.rudra-filter-pill.active {
+  background: #f4a843;
+  color: #160f0b;
+  border-color: #f4a843;
+}
+
+.rudra-fee-search {
+  min-width: 220px;
+  max-width: 300px;
+  flex: 1 1 220px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 168, 67, 0.3);
+  background: rgba(20, 13, 9, 0.82);
+  color: #fff6ea;
+  font-size: 0.86rem;
+  outline: none;
+}
+.rudra-fee-search::placeholder {
+  color: rgba(248, 239, 228, 0.5);
+}
+.rudra-fee-search:focus {
+  border-color: #f4a843;
+  box-shadow: 0 0 0 3px rgba(244, 168, 67, 0.18);
+}
+
+.rudra-fee-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.rudra-temple-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border-radius: 20px;
+  background: linear-gradient(155deg, rgba(28, 18, 13, 0.88) 0%, rgba(19, 13, 10, 0.86) 72%, rgba(18, 33, 35, 0.82) 100%);
+  border: 1px solid rgba(244, 168, 67, 0.24);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+  transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.rudra-temple-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(244, 168, 67, 0.56);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.48);
+}
+
+.rudra-temple-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.rudra-temple-name {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #fff6ea;
+  line-height: 1.1;
+}
+
+.rudra-temple-loc {
+  font-size: 0.78rem;
+  color: rgba(248, 239, 228, 0.7);
+  margin-top: 2px;
+}
+
+.rudra-temple-trust {
+  font-size: 0.75rem;
+  color: #f4a843;
+  margin-top: 3px;
+  font-weight: 600;
+}
+
+.rudra-mode-badge {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.rudra-mode-badge.mode-online {
+  background: rgba(30, 140, 102, 0.26);
+  border: 1px solid rgba(98, 214, 173, 0.48);
+  color: #9be8cc;
+}
+.rudra-mode-badge.mode-onsite {
+  background: rgba(244, 168, 67, 0.18);
+  border: 1px solid rgba(244, 168, 67, 0.45);
+  color: #ffd996;
+}
+.rudra-mode-badge.mode-purohit {
+  background: rgba(30, 95, 102, 0.36);
+  border: 1px solid rgba(105, 190, 199, 0.45);
+  color: #9be0e7;
+}
+
+.rudra-fee-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.rudra-fee-row {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: rgba(255, 245, 232, 0.05);
+  border: 1px solid rgba(255, 223, 181, 0.1);
+  align-items: baseline;
+}
+
+.rudra-fee-tier {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #f4a843;
+}
+
+.rudra-fee-amt {
+  font-size: 0.84rem;
+  line-height: 1.42;
+  color: #fff6ea;
+  font-weight: 500;
+}
+
+.rudra-temple-note {
+  margin: 0 0 14px;
+  font-size: 0.8rem;
+  line-height: 1.48;
+  color: rgba(248, 239, 228, 0.78);
+  flex: 1;
+}
+
+.rudra-temple-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 223, 181, 0.12);
+}
+
+.rudra-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+.rudra-link-btn.primary {
+  background: rgba(244, 168, 67, 0.2);
+  border: 1px solid rgba(244, 168, 67, 0.5);
+  color: #ffe3b0;
+}
+.rudra-link-btn.primary:hover {
+  background: rgba(244, 168, 67, 0.34);
+  transform: translateY(-1px);
+}
+.rudra-link-btn.secondary {
+  background: rgba(255, 245, 232, 0.06);
+  border: 1px solid rgba(255, 223, 181, 0.22);
+  color: #f8efe4;
+}
+.rudra-link-btn.secondary:hover {
+  border-color: #69bec7;
+  color: #9be0e7;
+}
+
+.rudra-fee-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 32px 18px;
+  border-radius: 16px;
+  background: rgba(26, 17, 12, 0.72);
+  border: 1px dashed rgba(244, 168, 67, 0.3);
+  color: rgba(248, 239, 228, 0.8);
+}
+
+.rudra-disclaimer-box {
+  margin-top: 18px;
+  padding: 15px 18px;
+  border-radius: 14px;
+  background: rgba(166, 58, 31, 0.18);
+  border: 1px solid rgba(244, 168, 67, 0.32);
+  border-left: 4px solid #f4a843;
+  font-size: 0.82rem;
+  line-height: 1.56;
+  color: rgba(255, 236, 209, 0.9);
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
   .rudra-refs-grid, .rudra-dravyas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1477,7 +1717,7 @@ img { max-width: 100%; display: block; }
   .map-layout, .planner-grid { grid-template-columns: 1fr; }
   .topbar-inner { padding: 10px 0; }
   .rudra-scale-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .rudra-cards-grid { grid-template-columns: 1fr; }
+  .rudra-cards-grid, .rudra-fee-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
   .hero { min-height: 410px; }
@@ -1488,6 +1728,8 @@ img { max-width: 100%; display: block; }
   .rudra-refs-grid, .rudra-dravyas-grid, .rudra-meta-grid { grid-template-columns: 1fr; }
   .rudra-scale-strip { grid-template-columns: 1fr 1fr; gap: 8px; }
   .rudra-3d-card { padding: 18px; }
+  .rudra-fee-row { grid-template-columns: 1fr; gap: 3px; }
+  .rudra-temple-head { flex-direction: column; }
 }
 
 @media (prefers-reduced-motion: reduce) {
