@@ -1757,15 +1757,424 @@ img { max-width: 100%; display: block; }
   color: rgba(255, 236, 209, 0.9);
 }
 
+/* =========================================================
+   ASTROLOGICAL RELEVANCE (12 RASHIS) VIEW
+   ========================================================= */
+.astro-stage {
+  border-color: rgba(105, 190, 199, 0.28);
+  background: #120d0b;
+}
+
+.astro-3d-bg {
+  opacity: 0.72;
+  object-position: center 22%;
+  animation: astroDrift 28s ease-in-out infinite alternate;
+}
+
+@keyframes astroDrift {
+  0% { transform: scale(1.04) translate3d(0, 0, 0); }
+  100% { transform: scale(1.11) translate3d(-1.5%, -1%, 0); }
+}
+
+.astro-3d-scrim {
+  background:
+    radial-gradient(ellipse 65% 45% at 80% 14%, rgba(244, 168, 67, 0.16), transparent 64%),
+    radial-gradient(ellipse 62% 52% at 18% 28%, rgba(30, 95, 102, 0.24), transparent 66%),
+    radial-gradient(ellipse 52% 40% at 85% 76%, rgba(166, 58, 31, 0.18), transparent 68%),
+    linear-gradient(180deg, rgba(13, 10, 9, 0.5) 0%, rgba(16, 11, 9, 0.78) 42%, rgba(12, 9, 8, 0.94) 100%);
+}
+
+.astro-particles span {
+  background: radial-gradient(circle, #fff3c9 0%, rgba(105, 190, 199, 0.7) 52%, transparent 100%);
+  box-shadow: 0 0 12px rgba(244, 168, 67, 0.65);
+}
+
+/* Interactive 12-Rashi Quick Selector Strip */
+.astro-selector-wrap {
+  margin-bottom: 22px;
+}
+
+.astro-selector-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #f4a843;
+  margin-bottom: 10px;
+}
+
+.astro-rashi-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.astro-rashi-chip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(24, 17, 13, 0.78);
+  border: 1px solid rgba(244, 168, 67, 0.22);
+  color: #fff6ea;
+  text-align: left;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: transform 0.16s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+.astro-rashi-chip:hover {
+  transform: translateY(-2px);
+  border-color: rgba(244, 168, 67, 0.62);
+  background: rgba(44, 28, 18, 0.88);
+}
+.astro-rashi-chip.active {
+  background: linear-gradient(135deg, rgba(244, 168, 67, 0.28) 0%, rgba(30, 95, 102, 0.34) 100%);
+  border-color: #f4a843;
+  box-shadow: 0 10px 24px rgba(244, 168, 67, 0.2);
+}
+
+.astro-chip-sym {
+  font-size: 1.35rem;
+  line-height: 1;
+  color: #ffd591;
+  flex-shrink: 0;
+  font-family: "DejaVu Sans", "Segoe UI Symbol", "Apple Symbols", sans-serif;
+}
+
+.astro-chip-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.astro-chip-vedic {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #fff6ea;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.astro-chip-west {
+  font-size: 0.7rem;
+  color: rgba(248, 239, 228, 0.7);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Spotlight Banner for Selected Rashi */
+.astro-spotlight {
+  padding: 22px 24px;
+  border-radius: 22px;
+  margin-bottom: 24px;
+  background: linear-gradient(135deg, rgba(36, 22, 14, 0.88) 0%, rgba(18, 34, 37, 0.86) 100%);
+  border: 1px solid rgba(244, 168, 67, 0.42);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.44);
+  backdrop-filter: blur(14px);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.astro-spot-emblem {
+  width: 76px;
+  height: 76px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  color: #ffe3b0;
+  background: radial-gradient(circle at 30% 25%, rgba(244, 168, 67, 0.34), rgba(166, 58, 31, 0.24) 65%, rgba(22, 15, 11, 0.85));
+  border: 1px solid rgba(244, 168, 67, 0.5);
+  box-shadow: 0 10px 26px rgba(244, 168, 67, 0.2);
+  font-family: "DejaVu Sans", "Segoe UI Symbol", "Apple Symbols", sans-serif;
+}
+
+.astro-spot-title {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-weight: 700;
+  color: #fff6ea;
+  line-height: 1.08;
+}
+
+.astro-spot-sub {
+  margin-top: 4px;
+  font-size: 0.9rem;
+  color: #ffd596;
+  font-weight: 600;
+}
+
+.astro-spot-shrine {
+  margin-top: 10px;
+  font-size: 1rem;
+  color: #9be0e7;
+  font-weight: 700;
+}
+
+.astro-spot-body {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.56;
+  color: rgba(248, 239, 228, 0.88);
+}
+
+.astro-spot-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.astro-meta-tag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: rgba(255, 245, 232, 0.07);
+  border: 1px solid rgba(255, 223, 181, 0.16);
+  color: rgba(248, 239, 228, 0.9);
+}
+
+/* 12 Rashi Cards Grid */
+.astro-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  perspective: 1400px;
+}
+
+.astro-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border-radius: 20px;
+  background: linear-gradient(155deg, rgba(28, 19, 14, 0.88) 0%, rgba(18, 13, 10, 0.86) 68%, rgba(16, 30, 33, 0.84) 100%);
+  border: 1px solid rgba(244, 168, 67, 0.22);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 228, 184, 0.12);
+  backdrop-filter: blur(13px);
+  transform-style: preserve-3d;
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+  transition: transform 0.16s ease-out, box-shadow 0.22s ease, border-color 0.22s ease;
+  scroll-margin-top: 90px;
+  overflow: hidden;
+}
+
+.astro-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    360px circle at var(--gx, 80%) var(--gy, 15%),
+    rgba(244, 168, 67, 0.13),
+    transparent 56%
+  );
+}
+
+.astro-card:hover {
+  border-color: rgba(244, 168, 67, 0.56);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.52);
+}
+
+.astro-card.tattva-fire  { border-top: 3px solid #d96432; }
+.astro-card.tattva-earth { border-top: 3px solid #f4a843; }
+.astro-card.tattva-air   { border-top: 3px solid #79cfd8; }
+.astro-card.tattva-water { border-top: 3px solid #3c8ea0; }
+
+.astro-card-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.astro-head-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.astro-glyph {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.65rem;
+  color: #ffe3b0;
+  background: rgba(244, 168, 67, 0.14);
+  border: 1px solid rgba(244, 168, 67, 0.36);
+  flex-shrink: 0;
+  font-family: "DejaVu Sans", "Segoe UI Symbol", "Apple Symbols", sans-serif;
+}
+
+.astro-card-title {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #fff6ea;
+  line-height: 1.1;
+}
+
+.astro-card-sa {
+  font-family: "Noto Serif Devanagari", serif;
+  font-size: 0.94rem;
+  color: #f4a843;
+  margin-left: 6px;
+}
+
+.astro-card-dates {
+  font-size: 0.76rem;
+  color: rgba(248, 239, 228, 0.74);
+  margin-top: 3px;
+}
+
+.astro-element-pill {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background: rgba(255, 245, 232, 0.07);
+  border: 1px solid rgba(255, 223, 181, 0.22);
+  color: #ffe3b0;
+}
+
+.astro-shrine-box {
+  position: relative;
+  z-index: 1;
+  padding: 11px 13px;
+  border-radius: 13px;
+  background: rgba(30, 95, 102, 0.22);
+  border: 1px solid rgba(105, 190, 199, 0.28);
+  margin-bottom: 12px;
+}
+
+.astro-shrine-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #84d4dc;
+}
+
+.astro-shrine-name {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: #fff6ea;
+  line-height: 1.15;
+  margin-top: 2px;
+}
+
+.astro-shrine-loc {
+  font-size: 0.77rem;
+  color: rgba(232, 246, 248, 0.76);
+}
+
+.astro-props-row {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.astro-prop {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 245, 232, 0.05);
+  border: 1px solid rgba(255, 223, 181, 0.1);
+}
+
+.astro-prop-k {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: rgba(244, 168, 67, 0.88);
+}
+
+.astro-prop-v {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #fff6ea;
+  margin-top: 1px;
+}
+
+.astro-section-label {
+  position: relative;
+  z-index: 1;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f4a843;
+  margin: 4px 0 4px;
+}
+
+.astro-copy {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 11px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: rgba(248, 239, 228, 0.85);
+}
+
+.astro-purana-box {
+  position: relative;
+  z-index: 1;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: rgba(24, 14, 10, 0.7);
+  border-left: 3px solid #f4a843;
+  margin-bottom: 14px;
+  flex: 1;
+}
+
+.astro-purana-cite {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #f4a843;
+  margin-bottom: 4px;
+}
+
+.astro-purana-text {
+  margin: 0;
+  font-size: 0.81rem;
+  line-height: 1.48;
+  color: rgba(248, 239, 228, 0.82);
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
   .rudra-refs-grid, .rudra-dravyas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .astro-rashi-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
   .map-layout, .planner-grid { grid-template-columns: 1fr; }
   .topbar-inner { padding: 10px 0; }
   .rudra-scale-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .rudra-cards-grid, .rudra-fee-grid { grid-template-columns: 1fr; }
+  .rudra-cards-grid, .rudra-fee-grid, .astro-cards-grid { grid-template-columns: 1fr; }
+  .astro-rashi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
   .hero { min-height: 410px; }
@@ -1778,14 +2187,19 @@ img { max-width: 100%; display: block; }
   .rudra-3d-card { padding: 18px; }
   .rudra-fee-row { grid-template-columns: 1fr; gap: 3px; }
   .rudra-temple-head { flex-direction: column; }
+  .astro-rashi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .astro-spotlight { grid-template-columns: 1fr; gap: 14px; }
+  .astro-props-row { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .rudra-3d-bg,
+  .astro-3d-bg,
   .rudra-particles span {
     animation: none;
   }
-  .rudra-3d-card {
+  .rudra-3d-card,
+  .astro-card {
     transform: none;
     transition: box-shadow 0.2s ease, border-color 0.2s ease;
   }

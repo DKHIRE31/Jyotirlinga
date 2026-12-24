@@ -202,6 +202,7 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (view === "map") renderMap();
     if (view === "rudra") renderRudrabhishek();
+    if (view === "astro") renderAstrology();
     if (view === "live") renderLiveAudio();
     if (view === "yatra") renderPlanner();
   }
@@ -1625,6 +1626,255 @@
     }
 
     rudraRendered = true;
+  }
+
+  // Astrological Relevance View (12 Rashis ↔ 12 Jyotirlingas)
+  let astroRendered = false;
+  function renderAstrology() {
+    const host = document.getElementById("astroContent");
+    const aData = window.ASTROLOGY_DATA;
+    if (!host || !aData || !Array.isArray(aData.rashis)) return;
+    if (astroRendered && host.childNodes.length > 0) return;
+
+    host.textContent = "";
+
+    // 1. Hero Header
+    host.appendChild(
+      el("header", { class: "rudra-hero-header" }, [
+        el("div", {}, [
+          el("div", { class: "rudra-eyebrow", text: "Jyotiṣa & Śaiva Tradition • 12 Rashis" }),
+          el("h2", { class: "rudra-title", text: "Astrological Relevance" }),
+          el("div", { class: "rudra-sanskrit-sub", text: aData.sanskritHeading }),
+          el("p", {
+            class: "rudra-intro",
+            text: "Explore the traditional Vedic astrology (Jyotiṣa) harmony connecting each of the twelve Rashis (Sun / Moon signs) with its corresponding Jyotirlinga — complete with ruling Graha, Tattva (element), spiritual significance, and exact Śiva Purāṇa chapter citations.",
+          }),
+        ]),
+        el("button", {
+          class: "rudra-cta-btn",
+          type: "button",
+          text: "Explore 12 Jyotirlingas →",
+          onclick: () => switchView("explore"),
+        }),
+      ])
+    );
+
+    // 2. Invocation quote card
+    const q = aData.invocationQuote;
+    if (q) {
+      host.appendChild(
+        el("blockquote", { class: "rudra-quote-card" }, [
+          el("div", { class: "rudra-quote-sanskrit", text: q.sanskrit }),
+          el("div", { class: "rudra-quote-translit", text: q.transliteration }),
+          el("div", { class: "rudra-quote-meaning", text: `“${q.meaning}”` }),
+          el("footer", { class: "rudra-quote-source", text: `Source: ${q.source}` }),
+        ])
+      );
+    }
+
+    // State inside Astrology tab
+    let selectedId = aData.rashis[0].id;
+    let activeTattva = "all";
+
+    // 3. Interactive 12-Rashi Selector Strip
+    const strip = el("div", { class: "astro-rashi-strip", role: "group", "aria-label": "Select your Rashi or Sun sign" });
+    const chipMap = {};
+    const spotlight = el("div", { class: "astro-spotlight", "aria-live": "polite" });
+
+    function goToTempleOnMap(templeId) {
+      if (!BY_ID[templeId]) return;
+      state.mapRegion = "All";
+      state.selectedMapId = templeId;
+      switchView("map");
+    }
+
+    function renderSpotlight() {
+      const r = aData.rashis.find((x) => x.id === selectedId) || aData.rashis[0];
+      spotlight.textContent = "";
+
+      const actions = [];
+      if (BY_ID[r.templeId]) {
+        actions.push(
+          el("button", {
+            class: "rudra-link-btn primary",
+            type: "button",
+            text: "Open Temple Guide",
+            onclick: () => openModal(r.templeId, "overview"),
+          })
+        );
+        actions.push(
+          el("button", {
+            class: "rudra-link-btn secondary",
+            type: "button",
+            text: "Show on India Map",
+            onclick: () => goToTempleOnMap(r.templeId),
+          })
+        );
+      }
+
+      spotlight.appendChild(el("div", { class: "astro-spot-emblem", "aria-hidden": "true", text: r.symbol }));
+      spotlight.appendChild(
+        el("div", {}, [
+          el("h3", { class: "astro-spot-title", text: `${r.vedicName} (${r.devanagari}) — ${r.westernSign}` }),
+          el("div", { class: "astro-spot-sub", text: `Sun Sign: ${r.sunDates}  •  Sidereal: ${r.siderealNote}` }),
+          el("div", { class: "astro-spot-shrine", text: `Associated Jyotirlinga: ${r.templeName} (${r.location})` }),
+          el("p", { class: "astro-spot-body", text: r.significance }),
+          el("div", { class: "astro-spot-meta" }, [
+            el("span", { class: "astro-meta-tag", text: `Graha: ${r.graha}` }),
+            el("span", { class: "astro-meta-tag", text: `Tattva: ${r.tattva}` }),
+            el("span", { class: "astro-meta-tag", text: `Nature: ${r.guna}` }),
+            el("span", { class: "astro-meta-tag", text: r.puranicRef }),
+          ]),
+          actions.length ? el("div", { class: "rudra-temple-actions", style: "margin-top:14px; border-top:none; padding-top:0;" }, actions) : null,
+        ])
+      );
+    }
+
+    aData.rashis.forEach((r) => {
+      const btn = el("button", {
+        class: `astro-rashi-chip${r.id === selectedId ? " active" : ""}`,
+        type: "button",
+        onclick: () => {
+          selectedId = r.id;
+          Object.entries(chipMap).forEach(([id, node]) => node.classList.toggle("active", id === selectedId));
+          renderSpotlight();
+        },
+      }, [
+        el("span", { class: "astro-chip-sym", "aria-hidden": "true", text: r.symbol }),
+        el("span", { class: "astro-chip-text" }, [
+          el("span", { class: "astro-chip-vedic", text: `${r.vedicName}` }),
+          el("span", { class: "astro-chip-west", text: `${r.westernSign} • ${r.templeName.split(" ")[0]}` }),
+        ]),
+      ]);
+      chipMap[r.id] = btn;
+      strip.appendChild(btn);
+    });
+
+    host.appendChild(
+      el("div", { class: "astro-selector-wrap" }, [
+        el("div", { class: "astro-selector-label", text: "Choose Your Vedic Rashi / Sun Sign" }),
+        strip,
+      ])
+    );
+    host.appendChild(spotlight);
+    renderSpotlight();
+
+    // 4. Element Filter Pills
+    const controls = el("div", { class: "rudra-fee-controls" });
+    const pillsWrap = el("div", { class: "rudra-filter-pills", role: "group", "aria-label": "Filter Rashis by element" });
+    const pills = [
+      { key: "all", label: "All 12 Rashis" },
+      { key: "fire", label: "Agni (Fire)" },
+      { key: "earth", label: "Pṛthvī (Earth)" },
+      { key: "air", label: "Vāyu (Air)" },
+      { key: "water", label: "Jala (Water)" },
+    ];
+    const pillEls = [];
+    const cardsGrid = el("div", { class: "astro-cards-grid" });
+
+    function renderCards() {
+      cardsGrid.textContent = "";
+      const list = aData.rashis.filter((r) => activeTattva === "all" || r.tattvaKey === activeTattva);
+      list.forEach((r) => {
+        const actions = [];
+        if (BY_ID[r.templeId]) {
+          actions.push(
+            el("button", {
+              class: "rudra-link-btn primary",
+              type: "button",
+              text: "Temple Guide",
+              onclick: () => openModal(r.templeId, "overview"),
+            })
+          );
+          actions.push(
+            el("button", {
+              class: "rudra-link-btn secondary",
+              type: "button",
+              text: "View on Map",
+              onclick: () => goToTempleOnMap(r.templeId),
+            })
+          );
+        }
+
+        const card = el("article", { class: `astro-card tattva-${r.tattvaKey}`, id: `astro-${r.id}` }, [
+          el("div", { class: "astro-card-head" }, [
+            el("div", { class: "astro-head-left" }, [
+              el("div", { class: "astro-glyph", "aria-hidden": "true", text: r.symbol }),
+              el("div", {}, [
+                el("h4", { class: "astro-card-title" }, [
+                  `${r.order}. ${r.vedicName} — ${r.westernSign}`,
+                  el("span", { class: "astro-card-sa", text: r.devanagari }),
+                ]),
+                el("div", { class: "astro-card-dates", text: `${r.sunDates}  •  ${r.siderealNote}` }),
+              ]),
+            ]),
+            el("span", { class: "astro-element-pill", text: r.tattva }),
+          ]),
+          el("div", { class: "astro-shrine-box" }, [
+            el("div", { class: "astro-shrine-label", text: "Associated Jyotirlinga" }),
+            el("div", { class: "astro-shrine-name", text: r.templeName }),
+            el("div", { class: "astro-shrine-loc", text: r.location }),
+          ]),
+          el("div", { class: "astro-props-row" }, [
+            el("div", { class: "astro-prop" }, [
+              el("div", { class: "astro-prop-k", text: "Ruling Graha" }),
+              el("div", { class: "astro-prop-v", text: r.graha }),
+            ]),
+            el("div", { class: "astro-prop" }, [
+              el("div", { class: "astro-prop-k", text: "Guṇa (Quality)" }),
+              el("div", { class: "astro-prop-v", text: r.guna }),
+            ]),
+          ]),
+          el("div", { class: "astro-section-label", text: "Astrological Significance" }),
+          el("p", { class: "astro-copy", text: r.significance }),
+          el("div", { class: "astro-purana-box" }, [
+            el("div", { class: "astro-purana-cite", text: r.puranicRef }),
+            el("p", { class: "astro-purana-text", text: r.puranicMention }),
+          ]),
+          el("div", { class: "astro-section-label", text: "Reflective Focus" }),
+          el("p", { class: "astro-copy", style: "margin-bottom:12px;", text: r.focus }),
+          actions.length ? el("div", { class: "rudra-temple-actions" }, actions) : null,
+        ]);
+        attach3DTilt(card);
+        cardsGrid.appendChild(card);
+      });
+    }
+
+    pills.forEach((p) => {
+      const btn = el("button", {
+        class: `rudra-filter-pill${p.key === activeTattva ? " active" : ""}`,
+        type: "button",
+        text: p.label,
+        onclick: () => {
+          activeTattva = p.key;
+          pillEls.forEach((item) => item.el.classList.toggle("active", item.key === activeTattva));
+          renderCards();
+        },
+      });
+      pillEls.push({ key: p.key, el: btn });
+      pillsWrap.appendChild(btn);
+    });
+
+    controls.appendChild(pillsWrap);
+    host.appendChild(
+      el("div", { class: "rudra-subhead", style: "margin-top:8px;" }, [
+        el("div", { class: "rudra-eyebrow", text: "Complete Zodiac Atlas" }),
+        el("h3", { text: "All Twelve Rashis & Their Sacred Jyotirlingas" }),
+      ])
+    );
+    host.appendChild(controls);
+    host.appendChild(cardsGrid);
+    renderCards();
+
+    // 5. Honest Scholarly Note
+    host.appendChild(
+      el("div", {
+        class: "rudra-note-box",
+        text: "Tradition & scriptural note: The Śiva Purāṇa (Koṭirudra Saṁhitā, Ch. 14–33) preserves the sacred origin legend of each Jyotirlinga, without explicitly assigning zodiac signs to individual shrines. Connecting the twelve Rashis to the twelve Jyotirlingas comes from classical Jyotiṣa (Vedic astrology) and devotional tradition. While Vedic charts primarily read the Moon sign (Janma Rāśi) or Ascendant (Lagna) alongside the Sun sign (Sūrya Rāśi), minor regional variations exist — for example, some lineages associate Somnath with Karka (Cancer) due to Chandra’s legend, while placing Omkareshwar with another sign. All twelve shrines welcome every seeker.",
+      })
+    );
+
+    astroRendered = true;
   }
 
   // Bind UI Events

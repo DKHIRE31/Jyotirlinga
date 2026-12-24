@@ -24,6 +24,7 @@
         <button class="nav-btn active" data-nav="explore">Explore</button>
         <button class="nav-btn" data-nav="map">Map</button>
         <button class="nav-btn" data-nav="rudra">Rudrabhishek</button>
+        <button class="nav-btn" data-nav="astro">Astrology</button>
         <button class="nav-btn" data-nav="live">Live &amp; Audio</button>
         <button class="nav-btn" data-nav="yatra">Yatra Planner</button>
         <button class="icon-btn" id="themeToggle" aria-label="Toggle light or dark theme" title="Toggle theme">◐</button>
@@ -112,6 +113,22 @@
         </div>
 
         <div class="rudra-inner" id="rudraContent"></div>
+      </div>
+    </section>
+
+    <!-- ASTROLOGICAL RELEVANCE (12 RASHIS & JYOTIRLINGAS) VIEW -->
+    <section class="view-panel" id="view-astro" aria-label="Astrological Relevance — 12 Rashis and Jyotirlingas">
+      <div class="rudra-stage astro-stage">
+        <div class="rudra-3d-bg-wrap" aria-hidden="true">
+          <img class="rudra-3d-bg astro-3d-bg" src="assets/astrology_3d_bg.jpg" alt="" />
+          <div class="rudra-3d-scrim astro-3d-scrim"></div>
+          <div class="rudra-particles astro-particles">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <div class="rudra-inner" id="astroContent"></div>
       </div>
     </section>
 
@@ -272,6 +289,7 @@
   <script src="data.js"></script>
   <script src="india-map.js"></script>
   <script src="rudrabhishek-data.js"></script>
+  <script src="astrology-data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
