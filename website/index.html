@@ -13,7 +13,7 @@
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="index.html">
+      <a class="brand" href="#explore" data-nav="explore">
         <img src="assets/ic_launcher_art.png" alt="Jyotirlinga Emblem" />
         <span class="brand-text">
           <span class="brand-title">Jyotirlinga</span>
@@ -21,7 +21,7 @@
         </span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a class="nav-btn nav-link-explore" href="explore.html" target="_blank" rel="noopener noreferrer" data-nav="explore">Explore ↗</a>
+        <button class="nav-btn active" data-nav="explore">Explore</button>
         <button class="nav-btn" data-nav="map">Map</button>
         <button class="nav-btn" data-nav="rudra">Rudrabhishek</button>
         <button class="nav-btn" data-nav="astro">Astrology</button>
@@ -47,52 +47,9 @@
     </div>
   </section>
 
-  <section class="home-overview" aria-labelledby="overviewTitle">
-    <div class="container">
-      <div class="overview-heading">
-        <div>
-          <div class="section-eyebrow">Sacred Journey Guide</div>
-          <h2 id="overviewTitle">Discover the Divine Light</h2>
-        </div>
-        <a class="btn btn-primary" href="explore.html" target="_blank" rel="noopener noreferrer">Explore all 12 shrines ↗</a>
-      </div>
-
-      <div class="overview-tabs" role="tablist" aria-label="Jyotirlinga overview topics">
-        <button class="overview-tab active" role="tab" aria-selected="true" data-overview="about">What are Jyotirlingas?</button>
-        <button class="overview-tab" role="tab" aria-selected="false" data-overview="journey">Plan a yatra</button>
-        <button class="overview-tab" role="tab" aria-selected="false" data-overview="devotion">Darshan &amp; seva</button>
-      </div>
-
-      <div class="overview-feature">
-        <article class="overview-copy" id="overviewCopy"></article>
-        <article class="shrine-carousel" aria-label="Featured Jyotirlinga shrine">
-          <img id="overviewShrineImage" src="assets/temples/somnath_2.jpg" alt="" />
-          <div class="shrine-carousel-scrim"></div>
-          <div class="shrine-carousel-content">
-            <span id="overviewShrineRegion" class="region-tag">West • Gujarat</span>
-            <h3 id="overviewShrineName">Somnath</h3>
-            <p id="overviewShrineTagline">The eternal coastal shrine standing unbowed before the Arabian Sea.</p>
-            <div class="carousel-actions">
-              <button class="btn btn-primary" id="overviewDetailsBtn">View shrine details</button>
-              <button class="icon-btn" id="overviewPrevBtn" aria-label="Previous shrine">←</button>
-              <button class="icon-btn" id="overviewNextBtn" aria-label="Next shrine">→</button>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <div class="overview-facts">
-        <article><strong>12</strong><span>Sacred shrines</span></article>
-        <article><strong>5</strong><span>Regions of India</span></article>
-        <article><strong>24×7</strong><span>Live darshan at select shrines</span></article>
-        <article><strong>3</strong><span>Audio guide languages</span></article>
-      </div>
-    </div>
-  </section>
-
   <main class="container">
     <!-- EXPLORE VIEW -->
-    <section class="view-panel" id="view-explore" aria-label="Explore the 12 Jyotirlingas">
+    <section class="view-panel active" id="view-explore" aria-label="Explore the 12 Jyotirlingas">
       <div class="section-heading">
         <div>
           <div class="section-eyebrow">Dwadasha Jyotirlinga</div>

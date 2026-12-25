@@ -192,10 +192,6 @@
   }
 
   function switchView(view) {
-    if (view === "explore") {
-      window.open("explore.html", "_blank", "noopener,noreferrer");
-      return;
-    }
     state.view = view;
     document.querySelectorAll(".view-panel").forEach((p) => p.classList.remove("active"));
     document.getElementById(`view-${view}`).classList.add("active");
@@ -2027,91 +2023,10 @@
     }
   });
 
-  // Interactive homepage overview
-  const overviewContent = {
-    about: {
-      title: "Sacred abodes of Shiva",
-      text: "A Jyotirlinga is a naturally revered manifestation of Lord Shiva, celebrated as a radiant pillar of divine light. The twelve principal shrines—spread across India—form the Dwadasha Jyotirlinga tradition.",
-      points: [
-        "Dwadasha means twelve; each shrine has a distinct origin story.",
-        "Together, they represent diverse regions, cultures, and temple traditions.",
-        "Devotees may visit individually or follow a complete pan-India yatra."
-      ]
-    },
-    journey: {
-      title: "Build a meaningful yatra",
-      text: "Plan a route by region, season, travel time, and the darshan experience you want. The Yatra Planner helps you save stops and create a practical road itinerary.",
-      points: [
-        "Choose one regional circuit or combine shrines across India.",
-        "Check darshan timings, aarti schedules, and official booking links.",
-        "Save visited and bookmarked shrines for your future pilgrimage."
-      ]
-    },
-    devotion: {
-      title: "Prepare for darshan",
-      text: "Each shrine offers unique rituals, temple timings, and official services. Use the live and audio guide to prepare in advance and follow verified trust or government portals.",
-      points: [
-        "Carry valid ID and review dress codes before arrival.",
-        "Use official live darshan, pooja, and accommodation portals.",
-        "Listen to English, Hindi, or Marathi narrated temple guides."
-      ]
-    }
-  };
-  let overviewShrineIndex = 0;
-
-  function renderOverviewTopic(topic) {
-    const content = overviewContent[topic];
-    if (!content) return;
-    document.querySelectorAll(".overview-tab").forEach((tab) => {
-      const active = tab.dataset.overview === topic;
-      tab.classList.toggle("active", active);
-      tab.setAttribute("aria-selected", String(active));
-    });
-    const host = document.getElementById("overviewCopy");
-    host.replaceChildren(
-      el("h3", { text: content.title }),
-      el("p", { text: content.text }),
-      el("ul", { class: "overview-points" },
-        content.points.map((point) => el("li", { text: point }))
-      )
-    );
-  }
-
-  function renderOverviewShrine() {
-    const temple = TEMPLES[overviewShrineIndex];
-    const image = document.getElementById("overviewShrineImage");
-    image.style.opacity = "0";
-    window.setTimeout(() => {
-      image.src = temple.heroImage;
-      image.alt = `${temple.name} Jyotirlinga in ${temple.city}, ${temple.state}`;
-      image.style.opacity = "1";
-    }, 120);
-    document.getElementById("overviewShrineRegion").textContent = `${temple.region} • ${temple.state}`;
-    document.getElementById("overviewShrineName").textContent = temple.name;
-    document.getElementById("overviewShrineTagline").textContent = temple.tagline;
-  }
-
-  document.querySelectorAll(".overview-tab").forEach((tab) => {
-    tab.addEventListener("click", () => renderOverviewTopic(tab.dataset.overview));
-  });
-  document.getElementById("overviewPrevBtn").addEventListener("click", () => {
-    overviewShrineIndex = (overviewShrineIndex - 1 + TEMPLES.length) % TEMPLES.length;
-    renderOverviewShrine();
-  });
-  document.getElementById("overviewNextBtn").addEventListener("click", () => {
-    overviewShrineIndex = (overviewShrineIndex + 1) % TEMPLES.length;
-    renderOverviewShrine();
-  });
-  document.getElementById("overviewDetailsBtn").addEventListener("click", () => openModal(TEMPLES[overviewShrineIndex].id));
-
   // Boot
   applyTheme();
   syncLangSwitchers();
   updateHeroStats();
   renderExplore();
-  renderOverviewTopic("about");
-  renderOverviewShrine();
   updateMiniPlayer();
-  const shrineParam = new URLSearchParams(window.location.search).get("temple");
-  if (shrineParam && BY_ID[shrineParam]) openModal(shrineParam);
 })();
