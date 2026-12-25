@@ -10,8 +10,13 @@
   const SHAKTI_DATA = window.SHAKTI_DATA || { stotramInvocation: "", presets: [], temples: [], pujaGuide: null };
   const S_TEMPLES = SHAKTI_DATA.temples || [];
   const S_BY_ID = Object.fromEntries(S_TEMPLES.map((t) => [t.id, t]));
+  const GANAPATI_DATA = window.GANAPATI_DATA || { stotramInvocation: "", presets: [], temples: [], ashtavinayakGuide: null, pujaGuide: null };
+  const G_TEMPLES = GANAPATI_DATA.temples || [];
+  const G_BY_ID = Object.fromEntries(G_TEMPLES.map((t) => [t.id, t]));
   const REGIONS = ["All", "West", "Central", "North", "East", "South"];
+  const VISHNU_REGIONS = ["All", "North", "West", "Central", "East", "Northeast", "South"];
   const SHAKTI_REGIONS = ["All", "North", "West", "Central", "East", "Northeast", "South"];
+  const GANAPATI_REGIONS = ["All", "West", "Central", "North", "Northeast", "South"];
   const STORAGE_KEY = "jyotirlinga_web_state_v1";
 
   function isVishnuId(id) {
@@ -20,10 +25,14 @@
   function isShaktiId(id) {
     return Boolean(S_BY_ID[id] && !BY_ID[id] && !V_BY_ID[id]);
   }
+  function isGanapatiId(id) {
+    return Boolean(G_BY_ID[id] && !BY_ID[id] && !V_BY_ID[id] && !S_BY_ID[id]);
+  }
   function findTemple(id) {
-    return BY_ID[id] || V_BY_ID[id] || S_BY_ID[id] || null;
+    return BY_ID[id] || V_BY_ID[id] || S_BY_ID[id] || G_BY_ID[id] || null;
   }
   function sectionForId(id) {
+    if (isGanapatiId(id)) return { key: "ganapati", sec: state.ganapati, byId: G_BY_ID, temples: G_TEMPLES };
     if (isShaktiId(id)) return { key: "shakti", sec: state.shakti, byId: S_BY_ID, temples: S_TEMPLES };
     if (isVishnuId(id)) return { key: "vishnu", sec: state.vishnu, byId: V_BY_ID, temples: V_TEMPLES };
     return { key: "mahadev", sec: state, byId: BY_ID, temples: TEMPLES };
@@ -68,6 +77,7 @@
   const saved = loadPersisted();
   const savedV = saved.vishnu || {};
   const savedS = saved.shakti || {};
+  const savedG = saved.ganapati || {};
   const state = {
     view: "about",
     theme: saved.theme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
@@ -111,6 +121,21 @@
         ? savedS.draftIds.filter((id) => S_BY_ID[id])
         : ["kolhapur", "tuljapur", "mahur", "saptashrungi"].filter((id) => S_BY_ID[id]),
       savedTrips: Array.isArray(savedS.savedTrips) ? savedS.savedTrips : [],
+    },
+    ganapati: {
+      search: "",
+      region: "All",
+      mapRegion: "All",
+      selectedMapId: G_TEMPLES[0] ? G_TEMPLES[0].id : "morgaon",
+      liveSubTab: "live",
+      visited: new Set(savedG.visited || []),
+      bookmarked: new Set(savedG.bookmarked || []),
+      notes: savedG.notes || {},
+      draftTitle: savedG.draftTitle || "Ashtavinayak Yatra Parikrama",
+      draftIds: Array.isArray(savedG.draftIds)
+        ? savedG.draftIds.filter((id) => G_BY_ID[id])
+        : ["morgaon", "siddhatek", "pali", "mahad", "theur", "lenyadri", "ozar", "ranjangaon"].filter((id) => G_BY_ID[id]),
+      savedTrips: Array.isArray(savedG.savedTrips) ? savedG.savedTrips : [],
     },
     modalTempleId: null,
     modalTab: "overview",
@@ -171,6 +196,14 @@
             draftTitle: state.shakti.draftTitle,
             draftIds: state.shakti.draftIds,
             savedTrips: state.shakti.savedTrips,
+          },
+          ganapati: {
+            visited: [...state.ganapati.visited],
+            bookmarked: [...state.ganapati.bookmarked],
+            notes: state.ganapati.notes,
+            draftTitle: state.ganapati.draftTitle,
+            draftIds: state.ganapati.draftIds,
+            savedTrips: state.ganapati.savedTrips,
           },
         })
       );
@@ -264,31 +297,36 @@
   function switchView(view) {
     const vishnuViews = new Set(["vishnu-explore", "vishnu-map", "vishnu-seva", "vishnu-live", "vishnu-yatra"]);
     const shaktiViews = new Set(["shakti-explore", "shakti-map", "shakti-puja", "shakti-live", "shakti-yatra"]);
+    const ganapatiViews = new Set(["ganapati-explore", "ganapati-map", "ganapati-ashtavinayak", "ganapati-puja", "ganapati-live", "ganapati-yatra"]);
     const mahadevViews = new Set(["explore", "map", "rudra", "astro", "live", "yatra"]);
-    const target = view === "about" || vishnuViews.has(view) || shaktiViews.has(view) || mahadevViews.has(view) ? view : "about";
+    const target = view === "about" || vishnuViews.has(view) || shaktiViews.has(view) || ganapatiViews.has(view) || mahadevViews.has(view) ? view : "about";
     state.view = target;
     document.querySelectorAll(".view-panel").forEach((p) => p.classList.remove("active"));
     const panel = document.getElementById(`view-${target}`);
     if (panel) panel.classList.add("active");
 
-    // Top-level nav: About Us | Mahadev | Mahavishnu | Shakti
+    // Top-level nav: About Us | Mahadev | Mahavishnu | Shakti | Ganapati
     const isAbout = target === "about";
     const isVishnu = vishnuViews.has(target);
     const isShakti = shaktiViews.has(target);
+    const isGanapati = ganapatiViews.has(target);
     const isMahadev = mahadevViews.has(target);
 
     const topAbout = document.getElementById("topNavAbout");
     const topMahadev = document.getElementById("topNavMahadev");
     const topVishnu = document.getElementById("topNavMahavishnu");
     const topShakti = document.getElementById("topNavShakti");
+    const topGanapati = document.getElementById("topNavGanapati");
     if (topAbout) topAbout.classList.toggle("active", isAbout);
     if (topMahadev) topMahadev.classList.toggle("active", isMahadev);
     if (topVishnu) topVishnu.classList.toggle("active", isVishnu);
     if (topShakti) topShakti.classList.toggle("active", isShakti);
+    if (topGanapati) topGanapati.classList.toggle("active", isGanapati);
 
     const mSub = document.getElementById("mahadevSubnav");
     const vSub = document.getElementById("mahavishnuSubnav");
     const sSub = document.getElementById("shaktiSubnav");
+    const gSub = document.getElementById("ganapatiSubnav");
     if (mSub) {
       if (isMahadev) mSub.removeAttribute("hidden");
       else mSub.setAttribute("hidden", "hidden");
@@ -301,6 +339,10 @@
       if (isShakti) sSub.removeAttribute("hidden");
       else sSub.setAttribute("hidden", "hidden");
     }
+    if (gSub) {
+      if (isGanapati) gSub.removeAttribute("hidden");
+      else gSub.setAttribute("hidden", "hidden");
+    }
     document.querySelectorAll(".subnav-btn").forEach((b) => {
       b.classList.toggle("active", b.dataset.nav === target);
     });
@@ -308,9 +350,11 @@
     const hero = document.getElementById("heroBanner");
     const vHero = document.getElementById("vishnuHeroBanner");
     const sHero = document.getElementById("shaktiHeroBanner");
+    const gHero = document.getElementById("ganapatiHeroBanner");
     if (hero) hero.style.display = target === "explore" ? "flex" : "none";
     if (vHero) vHero.style.display = target === "vishnu-explore" ? "flex" : "none";
     if (sHero) sHero.style.display = target === "shakti-explore" ? "flex" : "none";
+    if (gHero) gHero.style.display = target === "ganapati-explore" ? "flex" : "none";
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (target === "explore") renderExplore();
     if (target === "map") renderMap();
@@ -328,6 +372,12 @@
     if (target === "shakti-puja") renderShaktiPuja();
     if (target === "shakti-live") renderShaktiLiveAudio();
     if (target === "shakti-yatra") renderShaktiPlanner();
+    if (target === "ganapati-explore") renderGanapatiExplore();
+    if (target === "ganapati-map") renderGanapatiMap();
+    if (target === "ganapati-ashtavinayak") renderAshtavinayak();
+    if (target === "ganapati-puja") renderGanapatiPuja();
+    if (target === "ganapati-live") renderGanapatiLiveAudio();
+    if (target === "ganapati-yatra") renderGanapatiPlanner();
   }
 
   // Audio Guide Controller (Neural storytelling MP3s in EN-IN / Hindi / Marathi with Web Speech fallback)
@@ -567,6 +617,13 @@
     if (sLiveBtn) {
       const sLiveCount = S_TEMPLES.filter((t) => t.liveDarshan.status === "LIVE_24X7" || t.liveDarshan.status === "SEASONAL").length;
       sLiveBtn.textContent = `● ${sLiveCount} Live Streams • ${S_TEMPLES.length} Guides`;
+    }
+    const gVisBtn = document.getElementById("ganapatiVisitedBtn");
+    const gLiveBtn = document.getElementById("ganapatiLiveBtn");
+    if (gVisBtn) gVisBtn.textContent = `✓ ${state.ganapati.visited.size}/${G_TEMPLES.length} Visited`;
+    if (gLiveBtn) {
+      const gLiveCount = G_TEMPLES.filter((t) => t.liveDarshan.status === "LIVE_24X7" || t.liveDarshan.status === "SEASONAL").length;
+      gLiveBtn.textContent = `● ${gLiveCount} Live Streams • 8 Ashtavinayak`;
     }
   }
 
@@ -874,6 +931,9 @@
     if (state.view === "vishnu-yatra") renderVishnuPlanner();
     if (state.view === "shakti-map") renderShaktiMap();
     if (state.view === "shakti-yatra") renderShaktiPlanner();
+    if (state.view === "ganapati-map") renderGanapatiMap();
+    if (state.view === "ganapati-yatra") renderGanapatiPlanner();
+    if (state.view === "ganapati-ashtavinayak") renderAshtavinayak();
     if (state.modalTempleId === templeId && key) {
       document.getElementById("modalTripBtn").textContent = sec.draftIds.includes(templeId) ? "✓ In Road Trip" : "+ Add to Road Trip";
     }
@@ -1080,7 +1140,7 @@
     renderPlanner();
   }
 
-  // Detail Modal (Unified for Mahadev, Mahavishnu & Shakti shrines)
+  // Detail Modal (Unified for Mahadev, Mahavishnu, Shakti & Ganapati shrines)
   function openModal(templeId, tab = "overview") {
     const t = findTemple(templeId);
     if (!t) return;
@@ -1115,7 +1175,7 @@
     const t = findTemple(state.modalTempleId);
     if (!t) return;
     const { key, sec } = sectionForId(t.id);
-    const isV = key === "vishnu" || key === "shakti";
+    const isV = key === "vishnu" || key === "shakti" || key === "ganapati";
     document.querySelectorAll("#modalTabs .chip").forEach((b) => {
       b.classList.toggle("active", b.dataset.dtab === state.modalTab);
     });
@@ -2087,7 +2147,7 @@
     const chipWrap = document.getElementById("vishnuRegionChips");
     if (!chipWrap) return;
     chipWrap.replaceChildren(
-      ...REGIONS.map((r) =>
+      ...VISHNU_REGIONS.map((r) =>
         el("button", {
           class: `chip${state.vishnu.region === r ? " active" : ""}`,
           text: r,
@@ -2104,7 +2164,7 @@
     });
 
     document.getElementById("vishnuExploreHeading").textContent =
-      state.vishnu.region === "All" ? "Twelve Sacred Maha Vishnu Shrines" : `${state.vishnu.region} India Maha Vishnu Shrines`;
+      state.vishnu.region === "All" ? `${V_TEMPLES.length} Sacred Maha Vishnu Shrines` : `${state.vishnu.region} India Maha Vishnu Shrines`;
     document.getElementById("vishnuCountLabel").textContent = `${filtered.length} shrine${filtered.length === 1 ? "" : "s"}`;
     document.getElementById("vishnuStotramVerse").textContent = VISHNU_DATA.stotramInvocation;
 
@@ -2113,7 +2173,7 @@
       grid.replaceChildren(
         el("div", { class: "panel-card", style: "grid-column:1/-1; text-align:center; padding:48px 20px;" }, [
           el("h3", { text: "No matching shrines", style: "margin:0 0 8px; font-size:1.7rem;" }),
-          el("p", { class: "muted", text: "Clear your search or choose 'All' regions to view all 12 Mahavishnu temples." }),
+          el("p", { class: "muted", text: `Clear your search or choose 'All' regions to view all ${V_TEMPLES.length} Mahavishnu temples.` }),
         ])
       );
       return;
@@ -2177,7 +2237,7 @@
     if (!svg || !V_TEMPLES.length) return;
 
     document.getElementById("vishnuMapRegionChips").replaceChildren(
-      ...REGIONS.map((r) =>
+      ...VISHNU_REGIONS.map((r) =>
         el("button", {
           class: `chip${state.vishnu.mapRegion === r ? " active" : ""}`,
           text: r,
@@ -2243,13 +2303,13 @@
           el("div", { class: "rudra-sanskrit-sub", text: sg.sanskritHeading }),
           el("p", {
             class: "rudra-intro",
-            text: "Explore the four pillars of Maha Vishnu temple devotion — Suprabhatam awakening, Vedic Tirumanjanam abhisheka, Vishnu Sahasranama Tulasi Archana, and Kalyanotsavam — plus transparent official INR pass & seva rates across all twelve sacred shrines.",
+            text: `Explore the four pillars of Maha Vishnu temple devotion — Suprabhatam awakening, Vedic Tirumanjanam abhisheka, Vishnu Sahasranama Tulasi Archana, and Kalyanotsavam — plus transparent official INR pass & seva rates across all ${V_TEMPLES.length} sacred shrines.`,
           }),
           el("div", { style: "margin-top:16px;" }, [
             el("button", {
               class: "rudra-cta-btn",
               type: "button",
-              text: "Explore 12 Shrines →",
+              text: `Explore ${V_TEMPLES.length} Shrines →`,
               onclick: () => switchView("vishnu-explore"),
             }),
           ]),
@@ -2380,7 +2440,7 @@
     feesPane.appendChild(
       el("div", { class: "rudra-subhead", style: "margin-top:4px;" }, [
         el("div", { class: "rudra-eyebrow", text: "Official Trust Tariffs & Free Passes (INR)" }),
-        el("h3", { text: "Darshan & Seva Monetary Guide Across All 12 Shrines" }),
+        el("h3", { text: `Darshan & Seva Monetary Guide Across All ${sg.templeFees.length} Shrines` }),
       ])
     );
 
@@ -2476,7 +2536,7 @@
 
     const pEls = [];
     [
-      { key: "all", label: "All 12 Shrines" },
+      { key: "all", label: `All ${sg.templeFees.length} Shrines` },
       { key: "online", label: "Online Official Portal" },
       { key: "onsite", label: "Free Walk-In / Counter" },
     ].forEach((pd) => {
@@ -3340,7 +3400,817 @@
     renderShaktiPlanner();
   }
 
-  // Live 60fps Cosmic Starfield Canvas Animation on Huge Front-Page Banner (Zero Text, Zero AI)
+  // =========================================================================
+  // GANAPATI SECTION (Explore, Map, Ashtavinayak Yatra, Ganesh Puja, Live & Stories, Yatra Planner)
+  // =========================================================================
+  function renderGanapatiExplore() {
+    const chipWrap = document.getElementById("ganapatiRegionChips");
+    if (!chipWrap) return;
+    chipWrap.replaceChildren(
+      ...GANAPATI_REGIONS.map((r) =>
+        el("button", {
+          class: `chip${state.ganapati.region === r ? " active" : ""}`,
+          text: r,
+          onclick: () => { state.ganapati.region = r; renderGanapatiExplore(); },
+        })
+      )
+    );
+
+    const q = state.ganapati.search.trim().toLowerCase();
+    const filtered = G_TEMPLES.filter((t) => {
+      const okR = state.ganapati.region === "All" || t.region === state.ganapati.region;
+      const okQ = !q || [t.name, t.city, t.state, t.tagline, t.subtitle].some((s) => s.toLowerCase().includes(q));
+      return okR && okQ;
+    });
+
+    document.getElementById("ganapatiExploreHeading").textContent =
+      state.ganapati.region === "All" ? `${G_TEMPLES.length} Sacred Ganapati Sanctuaries` : `${state.ganapati.region} India Ganapati Sanctuaries`;
+    document.getElementById("ganapatiCountLabel").textContent = `${filtered.length} shrine${filtered.length === 1 ? "" : "s"}`;
+    document.getElementById("ganapatiStotramVerse").textContent = GANAPATI_DATA.stotramInvocation;
+
+    const grid = document.getElementById("ganapatiGrid");
+    if (!filtered.length) {
+      grid.replaceChildren(
+        el("div", { class: "panel-card", style: "grid-column:1/-1; text-align:center; padding:48px 20px;" }, [
+          el("h3", { text: "No matching shrines", style: "margin:0 0 8px; font-size:1.7rem;" }),
+          el("p", { class: "muted", text: `Clear your search or choose 'All' regions to view all ${G_TEMPLES.length} Ganapati sanctuaries.` }),
+        ])
+      );
+      return;
+    }
+
+    grid.replaceChildren(
+      ...filtered.map((t) => {
+        const isVis = state.ganapati.visited.has(t.id);
+        const isBm = state.ganapati.bookmarked.has(t.id);
+        const playingThis = state.audio.templeId === t.id && state.audio.playing;
+        return el("article", { class: "temple-card", onclick: () => openModal(t.id) }, [
+          el("div", { class: "card-media" }, [
+            el("img", { src: t.heroImage, alt: `${t.name} temple in ${t.city}, ${t.state}`, loading: "lazy" }),
+            el("div", { class: "card-media-scrim" }),
+            el("div", { class: "card-top-badges" }, [
+              el("span", { class: "seq-badge", text: String(t.order).padStart(2, "0") }),
+              el("div", { style: "display:flex; gap:6px; align-items:center;" }, [
+                t.ashtavinayakOrder && el("span", { class: "seq-badge", style: "background:rgba(244,168,67,0.92); color:#1d1007;", text: `Ashtavinayak #${t.ashtavinayakOrder}` }),
+                (t.liveDarshan.status === "LIVE_24X7" || t.liveDarshan.status === "SEASONAL") && liveBadgeEl(t, true),
+                isVis && el("span", { class: "seq-badge", style: "background:var(--live); color:#fff;", text: "✓" }),
+              ]),
+            ]),
+            el("div", { class: "card-title-overlay" }, [
+              el("div", { class: "stotram-mini", text: t.stotramLine }),
+              el("h3", { text: t.name }),
+            ]),
+          ]),
+          el("div", { class: "card-body" }, [
+            el("div", { class: "card-meta-row" }, [
+              el("span", { text: `⌖ ${t.city}, ${t.state}` }),
+              el("span", { class: "region-tag", text: t.region }),
+            ]),
+            el("p", { class: "card-tagline", text: t.tagline }),
+            el("div", { class: "card-actions" }, [
+              el("button", {
+                class: "text-btn",
+                text: playingThis ? "⏸ Playing story..." : `♪ ${t.audioChapters.length} chapters • ${t.gallery.length} photos`,
+                onclick: (e) => { e.stopPropagation(); playTempleChapter(t.id, 0); },
+              }),
+              el("button", {
+                class: "text-btn",
+                "aria-label": isBm ? "Remove bookmark" : "Bookmark shrine",
+                text: isBm ? "★ Saved" : "☆ Save",
+                onclick: (e) => {
+                  e.stopPropagation();
+                  if (state.ganapati.bookmarked.has(t.id)) state.ganapati.bookmarked.delete(t.id);
+                  else state.ganapati.bookmarked.add(t.id);
+                  persist();
+                  renderGanapatiExplore();
+                  updateHeroStats();
+                },
+              }),
+            ]),
+          ]),
+        ]);
+      })
+    );
+  }
+
+  function renderGanapatiMap() {
+    const svg = document.getElementById("ganapatiIndiaMapSvg");
+    if (!svg || !G_TEMPLES.length) return;
+
+    document.getElementById("ganapatiMapRegionChips").replaceChildren(
+      ...GANAPATI_REGIONS.map((r) =>
+        el("button", {
+          class: `chip${state.ganapati.mapRegion === r ? " active" : ""}`,
+          text: r,
+          onclick: () => { state.ganapati.mapRegion = r; renderGanapatiMap(); },
+        })
+      )
+    );
+    document.getElementById("ganapatiMapPresetChips").replaceChildren(
+      ...GANAPATI_DATA.presets.map((p) =>
+        el("button", {
+          class: "chip",
+          text: `${p.title} (${p.templeIds.length})`,
+          onclick: () => {
+            state.ganapati.draftTitle = p.title;
+            state.ganapati.draftIds = [...p.templeIds];
+            state.ganapati.selectedMapId = p.templeIds[0];
+            persist();
+            showToast(`Loaded ${p.title}`);
+            renderGanapatiMap();
+          },
+        })
+      )
+    );
+
+    renderBaseIndiaSvg(svg, {
+      temples: G_TEMPLES,
+      byId: G_BY_ID,
+      draftIds: state.ganapati.draftIds,
+      visited: state.ganapati.visited,
+      selectedMapId: state.ganapati.selectedMapId,
+      mapRegion: state.ganapati.mapRegion,
+      onSelect: (id) => { state.ganapati.selectedMapId = id; renderGanapatiMap(); },
+    });
+
+    const sel = G_BY_ID[state.ganapati.selectedMapId] || G_TEMPLES[0];
+    renderMapSidePanel(document.getElementById("ganapatiMapSelectedPanel"), sel, state.ganapati, G_BY_ID);
+  }
+
+  function renderAshtavinayak() {
+    const host = document.getElementById("ashtavinayakContent");
+    const ag = GANAPATI_DATA.ashtavinayakGuide;
+    if (!host || !ag) return;
+
+    host.textContent = "";
+
+    const artShowcase = el("figure", { class: "rudra-art-showcase" }, [
+      el("img", {
+        src: "assets/ganapati/morgaon_1.jpg",
+        alt: "Shree Mayureshwar Mandir at Morgaon, the starting and concluding shrine of Maharashtra Ashtavinayak Yatra",
+        loading: "eager",
+      }),
+      el("figcaption", { class: "rudra-art-caption", text: "Morgaon to Ranjangaon & Return • Eight Swayambhu Shrines" }),
+    ]);
+    attach3DTilt(artShowcase);
+
+    const ashtavinayakStops = G_TEMPLES.filter((t) => Number.isFinite(t.ashtavinayakOrder)).sort(
+      (a, b) => a.ashtavinayakOrder - b.ashtavinayakOrder
+    );
+    const ashtaIds = ashtavinayakStops.map((t) => t.id);
+
+    host.appendChild(
+      el("header", { class: "rudra-hero-split" }, [
+        el("div", { class: "rudra-hero-copy" }, [
+          el("div", { class: "rudra-eyebrow", text: "Maharashtra Parikrama • 8 Swayambhu Shrines" }),
+          el("h2", { class: "rudra-title", text: "Ashtavinayak Yatra" }),
+          el("div", { class: "rudra-sanskrit-sub", text: ag.sanskritTitle }),
+          el("p", { class: "rudra-intro", text: ag.intro }),
+          el("div", { class: "btn-row", style: "margin-top:16px;" }, [
+            el("button", {
+              class: "rudra-cta-btn",
+              type: "button",
+              text: "Load 8-Stop Ashtavinayak Parikrama into Planner →",
+              onclick: () => {
+                state.ganapati.draftTitle = "Ashtavinayak Yatra (Shastric Parikrama)";
+                state.ganapati.draftIds = [...ashtaIds];
+                state.ganapati.selectedMapId = ashtaIds[0] || "morgaon";
+                persist();
+                showToast("Loaded all 8 Ashtavinayak shrines into Planner");
+                switchView("ganapati-yatra");
+              },
+            }),
+            el("button", {
+              class: "rudra-link-btn secondary",
+              type: "button",
+              text: "View Map Loop",
+              onclick: () => {
+                state.ganapati.draftTitle = "Ashtavinayak Yatra (Shastric Parikrama)";
+                state.ganapati.draftIds = [...ashtaIds];
+                state.ganapati.mapRegion = "West";
+                state.ganapati.selectedMapId = ashtaIds[0] || "morgaon";
+                persist();
+                switchView("ganapati-map");
+              },
+            }),
+          ]),
+        ]),
+        artShowcase,
+      ])
+    );
+
+    if (ag.puranaQuote) {
+      host.appendChild(
+        el("blockquote", { class: "rudra-quote-card" }, [
+          el("div", { class: "rudra-quote-sanskrit", text: ag.puranaQuote.sanskrit }),
+          el("div", { class: "rudra-quote-translit", text: ag.puranaQuote.transliteration }),
+          el("div", { class: "rudra-quote-meaning", text: `“${ag.puranaQuote.meaning}”` }),
+          el("footer", { class: "rudra-quote-source", text: `Source: ${ag.puranaQuote.source}` }),
+        ])
+      );
+    }
+
+    if (Array.isArray(ag.quickFacts) && ag.quickFacts.length) {
+      host.appendChild(
+        el(
+          "div",
+          { class: "ashtavinayak-facts-grid" },
+          ag.quickFacts.map((f) =>
+            el("div", { class: "ashta-fact-box" }, [
+              el("div", { class: "ashta-fact-k", text: f.label }),
+              el("div", { class: "ashta-fact-v", text: f.value }),
+            ])
+          )
+        )
+      );
+    }
+
+    host.appendChild(
+      el("div", { class: "rudra-subhead" }, [
+        el("div", { class: "rudra-eyebrow", text: "Shastric Parikrama Order (1 → 8 → 1)" }),
+        el("h3", { text: "The Eight Swayambhu Shrines of Maharashtra" }),
+      ])
+    );
+
+    const stopsGrid = el("div", { class: "ashtavinayak-stops-grid" });
+    ashtavinayakStops.forEach((t, idx) => {
+      const nextStop = ashtavinayakStops[(idx + 1) % ashtavinayakStops.length];
+      const legToNext = nextStop ? roadKm(t, nextStop) : 0;
+      const isVis = state.ganapati.visited.has(t.id);
+      const inRoute = state.ganapati.draftIds.includes(t.id);
+      stopsGrid.appendChild(
+        el("article", { class: "ashta-stop-card", onclick: () => openModal(t.id) }, [
+          el("div", { class: "ashta-stop-media" }, [
+            el("img", { src: t.heroImage, alt: `${t.name} in ${t.city}, Maharashtra`, loading: "lazy" }),
+            el("div", { class: "ashta-stop-scrim" }),
+            el("div", { class: "ashta-stop-top" }, [
+              el("span", { class: "ashta-order-pill", text: `Stop ${t.ashtavinayakOrder} of 8` }),
+              el("span", { class: "ashta-trunk-pill", text: t.trunkSide || "Swayambhu" }),
+            ]),
+            el("div", { class: "ashta-stop-titlebar" }, [
+              el("h4", { text: t.name }),
+            ]),
+          ]),
+          el("div", { class: "ashta-stop-body" }, [
+            el("div", {
+              class: "ashta-stop-meta",
+              text: `${t.city}, ${t.state} • ${t.riverBasin || "Sahyadri–Deccan"}${isVis ? " • ✓ Visited" : ""}`,
+            }),
+            el("p", { class: "ashta-stop-desc", text: t.tagline }),
+            el("div", { class: "muted", style: "font-size:0.78rem; color:rgba(248,239,228,0.74);", text: `Darshan: ${t.travelGuide.darshanTimings} • Next (${nextStop.city}): ~${legToNext} km` }),
+            el("div", { class: "rudra-temple-actions" }, [
+              el("button", {
+                class: "rudra-link-btn primary",
+                type: "button",
+                text: "Temple Guide & Audio",
+                onclick: (e) => { e.stopPropagation(); openModal(t.id, "overview"); },
+              }),
+              el("button", {
+                class: "rudra-link-btn secondary",
+                type: "button",
+                text: inRoute ? "✓ In Route" : "+ Add to Route",
+                onclick: (e) => { e.stopPropagation(); toggleInDraft(t.id); },
+              }),
+            ]),
+          ]),
+        ])
+      );
+    });
+    host.appendChild(stopsGrid);
+
+    host.appendChild(
+      el("div", { class: "rudra-subhead" }, [
+        el("div", { class: "rudra-eyebrow", text: "Recommended Travel Schedules" }),
+        el("h3", { text: "2-Day Weekend vs. 3-Day Peaceful Itineraries" }),
+      ])
+    );
+
+    const routeCards = el("div", { class: "ashta-route-cards" });
+    (ag.routePlans || []).forEach((rp) => {
+      const card = el("article", { class: "rudra-3d-card" }, [
+        el("div", { class: "rudra-card-top" }, [
+          el("span", { class: "rudra-power-pill", text: rp.badge }),
+        ]),
+        el("h3", { class: "rudra-card-title", style: "font-size:1.58rem;", text: rp.title }),
+        el("div", { class: "muted", style: "font-size:0.84rem; color:#ffd996; margin:4px 0 12px;", text: rp.summary }),
+        el("ol", { class: "rudra-steps" }, rp.days.map((d) => el("li", { text: d }))),
+      ]);
+      attach3DTilt(card);
+      routeCards.appendChild(card);
+    });
+    host.appendChild(routeCards);
+
+    if (Array.isArray(ag.pilgrimNotes) && ag.pilgrimNotes.length) {
+      host.appendChild(
+        el("div", { class: "rudra-disclaimer-box" }, [
+          el("strong", { style: "display:block; margin-bottom:6px; color:#ffe3b0;", text: "Essential Maharashtra Ashtavinayak Pilgrim Advisories:" }),
+          el("ul", { style: "margin:0; padding-left:18px; display:flex; flex-direction:column; gap:5px;" }, ag.pilgrimNotes.map((n) => el("li", { text: n }))),
+        ])
+      );
+    }
+  }
+
+  let ganapatiPujaRendered = false;
+  function renderGanapatiPuja() {
+    const host = document.getElementById("ganapatiPujaContent");
+    const pg = GANAPATI_DATA.pujaGuide;
+    if (!host || !pg) return;
+    if (ganapatiPujaRendered && host.childNodes.length > 0) return;
+
+    host.textContent = "";
+
+    const artShowcase = el("figure", { class: "rudra-art-showcase" }, [
+      el("img", {
+        src: "assets/ganapati/siddhivinayak_mumbai_1.jpg",
+        alt: "Shree Siddhivinayak Ganapati Temple in Prabhadevi, Mumbai",
+        loading: "eager",
+      }),
+      el("figcaption", { class: "rudra-art-caption", text: "Gāṇapatya Arcanā — Atharvaśīrṣa, Dūrvā Abhiṣeka & Saṅkaṣṭī Vrat" }),
+    ]);
+    attach3DTilt(artShowcase);
+
+    host.appendChild(
+      el("header", { class: "rudra-hero-split" }, [
+        el("div", { class: "rudra-hero-copy" }, [
+          el("div", { class: "rudra-eyebrow", text: "Atharvaveda, Mudgala Purāṇa & Āgama Vidhi" }),
+          el("h2", { class: "rudra-title", text: "Ganesh Puja" }),
+          el("div", { class: "rudra-sanskrit-sub", text: pg.sanskritHeading }),
+          el("p", {
+            class: "rudra-intro",
+            text: pg.traditionNote || "Explore authentic Ganapati rituals across India — Atharvashirsha Sahasravartan, Panchamrit Durva Abhishek, Sankashti Vrat, and Ashtadravya Ganapati Homam — alongside official INR pass & puja tariffs across 25 shrines.",
+          }),
+          el("div", { class: "btn-row", style: "margin-top:16px;" }, [
+            el("button", {
+              class: "rudra-cta-btn",
+              type: "button",
+              text: `Explore ${G_TEMPLES.length} Sanctuaries →`,
+              onclick: () => switchView("ganapati-explore"),
+            }),
+            el("button", {
+              class: "rudra-link-btn secondary",
+              type: "button",
+              text: "Ashtavinayak Yatra →",
+              onclick: () => switchView("ganapati-ashtavinayak"),
+            }),
+          ]),
+        ]),
+        artShowcase,
+      ])
+    );
+
+    if (pg.invocationQuote) {
+      host.appendChild(
+        el("blockquote", { class: "rudra-quote-card" }, [
+          el("div", { class: "rudra-quote-sanskrit", text: pg.invocationQuote.sanskrit }),
+          el("div", { class: "rudra-quote-translit", text: pg.invocationQuote.transliteration }),
+          el("div", { class: "rudra-quote-meaning", text: `“${pg.invocationQuote.meaning}”` }),
+          el("footer", { class: "rudra-quote-source", text: `Source: ${pg.invocationQuote.source}` }),
+        ])
+      );
+    }
+
+    const ritualsPane = el("div", { class: "rudra-subpane", id: "ganapatiPaneRituals", role: "tabpanel" });
+    const feesPane = el("div", { class: "rudra-subpane", id: "ganapatiPaneFees", role: "tabpanel", hidden: "hidden" });
+
+    let activeSubtab = "rituals";
+    const subBtns = {};
+    function setSubtab(key) {
+      activeSubtab = key;
+      Object.entries(subBtns).forEach(([k, btn]) => {
+        btn.classList.toggle("active", k === activeSubtab);
+        btn.setAttribute("aria-selected", k === activeSubtab ? "true" : "false");
+      });
+      if (key === "rituals") {
+        ritualsPane.removeAttribute("hidden");
+        feesPane.setAttribute("hidden", "hidden");
+      } else {
+        feesPane.removeAttribute("hidden");
+        ritualsPane.setAttribute("hidden", "hidden");
+      }
+    }
+
+    subBtns.rituals = el("button", {
+      class: "rudra-subtab-btn active",
+      type: "button",
+      role: "tab",
+      "aria-selected": "true",
+      text: "Rituals & Scripture",
+      onclick: () => setSubtab("rituals"),
+    });
+    subBtns.fees = el("button", {
+      class: "rudra-subtab-btn",
+      type: "button",
+      role: "tab",
+      "aria-selected": "false",
+      text: `Temple Fees (${pg.templeFees.length} Shrines)`,
+      onclick: () => setSubtab("fees"),
+    });
+
+    host.appendChild(
+      el("div", { class: "rudra-subtabs", role: "tablist", "aria-label": "Ganapati Puja sections" }, [
+        subBtns.rituals,
+        subBtns.fees,
+      ])
+    );
+    host.appendChild(ritualsPane);
+    host.appendChild(feesPane);
+
+    const ritualsGrid = el("div", { class: "rudra-cards-grid" });
+    pg.rituals.forEach((rt) => {
+      const card = el("article", { class: "rudra-3d-card" }, [
+        el("div", { class: "rudra-card-top" }, [
+          el("span", { class: "rudra-power-pill", text: rt.duration }),
+          el("span", { class: "rudra-level-badge", text: rt.badge }),
+        ]),
+        el("div", { class: "rudra-card-title-row" }, [
+          el("h3", { class: "rudra-card-title", text: rt.name }),
+          el("span", { class: "rudra-card-sanskrit", text: rt.sanskrit }),
+        ]),
+        el("div", { class: "rudra-steps-label", text: "Key Observances" }),
+        el("ol", { class: "rudra-steps" }, rt.highlights.map((h) => el("li", { text: h }))),
+        el("div", { class: "rudra-card-ref", text: rt.reference }),
+      ]);
+      attach3DTilt(card);
+      ritualsGrid.appendChild(card);
+    });
+    ritualsPane.appendChild(ritualsGrid);
+
+    ritualsPane.appendChild(
+      el("div", { class: "rudra-subhead" }, [
+        el("div", { class: "rudra-eyebrow", text: "Primary Sources" }),
+        el("h3", { text: "Vedic, Purāṇic & Gāṇapatya References" }),
+      ])
+    );
+    const refsGrid = el("div", { class: "rudra-refs-grid" });
+    pg.references.forEach((ref) => {
+      refsGrid.appendChild(
+        el("article", { class: "rudra-ref-card" }, [
+          el("span", { class: "rudra-ref-cat", text: ref.category }),
+          el("h4", { class: "rudra-ref-name", style: "margin:2px 0 0;", text: ref.textName }),
+          el("div", { class: "rudra-ref-cite", text: ref.citation }),
+          el("p", { class: "rudra-ref-detail", text: ref.detail }),
+        ])
+      );
+    });
+    ritualsPane.appendChild(refsGrid);
+
+    ritualsPane.appendChild(
+      el("div", { class: "rudra-subhead" }, [
+        el("div", { class: "rudra-eyebrow", text: "Sacred Offerings" }),
+        el("h3", { text: "Traditional Ganapati Offerings" }),
+      ])
+    );
+    const offGrid = el("div", { class: "rudra-dravyas-grid" });
+    pg.offerings.forEach((o) => {
+      offGrid.appendChild(
+        el("article", { class: "rudra-dravya-card" }, [
+          el("div", { class: "rudra-dravya-top" }, [
+            el("span", { class: "rudra-dravya-name", text: o.name }),
+            el("span", { class: "rudra-dravya-sa", text: o.sanskrit }),
+          ]),
+          el("div", { class: "rudra-dravya-sym", text: o.symbol }),
+          el("p", { class: "rudra-dravya-ben", text: o.benefit }),
+        ])
+      );
+    });
+    ritualsPane.appendChild(offGrid);
+
+    feesPane.appendChild(
+      el("div", { class: "rudra-subhead", style: "margin-top:4px;" }, [
+        el("div", { class: "rudra-eyebrow", text: "Official Trust Tariffs & Free Entry (INR)" }),
+        el("h3", { text: `Darshan & Puja Monetary Guide Across ${pg.templeFees.length} Shrines` }),
+      ])
+    );
+
+    const feeTbody = el("tbody");
+    pg.templeFees.forEach((tf) => {
+      feeTbody.appendChild(
+        el("tr", {}, [
+          el("td", {}, [
+            el("div", { class: "rudra-tbl-name", text: tf.name }),
+            el("span", { style: "font-size:0.75rem; color:rgba(248,239,228,0.68);", text: tf.cityState }),
+          ]),
+          el("td", { text: tf.bookingMode }),
+          el("td", { style: "color:#ffe3b0;", text: tf.darshanEntry }),
+          el("td", { text: tf.specialPuja }),
+          el("td", { text: tf.majorSeva }),
+        ])
+      );
+    });
+    feesPane.appendChild(
+      el("div", { class: "rudra-table-wrap", style: "margin-bottom:20px;" }, [
+        el("table", { class: "rudra-table", style: "min-width:860px;" }, [
+          el("thead", {}, [
+            el("tr", {}, [
+              el("th", { text: "Shrine" }),
+              el("th", { text: "Booking" }),
+              el("th", { text: "Darshan Entry" }),
+              el("th", { text: "Special Puja / Abhishek" }),
+              el("th", { text: "Major Sevas" }),
+            ]),
+          ]),
+          feeTbody,
+        ]),
+      ])
+    );
+
+    let activeMode = "all";
+    let searchTerm = "";
+    const controls = el("div", { class: "rudra-fee-controls" });
+    const pillsWrap = el("div", { class: "rudra-filter-pills", role: "group", "aria-label": "Filter Ganapati shrines" });
+    const searchInput = el("input", { class: "rudra-fee-search", type: "search", placeholder: "Search shrine or state…", "aria-label": "Search Ganapati fee details" });
+    const feeGrid = el("div", { class: "rudra-fee-grid" });
+
+    function renderGFees() {
+      feeGrid.textContent = "";
+      const q = searchTerm.trim().toLowerCase();
+      const matches = pg.templeFees.filter((tf) => {
+        const modeOk = activeMode === "all" || tf.modeKey === activeMode;
+        if (!modeOk) return false;
+        if (!q) return true;
+        return `${tf.name} ${tf.cityState} ${tf.trustName} ${tf.bookingMode}`.toLowerCase().includes(q);
+      });
+      if (!matches.length) {
+        feeGrid.appendChild(el("div", { class: "rudra-fee-empty", text: "No shrine matches that filter." }));
+        return;
+      }
+      matches.forEach((tf) => {
+        const badgeClass = tf.modeKey === "online" ? "mode-online" : "mode-onsite";
+        const actions = [
+          el("a", {
+            class: "rudra-link-btn primary",
+            href: safeUrl(tf.officialUrl),
+            target: "_blank",
+            rel: "noopener noreferrer",
+            text: `${tf.officialLabel} ↗`,
+          }),
+        ];
+        if (G_BY_ID[tf.id]) {
+          actions.push(
+            el("button", { class: "rudra-link-btn secondary", type: "button", text: "Temple Guide", onclick: () => openModal(tf.id, "overview") })
+          );
+        }
+        feeGrid.appendChild(
+          el("article", { class: "rudra-temple-card" }, [
+            el("div", { class: "rudra-temple-head" }, [
+              el("div", {}, [
+                el("h4", { class: "rudra-temple-name", text: tf.name }),
+                el("div", { class: "rudra-temple-loc", text: tf.cityState }),
+                el("div", { class: "rudra-temple-trust", text: tf.trustName }),
+              ]),
+              el("span", { class: `rudra-mode-badge ${badgeClass}`, text: tf.bookingMode }),
+            ]),
+            el("div", { class: "rudra-fee-rows" }, [
+              el("div", { class: "rudra-fee-row" }, [el("span", { class: "rudra-fee-k", text: "Darshan Entry" }), el("span", { class: "rudra-fee-v", text: tf.darshanEntry })]),
+              el("div", { class: "rudra-fee-row" }, [el("span", { class: "rudra-fee-k", text: "Special Puja" }), el("span", { class: "rudra-fee-v", text: tf.specialPuja })]),
+              el("div", { class: "rudra-fee-row" }, [el("span", { class: "rudra-fee-k", text: "Major Sevas" }), el("span", { class: "rudra-fee-v", text: tf.majorSeva })]),
+            ]),
+            el("p", { class: "rudra-temple-notes", text: tf.notes }),
+            el("div", { class: "rudra-temple-actions" }, actions),
+          ])
+        );
+      });
+    }
+
+    const pillDefs = [
+      { key: "all", label: `All ${pg.templeFees.length} Shrines` },
+      { key: "online", label: "Official Online Portal" },
+      { key: "onsite", label: "On-Site / Free Queue" },
+    ];
+    const pillEls = [];
+    pillDefs.forEach((pd) => {
+      const btn = el("button", {
+        class: `rudra-filter-pill${pd.key === "all" ? " active" : ""}`,
+        type: "button",
+        text: pd.label,
+        onclick: () => {
+          activeMode = pd.key;
+          pillEls.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderGFees();
+        },
+      });
+      pillEls.push(btn);
+      pillsWrap.appendChild(btn);
+    });
+    searchInput.addEventListener("input", (e) => { searchTerm = e.target.value; renderGFees(); });
+    controls.appendChild(pillsWrap);
+    controls.appendChild(searchInput);
+    feesPane.appendChild(controls);
+    feesPane.appendChild(feeGrid);
+    renderGFees();
+
+    feesPane.appendChild(
+      el("div", {
+        class: "rudra-disclaimer-box",
+        text: "Important notice: Every Maharashtra Ashtavinayak temple and almost all Ganapati shrines across India offer completely free general darshan. Always obtain official prasad, QR passes, or abhishek receipts exclusively inside temple trust offices or listed government websites.",
+      })
+    );
+
+    ganapatiPujaRendered = true;
+  }
+
+  function renderGanapatiLiveAudio() {
+    const grid = document.getElementById("ganapatiLiveAudioGrid");
+    if (!grid) return;
+    document.getElementById("ganapatiSegLiveBtn").classList.toggle("active", state.ganapati.liveSubTab === "live");
+    document.getElementById("ganapatiSegAudioBtn").classList.toggle("active", state.ganapati.liveSubTab === "audio");
+    document.getElementById("ganapatiHubSpeedBtn").textContent = `Speed: ${state.audio.rate}×`;
+    syncLangSwitchers();
+
+    if (state.ganapati.liveSubTab === "live") {
+      const rank = { LIVE_24X7: 0, SEASONAL: 1, TIMED_AARTI: 2, FESTIVAL_ONLY: 2, UNAVAILABLE: 3 };
+      const sorted = [...G_TEMPLES].sort((a, b) => (rank[a.liveDarshan.status] ?? 3) - (rank[b.liveDarshan.status] ?? 3));
+      grid.replaceChildren(
+        ...sorted.map((t) =>
+          el("div", { class: "list-card" }, [
+            el("div", { class: "list-card-head" }, [
+              el("img", { src: t.heroImage, alt: t.name, class: "thumb-sm" }),
+              el("div", { style: "flex:1; min-width:0;" }, [
+                el("div", { style: "display:flex; gap:6px; align-items:center; flex-wrap:wrap;" }, [
+                  el("span", { class: "seq-badge light", text: String(t.order).padStart(2, "0") }),
+                  liveBadgeEl(t),
+                ]),
+                el("h3", { style: "margin:4px 0 0; font-size:1.45rem;", text: t.name }),
+                el("div", { class: "muted", style: "font-size:0.82rem;", text: `${t.city}, ${t.state}` }),
+              ]),
+            ]),
+            el("div", { style: "font-size:0.88rem; font-weight:600;", text: t.liveDarshan.timingNote }),
+            el("div", { class: "muted", style: "font-size:0.84rem;", text: t.liveDarshan.channelNote }),
+            el("div", { class: "btn-row", style: "margin-top:4px;" }, [
+              t.liveDarshan.streamUrl
+                ? el("a", {
+                    class: "btn btn-primary",
+                    style: "flex:1;",
+                    href: safeUrl(t.liveDarshan.streamUrl),
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                    text: t.liveDarshan.status === "LIVE_24X7" ? "Watch Official Live ↗" : "Official Portal ↗",
+                  })
+                : el("span", { class: "muted", style: "font-size:0.83rem;", text: "No continuous official webcam stream" }),
+              el("button", { class: "btn btn-outline", text: "Details", onclick: () => openModal(t.id) }),
+            ]),
+          ])
+        )
+      );
+    } else {
+      const isDev = state.audio.lang === "hi" || state.audio.lang === "mr";
+      grid.replaceChildren(
+        ...G_TEMPLES.map((t) => {
+          const isActive = state.audio.templeId === t.id;
+          const isPlaying = isActive && state.audio.playing;
+          const ch = t.audioChapters[isActive ? state.audio.chapterIdx : 0];
+          const loc = chapterText(ch);
+          return el("div", { class: "list-card", style: isActive ? "border-color:var(--primary);" : "" }, [
+            el("div", { class: "list-card-head" }, [
+              el("button", {
+                class: "icon-btn",
+                style: `width:48px; height:48px; flex-shrink:0; background:${isPlaying ? "var(--primary)" : "var(--secondary-soft)"}; color:${isPlaying ? "var(--primary-on)" : "var(--secondary-on)"};`,
+                text: isPlaying ? "⏸" : "▶",
+                "aria-label": isPlaying ? `Pause ${t.name}` : `Play ${t.name}`,
+                onclick: () => playTempleChapter(t.id, isActive ? state.audio.chapterIdx : 0),
+              }),
+              el("div", { style: "flex:1; min-width:0;" }, [
+                el("h3", { style: "margin:0; font-size:1.4rem;", text: `${String(t.order).padStart(2, "0")} • ${t.name}` }),
+                el("div", {
+                  class: `muted${isDev ? " chapter-devanagari" : ""}`,
+                  style: "font-size:0.84rem;",
+                  text: isActive ? `Ch. ${ch.number}: ${loc.title}` : `${t.audioChapters.length} chapters • ${AUDIO_LANGS[state.audio.lang].short} • ${t.city}`,
+                }),
+              ]),
+              el("button", { class: "text-btn", text: "Chapters →", onclick: () => openModal(t.id, "media") }),
+            ]),
+          ]);
+        })
+      );
+    }
+  }
+
+  function renderGanapatiPlanner() {
+    const pct = Math.round((state.ganapati.visited.size / Math.max(1, G_TEMPLES.length)) * 100);
+    document.getElementById("ganapatiProgressTitle").textContent = `${state.ganapati.visited.size} of ${G_TEMPLES.length} Ganapati Shrines Visited`;
+    document.getElementById("ganapatiProgressSub").textContent = `${state.ganapati.bookmarked.size} bookmarked for future yatras`;
+    document.getElementById("ganapatiProgressPct").textContent = `${pct}%`;
+    document.getElementById("ganapatiProgressBar").style.width = `${pct}%`;
+    document.getElementById("ganapatiTripTitleInput").value = state.ganapati.draftTitle;
+
+    const totalKm = totalRouteKm(state.ganapati.draftIds, G_BY_ID);
+    document.getElementById("ganapatiDraftTripSummary").textContent =
+      state.ganapati.draftIds.length >= 2
+        ? `${state.ganapati.draftIds.length} stops • Est. ~${totalKm} km • ${formatHours(totalKm)} driving`
+        : state.ganapati.draftIds.length === 1
+          ? "1 stop selected — add another shrine to compute driving distance."
+          : "No stops yet — load a curated circuit below or add from Explore / Map.";
+
+    const stopsWrap = document.getElementById("ganapatiDraftStopsList");
+    stopsWrap.replaceChildren();
+    state.ganapati.draftIds.forEach((id, idx) => {
+      const t = G_BY_ID[id];
+      if (!t) return;
+      stopsWrap.appendChild(
+        el("div", { class: "stop-row" }, [
+          el("span", { class: "stop-num", text: String(idx + 1) }),
+          el("div", { style: "flex:1; min-width:0; cursor:pointer;", onclick: () => openModal(t.id) }, [
+            el("div", { style: "font-weight:700;", text: t.name }),
+            el("div", { class: "muted", style: "font-size:0.82rem;", text: `${t.city}, ${t.state}` }),
+          ]),
+          el("button", { class: "icon-btn", style: "width:34px; height:34px;", text: "↑", disabled: idx === 0, onclick: () => { moveGanapatiStop(idx, -1); }, "aria-label": "Move up" }),
+          el("button", { class: "icon-btn", style: "width:34px; height:34px;", text: "↓", disabled: idx === state.ganapati.draftIds.length - 1, onclick: () => { moveGanapatiStop(idx, 1); }, "aria-label": "Move down" }),
+          el("button", { class: "icon-btn", style: "width:34px; height:34px;", text: "✕", onclick: () => toggleInDraft(t.id), "aria-label": "Remove stop" }),
+        ])
+      );
+      if (idx < state.ganapati.draftIds.length - 1) {
+        const next = G_BY_ID[state.ganapati.draftIds[idx + 1]];
+        if (next) {
+          const leg = roadKm(t, next);
+          stopsWrap.appendChild(el("div", { class: "leg-indicator", text: `↓ ~${leg} km • ${formatHours(leg)} estimate` }));
+        }
+      }
+    });
+
+    document.getElementById("ganapatiPresetsList").replaceChildren(
+      ...GANAPATI_DATA.presets.map((p) =>
+        el("div", { class: "portal-link", style: "cursor:pointer;", onclick: () => {
+          state.ganapati.draftTitle = p.title;
+          state.ganapati.draftIds = [...p.templeIds];
+          persist();
+          showToast(`Loaded ${p.title}`);
+          renderGanapatiPlanner();
+        } }, [
+          el("div", {}, [
+            el("div", { class: "section-eyebrow", text: p.durationLabel }),
+            el("div", { style: "font-weight:700;", text: p.title }),
+            el("div", { class: "muted", style: "font-size:0.83rem;", text: p.subtitle }),
+          ]),
+          el("span", { style: "color:var(--primary); font-weight:700;", text: "Load →" }),
+        ])
+      )
+    );
+
+    const savedWrap = document.getElementById("ganapatiSavedTripsList");
+    if (!state.ganapati.savedTrips.length) {
+      savedWrap.replaceChildren(el("p", { class: "muted", style: "margin:0; font-size:0.9rem;", text: "Save your custom route above to keep it in your browser." }));
+    } else {
+      savedWrap.replaceChildren(
+        ...state.ganapati.savedTrips.map((trip) =>
+          el("div", { class: "portal-link" }, [
+            el("div", { style: "flex:1; cursor:pointer;", onclick: () => {
+              state.ganapati.draftTitle = trip.title;
+              state.ganapati.draftIds = [...trip.stopIds];
+              persist();
+              showToast(`Loaded '${trip.title}'`);
+              renderGanapatiPlanner();
+            } }, [
+              el("div", { style: "font-weight:700;", text: trip.title }),
+              el("div", { class: "muted", style: "font-size:0.82rem;", text: `${trip.stopIds.length} stops • ~${totalRouteKm(trip.stopIds, G_BY_ID)} km` }),
+            ]),
+            el("button", { class: "text-btn", style: "color:var(--danger);", text: "Delete", onclick: () => {
+              state.ganapati.savedTrips = state.ganapati.savedTrips.filter((s) => s.id !== trip.id);
+              persist();
+              renderGanapatiPlanner();
+            } }),
+          ])
+        )
+      );
+    }
+
+    document.getElementById("ganapatiChecklistContainer").replaceChildren(
+      ...G_TEMPLES.map((t) => {
+        const isVis = state.ganapati.visited.has(t.id);
+        return el("div", {
+          class: `checklist-row${isVis ? " visited" : ""}`,
+          onclick: () => {
+            if (state.ganapati.visited.has(t.id)) state.ganapati.visited.delete(t.id);
+            else state.ganapati.visited.add(t.id);
+            persist();
+            updateHeroStats();
+            renderGanapatiPlanner();
+          },
+        }, [
+          el("span", { style: `font-weight:700; color:${isVis ? "var(--live)" : "var(--text-muted)"}; font-size:1.1rem;`, text: isVis ? "✓" : "○" }),
+          el("span", { class: "seq-badge light", text: String(t.order).padStart(2, "0") }),
+          el("div", { style: "flex:1;" }, [
+            el("div", { style: "font-weight:600; font-size:0.92rem;", text: t.name }),
+            el("div", { class: "muted", style: "font-size:0.78rem;", text: `${t.city}, ${t.state}` }),
+          ]),
+          state.ganapati.bookmarked.has(t.id) && el("span", { style: "color:var(--primary);", text: "★" }),
+        ]);
+      })
+    );
+  }
+
+  function moveGanapatiStop(idx, dir) {
+    const target = idx + dir;
+    if (target < 0 || target >= state.ganapati.draftIds.length) return;
+    const copy = [...state.ganapati.draftIds];
+    const [item] = copy.splice(idx, 1);
+    copy.splice(target, 0, item);
+    state.ganapati.draftIds = copy;
+    persist();
+    renderGanapatiPlanner();
+  }
+
+  // Live 60fps Cosmic Starfield Canvas Animation across Full Page Background (Zero Text, Zero AI)
   function initCosmicStarfield() {
     const canvas = document.getElementById("cosmicVideoCanvas");
     if (!canvas || !canvas.getContext) return;
@@ -3348,11 +4218,11 @@
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const stars = Array.from({ length: 120 }, () => ({
+    const stars = Array.from({ length: 165 }, () => ({
       x: Math.random(),
       y: Math.random(),
       r: 0.6 + Math.random() * 1.9,
-      speed: 0.00018 + Math.random() * 0.00045,
+      speed: 0.00014 + Math.random() * 0.00038,
       twinkleSpeed: 0.8 + Math.random() * 2.4,
       phase: Math.random() * Math.PI * 2,
       warm: Math.random() > 0.45,
@@ -3360,9 +4230,8 @@
 
     function resize() {
       const box = canvas.parentElement;
-      if (!box) return;
-      const w = box.clientWidth || 1200;
-      const h = box.clientHeight || 480;
+      const w = (box && box.clientWidth) || window.innerWidth || 1280;
+      const h = (box && box.clientHeight) || window.innerHeight || 720;
       canvas.width = w;
       canvas.height = h;
     }
@@ -3373,7 +4242,7 @@
     function tick() {
       const w = canvas.width;
       const h = canvas.height;
-      if (state.view === "about" && w > 0 && h > 0) {
+      if (w > 0 && h > 0) {
         const dt = (Date.now() - t0) * 0.001;
         ctx.clearRect(0, 0, w, h);
         for (let i = 0; i < stars.length; i++) {
@@ -3611,6 +4480,67 @@
     );
   });
 
+  // Ganapati UI Event Bindings
+  document.getElementById("ganapatiSearchInput").addEventListener("input", (e) => {
+    state.ganapati.search = e.target.value;
+    renderGanapatiExplore();
+  });
+  document.getElementById("ganapatiSegLiveBtn").addEventListener("click", () => { state.ganapati.liveSubTab = "live"; renderGanapatiLiveAudio(); });
+  document.getElementById("ganapatiSegAudioBtn").addEventListener("click", () => { state.ganapati.liveSubTab = "audio"; renderGanapatiLiveAudio(); });
+  document.getElementById("ganapatiHubSpeedBtn").addEventListener("click", cycleSpeed);
+  document.querySelectorAll("#ganapatiHubLangGroup .lang-pill").forEach((btn) => {
+    btn.addEventListener("click", () => setAudioLang(btn.dataset.lang));
+  });
+  document.getElementById("ganapatiTripTitleInput").addEventListener("input", (e) => {
+    state.ganapati.draftTitle = e.target.value;
+    persist();
+  });
+  document.getElementById("ganapatiClearTripBtn").addEventListener("click", () => {
+    state.ganapati.draftIds = [];
+    persist();
+    renderGanapatiPlanner();
+  });
+  document.getElementById("ganapatiOptimizeBtn").addEventListener("click", () => {
+    state.ganapati.draftIds = optimizeOrder(state.ganapati.draftIds, G_BY_ID);
+    persist();
+    showToast("Optimized Ganapati route for shortest leg distance");
+    renderGanapatiPlanner();
+  });
+  document.getElementById("ganapatiSaveTripBtn").addEventListener("click", () => {
+    if (!state.ganapati.draftIds.length) { showToast("Add at least one shrine first"); return; }
+    state.ganapati.savedTrips.unshift({
+      id: Date.now(),
+      title: state.ganapati.draftTitle.trim() || "Custom Ganapati Yatra",
+      stopIds: [...state.ganapati.draftIds],
+    });
+    persist();
+    showToast("Road trip saved locally");
+    renderGanapatiPlanner();
+  });
+  document.getElementById("ganapatiOpenMapsRouteBtn").addEventListener("click", () => {
+    if (!state.ganapati.draftIds.length) { showToast("Add stops to open route"); return; }
+    window.open(safeUrl(googleMapsRouteUrl(state.ganapati.draftIds, G_BY_ID)), "_blank", "noopener,noreferrer");
+  });
+  document.getElementById("ganapatiCopyItineraryBtn").addEventListener("click", () => {
+    if (!state.ganapati.draftIds.length) return;
+    const km = totalRouteKm(state.ganapati.draftIds, G_BY_ID);
+    const lines = [
+      `Ganapati Sanctuary Road Trip: ${state.ganapati.draftTitle}`,
+      `${state.ganapati.draftIds.length} stops • Est. ~${km} km (~${formatHours(km)} driving)`,
+      "",
+      ...state.ganapati.draftIds.map((id, i) => {
+        const t = G_BY_ID[id];
+        return `${i + 1}. ${t.name} (${t.city}, ${t.state})`;
+      }),
+      "",
+      `Google Maps: ${googleMapsRouteUrl(state.ganapati.draftIds, G_BY_ID)}`,
+    ];
+    navigator.clipboard?.writeText(lines.join("\n")).then(
+      () => showToast("Itinerary copied to clipboard"),
+      () => showToast("Could not copy automatically")
+    );
+  });
+
   // Modal & Lightbox events
   document.getElementById("closeModalBtn").addEventListener("click", closeModal);
   document.getElementById("detailModal").addEventListener("click", (e) => {
@@ -3632,7 +4562,10 @@
     persist();
     document.getElementById("modalVisitedBtn").style.background = sec.visited.has(id) ? "var(--live)" : "";
     updateHeroStats();
-    if (key === "shakti") renderShaktiExplore();
+    if (key === "ganapati") {
+      renderGanapatiExplore();
+      if (state.view === "ganapati-ashtavinayak") renderAshtavinayak();
+    } else if (key === "shakti") renderShaktiExplore();
     else if (key === "vishnu") renderVishnuExplore();
     else renderExplore();
   });
@@ -3645,7 +4578,8 @@
     persist();
     document.getElementById("modalBookmarkBtn").textContent = sec.bookmarked.has(id) ? "★" : "☆";
     updateHeroStats();
-    if (key === "shakti") renderShaktiExplore();
+    if (key === "ganapati") renderGanapatiExplore();
+    else if (key === "shakti") renderShaktiExplore();
     else if (key === "vishnu") renderVishnuExplore();
     else renderExplore();
   });
@@ -3688,7 +4622,8 @@
   if ([
     "about", "explore", "map", "rudra", "astro", "live", "yatra",
     "vishnu-explore", "vishnu-map", "vishnu-seva", "vishnu-live", "vishnu-yatra",
-    "shakti-explore", "shakti-map", "shakti-puja", "shakti-live", "shakti-yatra"
+    "shakti-explore", "shakti-map", "shakti-puja", "shakti-live", "shakti-yatra",
+    "ganapati-explore", "ganapati-map", "ganapati-ashtavinayak", "ganapati-puja", "ganapati-live", "ganapati-yatra"
   ].includes(initialHash)) {
     switchView(initialHash);
   }

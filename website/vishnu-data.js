@@ -1,4 +1,4 @@
-/* Verified catalog of 12 iconic Maha Vishnu, Rama & Krishna shrines across India */
+/* Verified catalog of 26 iconic Maha Vishnu, Rama, Narasimha & Krishna shrines across India */
 window.MAHAVISHNU_DATA = {
   stotramInvocation:
     "मूकं करोति वाचालं पङ्गुं लङ्घयते गिरिम् ।\nयत्कृपा तमहं वन्दे परमानन्द माधवम् ॥",
@@ -7,18 +7,18 @@ window.MAHAVISHNU_DATA = {
     {
       id: "brij_avadh",
       title: "Avadh & Braj Bhakti Trail",
-      subtitle: "Ayodhya • Mathura & Vrindavan",
-      durationLabel: "5 Days • ~560 km",
-      templeIds: ["ayodhya", "vrindavan"],
-      bestFor: "Heartland pilgrimage uniting Shri Ram Janmabhoomi and Krishna's Braj"
+      subtitle: "Ayodhya • Mathura & Vrindavan • Orchha",
+      durationLabel: "6 Days • ~820 km",
+      templeIds: ["ayodhya", "vrindavan", "orchha"],
+      bestFor: "Heartland pilgrimage uniting Shri Ram Janmabhoomi, Bundelkhand's Ram Raja & Braj"
     },
     {
       id: "west_krishna",
-      title: "Dwarka – Nathdwara – Pandharpur",
-      subtitle: "Dwarkadhish • Shrinathji • Vitthal Rukmini",
-      durationLabel: "7 Days • ~1,750 km",
-      templeIds: ["dwarkadhish", "nathdwara", "pandharpur"],
-      bestFor: "Western bhakti trail across Gujarat, Mewar & Maharashtra"
+      title: "Dwarka – Dakor – Nathdwara – Pandharpur",
+      subtitle: "Dwarkadhish • Ranchhodrai • Shrinathji • Vitthal Rukmini",
+      durationLabel: "8 Days • ~1,950 km",
+      templeIds: ["dwarkadhish", "dakor", "nathdwara", "pandharpur"],
+      bestFor: "Western Krishna bhakti trail across Gujarat, Mewar & Maharashtra"
     },
     {
       id: "char_dham_vaishnava",
@@ -30,23 +30,40 @@ window.MAHAVISHNU_DATA = {
     },
     {
       id: "south_divya",
-      title: "South Divya & Krishna Circuit",
-      subtitle: "Tirupati → Srirangam → Padmanabhaswamy → Guruvayur → Udupi",
-      durationLabel: "10 Days • ~1,650 km",
-      templeIds: ["tirupati", "srirangam", "padmanabhaswamy", "guruvayur", "udupi"],
-      bestFor: "Grand Dravidian & Coastal Kerala–Karnataka temple journey"
+      title: "Tamil & Kerala Divya Desam Trail",
+      subtitle: "Tirupati → Kanchipuram → Kumbakonam → Srirangam → Srivilliputtur → Padmanabhaswamy",
+      durationLabel: "10 Days • ~1,420 km",
+      templeIds: ["tirupati", "kanchipuram", "kumbakonam", "srirangam", "srivilliputtur", "padmanabhaswamy"],
+      bestFor: "Classic Alvar Divya Desam temples & Dravidian rajagopuram heritage"
+    },
+    {
+      id: "narasimha_rama_deccan",
+      title: "Narasimha, Rama & Karnataka Trail",
+      subtitle: "Simhachalam → Bhadrachalam → Yadadri → Ahobilam → Melukote → Belur",
+      durationLabel: "11 Days • ~1,980 km",
+      templeIds: ["simhachalam", "bhadrachalam", "yadadri", "ahobilam", "melukote", "belur"],
+      bestFor: "Hill Narasimha kshetras, Godavari Ramayana heritage & Hoysala sculpture"
+    },
+    {
+      id: "east_northeast_vaishnava",
+      title: "East & Northeast Vaishnava Compass",
+      subtitle: "Gaya Vishnupad → Puri Jagannath → Hajo Hayagriva Madhava",
+      durationLabel: "6 Days • East–NE Circuit",
+      templeIds: ["gaya_vishnupad", "jagannath", "hayagriva_hajo"],
+      bestFor: "Uniting Gaya's sacred Gadadhara footprints, Puri's Ratna Singhasana & Assam's Manikut Hill"
     },
     {
       id: "full_mahavishnu",
-      title: "All 12 Mahavishnu Shrines",
-      subtitle: "Complete pan-India pilgrimage circuit across 9 states",
-      durationLabel: "28–32 Days • Grand Yatra",
+      title: "All 26 Mahavishnu Shrines",
+      subtitle: "Complete pan-India pilgrimage atlas across North, South, East, West, Central & Northeast",
+      durationLabel: "45–55 Days • Grand Yatra",
       templeIds: [
-        "tirupati", "srirangam", "padmanabhaswamy", "guruvayur",
-        "udupi", "pandharpur", "dwarkadhish", "nathdwara",
-        "vrindavan", "ayodhya", "badrinath", "jagannath"
+        "badrinath", "vrindavan", "ayodhya", "orchha", "gaya_vishnupad", "hayagriva_hajo", "jagannath",
+        "simhachalam", "bhadrachalam", "yadadri", "tirupati", "ahobilam", "kanchipuram", "kumbakonam",
+        "srirangam", "srivilliputtur", "padmanabhaswamy", "aranmula", "guruvayur", "udupi", "melukote",
+        "belur", "pandharpur", "dakor", "dwarkadhish", "nathdwara"
       ],
-      bestFor: "Lifetime pan-India Maha Vishnu, Rama & Krishna pilgrimage"
+      bestFor: "Comprehensive pan-India Maha Vishnu, Rama, Narasimha & Krishna pilgrimage"
     }
   ],
 
@@ -1216,6 +1233,1203 @@ window.MAHAVISHNU_DATA = {
           mr: { title: "आठ झांकी आणि हवेली संगीत", script: "नाथद्वारात मंगला ते शयन अशा आठ झांक्यांच्या माध्यमातून बालकृष्णाची लाडकी सेवा केली जाते. पिछवाई चित्रकला आणि हवेली संगीत हे येथील जिवंत वैभव आहे." }
         }
       ]
+    },
+    {
+      id: "kanchipuram",
+      order: 13,
+      name: "Varadaraja Perumal",
+      subtitle: "Devarajaswami • Divya Desam #44",
+      city: "Kanchipuram",
+      state: "Tamil Nadu",
+      region: "South",
+      lat: 12.8191,
+      lon: 79.7248,
+      labelOffset: [10, 6],
+      stotramLine: "Śrī Varadarāja Parabrahmaṇe Namaḥ",
+      architectureStyle: "Chola, Pandya & Vijayanagara Dravidian Courtyard Complex",
+      presidingDeityNote: "Lord Vishnu as Varadaraja standing above Hastigiri hillock, flanked by Perundevi Thayar and the sacred golden & silver lizards.",
+      tagline: "The Attigiri Divya Desam famed for its 100-pillar Vijayanagara mandapam and rare Athi Varadar tradition.",
+      historySummary: "Standing on Hastigiri (Elephant Hill) in Vishnu Kanchi, Sri Varadaraja Perumal Temple is among the holiest Kanchipuram shrines alongside Ekambareswarar and Kamakshi. Celebrated by Bhoothathazhwar, Peyazhwar, and Thirumangai Azhwar, the vast complex spans Chola foundations (11th century) and breathtaking Vijayanagara stone-chain pillars in the Kalyana Mandapam, while Swami Ramanuja & Vedanta Desika nurtured Sri Vaishnavism here.",
+      legendStory: "Lord Brahma performed an Ashwamedha Yajna at Satyavrata Kshetra seeking a direct vision of Lord Narayana. Emerging radiant from the sacred fire atop Hastigiri as Varadaraja—the Bestower of Boons—Vishnu blessed Brahma and stayed enshrined here. Originally carved from sacred fig wood (Athi Varadar) and submerged in the Anantasaras tank for protection centuries ago, the wooden icon emerges once every 40 years for 48 days of darshan.",
+      historicalHighlights: [
+        "Major Divya Desam associated with philosopher-saints Ramanujacharya and Vedanta Desika.",
+        "Famous 100-pillar Vijayanagara Hall features single-stone carved chains and warrior sculptures.",
+        "Houses the golden and silver lizard reliefs touched traditionally by pilgrims for planetary grace.",
+        "Athi Varadar darshan occurs once every forty years from Anantasaras Pushkarini."
+      ],
+      abhishekAvailability: "OFFICIAL_COUNTER",
+      abhishekAvailabilityLabel: "HR&CE Counters & Official Portal",
+      abhishekRituals: [
+        "Archana & Sahasranama",
+        "Special Darshan & Gold Lizard Darshan",
+        "Thayar Sannidhi Seva"
+      ],
+      abhishekBookingUrl: "https://hrce.tn.gov.in",
+      abhishekNotice: "Tickets are issued at official HR&CE counters inside the East Gopuram and listed on the Tamil Nadu HR&CE portal.",
+      extraPortals: [
+        { label: "TN HR&CE Varadaraja Portal", url: "https://hrce.tn.gov.in", description: "Official Tamil Nadu Hindu Religious & Charitable Endowments portal", isOfficialTrust: true }
+      ],
+      bhaktanivas: {
+        summary: "Ahobila Matha, Desika Sabha rest houses, and heritage pilgrim lodges across Vishnu Kanchi and Shiva Kanchi.",
+        properties: [
+          "Sri Ahobila Mutt Yatri Nivas (Sannidhi Street)",
+          "Sankara Mutt & Heritage Lodges (Kanchipuram)"
+        ],
+        bookingPortalUrl: "https://hrce.tn.gov.in",
+        bookingLabel: "Check Kanchi Temple Info",
+        approxTariff: "₹600 – ₹2,500 / night (mathas & town lodges)",
+        checkInTips: "Combine Varadaraja Perumal, Kamakshi Amman, and Ekambareswarar on the same day while in Kanchipuram."
+      },
+      liveDarshan: {
+        status: "TIMED_AARTI",
+        label: "Festival Telecasts",
+        streamUrl: "https://hrce.tn.gov.in",
+        timingNote: "Morning & evening Kala pujas daily; Garudasevai during Vaikasi Brahmotsavam",
+        channelNote: "Official festival details published through TN HR&CE."
+      },
+      travelGuide: {
+        nearestAirport: "Chennai International Airport (MAA, 72 km)",
+        nearestRailway: "Kanchipuram (CJ, 4 km)",
+        roadAccess: "Smooth 1.5-hour drive off NH-48 (Chennai–Bengaluru Highway).",
+        bestSeason: "November to March (Vaikasi Garudotsavam in May–June)",
+        darshanTimings: "6:00 AM – 12:30 PM & 4:00 PM – 8:30 PM",
+        aartiSchedule: "6:00 AM Vishwaroopam • Noon Uchikalam • 6:00 PM Sayarakshai • 8:00 PM Ardhajamam",
+        dressCode: "Modest traditional attire; remove footwear outside main prakarams.",
+        recommendedStayDays: "1 Day",
+        nearbyPlaces: ["Kamakshi Amman Temple", "Ulagalantha Perumal (Divya Desam)", "Ekambareswarar Temple", "Kailasanathar Temple"],
+        pilgrimTips: [
+          "Do not miss the 24 steps ascending Hastigiri and the adjacent Perundevi Thayar shrine.",
+          "Inspect the Vijayanagara carved stone chains hanging from the pavilion eaves.",
+          "Sample traditional Kanchi Kovil Idli (spiced steamed cylinder idli) prasadam."
+        ]
+      },
+      heroImage: "assets/vishnu/kanchipuram_1.jpg",
+      gallery: [
+        { src: "assets/vishnu/kanchipuram_1.jpg", title: "Attigiri Gopuram", caption: "Towering sculpted Rajagopuram welcoming pilgrims to Vishnu Kanchi.", tag: "Gopuram", credit: "Wikimedia Commons Contributor", license: "CC BY-SA 4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Varadaraja_Perumal_Temple_Kanchipuram_(2).jpg" },
+        { src: "assets/vishnu/kanchipuram_2.jpg", title: "Granite Mandapam Pillars", caption: "Intricately sculpted Vijayanagara-era granite columns inside the courtyard.", tag: "Architecture", credit: "Wikimedia Commons Contributor", license: "CC BY-SA 4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Varadaraja_Perumal_Temple_Kanchipuram_(29).jpg" },
+        { src: "assets/vishnu/kanchipuram_3.jpg", title: "Sacred Prakaram Complex", caption: "Vast temple enclosure surrounding Hastigiri and the Anantasaras tank.", tag: "Complex", credit: "Wikimedia Commons Contributor", license: "CC BY-SA 4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Varadaraja_Perumal_Temple_Kanchipuram_(14).jpg" }
+      ],
+      audioChapters: [
+        {
+          number: 1,
+          title: "Lord Rising from Brahma's Sacred Fire",
+          duration: "2 min",
+          script: "In Vishnu Kanchi atop Hastigiri hill stands Varadaraja Perumal, revered as one of the three supreme Vaishnava kshetras of South India alongside Srirangam and Tirumala. Emerging from Lord Brahma's great yajna fire, the Lord blessed philosophy teachers Ramanuja and Vedanta Desika across centuries.",
+          hi: { title: "हस्तिगिरि पर वरदराज पेरुमल", script: "कांचीपुरम की हस्तिगिरि पहाड़ी पर विराजमान वरदराज पेरुमल दक्षिण के तीन प्रमुख वैष्णव तीर्थों में गिने जाते हैं। ब्रह्माजी के यज्ञ से प्रकट होकर भगवान ने यहाँ भक्तों को वरदान दिए।" },
+          mr: { title: "हस्तिगिरीवरील वरदराज पेरुमल", script: "कांचीपुरम येथील हस्तिगिरी टेकडीवर वरदराज पेरुमल हे दक्षिण भारतातील अत्यंत पूज्य वैष्णव क्षेत्र आहे. ब्रह्मदेवाच्या यज्ञातून प्रगट झालेल्या प्रभूंचे येथील स्तंभशिल्प जगप्रसिद्ध आहे." }
+        },
+        {
+          number: 2,
+          title: "Stone Chains & Athi Varadar",
+          duration: "1 min",
+          script: "Inside the hundred-pillared Vijayanagara pavilion hang stone chains carved from single boulders, while in the sacred Anantasaras tank rests Athi Varadar—emerging once every forty years in one of India's rarest living temple traditions.",
+          hi: { title: "अति वरदर और पाषाण श्रृंखला", script: "विजयनगर काल के सौ स्तंभों वाले मंडप में एक ही पत्थर से उकेरी जंजीरें हैं, और अनंतसरस सरोवर में चालीस वर्ष में एक बार प्रकट होने वाले अत्ति वरदर की अद्भुत परंपरा जुड़ी है।" },
+          mr: { title: "पाषाण शृंखला आणि अत्ति वरदर", script: "विजयनगरकालीन शंभर खांबांच्या मंडपातील दगडी साखळ्या आणि चाळीस वर्षांतून एकदा दर्शन देणारे अत्ति वरदर ही येथील अनोखी परंपरा आहे." }
+        }
+      ]
+    },
+    {
+      id: "kumbakonam",
+      order: 14,
+      name: "Sarangapani Swamy",
+      subtitle: "Chariot Shrine • Divya Desam #12",
+      city: "Kumbakonam",
+      state: "Tamil Nadu",
+      region: "South",
+      lat: 10.9597,
+      lon: 79.3752,
+      labelOffset: [9, 6],
+      stotramLine: "Śrī Śārṅgapāṇi Svāmine Namaḥ",
+      architectureStyle: "Chola–Nayak Celestial Chariot Vimana with 11-Tier Rajagopuram",
+      presidingDeityNote: "Lord Vishnu holding the bow Sarnga (Utthana Sayi — reclining yet slightly rising to bless Bhakta Thirumazhisai Azhwar) beside Goddess Komalavalli Thayar.",
+      tagline: "The bow-bearing Vishnu shrine crafted as a stone celestial chariot crowned by a 173-foot tower.",
+      historySummary: "Set beside Kumbakonam's Potramarai (Golden Lotus) tank, Sri Sarangapani Temple is celebrated by seven Alvars and is third in Divya Prabandham prominence only to Srirangam and Tirupati. Its central sanctum is built like a grand horse-and-elephant-drawn chariot with two entrances symbolizing Uttarayana (northward solar path) and Dakshinayana.",
+      legendStory: "As Sage Hema performed intense penance on the banks of the Potramarai tank, Goddess Mahalakshmi manifested from a thousand-petalled lotus and wedded Lord Vishnu as Komalavalli. Centuries later, when the saint-poet Thirumazhisai Azhwar sang a passionate Tamil verse praying to the Lord, the reclining murti slightly lifted His head from His resting posture—still visible today as Utthana Sayi.",
+      historicalHighlights: [
+        "173-foot, 11-tiered eastern Rajagopuram is among the tallest in the Kaveri delta.",
+        "Nathamuni compiled the 4,000 verses of the Nalayira Divya Prabandham after hearing them sung here.",
+        "Sanctum modeled after Surya's chariot with sculpted wheels, elephants, and horses.",
+        "Sacred Potramarai Pushkarini tank fronts the western entrance."
+      ],
+      abhishekAvailability: "OFFICIAL_COUNTER",
+      abhishekAvailabilityLabel: "HR&CE Temple Counter",
+      abhishekRituals: [
+        "Komalavalli Thayar Archana",
+        "Sahasranama & Deeparadhana",
+        "Uttarayana / Dakshinayana Vaasal Darshan"
+      ],
+      abhishekBookingUrl: "https://hrce.tn.gov.in",
+      abhishekNotice: "Darshan is free; archana and special seva receipts are obtained strictly inside the temple office.",
+      extraPortals: [
+        { label: "TN HR&CE Sarangapani Info", url: "https://hrce.tn.gov.in", description: "Official Tamil Nadu HR&CE temple details and timings", isOfficialTrust: true }
+      ],
+      bhaktanivas: {
+        summary: "Ahobila Matham, Sankara Matham, and Kumbakonam heritage town inns right near Mahamaham & Potramarai tanks.",
+        properties: [
+          "Sri Ahobila Mutt Lodge (Kumbakonam)",
+          "Sringeri & Kanchi Mutt Yatri Nivas"
+        ],
+        bookingPortalUrl: "https://hrce.tn.gov.in",
+        bookingLabel: "Temple Trust Details",
+        approxTariff: "₹700 – ₹2,400 / night",
+        checkInTips: "Stay near Mahamaham Tank to cover Sarangapani, Chakrapani, Ramaswamy, and Adi Kumbeswarar temples on foot."
+      },
+      liveDarshan: {
+        status: "FESTIVAL_ONLY",
+        label: "Festival Custom",
+        streamUrl: "https://hrce.tn.gov.in",
+        timingNote: "Daily 6-kala worship; Chithirai Chariot Festival draws grand crowds",
+        channelNote: "Official announcements via TN HR&CE."
+      },
+      travelGuide: {
+        nearestAirport: "Tiruchirappalli (TRZ, 92 km)",
+        nearestRailway: "Kumbakonam (KMU, 2.5 km)",
+        roadAccess: "Connected via Thanjavur and Trichy state highways.",
+        bestSeason: "November to March (Vaikunta Ekadasi & Chithirai Car Festival)",
+        darshanTimings: "5:30 AM – 12:30 PM & 4:30 PM – 9:00 PM",
+        aartiSchedule: "5:45 AM Vishwaroopam • Noon Uchikalam • 6:00 PM Sayarakshai • 8:45 PM Ardhajamam",
+        dressCode: "Traditional South Indian modest wear; no cameras inside inner sanctum.",
+        recommendedStayDays: "1 Day",
+        nearbyPlaces: ["Chakrapani Temple", "Ramaswamy Temple", "Mahamaham Tank", "Darasuram Airavatesvara (UNESCO)"],
+        pilgrimTips: [
+          "Observe which solar gate (Uttarayana Jan–Jul or Dakshinayana Jul–Dec) is open during your visit.",
+          "Notice Nathamuni's shrine inside—where the entire Divya Prabandham compilation was rediscovered."
+        ]
+      },
+      heroImage: "assets/vishnu/kumbakonam_2.jpg",
+      gallery: [
+        { src: "assets/vishnu/kumbakonam_2.jpg", title: "Potramarai Tank & Towers", caption: "The Golden Lotus Pushkarini tank framing Sarangapani's soaring gopurams.", tag: "Pushkarini", credit: "Wikimedia Commons Contributor", license: "CC BY-SA 4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Kumbakonam-Potramarai_Tank-WUS03046.jpg" },
+        { src: "assets/vishnu/kumbakonam_1.jpg", title: "Dwajasthambam Courtyard", caption: "Festively decorated sacred flagstaff inside Sarangapani Swamy Temple.", tag: "Sanctum Hall", credit: "Wikimedia Commons Contributor", license: "CC BY-SA 4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Flag_sarangapani.jpg" },
+        { src: "assets/vishnu/kumbakonam_3.jpg", title: "Kumbakonam Skyline", caption: "Pilgrim steps along Potramarai overlooking the stone mandapams.", tag: "Architecture", credit: "Wikimedia Commons Contributor", license: "CC BY-SA 4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Kumbakonam-Potramarai_Tank-WUS03047.jpg" }
+      ],
+      audioChapters: [
+        {
+          number: 1,
+          title: "Stone Chariot of the Bow-Bearer",
+          duration: "2 min",
+          script: "Beside Kumbakonam's Golden Lotus tank rises Sarangapani Temple, praised by seven Alvars and shaped like a towering stone chariot. Inside, the Lord slightly raises His head in compassion—forever answering Thirumazhisai Azhwar's hymn.",
+          hi: { title: "शारंगपाणि का रथ-मंदिर", script: "कुंभकोणम के स्वर्णकमल सरोवर के पास स्थित शारंगपाणि मंदिर रथ के आकार में निर्मित है। यहाँ नाथमुनि ने चार हजार दिव्य प्रबंधम पदों का संकलन किया था।" },
+          mr: { title: "कुंभकोणमचे रथ-आकाराचे शारंगपाणी मंदिर", script: "पोट्टामराई तलावाशेजारील शारंगपाणी मंदिर रथाच्या आकारात बांधले असून येथेच नाथमुनींनी दिव्य प्रबंधमचे संकलन केले." }
+        }
+      ]
+    },
+    {
+      id: "srivilliputtur",
+      order: 15,
+      name: "Srivilliputtur Andal",
+      subtitle: "Vatapatrasayi • Birthplace of Andal",
+      city: "Srivilliputtur",
+      state: "Tamil Nadu",
+      region: "South",
+      lat: 9.5083,
+      lon: 77.6307,
+      labelOffset: [-12, 10],
+      stotramLine: "Śrī Āṇḍāḷ Samēta Raṅgamannārāya Namaḥ",
+      architectureStyle: "Pandya–Nayak Dravidian with Iconic 11-Tier Rajagopuram",
+      presidingDeityNote: "Goddess Andal (Kodai) beside Sri Rangamannar in one wing, and Lord Vatapatrasayi reclining on a banyan leaf in the historic twin shrine.",
+      tagline: "Birthplace of poet-saint Andal whose 192-foot Rajagopuram inspires the official emblem of Tamil Nadu.",
+      historySummary: "Srivilliputtur is sacred as the birthplace of two foundational Alvars: Periyalvar and his foster daughter Andal, the only woman among the twelve Alvars whose Tiruppavai and Nachiyar Tirumozhi are chanted across Vishnu temples worldwide every Margazhi dawn. Its soaring 11-storey Vatapatrasayi Rajagopuram (59 m) became the architectural symbol of Tamil Nadu's state seal.",
+      legendStory: "Finding infant Kodai beneath a fragrant Tulasi plant in his temple garden, Periyalvar raised her in pure devotion to Vatapatrasayi. Each day Andal secretly wore the flower garlands woven for the Lord before offering them; when discovered and scolded, the Lord lovingly insisted on wearing only the garlands sanctified by her devotion—leading to her divine marriage to Ranganatha as Andal.",
+      historicalHighlights: [
+        "192-foot Rajagopuram stands as one of Tamil Nadu's tallest temple towers.",
+        "Garlands consecrated here are famously sent every year to Tirupati Balaji during Brahmotsavam.",
+        "Houses Andal's Nanda Garden (Nandavanam) where Periyalvar discovered her under Tulasi.",
+        "Famous home of traditional milk sweet Srivilliputtur Palkova."
+      ],
+      abhishekAvailability: "OFFICIAL_COUNTER",
+      abhishekAvailabilityLabel: "HR&CE Counter",
+      abhishekRituals: [
+        "Andal–Rangamannar Archana",
+        "Margazhi Tiruppavai Recitation",
+        "Vatapatrasayi Seva"
+      ],
+      abhishekBookingUrl: "https://hrce.tn.gov.in",
+      abhishekNotice: "Darshan is free; archana and special queue passes are sold only at temple counters.",
+      extraPortals: [
+        { label: "TN HR&CE Srivilliputtur Info", url: "https://hrce.tn.gov.in", description: "Official HR&CE temple details", isOfficialTrust: true }
+      ],
+      bhaktanivas: {
+        summary: "Devasthanam yatri cottages and pilgrim lodges around Andal North & East Car Streets.",
+        properties: [
+          "Andal Temple Yatri Nivas & Cottages",
+          "Srivilliputtur Car Street Lodges"
+        ],
+        bookingPortalUrl: "https://hrce.tn.gov.in",
+        bookingLabel: "Check Devasthanam Stay",
+        approxTariff: "₹500 – ₹1,800 / night",
+        checkInTips: "Dawn darshan during December–January (Margazhi) is filled with soul-stirring Tiruppavai chanting."
+      },
+      liveDarshan: {
+        status: "FESTIVAL_ONLY",
+        label: "Aadi Pooram Utsav",
+        streamUrl: "https://hrce.tn.gov.in",
+        timingNote: "Daily pujas; Aadi Pooram Car Festival & Margazhi Ennai Kappu draw pilgrims from all India",
+        channelNote: "Official updates listed by TN HR&CE."
+      },
+      travelGuide: {
+        nearestAirport: "Madurai Airport (IXM, 74 km)",
+        nearestRailway: "Srivilliputtur (SVPR, 2 km)",
+        roadAccess: "1.5 hours southwest of Madurai along NH-744.",
+        bestSeason: "November to February (especially Margazhi month Dec 16 – Jan 14)",
+        darshanTimings: "6:00 AM – 1:00 PM & 4:00 PM – 9:00 PM",
+        aartiSchedule: "6:00 AM Tiruppavai • 8:00 AM Kalasandhi • Noon Uchikalam • 8:30 PM Ardhajamam",
+        dressCode: "Modest traditional South Indian attire preferred.",
+        recommendedStayDays: "1 Day",
+        nearbyPlaces: ["Madurai Meenakshi Amman (75 km)", "Madurai Koodal Azhagar", "Kalugumalai Caves", "Courtallam Falls"],
+        pilgrimTips: [
+          "Visit both the Andal–Rangamannar sanctum and the adjoining upper Vatapatrasayi shrine.",
+          "Observe the silver mirror tradition inside Andal's sanctum honoring her garland story."
+        ]
+      },
+      heroImage: "assets/vishnu/srivilliputtur_1.jpg",
+      gallery: [
+        { src: "assets/vishnu/srivilliputtur_1.jpg", title: "Andal Rajagopuram", caption: "The famous 192-foot Rajagopuram of Srivilliputtur soaring over the temple town.", tag: "Rajagopuram", credit: "Wikimedia Commons Contributor", license: "CC BY-SA 4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Srivilliputhur_Andal_temple_(18).jpg" },
+        { src: "assets/vishnu/srivilliputtur_2.jpg", title: "Temple Corridor & Mandapam", caption: "Stone colonnade leading devotees toward Andal and Rangamannar.", tag: "Corridor", credit: "Wikimedia Commons Contributor", license: "CC BY-SA 4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Srivilliputhur_Andal_temple_(2).jpg" },
+        { src: "assets/vishnu/srivilliputtur_3.jpg", title: "Car Street Gopuram View", caption: "Sacred processional avenue facing the grand Pandya–Nayak tower.", tag: "Temple Town", credit: "Wikimedia Commons Contributor", license: "CC BY-SA 4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Srivilliputhur_Andal_temple_(20).jpg" }
+      ],
+      audioChapters: [
+        {
+          number: 1,
+          title: "Garlands of Tulasi & Tiruppavai",
+          duration: "2 min",
+          script: "In Srivilliputtur's tranquil Tulasi garden, Periyalvar discovered infant Andal—who grew into India's beloved poetess of bhakti. Even today, flower garlands sanctified at Srivilliputtur travel all the way to Tirupati Balaji during Brahmotsavam.",
+          hi: { title: "आंडाल माता की जन्मभूमि श्रीविल्लिपुत्तूर", script: "श्रीविल्लिपुत्तूर के तुलसी उपवन में आंडाल माता प्रकट हुई थीं। उनके रचे तिरुप्पावै आज भी देश भर के विष्णु मंदिरों में गाए जाते हैं और यहाँ से तिरुपति बालाजी के लिए माला भेजी जाती है।" },
+          mr: { title: "संत आंडाल यांचे श्रीविल्लिपुत्तूर", script: "श्रीविल्लिपुत्तूर येथे संत आंडाल माता तुलसी वनात सापडल्या. येथील भव्य गोपुर तामिळनाडूच्या राजचिन्हावर अभिमानाने झळकते." }
+        }
+      ]
+    },
+    {
+      id: "simhachalam",
+      order: 16,
+      name: "Simhachalam Narasimha",
+      subtitle: "Varaha Lakshmi Narasimha • Simhagiri Hill",
+      city: "Visakhapatnam",
+      state: "Andhra Pradesh",
+      region: "South",
+      lat: 17.7664,
+      lon: 83.2505,
+      labelOffset: [12, 0],
+      stotramLine: "Śrī Varāha Lakṣmī Nṛsiṁhāya Namaḥ",
+      architectureStyle: "Kalinga, Chalukya & Chola Stone Hill Fortress Temple",
+      presidingDeityNote: "Unique combined murti of Varaha and Narasimha kept perpetually covered in soothing sandalwood paste (Chandanotsavam unveils Nija Roopa once a year).",
+      tagline: "Hilltop Varaha-Narasimha sanctuary shrouded in sandalwood paste except for one sacred day a year.",
+      historySummary: "Perched amid wooded Eastern Ghats hills 300 meters above Visakhapatnam, Simhachalam ranks among India's greatest Narasimha Kshetras. Centuries-old Sanskrit, Telugu, and Odia inscriptions trace endowments by Eastern Ganga King Narasimhadeva I (who also built Konark), Kulottunga Chola, and Vijayanagara Emperor Krishnadevaraya.",
+      legendStory: "When Hiranyakashipu cast his young devotee son Prahlada off the cliffs of Simhagiri into the ocean, Lord Narayana rescued him, merged His lion-and-boar avatars into Varaha Narasimha, and settled atop the cool mountain. To calm His fierce radiance for the cosmos, devotees keep the deity anointed year-round in thick sandalwood paste—unveiling His original stone form only on Akshaya Tritiya during Chandanotsavam.",
+      historicalHighlights: [
+        "Only 1 day a year (Chandanotsavam on Akshaya Tritiya) reveals the original stone Vigraham.",
+        "96-pillared Natya Mandapa with Kalyana Mandapam in dark basalt granite.",
+        "Historic rock inscriptions dating back to 1098 CE in Telugu and Sanskrit.",
+        "Home to the Kappasthambham pillar worshipped for family blessings."
+      ],
+      abhishekAvailability: "OFFICIAL_COUNTER",
+      abhishekAvailabilityLabel: "Devasthanam Portal & Counters",
+      abhishekRituals: [
+        "Nijaroopa / Chandana Darshan",
+        "Kappasthambham Seva & Archana",
+        "Narasimha Homam & Suprabhatam"
+      ],
+      abhishekBookingUrl: "https://aptemples.ap.gov.in",
+      abhishekNotice: "Official seva tickets are managed through Andhra Pradesh Endowments (aptemples.ap.gov.in) and hilltop counters.",
+      extraPortals: [
+        { label: "AP Endowments Simhachalam", url: "https://aptemples.ap.gov.in", description: "Official Andhra Pradesh Endowments portal for sevas & passes", isOfficialTrust: true }
+      ],
+      bhaktanivas: {
+        summary: "Devasthanam hill choultries and guest rooms near Madhavadhara & Visakhapatnam railway hub.",
+        properties: [
+          "Simhachalam Devasthanam Guest Houses (Hilltop & Adavivaram)"
+        ],
+        bookingPortalUrl: "https://aptemples.ap.gov.in",
+        bookingLabel: "AP Temples Accommodation",
+        approxTariff: "₹400 – ₹1,800 / night",
+        checkInTips: "Free APSRTC shuttle buses run up the ghat road from Simhachalam Foothills."
+      },
+      liveDarshan: {
+        status: "FESTIVAL_ONLY",
+        label: "Chandanotsavam Live",
+        streamUrl: "https://aptemples.ap.gov.in",
+        timingNote: "Continuous daily darshan; Akshaya Tritiya Nijaroopa Darshan televised state-wide",
+        channelNote: "Official details published by Simhachalam Devasthanam."
+      },
+      travelGuide: {
+        nearestAirport: "Visakhapatnam Airport (VTZ, 18 km)",
+        nearestRailway: "Simhachalam (SCM, 6 km) / Visakhapatnam Jn (16 km)",
+        roadAccess: "Smooth ghat highway climbs directly from Visakhapatnam city.",
+        bestSeason: "October to March (Chandanotsavam on Akshaya Tritiya in April–May)",
+        darshanTimings: "6:30 AM – 11:30 AM & 12:30 PM – 4:00 PM & 6:30 PM – 9:00 PM",
+        aartiSchedule: "5:00 AM Suprabhatam • Noon Raja Bhog • 6:30 PM Sahasra Deepalankara",
+        dressCode: "Traditional modest attire for inner darshan.",
+        recommendedStayDays: "1 Day",
+        nearbyPlaces: ["Kailasagiri & RK Beach", "Annavaram Satyanarayana (100 km)", "Araku Valley"],
+        pilgrimTips: [
+          "Climb either the scenic 1,000+ stone steps or take the smooth devasthanam bus uphill.",
+          "Notice the dark Kalinga-Chalukya relief carvings along the outer walls."
+        ]
+      },
+      heroImage: "assets/vishnu/simhachalam_1.jpg",
+      gallery: [
+        { src: "assets/vishnu/simhachalam_1.jpg", title: "Simhachalam Sanctum Towers", caption: "Ancient carved granite fortress temple atop Simhagiri Hill near Visakhapatnam.", tag: "Sanctum", credit: "Wikimedia Commons Contributor", license: "CC BY 4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Simhachalam_(4_July_2025).jpg" },
+        { src: "assets/vishnu/simhachalam_2.jpg", title: "Basalt Colonnades", caption: "Pillared stone courtyard fusing Kalinga and Dravidian craftsmanship.", tag: "Architecture", credit: "Wikimedia Commons Contributor", license: "CC BY 4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Simhachalam_(4_July_2025)_3.jpg" },
+        { src: "assets/vishnu/simhachalam_3.jpg", title: "Eastern Ghats Shrine View", caption: "Hilltop pavilion overlooking verdant slopes of Simhagiri.", tag: "Hill View", credit: "Wikimedia Commons Contributor", license: "CC BY 4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Simhachalam_(4_July_2025)_4.jpg" }
+      ],
+      audioChapters: [
+        {
+          number: 1,
+          title: "Cloaked in Fragrant Sandalwood",
+          duration: "2 min",
+          script: "Atop wooded Simhagiri above the Bay of Bengal dwells Varaha Lakshmi Narasimha, worshipped by Prahlada and celebrated by Chola and Gajapati kings. To soothe the fiery radiance of the Man-Lion, devotees keep Him covered in sandalwood paste all year—except for the single radiant day of Chandanotsavam.",
+          hi: { title: "चंदन से आच्छादित सिंहाचलम नरसिंह", script: "विशाखापत्तनम की सिंहगिरि पहाड़ी पर स्थित सिंहाचलम में भगवान वराह-नरसिंह स्वरूप में विराजमान हैं। वर्ष भर वे शीतल चंदन लेप से ढके रहते हैं और केवल अक्षय तृतीया के दिन निजरूप दर्शन देते हैं।" },
+          mr: { title: "चंदनाच्छादित सिंहाचलम नरसिंह", script: "विशाखापट्टणमच्या सिंहगिरी पर्वतावर वराह लक्ष्मी नरसिंह मंदिर आहे. वर्षभर चंदनाच्या लेपात असलेले प्रभू केवळ अक्षय्य तृतीयेलाच निजरूपात दर्शन देतात." }
+        }
+      ]
+    },
+    {
+      id: "ahobilam",
+      order: 17,
+      name: "Ahobilam Nava Narasimha",
+      subtitle: "9 Sacred Forms • Nallamala Hills",
+      city: "Ahobilam (Allagadda)",
+      state: "Andhra Pradesh",
+      region: "South",
+      lat: 15.1376,
+      lon: 78.7192,
+      labelOffset: [-12, 8],
+      stotramLine: "Śrī Lakṣmī Nṛsiṁhāya Namaḥ",
+      architectureStyle: "Vijayanagara Foothill & Forest Cave Shrines",
+      presidingDeityNote: "Nine distinct Narasimha shrines (Nava Narasimha) spread across Lower and Upper Ahobilam hills, Divya Desam #37.",
+      tagline: "The forested Nallamala hills cradling nine forms of Lord Narasimha where Hiranyakashipu fell.",
+      historySummary: "Ahobilam (Singavel Kundram in Tamil Azhwar hymns) is celebrated across Brahmanda Purana and Thirumangai Azhwar's Periya Tirumozhi as the forest where Lord Vishnu split the pillar as Narasimha to protect Prahlada. Protected by Sri Ahobila Matha and ancient Vijayanagara stone steps, its nine shrines stretch across streams, caves, and mountain ridges.",
+      legendStory: "Devas witnessing the cosmic awe of Vishnu's Lion-Avatar emerging at the twilight hour cried out 'Ahobalam!' ('What extraordinary power!'). Beside the dramatic Ugra Stambham rock spire high in Upper Ahobilam lies Jwala Narasimha, Pavana Narasimha, Malola Narasimha, and the valley sanctum of Prahlada Varada at Lower Ahobilam.",
+      historicalHighlights: [
+        "Only Divya Desam encompassing nine separate Narasimha temples across two altitude levels.",
+        "Ugra Stambham rock cliff in the upper forest commemorates the split pillar.",
+        "Seat of the historic Sri Ahobila Matha lineage since the 14th century.",
+        "Challenging forest trek connects Pavana, Jwala, and Bhargava Narasimha shrines."
+      ],
+      abhishekAvailability: "OFFICIAL_COUNTER",
+      abhishekAvailabilityLabel: "Ahobila Matha Counters",
+      abhishekRituals: [
+        "Prahlada Varada Archana",
+        "Nava Narasimha Homam",
+        "Swati Nakshatra Thirumanjanam"
+      ],
+      abhishekBookingUrl: "https://www.ahobilamutt.org",
+      abhishekNotice: "Temple pujas across all nine shrines follow Ahobila Matha Agama schedules without online third-party agents.",
+      extraPortals: [
+        { label: "Sri Ahobila Matha Official", url: "https://www.ahobilamutt.org", description: "Official hereditary trustees and heritage portal for Ahobilam", isOfficialTrust: true }
+      ],
+      bhaktanivas: {
+        summary: "Ahobila Matha guest houses, Malola Sadan, and pilgrim choultries at Lower Ahobilam.",
+        properties: [
+          "Sri Ahobila Matha Yatri Nivas & Malola Sadan (Lower Ahobilam)",
+          "Tirtha & Community Choultries (Ahobilam Foothills)"
+        ],
+        bookingPortalUrl: "https://www.ahobilamutt.org",
+        bookingLabel: "Ahobila Matha Info",
+        approxTariff: "₹500 – ₹1,800 / night",
+        checkInTips: "Hire local forest jeeps in Lower Ahobilam to reach Pavana & Karanja shrines safely; begin upper hill treks by 6:30 AM."
+      },
+      liveDarshan: {
+        status: "UNAVAILABLE",
+        label: "In-Person Forest Trek",
+        streamUrl: "https://www.ahobilamutt.org",
+        timingNote: "No live webcams across forest caves; Lower & Upper temples follow morning–afternoon hours",
+        channelNote: "Always check monsoon stream safety before trekking to Upper Ahobilam."
+      },
+      travelGuide: {
+        nearestAirport: "Kurnool Airport (KJB, 95 km) / Kadapa (CDP, 75 km)",
+        nearestRailway: "Nandyal (NDL, 68 km) / Cuddapah (HX, 78 km)",
+        roadAccess: "All-weather highway from Allagadda (24 km) along NH-40.",
+        bestSeason: "September to February (avoid heavy monsoon floods on forest streams)",
+        darshanTimings: "Lower Temple: 6:30 AM – 1:00 PM & 3:00 PM – 8:00 PM • Upper shrines: 7:00 AM – 5:00 PM",
+        aartiSchedule: "Swati Nakshatra Thirumanjanam monthly • Brahmotsavam in Feb–Mar",
+        dressCode: "Modest trekking-friendly Indian wear in upper forest; traditional attire inside Prahlada Varada.",
+        recommendedStayDays: "2 Days",
+        nearbyPlaces: ["Mahanandi Shiva Temple (55 km)", "Yaganti (95 km)", "Belum Caves (70 km)"],
+        pilgrimTips: [
+          "Dedicate 1 full day for Upper shrines + Ugra Stambham and half day for Lower Ahobilam.",
+          "Carry sturdy walking sandals, water bottles, and hire a local guide for Jwala & Pavana forest paths."
+        ]
+      },
+      heroImage: "assets/vishnu/ahobilam_1.jpg",
+      gallery: [
+        { src: "assets/vishnu/ahobilam_1.jpg", title: "Pavana Narasimha Forest Shrine", caption: "Deep Nallamala hill sanctuary along the forest circuit of Ahobilam.", tag: "Forest Kshetra", credit: "Wikimedia Commons Contributor", license: "CC BY 4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:APAHO-06-Ahobilam-Pavana_Narasimha_Swamy_temple.jpg" },
+        { src: "assets/vishnu/ahobilam_2.jpg", title: "Chinna Ahobilam Gopuram", caption: "Prahlada Varada Narasimha complex at Lower Ahobilam foothills.", tag: "Lower Shrine", credit: "Wikimedia Commons Contributor", license: "CC BY-SA 4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:APAHO_05_Chinna_Ahobilam_Narasimha_Temple.jpg" },
+        { src: "assets/vishnu/ahobilam_3.jpg", title: "Chatravata Narasimha", caption: "Shrine nestled beneath sheltering banyan groves along the Nava Narasimha route.", tag: "Pilgrim Trail", credit: "Wikimedia Commons Contributor", license: "CC BY 4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Chatravata_Narasimha_Temple,_Ahobilam_in_February_2024_(1).jpg" }
+      ],
+      audioChapters: [
+        {
+          number: 1,
+          title: "Nine Narasimhas of the Emerald Forest",
+          duration: "2 min",
+          script: "Hidden deep within Andhra Pradesh's Nallamala hills, Ahobilam is a pilgrimage unlike any other—nine distinct Narasimha shrines scattered across waterfalls, caves, and mountain paths where Lord Vishnu shattered the pillar for little Prahlada.",
+          hi: { title: "नल्लामला वन में नव नरसिंह अहोबिलम", script: "आंध्र प्रदेश की नल्लामला पहाड़ियों में बसा अहोबिलम वह दिव्य वन क्षेत्र है जहाँ प्रह्लाद की रक्षा हेतु खंभे से नरसिंह भगवान प्रकट हुए थे। यहाँ नौ अलग-अलग नरसिंह मंदिर हैं।" },
+          mr: { title: "नल्लामला जंगलातील नव नरसिंह अहोबिलम", script: "आंध्र प्रदेशातील नल्लामला डोंगरात अहोबिलम हे नऊ नरसिंह मंदिरांचे अद्भुत दिव्य देशम आहे. येथे प्रल्हादाच्या भक्तीसाठी स्तंभातून नरसिंह प्रगट झाले." }
+        }
+      ]
+    },
+    {
+      id: "yadadri",
+      order: 18,
+      name: "Yadadri Lakshmi Narasimha",
+      subtitle: "Panchachala • Yadagirigutta Hill",
+      city: "Yadagirigutta",
+      state: "Telangana",
+      region: "South",
+      lat: 17.5885,
+      lon: 78.9438,
+      labelOffset: [-8, 12],
+      stotramLine: "Śrī Yādagiri Lakṣmī Nṛsiṁhāya Namaḥ",
+      architectureStyle: "Granite Black-Stone Krishna Shila Dravidian Reconstruction",
+      presidingDeityNote: "Five manifestations of Lord Narasimha (Jwala, Yogananda, Gandabherunda, Ugra, and Lakshmi Narasimha) venerated inside a hilltop cave.",
+      tagline: "Telangana's granite Pancha-Narasimha cave sanctuary sculpted wholly in black Krishna Shila.",
+      historySummary: "Rising 300 feet above the plains northeast of Hyderabad, Yadadri honors Sage Yadarishi, son of Rishyasringa, who worshipped Lord Narasimha inside this hill cavern. Recently expanded into one of India's largest pure-granite black-stone (Krishna Shila) temple complexes built using traditional Agamic lime-and-stone interlocking techniques without iron or cement.",
+      legendStory: "Moved by young Yadarishi's devotion in this mountain cave, Lord Narasimha appeared first in fierce Jwala form, then serene Yogananda, Gandabherunda, Ugra, and finally tender Lakshmi Narasimha—blessing the hill as 'Yadagiri' where all five forms abide eternally.",
+      historicalHighlights: [
+        "Built entirely in hand-carved black granite (Krishna Shila) adhering to Agama architecture.",
+        "Original cave sanctum enshrines Jwala, Yogananda & Lakshmi Narasimha swayambhu forms.",
+        "Gold-plated Vimana crown rises gracefully over the seven-tiered gopurams.",
+        "Famous as a primary pilgrimage seat of Telangana."
+      ],
+      abhishekAvailability: "ONLINE_OFFICIAL",
+      abhishekAvailabilityLabel: "Devasthanam Online Portal",
+      abhishekRituals: [
+        "Swarna Pushparchana",
+        "Nitya Kalyanam & Sudarshana Homam",
+        "Special Break Darshan"
+      ],
+      abhishekBookingUrl: "https://yadadritemple.telangana.gov.in",
+      abhishekNotice: "Darshan passes, Nitya Kalyanam, and official cottages are booked directly on yadadritemple.telangana.gov.in.",
+      extraPortals: [
+        { label: "Yadadri Official Portal", url: "https://yadadritemple.telangana.gov.in", description: "Telangana Government official Devasthanam portal", isOfficialTrust: true }
+      ],
+      bhaktanivas: {
+        summary: "Haritha Hill Resort, Presidential & Devasthanam Cottages, and Yatri Sadan complexes at the foothills.",
+        properties: [
+          "Yadadri Devasthanam Hilltop & Foothill Cottages",
+          "Telangana Tourism Haritha Hotel (Yadagirigutta)"
+        ],
+        bookingPortalUrl: "https://yadadritemple.telangana.gov.in",
+        bookingLabel: "Book Devasthanam Stay",
+        approxTariff: "₹500 – ₹2,500 / night",
+        checkInTips: "Private vehicles use multi-level foothills parking or permitted hill slots; battery buggies assist elders."
+      },
+      liveDarshan: {
+        status: "TIMED_AARTI",
+        label: "Festival Telecast",
+        streamUrl: "https://yadadritemple.telangana.gov.in",
+        timingNote: "Morning & evening pujas daily; Swati Nakshatra & Brahmotsavam broadcasts",
+        channelNote: "Official updates published on yadadritemple.telangana.gov.in."
+      },
+      travelGuide: {
+        nearestAirport: "Rajiv Gandhi International Airport, Hyderabad (HYD, 82 km)",
+        nearestRailway: "Raigiri / Yadadri (6 km) / Secunderabad (60 km)",
+        roadAccess: "1.5-hour smooth drive from Hyderabad via Warangal Highway (NH-163).",
+        bestSeason: "October to March",
+        darshanTimings: "4:00 AM – 9:45 PM (with short midday break for Rajabhogam)",
+        aartiSchedule: "4:00 AM Suprabhatam • 7:00 AM Archana • Noon Rajabhogam • 7:30 PM Nitya Kalyanam",
+        dressCode: "Traditional attire (dhoti/kurta, saree/salwar) required for Abhishekam & Kalyanam sevas.",
+        recommendedStayDays: "1 Day",
+        nearbyPlaces: ["Swarnagiri Venkateswara Temple (12 km)", "Bhongir Fort (18 km)", "Kolanupaka Jain Temple (25 km)"],
+        pilgrimTips: [
+          "Arrive at dawn or twilight when warm temple lamps illuminate the carved black-granite walls.",
+          "Try the temple's rich Laddu and Pulihora prasadam."
+        ]
+      },
+      heroImage: "assets/vishnu/yadadri_1.jpg",
+      gallery: [
+        { src: "assets/vishnu/yadadri_1.jpg", title: "Black-Granite Rajagopuram", caption: "Multi-tiered Krishna Shila gopurams glowing atop Yadagirigutta.", tag: "Gopuram", credit: "Wikimedia Commons Contributor", license: "CC BY 4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Sri_Lakshminarasimha_Swamy_Temple_Yadagirigutta_Yadadri_Telangana_01.jpg" },
+        { src: "assets/vishnu/yadadri_2.jpg", title: "Hand-Carved Cloisters", caption: "Intricate stone pillars crafted in traditional Agamic style.", tag: "Prakaram", credit: "Wikimedia Commons Contributor", license: "CC BY 4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Sri_Lakshminarasimha_Swamy_Temple_Yadagirigutta_Yadadri_Telangana_02.jpg" },
+        { src: "assets/vishnu/yadadri_3.jpg", title: "Illuminated Hill Sanctum", caption: "Evening temple view illuminating the Pancha-Narasimha kshetra.", tag: "Evening", credit: "Wikimedia Commons Contributor", license: "CC BY 4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Sri_Lakshminarasimha_Swamy_Temple_Yadagirigutta_Yadadri_Telangana_07.jpg" }
+      ],
+      audioChapters: [
+        {
+          number: 1,
+          title: "Five Forms in Living Black Stone",
+          duration: "2 min",
+          script: "Northeast of Hyderabad rises Yadadri, where young sage Yadarishi beheld Narasimha in five sacred manifestations inside a rocky cave. Today, towering black-granite gopurams crown the hill—carved without steel or concrete in timeless Agamic harmony.",
+          hi: { title: "यादाद्रि की कृष्णशिला में पंच-नरसिंह", script: "तेलंगाना के यादागिरिगुट्टा में ऋषि यदरिशि की तपस्या से प्रसन्न होकर भगवान नरसिंह पांच रूपों में प्रकट हुए। आज यह कृष्णशिला से निर्मित भव्य पाषाण मंदिर पूरे भारत से भक्तों को आकर्षित करता है।" },
+          mr: { title: "यादाद्रीचे कृष्णशिला लक्ष्मी नरसिंह", script: "तेलंगणातील यादाद्री डोंगरावर यदऋषींच्या तपश्चर्येने प्रगट झालेले पंचनरसिंह कृष्णशिला दगडात भव्य मंदिराच्या रूपाने उभे आहेत." }
+        }
+      ]
+    },
+    {
+      id: "bhadrachalam",
+      order: 19,
+      name: "Bhadrachalam Ramachandra",
+      subtitle: "Vaikuntha Rama • Banks of Godavari",
+      city: "Bhadrachalam",
+      state: "Telangana",
+      region: "South",
+      lat: 17.6688,
+      lon: 80.8936,
+      labelOffset: [10, 4],
+      stotramLine: "Śrī Sītā Rāmacandrasvāmine Namaḥ",
+      architectureStyle: "17th-Century Kakatiya-Inspired Stone Sanctum",
+      presidingDeityNote: "Unique four-armed Chaturbhuja Vaikuntha Rama holding Shankha and Chakra along with bow and arrow, with Sita on His lap and Lakshmana beside.",
+      tagline: "The Godavari-bank shrine of four-armed Vaikuntha Rama built through Bhakta Ramadasu's devotion.",
+      historySummary: "Standing beside the sweeping Godavari river on Bhadragiri hill, Bhadrachalam is the premier Sri Rama kshetra of South India. Rebuilt in the 17th century by Gopanna—revered forever as Bhakta Ramadasu, who composed hundreds of immortal Telugu Ramayana kirtanas while imprisoned in Golconda Fort—the temple links directly to the nearby Parnasala forest of the Ramayana.",
+      legendStory: "Sage Bhadra meditated on Lord Rama until the Lord answered by descending not in ordinary two-armed human guise, but as four-armed Vaikuntha Narayana holding conch and discus alongside bow and arrow. Centuries later, faithful Pokala Dhammakka found the forgotten images and Gopanna spent state tax funds to raise the temple—when the Nawab imprisoned him, Rama and Lakshmana disguised themselves as youths Ramoji and Lakshmoji to repay the gold coins directly!",
+      historicalHighlights: [
+        "Rare Vaikuntha Rama icon displays conch (Shankha) and discus (Chakra) with bow and arrow.",
+        "Famous Sri Rama Navami Kalyanotsavam broadcast globally each spring.",
+        "Preserves the gold ornaments (Chintaku Pathakam, Rama Mada) made by Bhakta Ramadasu.",
+        "Connected closely to Parnasala (32 km), believed to be Rama and Sita's Dandakaranya hermitage."
+      ],
+      abhishekAvailability: "ONLINE_OFFICIAL",
+      abhishekAvailabilityLabel: "Devasthanam Portal & Counters",
+      abhishekRituals: [
+        "Nitya Kalyanam",
+        "Suprabhatam & Darbar Seva",
+        "Abhishekam & Sahasranama"
+      ],
+      abhishekBookingUrl: "https://bhadrachalamonline.com",
+      abhishekNotice: "Nitya Kalyanam, Room allotments, and Ramadasu Chintaku seva passes book directly at bhadrachalamonline.com.",
+      extraPortals: [
+        { label: "Bhadrachalam Devasthanam", url: "https://bhadrachalamonline.com", description: "Official Sri Seetha Ramachandraswamy Devasthanam portal", isOfficialTrust: true }
+      ],
+      bhaktanivas: {
+        summary: "Devasthanam Sita Sadan, Ramadasu & Haritha riverfront cottages along the Godavari banks.",
+        properties: [
+          "Sri Sita Ramachandra Devasthanam Choultries & Suites",
+          "Telangana Haritha Tourism Resort (Bhadrachalam)"
+        ],
+        bookingPortalUrl: "https://bhadrachalamonline.com",
+        bookingLabel: "Book Devasthanam Cottages",
+        approxTariff: "₹400 – ₹1,600 / night",
+        checkInTips: "Stay near the Godavari ghats for peaceful dawn bathing and morning Suprabhatam."
+      },
+      liveDarshan: {
+        status: "TIMED_AARTI",
+        label: "Navami Live Telecast",
+        streamUrl: "https://bhadrachalamonline.com",
+        timingNote: "Daily morning & evening Nitya Kalyanam timings; grand Sri Rama Navami telecast",
+        channelNote: "Official streaming links shared on bhadrachalamonline.com."
+      },
+      travelGuide: {
+        nearestAirport: "Rajahmundry (RJA, 175 km) / Vijayawada (VGA, 170 km)",
+        nearestRailway: "Bhadrachalam Road / Kothagudem (BDCR, 40 km)",
+        roadAccess: "Connected by road from Khammam, Vijayawada, and Rajahmundry.",
+        bestSeason: "October to March (Sri Rama Navami & Vaikunta Ekadasi)",
+        darshanTimings: "4:00 AM – 1:00 PM & 3:00 PM – 9:00 PM",
+        aartiSchedule: "4:30 AM Suprabhatam • 9:30 AM Nitya Kalyanam • 7:00 PM Darbar Seva",
+        dressCode: "Traditional attire required for inside-sanctum Kalyanam sevas.",
+        recommendedStayDays: "1.5 Days",
+        nearbyPlaces: ["Parnasala Ramayana Heritage (32 km)", "Godavari Ghat & Abhaya Anjaneya", "Papi Hills Boat Scenic Route"],
+        pilgrimTips: [
+          "Attend Nitya Kalyanam (9:30 AM) where priests explain each stage of Sita-Rama's divine wedding.",
+          "Visit nearby Parnasala village overlooking the Godavari river."
+        ]
+      },
+      heroImage: "assets/vishnu/bhadrachalam_2.jpg",
+      gallery: [
+        { src: "assets/vishnu/bhadrachalam_2.jpg", title: "Godavari Ghat Temple View", caption: "Bhadrachalam's shrine and ghats overlooking the sacred Godavari river.", tag: "Riverfront", credit: "Wikimedia Commons Contributor", license: "CC BY-SA 4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Sri_sita_rama_temple_bhadrachalam_temple_from_ghat.jpg" },
+        { src: "assets/vishnu/bhadrachalam_1.jpg", title: "Festive Kolatam Devotion", caption: "Devotees performing traditional festive dances inside the Bhadrachalam premises.", tag: "Tradition", credit: "Wikimedia Commons Contributor", license: "CC BY-SA 4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Sri_sita_rama_temple_bhadrachalam_kolatam.jpg" },
+        { src: "assets/vishnu/bhadrachalam_3.jpg", title: "Mandapam & Shikhara", caption: "Carved granite colonnades surrounding Vaikuntha Rama's inner sanctum.", tag: "Sanctum", credit: "Wikimedia Commons Contributor", license: "CC BY 3.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Bhadrachalam_temple_04122016.jpg" }
+      ],
+      audioChapters: [
+        {
+          number: 1,
+          title: "Bhakta Ramadasu & Four-Armed Rama",
+          duration: "2 min",
+          script: "Beside the broad Godavari river sits Bhadrachalam, where Lord Rama blessed sage Bhadra as four-armed Vaikuntha Narayana. In the 17th century, saint Ramadasu poured both his life savings and timeless poetry into this hill shrine—becoming one of Indian bhakti's most cherished legends.",
+          hi: { title: "भक्त रामदास और भद्राचलम के वैकुंठ राम", script: "गोदावरी तट पर भद्राचलम में भगवान राम चतुर्भुज वैकुंठ रूप में शंख-चक्र व धनुष-बाण सहित विराजते हैं। सत्रहवीं सदी में भक्त रामदास जी के अनन्य प्रेम से यह धाम विश्व विख्यात हुआ।" },
+          mr: { title: "भक्त रामदास आणि भद्राचलमचे वैकुंठ राम", script: "गोदावरीच्या तीरावर भद्राचलम येथे प्रभू श्रीराम चतुर्भुज वैकुंठ रूपात दर्शनास आहेत. भक्त रामदासांच्या भक्तीगीतांनी ही भूमी आजही भारावलेली आहे." }
+        }
+      ]
+    },
+    {
+      id: "belur",
+      order: 20,
+      name: "Belur Chennakesava",
+      subtitle: "Hoysala Soapstone Marvel • Yagachi River",
+      city: "Belur",
+      state: "Karnataka",
+      region: "South",
+      lat: 13.1628,
+      lon: 75.8606,
+      labelOffset: [-14, 0],
+      stotramLine: "Śrī Cennakeśavāya Namaḥ",
+      architectureStyle: "UNESCO-Listed 12th-Century Hoysala Star-Plan Soapstone Architecture",
+      presidingDeityNote: "Gloriously carved 1117 CE black soapstone image of Vijaya Narayana (Chennakesava — 'Handsome Vishnu') commissioned by King Vishnuvardhana.",
+      tagline: "A poetic 12th-century Hoysala living temple sculpted down to bracelets and eyelashes in soapstone.",
+      historySummary: "Consecrated in 1117 CE by Hoysala King Vishnuvardhana under the guidance of philosopher Sri Ramanujacharya to commemorate his victory at Talakadu, the Chennakesava Temple of Belur (Velapura) took over 103 years to refine across three generations. Today, unlike museum monuments, it remains an active living Vishnu sanctuary inscribed in UNESCO's Sacred Ensembles of the Hoysalas.",
+      legendStory: "Seeking blessings for peace and prosperity after uniting southern Karnataka, King Vishnuvardhana and Queen Shantala Devi gathered master sculptors led by Dasoja and Chavana. Every exterior frieze—from playful Madanikas (celestial dancers) on brackets to the Narasimha Pillar that once rotated—turns Puranic stories of Dashavatara into miniature stone lace.",
+      historicalHighlights: [
+        "UNESCO World Heritage Site (2023) that remains a thriving daily worship temple.",
+        "Famous Narasimha Pillar inside Navaranga is completely free of joint-mortar and intricately carved.",
+        "42 celestial bracket figures (Shilabalikas) celebrate classical Indian dance, music & dress.",
+        "Inscribed with names of master Hoysala sculptors like Ruvari Mallitamma."
+      ],
+      abhishekAvailability: "OFFICIAL_COUNTER",
+      abhishekAvailabilityLabel: "Muzrai / Endowment Counter",
+      abhishekRituals: [
+        "Suprabhatam & Panchamrita Abhisheka",
+        "Sahasranama Archana",
+        "Kalyanotsava"
+      ],
+      abhishekBookingUrl: "https://itms.kar.nic.in",
+      abhishekNotice: "Darshan is free daily; sevas are issued directly at the Karnataka Muzrai temple counter near the courtyard.",
+      extraPortals: [
+        { label: "Karnataka Muzrai Portal", url: "https://itms.kar.nic.in", description: "Government of Karnataka temple administration info", isOfficialTrust: true }
+      ],
+      bhaktanivas: {
+        summary: "KSTDC Mayura Velapuri heritage cottages and clean pilgrim guesthouses walking distance from the Rajagopuram.",
+        properties: [
+          "KSTDC Hotel Mayura Velapuri (Belur)",
+          "Hassan & Belur Heritage Pilgrim Lodges"
+        ],
+        bookingPortalUrl: "https://kstdc.co",
+        bookingLabel: "Check KSTDC Stay",
+        approxTariff: "₹1,200 – ₹3,500 / night",
+        checkInTips: "Stay in Belur or Hassan (38 km) and cover Belur, Halebidu, and Shravanabelagola comfortably."
+      },
+      liveDarshan: {
+        status: "UNAVAILABLE",
+        label: "Daily Worship",
+        streamUrl: "https://itms.kar.nic.in",
+        timingNote: "Active morning & evening temple worship daily; grand Rathotsava during March–April",
+        channelNote: "Always preserve stone reliefs—do not touch carvings with wet hands or oil."
+      },
+      travelGuide: {
+        nearestAirport: "Mangaluru (IXE, 155 km) / Bengaluru (BLR, 240 km)",
+        nearestRailway: "Hassan Junction (HAS, 38 km)",
+        roadAccess: "4 hours from Bengaluru via NH-75 through Kunigal and Hassan.",
+        bestSeason: "September to March",
+        darshanTimings: "7:30 AM – 8:00 PM (Sanctum pauses 1:00 PM – 2:30 PM; courtyard open daytime)",
+        aartiSchedule: "7:30 AM Nirmalya • Noon Maha Mangalarati • 7:30 PM Sayaraksha",
+        dressCode: "Modest heritage wear; shoes deposited cleanly at outer gate stand.",
+        recommendedStayDays: "1 Day",
+        nearbyPlaces: ["Kappe Chennigaraya & Andal shrines (same courtyard)", "Hoysaleswara Temple Halebidu (16 km)", "Shravanabelagola"],
+        pilgrimTips: [
+          "Hire an ASI-certified guide for 60 minutes to spot the signature microscope-like carvings on the Madanikas.",
+          "Attend evening lamp arti when the black soapstone sanctum glows warmly."
+        ]
+      },
+      heroImage: "assets/vishnu/belur_3.jpg",
+      gallery: [
+        { src: "assets/vishnu/belur_3.jpg", title: "Illuminated Star-Plan Facade", caption: "Belur Chennakesava glowing at twilight against starlight.", tag: "UNESCO Heritage", credit: "Wikimedia Commons Contributor", license: "CC BY-SA 4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Chennakesava_temple_(At_Night),_Belur_02.jpg" },
+        { src: "assets/vishnu/belur_1.jpg", title: "Hoysala Royal Emblem", caption: "Iconic Sala fighting the tiger welcoming visitors at the eastern entrance.", tag: "Hoysala Art", credit: "Wikimedia Commons Contributor", license: "CC BY-SA 4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Sala_fighting_the_Tiger_(The_Hoysala_Emblem),_East_entrance,_Chennakesava_temple,_Belur_02.jpg" },
+        { src: "assets/vishnu/belur_2.jpg", title: "Star-Shaped Plinth Reliefs", caption: "Delicately chiselled Hoysala friezes depicting epics and celestial dancers.", tag: "Sculpture", credit: "Wikimedia Commons Contributor", license: "CC BY-SA 4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Sala_fighting_the_Tiger_(The_Hoysala_Emblem),_East_entrance,_Chennakesava_temple,_Belur_03.jpg" }
+      ],
+      audioChapters: [
+        {
+          number: 1,
+          title: "Poetry Carved in Black Soapstone",
+          duration: "2 min",
+          script: "Commissioned in 1117 CE along the Yagachi river, Belur's Chennakesava Temple is where devotion turned hard chloritic schist into delicate lace. Consecrated with blessings from Ramanujacharya, this UNESCO heritage complex still rings with daily bells and morning Suprabhatam.",
+          hi: { title: "बेलूर का विश्व-धरोहर चेन्नकेशव मंदिर", script: "1117 ईस्वी में होयसल राजा विष्णुवर्धन द्वारा स्थापित बेलूर का चेन्नकेशव मंदिर सोपस्टोन पर सूक्ष्म शिल्पकला और जीवंत विष्णु उपासना का अद्भुत संगम है।" },
+          mr: { title: "बेलूरचे होयसळ चेन्नकेशव मंदिर", script: "१११७ मध्ये होयसळ राजा विष्णुवर्धन यांनी उभारलेले बेलूरचे चेन्नकेशव मंदिर सोपस्टोन शिल्पकलेचा अद्वितीय नमुना आणि जागतिक वारसा स्थळ आहे." }
+        }
+      ]
+    },
+    {
+      id: "melukote",
+      order: 21,
+      name: "Melukote Cheluvanarayana",
+      subtitle: "Thirunarayanapuram • Yadugiri Hills",
+      city: "Melukote",
+      state: "Karnataka",
+      region: "South",
+      lat: 12.6606,
+      lon: 76.6478,
+      labelOffset: [-10, 8],
+      stotramLine: "Śrī Celuvanārāyaṇāya Namaḥ",
+      architectureStyle: "Ancient Hilltop Dravidian Sanctuary & Sacred Stepwell Kalyani",
+      presidingDeityNote: "Lord Thirunarayana alongside Utsava Murti Cheluva-Pillai (Sampatkumara / Ramapriya) and Yadugiri Nachiyar, crowned with the famed Vairamudi diamond diadem annually.",
+      tagline: "Hilltop sacred seat of Acharya Ramanuja famed for Vairamudi festival and tranquil temple tanks.",
+      historySummary: "Set atop rocky Yadugiri granite hills overlooking Mysore's plains, Melukote (Thirunarayanapuram) became one of Sri Vaishnavism's four supreme pillars when philosopher Ramanujacharya resided here for 12 years in the early 12th century. Built on an ancient Narayanadri shrine patronized later by Hoysalas and the Mysore Wodeyars, the town breathes scholarly Sanskrit heritage.",
+      legendStory: "Finding the sacred original image of Narayana beneath white anthill earth with the help of Tirunama white clay (still revered as sacred Sri Choorna soil), Ramanuja also travelled north to Delhi to lovingly bring back the missing Utsava Murti—whom he tenderly called 'Cheluva-Pillai' ('My Beloved Child'). Today, the diamond Vairamudi crown preserved by the Mysore treasury adorns Him once a year.",
+      historicalHighlights: [
+        "12-year sanctuary of Sri Ramanujacharya with his ancient Sanskrit library & Academy nearby.",
+        "Annual Vairamudi Brahmotsavam crowns Cheluvanarayana in the historic diamond tiara.",
+        "Iconic symmetrical stepped Akka–Thangi Kalyani ponds adorn the village.",
+        "Birthplace of famous Melukote Puliyogare temple rice heritage."
+      ],
+      abhishekAvailability: "OFFICIAL_COUNTER",
+      abhishekAvailabilityLabel: "Muzrai Office Counter",
+      abhishekRituals: [
+        "Thirumanjanam & Archana",
+        "Kalyani Deepotsava",
+        "Yoga Narasimha Hill Darshan"
+      ],
+      abhishekBookingUrl: "https://itms.kar.nic.in",
+      abhishekNotice: "Temple pujas are booked only at the Muzrai Devasthanam counter inside the town prakaram.",
+      extraPortals: [
+        { label: "Karnataka Muzrai Info", url: "https://itms.kar.nic.in", description: "Official Karnataka Endowment portal", isOfficialTrust: true }
+      ],
+      bhaktanivas: {
+        summary: "Ahobila Matha, Yathiraja Matha, and Parakala Matha pilgrim guest houses around Melukote streets.",
+        properties: [
+          "Sri Yathiraja Mutt & Ahobila Mutt Yatri Nivas (Melukote)",
+          "Mysore / Mandya Hotel Accommodations (40–50 km)"
+        ],
+        bookingPortalUrl: "https://itms.kar.nic.in",
+        bookingLabel: "Check Matha Stay",
+        approxTariff: "₹400 – ₹1,400 / night",
+        checkInTips: "Stay overnight in Mysuru or Mandya if visiting with elders, or reserve simple matha rooms early during Vairamudi."
+      },
+      liveDarshan: {
+        status: "FESTIVAL_ONLY",
+        label: "Vairamudi Utsav",
+        streamUrl: "https://itms.kar.nic.in",
+        timingNote: "Vairamudi nocturnal procession in March–April draws lakhs; daily quiet darshan otherwise",
+        channelNote: "Always preserve serenity inside this historic Sanskrit scholar village."
+      },
+      travelGuide: {
+        nearestAirport: "Mysuru Airport (MYQ, 65 km) / Bengaluru (BLR, 165 km)",
+        nearestRailway: "Pandavapura (PANP, 26 km) / Mandya (MYA, 38 km)",
+        roadAccess: "2.5 hours from Bengaluru off the Bengaluru–Mysuru Expressway.",
+        bestSeason: "October to March (Vairamudi Brahmotsavam around March–April)",
+        darshanTimings: "7:30 AM – 1:00 PM & 4:00 PM – 8:00 PM",
+        aartiSchedule: "7:30 AM Vishwaroopam • Noon Maha Naivedyam • 6:30 PM Sandhya • 7:45 PM Ekanta",
+        dressCode: "Modest traditional Indian attire.",
+        recommendedStayDays: "1 Day",
+        nearbyPlaces: ["Yoga Narasimha Hilltop Shrine (climbs above town)", "Pancha Kalyani Stepwells", "Srirangapatna Ranganathaswamy (38 km)"],
+        pilgrimTips: [
+          "Climb the stepped hill path just behind town to Yoga Narasimha Temple for sweeping views.",
+          "Taste authentic Iyengar Puliyogare and Sakkarai Pongal served near the temple street."
+        ]
+      },
+      heroImage: "assets/vishnu/melukote_1.jpg",
+      gallery: [
+        { src: "assets/vishnu/melukote_1.jpg", title: "Melukote Gopuram & Pond", caption: "Carved Dravidian tower rising beside the tranquil hilltop Kalyani.", tag: "Complex", credit: "Wikimedia Commons Contributor", license: "CC0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Sri_Chaluvanarayana_Swamy_Temple,_Melukote,_Karnataka_07.jpg" },
+        { src: "assets/vishnu/melukote_2.jpg", title: "Yoga Narasimha Overlook", caption: "Melukote sacred hill crowned by the twin Narasimha sanctuary.", tag: "Yadugiri Hill", credit: "Wikimedia Commons Contributor", license: "CC0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Sri_Chaluvanarayana_Swamy_Temple,_Melukote,_Karnataka_01.jpg" },
+        { src: "assets/vishnu/melukote_3.jpg", title: "Pillared Corridor", caption: "Quiet stone walkways where Ramanujacharya taught Vedanta.", tag: "Mandapam", credit: "Wikimedia Commons Contributor", license: "CC0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Sri_Chaluvanarayana_Swamy_Temple,_Melukote,_Karnataka_02.jpg" }
+      ],
+      audioChapters: [
+        {
+          number: 1,
+          title: "Ramanuja's Beloved Child of Yadugiri",
+          duration: "2 min",
+          script: "Crowning the granite crest of Yadugiri stands Melukote, where philosopher Ramanujacharya spent twelve serene years and lovingly brought back the festival icon he called Cheluva-Pillai—honored each spring with the sparkling Vairamudi diamond crown.",
+          hi: { title: "रामानुजाचार्य की तपोभूमि मेलुकोटे", script: "कर्नाटक की यदुगिरि पहाड़ी पर बसा मेलुकोटे वह पावन तीर्थ है जहाँ आचार्य रामानुज ने बारह वर्ष निवास किया। यहाँ का वैरमुडी हीरा-मुकुट उत्सव विश्व प्रसिद्ध है।" },
+          mr: { title: "रामानुजाचार्यांची भूमी मेलुकोटे", script: "यदुगिरी टेकडीवर वसलेल्या मेलुकोटे येथे आचार्य रामानुज बारा वर्षे राहिले. येथील वार्षिक वैरमुडी हिरे-मुकुट उत्सव अत्यंत प्रसिद्ध आहे." }
+        }
+      ]
+    },
+    {
+      id: "aranmula",
+      order: 22,
+      name: "Aranmula Parthasarathy",
+      subtitle: "Malainadu Divya Desam #66 • Pamba Banks",
+      city: "Aranmula",
+      state: "Kerala",
+      region: "South",
+      lat: 9.3277,
+      lon: 76.6889,
+      labelOffset: [-14, 12],
+      stotramLine: "Śrī Pārthasārathaye Namaḥ",
+      architectureStyle: "Classic Kerala Nalambalam Wooden-Copper Courtyard",
+      presidingDeityNote: "Magnificent tall standing Vishnu as Parthasarathy (Krishna teaching the Bhagavad Gita as Arjuna's charioteer on the Pamba river).",
+      tagline: "The beloved Pamba-river Divya Desam famed for Valla Sadya feasts and majestic snake-boat pageants.",
+      historySummary: "Nestled along the southern bank of Kerala's Pamba River in Pathanamthitta, Aranmula Parthasarathy is one of the 13 Malainadu Divya Desams sung by Nammazhwar. Reached by four great stone staircases facing the cardinal points, the temple anchors Kerala's unique spiritual arts: Aranmula Kannadi mirrors, Vallam Kali snake boats, and grand Ashtami Rohini Valla Sadya feasts.",
+      legendStory: "As the Pandavas undertook pilgrimage after Kurukshetra, Arjuna consecrated Lord Krishna here as Vishwarupa Parthasarathy—traveling along six bamboo rafts ('Arumula') down the sacred stream, which gave Aranmula its name. The famous Valla Sadya feast honors Krishna's promise that no rowing crew arriving singing Vanchipattu boat hymns shall ever depart unfed.",
+      historicalHighlights: [
+        "Important Sabarimala halt where the sacred Thiruvabharanam ornaments rest briefly.",
+        "Hosts India's largest ritual community feast—Valla Sadya (over 60 vegetarian dishes).",
+        "Famous Uthrittathi Palliyodam (ceremonial snake boats) glide beneath temple ghats.",
+        "Praised in Nammazhwar's Tiruvaymoli hymns as Thiruvanamvandoor / Thiruvaranmula."
+      ],
+      abhishekAvailability: "OFFICIAL_COUNTER",
+      abhishekAvailabilityLabel: "Travancore Devaswom Board",
+      abhishekRituals: [
+        "Paalpayasam & Udayasthamana Puja",
+        "Valla Sadya Offering",
+        "Ashtottara Archana"
+      ],
+      abhishekBookingUrl: "https://travancoredevaswomboard.org",
+      abhishekNotice: "Darshan is free; Valla Sadya and vazhipadu receipts are issued strictly at the Travancore Devaswom Board counter.",
+      extraPortals: [
+        { label: "Travancore Devaswom Board", url: "https://travancoredevaswomboard.org", description: "Official Kerala Devaswom Board administering Aranmula", isOfficialTrust: true }
+      ],
+      bhaktanivas: {
+        summary: "Devaswom guest accommodations and traditional riverfront homestays across Aranmula and Chengannur.",
+        properties: [
+          "Devaswom Pilgrim Rest Rooms (Aranmula)",
+          "Chengannur Town Pilgrim Hotels (10 km)"
+        ],
+        bookingPortalUrl: "https://travancoredevaswomboard.org",
+        bookingLabel: "Travancore Board Portal",
+        approxTariff: "₹600 – ₹2,000 / night",
+        checkInTips: "Reserve early if visiting during Onam / Uthrittathi Snake Boat season (August–September)."
+      },
+      liveDarshan: {
+        status: "UNAVAILABLE",
+        label: "Daily Worship & Onam",
+        streamUrl: "https://travancoredevaswomboard.org",
+        timingNote: "No permanent webcam; Onam Valla Sadya & Palliyodam boat processions telecast seasonally",
+        channelNote: "Always observe Kerala temple dress customs inside Nalambalam."
+      },
+      travelGuide: {
+        nearestAirport: "Thiruvananthapuram (TRV, 118 km) / Kochi (COK, 128 km)",
+        nearestRailway: "Chengannur (CNGR, 10 km)",
+        roadAccess: "15 minutes east of Chengannur via Aranmula–Pathanamthitta highway.",
+        bestSeason: "August to February (Valla Sadya & Sabarimala season)",
+        darshanTimings: "4:00 AM – 11:30 AM & 5:00 PM – 8:00 PM",
+        aartiSchedule: "4:00 AM Nirmalya • 7:30 AM Ushapuja • 11:00 AM Uchapuja • 6:30 PM Deeparadhana",
+        dressCode: "Mandatory traditional Kerala attire (Mundu without shirt for men inside sanctum; Saree/Mundu-Set/Salwar for women).",
+        recommendedStayDays: "1 Day",
+        nearbyPlaces: ["Pamba River Boat Ghat", "Aranmula Mirror Craft Workshops", "Pandalam Palace & Chengannur Mahadeva"],
+        pilgrimTips: [
+          "Enter via the grand 18-step eastern or northern river gopuram overlooking the Pamba.",
+          "Explore authentic Aranmula Kannadi (handmade metal mirror) heritage lanes nearby."
+        ]
+      },
+      heroImage: "assets/vishnu/aranmula_1.jpg",
+      gallery: [
+        { src: "assets/vishnu/aranmula_1.jpg", title: "Eastern Gopuram Stairway", caption: "Traditional Kerala tiled gateway and stone steps of Aranmula Parthasarathy.", tag: "Gopuram", credit: "Wikimedia Commons Contributor", license: "CC BY-SA 4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Aranmula_Parthasarathy_Temple_(2).jpg" },
+        { src: "assets/vishnu/aranmula_2.jpg", title: "Golden Dwajasthambam", caption: "Spacious courtyard framing the gilded flagstaff and sanctum facade.", tag: "Courtyard", credit: "Wikimedia Commons Contributor", license: "Public domain", sourceUrl: "https://commons.wikimedia.org/wiki/File:Aranmula_Parthasarathi_Temple.JPG" },
+        { src: "assets/vishnu/aranmula_3.jpg", title: "Nalambalam Entrance", caption: "Historic laterite & carved timber architecture along the Pamba riverbank.", tag: "Architecture", credit: "Wikimedia Commons Contributor", license: "CC BY-SA 4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Aranmula_Parthasarathy_1.JPG" }
+      ],
+      audioChapters: [
+        {
+          number: 1,
+          title: "Boat Songs & Valla Sadya along the Pamba",
+          duration: "2 min",
+          script: "On the verdant curve of Kerala's Pamba River stands Aranmula Parthasarathy, a Malainadu Divya Desam consecrated by Arjuna. Each Onam season, ornate Palliyodam snake boats glide beneath the temple steps singing folk hymns before sharing the joyful Valla Sadya feast.",
+          hi: { title: "पम्बा तट पर आरनमुला पार्थसारथी", script: "केरल की पम्बा नदी के किनारे स्थित आरनमुला पार्थसारथी मंदिर अर्जुन द्वारा प्रतिष्ठित दिव्य देशम है। यहाँ का नौका-गीत उत्सव और विशाल वल्ल सद्य भोज अनूठा है।" },
+          mr: { title: "पंपा तीरावरील आरनमुला पार्थसारथी", script: "केरळच्या पंपा नदीकिनारी अर्जुनाने स्थापन केलेले आरनमुला पार्थसारथी हे दिव्य देशम प्रसिद्ध वल्ल सद्य महाप्रसादासाठी ओळखले जाते." }
+        }
+      ]
+    },
+    {
+      id: "dakor",
+      order: 23,
+      name: "Dakor Ranchhodrai",
+      subtitle: "Bodana's Krishna • Gomti Lake",
+      city: "Dakor",
+      state: "Gujarat",
+      region: "West",
+      lat: 22.7533,
+      lon: 73.1466,
+      labelOffset: [-10, 8],
+      stotramLine: "Śrī Raṇachoḍarāyajī Namaḥ",
+      architectureStyle: "18th-Century Maratha–Gujarati White Marble Sanctum & 8-Dome Complex",
+      presidingDeityNote: "Miraculous black-stone four-armed image of Lord Ranchhodrai (Dwarkadhish Krishna), venerated through the selfless bhakti of Vijayanand Bodana.",
+      tagline: "Beloved Gujarat pilgrimage on Gomti Lake where Krishna walked beside devotee Bodana from Dwarka.",
+      historySummary: "Located in Kheda district of central Gujarat beside the Gomti Lake, Sri Ranchhodraiji Mandir of Dakor draws millions of Vaishnavas—especially on every Sharad Purnima and monthly Poonam (full moon). Built in 1772 CE by Gopal Jagannath Tambvekar in white limestone and marble with eight graceful domes, it preserves one of western India's most touching bhakti narratives.",
+      legendStory: "For decades, elderly Rajput devotee Vijayanand Bodana walked hundreds of kilometres from Dakor to Dwarka every six months with fresh Tulasi leaves until frail age prevented his journey. Moved by tears of pure love, Lord Dwarkadhish Himself rode back in Bodana's simple bullock cart on Kartik Purnima 1156 CE; when Dwarka's priests chased after Him and demanded gold equal to His weight, Bodana's humble wife placed a single nose-ring ('Nath') with Tulasi—which miraculously outweighed the entire idol!",
+      historicalHighlights: [
+        "Immortalized by Narsinh Mehta, Akho, and Pushtimarg–Swaminarayan traditions.",
+        "Famed 'Kunj Bhog' and 'Sakhadi Bhog' offerings along with Dakor Gota snack tradition.",
+        "Monthly Purnima yatras bring devotees walking barefoot from Ahmedabad and Vadodara.",
+        "Eight symmetrical cupolas rise over the tranquil Gomti Tirtha lake."
+      ],
+      abhishekAvailability: "OFFICIAL_COUNTER",
+      abhishekAvailabilityLabel: "Temple Committee Trust",
+      abhishekRituals: [
+        "Mangala & Shringar Darshan",
+        "Rajbhog & Shayana Aarti",
+        "Kesar Snan & Thal Seva (Counter)"
+      ],
+      abhishekBookingUrl: "https://ranchhodraiji.org",
+      abhishekNotice: "Darshan is completely free; official thal and donation receipts are issued strictly by Shree Ranchhodraiji Maharaj Mandir Trust inside the courtyard.",
+      extraPortals: [
+        { label: "Dakor Mandir Official Trust", url: "https://ranchhodraiji.org", description: "Official Dakor Temple Committee timings, darshan & announcements", isOfficialTrust: true }
+      ],
+      bhaktanivas: {
+        summary: "Gomti Tirtha dharamshalas, temple guest houses, and pilgrim inns around Dakor Station.",
+        properties: [
+          "Shree Ranchhodraiji Trust Yatri Niwas (Dakor)",
+          "Bodana & Gomti Dharamshalas"
+        ],
+        bookingPortalUrl: "https://ranchhodraiji.org",
+        bookingLabel: "Check Dakor Trust Info",
+        approxTariff: "₹350 – ₹1,400 / night",
+        checkInTips: "Arrive on weekdays for calm darshan right up to the inner railings; full-moon weekends see vibrant padayatra crowds."
+      },
+      liveDarshan: {
+        status: "TIMED_AARTI",
+        label: "Trust Live Feeds",
+        streamUrl: "https://ranchhodraiji.org",
+        timingNote: "Mangala (~6:45 AM), Rajbhog, and Shayan darshan timings published daily",
+        channelNote: "Official daily darshan schedule posted by Shree Ranchhodraiji Trust."
+      },
+      travelGuide: {
+        nearestAirport: "Vadodara (BDQ, 65 km) / Ahmedabad (AMD, 92 km)",
+        nearestRailway: "Dakor (DK, 1.5 km) / Anand Junction (32 km)",
+        roadAccess: "Easy 1.5-hour drive via Nadiad or Anand off NE-1 Expressway.",
+        bestSeason: "October to March (Holi Fuldol & Sharad Purnima festivals)",
+        darshanTimings: "6:45 AM – 12:00 PM & 4:00 PM – 7:30 PM (seasonal timings vary on festival days)",
+        aartiSchedule: "6:45 AM Mangala • 9:00 AM Shringar • 11:30 AM Rajbhog • 4:00 PM Utthapan • 6:45 PM Shayan",
+        dressCode: "Modest respectful attire; phones & leather items kept outside main sanctum.",
+        recommendedStayDays: "1 Day",
+        nearbyPlaces: ["Gomti Lake & Bodana Haveli", "Vadtal Swaminarayan Mandir (45 km)", "Pavagadh Shakti Pitha (68 km)"],
+        pilgrimTips: [
+          "Check seasonal darshan clock openings carefully on ranchhodraiji.org—sanctum closes afternoon & night promptly.",
+          "Pay respects at Bhakta Bodana's memorial shrine nearby."
+        ]
+      },
+      heroImage: "assets/vishnu/dakor_1.jpg",
+      gallery: [
+        { src: "assets/vishnu/dakor_1.jpg", title: "Dakor Mandir Across Gomti", caption: "Eight-domed white marble sanctum mirrored in serene Gomti Lake.", tag: "Gomti Tirtha", credit: "Wikimedia Commons Contributor", license: "CC0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Dakor_Ranchhod_Ji_Mandir_and_Tirtha,_Gujarat_011.jpg" },
+        { src: "assets/vishnu/dakor_2.jpg", title: "Lakefront Ghats & Shikharas", caption: "Stone ghats welcoming full-moon pilgrims to Ranchhodrai Darshan.", tag: "Ghats", credit: "Wikimedia Commons Contributor", license: "CC0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Dakor_Ranchhod_Ji_Mandir_and_Tirtha,_Gujarat_029.jpg" },
+        { src: "assets/vishnu/dakor_3.jpg", title: "Carved Courtyard Pavilion", caption: "Devotees gathering inside the open marble courtyard of Dakor Temple.", tag: "Courtyard", credit: "Wikimedia Commons Contributor", license: "CC0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Dakor_Ranchhod_Ji_Mandir_and_Tirtha,_Gujarat_036.jpg" }
+      ],
+      audioChapters: [
+        {
+          number: 1,
+          title: "A Single Nose-Ring Outweighs the Lord",
+          duration: "2 min",
+          script: "Beside Dakor's Gomti Lake resides Ranchhodrai—who left royal Dwarka in an old farmer's bullock cart out of sheer love for aged devotee Bodana. When weighed against gold by anxious priests, Bodana's wife offered one modest gold nose-ring and a Tulasi leaf—proving devotion weighs heavier than mountains.",
+          hi: { title: "भक्त बोडाणा और डाकोर के रणछोड़राय", script: "गुजरात के डाकोर में गोमती सरोवर के तट पर विराजमान रणछोड़राय जी अपने भक्त विजयानंद बोडाणा के प्रेमवश द्वारका से बैलगाड़ी में यहाँ पधारे थे।" },
+          mr: { title: "भक्त बोडाणा आणि डाकोरचे रणछोडराय", script: "गुजरातच्या डाकोर येथे गोमती तलावाशेजारी रणछोडराय विराजमान आहेत. वृद्ध भक्त बोडाणांच्या प्रेमासाठी द्वारकाधीश स्वतः बैलगाडीतून येथे आले अशी भावपूर्ण कथा आहे." }
+        }
+      ]
+    },
+    {
+      id: "orchha",
+      order: 24,
+      name: "Orchha Ram Raja",
+      subtitle: "Sarkar of Bundelkhand • Betwa River",
+      city: "Orchha",
+      state: "Madhya Pradesh",
+      region: "Central",
+      lat: 25.3519,
+      lon: 78.6419,
+      labelOffset: [-10, -8],
+      stotramLine: "Śrī Rāma Rājā Sarkārāya Namaḥ",
+      architectureStyle: "16th-Century Bundela Royal Palace Turned Living Temple",
+      presidingDeityNote: "India's only temple where Lord Rama is worshipped as an earthly Sovereign King ('Raja'), receiving four daily Police Guards of Honour.",
+      tagline: "The royal Bundela palace on the Betwa river where Lord Rama reigns as King with a ceremonial Guard of Honour.",
+      historySummary: "Set beside the rocky Betwa River amidst dramatic Bundela cenotaphs in Madhya Pradesh, Ram Raja Temple is wholly unique: instead of a traditional stone shikhara, the shrine is the 16th-century Rani Mahal palace itself! While King Madhukar Shah of Orchha devoted himself to Krishna, his queen Kunwari Ganesh devoutly brought child Rama directly from Ayodhya to Orchha.",
+      legendStory: "When Queen Ganesh Kunwari meditated beside the Sarayu in Ayodhya, child Ram agreed to return to Orchha on three conditions: He would walk in Pushya Nakshatra, be the sole King wherever seated, and never move again once placed down. Before the grand Chaturbhuj Temple across the plaza was ready, the Queen placed Him down in her own palace kitchen courtyard—where He stayed forever, turning the royal palace into His throne room!",
+      historicalHighlights: [
+        "Only shrine in India where MP Armed Police sound a ceremonial gun salute four times daily.",
+        "Housed inside the historic sandstone courtyard of Rani Mahal, opposite Chaturbhuj Temple.",
+        "Lord Rama sits beside Sita, Lakshmana, Hanuman, and Sugriva in regal durbar posture.",
+        "Vibrant Ram Navami & Vivah Panchami celebrations fill Orchha's cobbled streets."
+      ],
+      abhishekAvailability: "OFFICIAL_COUNTER",
+      abhishekAvailabilityLabel: "Ram Raja Trust Counter",
+      abhishekRituals: [
+        "Pratah & Sandhya Aarti (with Guard Salute)",
+        "Rajbhog Prasadam",
+        "Pushya Nakshatra Darshan"
+      ],
+      abhishekBookingUrl: "https://mptourism.com",
+      abhishekNotice: "Darshan is completely free in orderly palace queues; official bhent/prasad counters sit strictly inside the courtyard.",
+      extraPortals: [
+        { label: "MP Tourism Orchha Heritage", url: "https://www.mptourism.com/destination-orchha.php", description: "Official Madhya Pradesh Tourism heritage guide for Orchha", isOfficialTrust: true }
+      ],
+      bhaktanivas: {
+        summary: "MPT Betwa Retreat, Sheesh Mahal heritage stays, and calm guesthouses around Ram Raja Chowk.",
+        properties: [
+          "MPT Betwa Retreat & Bundelkhand Riverside (Orchha)",
+          "Orchha Ashram & Temple Guesthouses"
+        ],
+        bookingPortalUrl: "https://www.mptourism.com",
+        bookingLabel: "Check MPT Orchha Stay",
+        approxTariff: "₹600 – ₹3,000 / night",
+        checkInTips: "Stay overnight to catch early Mangala Aarti and golden sunset across the Betwa River Chhatris."
+      },
+      liveDarshan: {
+        status: "TIMED_AARTI",
+        label: "Royal Aarti Windows",
+        streamUrl: "https://www.mptourism.com",
+        timingNote: "Strict royal court opening hours; Police Guard Salute during Mangala, Rajbhog & Sandhya",
+        channelNote: "Always note exact seasonal winter/summer closing times before arriving."
+      },
+      travelGuide: {
+        nearestAirport: "Gwalior (GWL, 125 km) / Khajuraho (HJR, 175 km)",
+        nearestRailway: "Virangana Lakshmibai Jhansi (VGLJ, 18 km)",
+        roadAccess: "30 minutes from Jhansi across NH-39.",
+        bestSeason: "October to March",
+        darshanTimings: "Summer: 8:00 AM – 12:30 PM & 8:00 PM – 10:30 PM • Winter: 9:00 AM – 1:00 PM & 7:00 PM – 9:30 PM",
+        aartiSchedule: "Morning Balbhog & Guard Salute • Midday Rajbhog • Evening Sandhya & Shayan",
+        dressCode: "Modest respectful attire; phones & leather items stored outside.",
+        recommendedStayDays: "1.5 Days",
+        nearbyPlaces: ["Chaturbhuj Temple", "Orchha Fort & Jehangir Mahal", "Betwa River Chhatris (Cenotaphs)"],
+        pilgrimTips: [
+          "Do not miss seeing the 4-times-daily Royal Guard of Honour salute outside the courtyard gate.",
+          "Walk across to the colossal Chaturbhuj Temple originally built for Lord Rama's arrival."
+        ]
+      },
+      heroImage: "assets/vishnu/orchha_1.jpg",
+      gallery: [
+        { src: "assets/vishnu/orchha_1.jpg", title: "Ram Raja Royal Palace", caption: "Sandstone & terracotta-yellow facade of Orchha's palace turned living temple.", tag: "Palace Shrine", credit: "Wikimedia Commons Contributor", license: "CC BY-SA 4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Ram_Raja_Temple,_Orchha,_Madhya_Pradesh,_India.jpg" },
+        { src: "assets/vishnu/orchha_2.jpg", title: "Courtyard & Towers", caption: "Pilgrim plaza framing the Bundela arches of Ram Raja Sarkar.", tag: "Courtyard", credit: "Wikimedia Commons Contributor", license: "CC BY-SA 4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Ram_Raja_Temple.jpg" },
+        { src: "assets/vishnu/orchha_3.jpg", title: "Orchha Skyline & Chaturbhuj", caption: "Soaring spires of neighboring Chaturbhuj rising behind Ram Raja.", tag: "Skyline", credit: "Wikimedia Commons Contributor", license: "CC BY-SA 4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:The_Ram_Raja_Temple_,_The_Gwalior_fort_and_Chaturbhuj_Temple_against_the_Vindhya_Range_of_Madhya_Pradesh.jpg" }
+      ],
+      audioChapters: [
+        {
+          number: 1,
+          title: "The Queen Who Brought Rama to Her Palace",
+          duration: "2 min",
+          script: "Above the rocky Betwa river in Bundelkhand stands Ram Raja Temple—once Queen Ganesh Kunwari's palace. Since child Rama stayed happily inside her royal halls, He has reigned over Orchha not merely as an icon, but as the living King honored by a daily Armed Police salute.",
+          hi: { title: "ओरछा के श्री राम राजा सरकार", script: "बेतवा नदी के तट पर बसा ओरछा भारत का एकमात्र धाम है जहाँ भगवान श्रीराम को 'राजा' मानकर प्रतिदिन सलामी दी जाती है। रानी कुंवरि गणेश जी ने अयोध्या से लाकर उन्हें अपने महल में विराजमान किया था।" },
+          mr: { title: "ओरछाचे श्री राम राजा सरकार", script: "मध्य प्रदेशातील ओरछा येथे श्रीराम हे 'राजा' म्हणून पुजले जातात आणि त्यांना दररोज पोलीस सलामी दिली जाते. राणी कुंवरी गणेश यांनी अयोध्येतून आणलेले प्रभू राजवाड्यातच स्थायिक झाले." }
+        }
+      ]
+    },
+    {
+      id: "gaya_vishnupad",
+      order: 25,
+      name: "Gaya Vishnupad Mandir",
+      subtitle: "Gadadhara Kshetra • Sacred Footprints",
+      city: "Gaya",
+      state: "Bihar",
+      region: "East",
+      lat: 24.7776,
+      lon: 85.0081,
+      labelOffset: [10, -4],
+      stotramLine: "Śrī Viṣṇupāda Gadādharāya Namaḥ",
+      architectureStyle: "18th-Century AHILYA BAI HOLKAR Black-Basalt Bhumiya Shikhara",
+      presidingDeityNote: "Dharamshila rock bearing the 40-centimeter sacred footprint (Vishnupad) of Lord Vishnu as Gadadhara along the Phalgu river.",
+      tagline: "The black-basalt temple beside the Phalgu enshrining Lord Vishnu's eternal footprints on Dharamshila rock.",
+      historySummary: "Standing on the western bank of the sacred Phalgu river in ancient Magadha, Gaya Vishnupad is revered across the Ramayana, Mahabharata, Vayu Purana, and Garuda Purana as India's supreme Vishnu Tirtha for ancestral gratitude (Pind Daan & Shraddha). The soaring 100-foot black-basalt octagonal sanctuary was lovingly rebuilt in 1787 CE by Maharani Ahilyabai Holkar of Indore.",
+      legendStory: "When the pious titan Gayasura sought eternal purification for all beings who beheld him, Lord Vishnu gently pressed His right foot upon Gayasura's chest atop a massive basalt boulder—leaving behind the eternal sacred footprint ('Dharamshila') and declaring that Gaya would forever grant peace to ancestors when families bow in loving remembrance.",
+      historicalHighlights: [
+        "Enshrines Lord Vishnu's 40 cm sacred footprint set in silver-rimmed basalt.",
+        "Rebuilt by Maharani Ahilyabai Holkar in 1787 CE with towering octagonal basalt shikhara.",
+        "Surrounded by the eternal Akshaya Vata (banyan tree) and Vishnupad Ghats.",
+        "Central site of India's annual Pitru Paksha pilgrimage (Sept–Oct)."
+      ],
+      abhishekAvailability: "OFFICIAL_COUNTER",
+      abhishekAvailabilityLabel: "Temple Committee / Pandas",
+      abhishekRituals: [
+        "Vishnupad Shringar & Darshan",
+        "Sahasra Tulasi Archana",
+        "Phalgu Snan & Pitru Shraddha Custom"
+      ],
+      abhishekBookingUrl: "https://gaya.nic.in",
+      abhishekNotice: "Temple entry and darshan are free; verify ritual priests and municipal guidelines through Gaya District Administration.",
+      extraPortals: [
+        { label: "Gaya District Official Portal", url: "https://gaya.nic.in", description: "Official Gaya Administration & Pitru Paksha pilgrim guidelines", isOfficialTrust: true }
+      ],
+      bhaktanivas: {
+        summary: "Vishnupad community dharamshalas, Bihar Tourism Siddharth Vihar, and Gaya town inns.",
+        properties: [
+          "Vishnupad & Gayawal Community Dharamshalas",
+          "BSTDC Siddharth Vihar / Gaya City Hotels"
+        ],
+        bookingPortalUrl: "https://gaya.nic.in",
+        bookingLabel: "Check Gaya Pilgrim Info",
+        approxTariff: "₹400 – ₹1,800 / night",
+        checkInTips: "Combine morning darshan at Vishnupad and Mangla Gauri (Shakti Pitha) with an afternoon trip to Bodh Gaya (13 km)."
+      },
+      liveDarshan: {
+        status: "UNAVAILABLE",
+        label: "Open Dawn to Dusk",
+        streamUrl: "https://gaya.nic.in",
+        timingNote: "Sanctum open early morning through night Shringar; special evening lamp aarti",
+        channelNote: "Official Pitru Paksha schedules published on gaya.nic.in."
+      },
+      travelGuide: {
+        nearestAirport: "Gaya International Airport (GAY, 11 km)",
+        nearestRailway: "Gaya Junction (GAYA, 4 km)",
+        roadAccess: "Connected directly along NH-22 and GT Road.",
+        bestSeason: "September to March (especially Pitru Paksha & Kartik)",
+        darshanTimings: "5:00 AM – 10:00 PM daily",
+        aartiSchedule: "5:30 AM Mangala • Midday Bhog • 7:30 PM Sandhya • 9:30 PM Shayan",
+        dressCode: "Modest respectful attire.",
+        recommendedStayDays: "1.5 Days",
+        nearbyPlaces: ["Mangla Gauri Shakti Pitha (1 km)", "Akshaya Vata Banyan", "Falgu Gayatri Ghat", "Mahabodhi Temple Bodh Gaya (13 km)"],
+        pilgrimTips: [
+          "Visit at evening Sandhya when silver lamps illuminate the black footprints adorned in fragrant sandalwood & Tulasi.",
+          "Walk up neighboring Bhasmakuta hill to Mangla Gauri Shakti Pitha."
+        ]
+      },
+      heroImage: "assets/vishnu/gaya_vishnupad_2.jpg",
+      gallery: [
+        { src: "assets/vishnu/gaya_vishnupad_2.jpg", title: "Basalt Bhumiya Shikhara", caption: "Maharani Ahilyabai Holkar's black-stone temple tower at Gaya Vishnupad.", tag: "Ahilyabai Architecture", credit: "Wikimedia Commons Contributor", license: "CC BY-SA 3.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Famous_vishnupad_temple.jpg" },
+        { src: "assets/vishnu/gaya_vishnupad_1.jpg", title: "Sanctum Gateway & Bell Hall", caption: "Pillared assembly mandapam greeting pilgrims beside the Phalgu river.", tag: "Sanctum Hall", credit: "Wikimedia Commons Contributor", license: "CC BY-SA 4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:06bhrVishnupad_194617.jpg" },
+        { src: "assets/vishnu/gaya_vishnupad_3.jpg", title: "Phalgu Tirtha Complex", caption: "Historic stone facade overlooking the sacred bathing ghats of Gaya.", tag: "Ghat View", credit: "Wikimedia Commons Contributor", license: "CC BY-SA 3.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Vishnupad.jpg" }
+      ],
+      audioChapters: [
+        {
+          number: 1,
+          title: "Ahilyabai's Black-Stone Tribute to Gadadhara",
+          duration: "2 min",
+          script: "Beside the broad sands of the Phalgu river in Gaya stands Vishnupad—built in radiant black basalt by Queen Ahilyabai Holkar in 1787. Inside rests a forty-centimeter sacred footprint of Lord Vishnu where families gather from across the world to honor their ancestors with peace.",
+          hi: { title: "फल्गु तट पर गया विष्णुपद मंदिर", script: "बिहार में फल्गु नदी के तट पर महारानी अहिल्याबाई होल्कर द्वारा निर्मित विष्णुपद मंदिर में भगवान गदाधर के चालीस सेमी पावन चरणचिह्न स्थापित हैं। यहाँ पितरों की शांति हेतु देश-विदेश से श्रद्धालु आते हैं।" },
+          mr: { title: "फल्गू तीरावरील गया विष्णुपद मंदिर", script: "पुण्यश्लोक अहिल्याबाई होळकर यांनी काळ्या पाषाणात बांधलेले गया येथील विष्णुपद मंदिर आणि प्रभू गदाधरांची चरणपादुका भारतीय संस्कृतीचा अनमोल ठेवा आहे." }
+        }
+      ]
+    },
+    {
+      id: "hayagriva_hajo",
+      order: 26,
+      name: "Hayagriva Madhava",
+      subtitle: "Manikut Hill • Harmonious Hill Shrine",
+      city: "Hajo",
+      state: "Assam",
+      region: "Northeast",
+      lat: 26.2442,
+      lon: 91.5245,
+      labelOffset: [12, -2],
+      stotramLine: "Śrī Hayagrīva Mādhavāya Namaḥ",
+      architectureStyle: "16th-Century Koch-Ahom Stone Sanctuary with Sculpted Elephant Base",
+      presidingDeityNote: "Lord Vishnu as Hayagriva (Wisdom Incarnate) enshrined atop Manikut Hill overlooking sacred Madhab Pukhuri pond.",
+      tagline: "Assam's historic hilltop Vishnu-Hayagriva temple celebrated by both Vaishnavas and Himalayan Buddhists.",
+      historySummary: "Set 30 km northwest of Guwahati atop Manikut Hill in Hajo—a rare town sacred to Hinduism, Buddhism, and Sufism—the Hayagriva Madhava Temple showcases rows of sculpted stone elephants encircling its plinth. Rebuilt in 1583 CE by Koch King Raghudeva Narayan (with later grants by Ahom kings), the temple preserves Assam's ancient Kamarupa Vaishnava traditions.",
+      legendStory: "When the demons Madhu and Kaitabha carried the Vedas beneath cosmic waters, Lord Vishnu assumed the radiant horse-headed form of Hayagriva ('Wisdom Incarnate'), rescued the scriptures, and paused victorious upon Manikut Hill. Down in the temple's tranquil Madhab Pukhuri pond, revered ancient turtles still glide as protected guardians of the sanctuary.",
+      historicalHighlights: [
+        "Unique stone base sculpted with an unbroken frieze of ancient elephants ('Hathi-Gara').",
+        "Major Northeast pilgrimage linking Assam's Ekasarana Vaishnava traditions to Kamakhya.",
+        "Also revered as a sacred Buddha-Mahamuni site by Tibetan and Bhutanese pilgrims.",
+        "Sacred Madhab Pukhuri pond below protects centuries-old softshell turtles."
+      ],
+      abhishekAvailability: "OFFICIAL_COUNTER",
+      abhishekAvailabilityLabel: "Temple Committee / Assam",
+      abhishekRituals: [
+        "Pratah Naam–Prasanga",
+        "Hayagriva Archana & Deepa",
+        "Ashokastami Snan Festival"
+      ],
+      abhishekBookingUrl: "https://kamrup.assam.gov.in",
+      abhishekNotice: "Darshan is free; donations and archana slips are offered strictly at the temple sanctum desk.",
+      extraPortals: [
+        { label: "Kamrup District Heritage", url: "https://kamrup.assam.gov.in", description: "Official Kamrup Assam heritage & temple information", isOfficialTrust: true }
+      ],
+      bhaktanivas: {
+        summary: "Community rest sheds on Manikut Hill and comfortable hotels in nearby Guwahati (30 km).",
+        properties: [
+          "Temple Committee Yatri Mandap (Hajo)",
+          "Guwahati City & Nilachal Hotels (30 km)"
+        ],
+        bookingPortalUrl: "https://kamrup.assam.gov.in",
+        bookingLabel: "Check Kamrup Portal",
+        approxTariff: "₹700 – ₹2,500 / night (in Guwahati)",
+        checkInTips: "Combine a peaceful morning visit to Hayagriva Madhava with Maa Kamakhya Devi (30 km) the same day."
+      },
+      liveDarshan: {
+        status: "UNAVAILABLE",
+        label: "Daily Hilltop Aarti",
+        streamUrl: "https://kamrup.assam.gov.in",
+        timingNote: "No live cameras; open dawn through dusk amidst tranquil wooded hill steps",
+        channelNote: "Always preserve the ecological harmony of the Madhab Pukhuri pond turtles."
+      },
+      travelGuide: {
+        nearestAirport: "Lokpriya Gopinath Bordoloi International Airport, Guwahati (GAU, 30 km)",
+        nearestRailway: "Guwahati Junction (GHY, 32 km) / Kamakhya Jn (KYQ, 25 km)",
+        roadAccess: "1-hour scenic drive northwest from Guwahati across the Brahmaputra.",
+        bestSeason: "October to April (Fakuwa / Doul Utsav & Ashokastami)",
+        darshanTimings: "6:00 AM – 6:30 PM daily",
+        aartiSchedule: "7:00 AM Morning Puja • Noon Bhog • 5:30 PM Sandhya Naam–Kirtan",
+        dressCode: "Modest respectful attire.",
+        recommendedStayDays: "0.5 Day (Day trip from Guwahati)",
+        nearbyPlaces: ["Maa Kamakhya Devi Shakti Pitha (30 km)", "Madhab Pukhuri Turtle Tank", "Umananda Peacock Island"],
+        pilgrimTips: [
+          "Notice the carved rows of stone elephants circling the outer base before entering the sanctum.",
+          "Pause peacefully beside Madhab Pukhuri tank at the base of the hill."
+        ]
+      },
+      heroImage: "assets/vishnu/hayagriva_hajo_1.jpg",
+      gallery: [
+        { src: "assets/vishnu/hayagriva_hajo_1.jpg", title: "Manikut Hill Stone Temple", caption: "Historic Koch–Ahom era Hayagriva Madhava sanctuary encircled by stone elephants.", tag: "Sanctum", credit: "Wikimedia Commons Contributor", license: "CC BY-SA 4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Hayagriva_Madhava_Temple,_Hajo.jpg" },
+        { src: "assets/vishnu/hayagriva_hajo_1.jpg", title: "Kamarupa Vaishnava Heritage", caption: "Hilltop stone architecture revered by devotees across Assam and the Himalayas.", tag: "Northeast India", credit: "Wikimedia Commons Contributor", license: "CC BY-SA 4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Hayagriva_Madhava_Temple,_Hajo.jpg" }
+      ],
+      audioChapters: [
+        {
+          number: 1,
+          title: "Wisdom Upon Manikut Hill",
+          duration: "2 min",
+          script: "Rising across the Brahmaputra plains west of Guwahati stands Manikut Hill, home to Assam's revered Hayagriva Madhava Temple. Resting upon carved stone elephants and welcomed by sacred turtles in the pond below, the hilltop sanctuary unites Kamarupa's Vaishnava devotion with timeless Himalayan peace.",
+          hi: { title: "मनीकूट पर्वत पर हयग्रीव माधव (असम)", script: "गुवाहाटी से पश्चिम में हाजो की मनीकूट पहाड़ी पर स्थित हयग्रीव माधव मंदिर पूर्वोत्तर भारत का प्रसिद्ध विष्णु धाम है, जिसकी नींव पर उकेरे पाषाण हाथी अनूठे हैं।" },
+          mr: { title: "मणीकूट पर्वतावरील हयग्रीव माधव (आसाम)", script: "गुवाहाटीजवळील हाजो येथील मणीकूट टेकडीवर हयग्रीव माधव मंदिर आहे. दगडी हत्तींची मालिका असलेले हे ईशान्य भारतातील पवित्र विष्णू क्षेत्र आहे." }
+        }
+      ]
     }
   ],
 
@@ -1481,7 +2695,204 @@ window.MAHAVISHNU_DATA = {
         notes: "Confirm shifting daily Jhaanki times and official room/Manorath bookings strictly on nathdwaratemple.org.",
         officialUrl: "https://nathdwaratemple.org",
         officialLabel: "Board Official"
+      },
+      {
+        id: "kanchipuram",
+        name: "Varadaraja Perumal",
+        cityState: "Kanchipuram, Tamil Nadu",
+        trustName: "TN HR&CE Administration",
+        bookingMode: "Free Walk-In • Counter",
+        modeKey: "onsite",
+        darshanEntry: "Free General • ₹50 Special Queue",
+        specialPuja: "₹20 – ₹100 Archana & Gold Lizard Darshan slips at counter",
+        majorSeva: "Kalyana Utsav & Garudasevai arranged at East Gopuram office",
+        notes: "Combine with neighboring Kamakshi and Ekambareswarar temples; buy tickets strictly inside HR&CE booths.",
+        officialUrl: "https://hrce.tn.gov.in",
+        officialLabel: "HR&CE Info"
+      },
+      {
+        id: "kumbakonam",
+        name: "Sarangapani Swamy",
+        cityState: "Kumbakonam, Tamil Nadu",
+        trustName: "TN HR&CE Administration",
+        bookingMode: "Free Walk-In • Counter",
+        modeKey: "onsite",
+        darshanEntry: "Free Walk-In Darshan",
+        specialPuja: "₹20 – ₹150 Komalavalli Thayar & Sahasranama Archana",
+        majorSeva: "Utsava Mandapam & Car Festival sevas via temple office",
+        notes: "Official archana tokens issued only at inner sanctum counter beside Potramarai tank.",
+        officialUrl: "https://hrce.tn.gov.in",
+        officialLabel: "HR&CE Info"
+      },
+      {
+        id: "srivilliputtur",
+        name: "Srivilliputtur Andal",
+        cityState: "Srivilliputtur, Tamil Nadu",
+        trustName: "TN HR&CE Administration",
+        bookingMode: "Free Walk-In • Counter",
+        modeKey: "onsite",
+        darshanEntry: "Free Walk-In Darshan",
+        specialPuja: "₹20 – ₹100 Andal–Rangamannar Archana & Vatapatrasayi Seva",
+        majorSeva: "Margazhi Tiruppavai & Aadi Pooram Utsava sponsorships",
+        notes: "Visit both Andal and Vatapatrasayi shrines inside the 192-ft tower complex.",
+        officialUrl: "https://hrce.tn.gov.in",
+        officialLabel: "HR&CE Info"
+      },
+      {
+        id: "simhachalam",
+        name: "Simhachalam Narasimha",
+        cityState: "Visakhapatnam, Andhra Pradesh",
+        trustName: "AP Endowments Devasthanam",
+        bookingMode: "Official Portal + Counter",
+        modeKey: "online",
+        darshanEntry: "Free Walk-In • ₹100 Special • ₹300 Seeghra Darshan",
+        specialPuja: "₹150 – ₹500 Kappasthambham & Swarna Tulasi Archana",
+        majorSeva: "₹1,000+ Nitya Kalyanam & Chandanotsavam Special Passes",
+        notes: "Book Chandanotsavam or cottage slots early on aptemples.ap.gov.in.",
+        officialUrl: "https://aptemples.ap.gov.in",
+        officialLabel: "AP Portal"
+      },
+      {
+        id: "ahobilam",
+        name: "Ahobilam Nava Narasimha",
+        cityState: "Ahobilam, Andhra Pradesh",
+        trustName: "Sri Ahobila Matha",
+        bookingMode: "Free Walk-In • Matha Office",
+        modeKey: "onsite",
+        darshanEntry: "Free across all 9 Shrines",
+        specialPuja: "₹100 – ₹500 Archana across Lower & Upper Ahobilam",
+        majorSeva: "Nava Narasimha Homam & Swati Thirumanjanam via Matha",
+        notes: "Local forest jeeps cover Lower/Pavana/Karanja trails; reserve directly with Matha office.",
+        officialUrl: "https://www.ahobilamutt.org",
+        officialLabel: "Matha Official"
+      },
+      {
+        id: "yadadri",
+        name: "Yadadri Lakshmi Narasimha",
+        cityState: "Yadagirigutta, Telangana",
+        trustName: "Yadadri Temple Devasthanam",
+        bookingMode: "Online Portal + Hill Counter",
+        modeKey: "online",
+        darshanEntry: "Free Walk-In • ₹150 Special • ₹300 Break Darshan",
+        specialPuja: "₹516 Swarna Pushparchana • ₹1,250 Nitya Kalyanam",
+        majorSeva: "Sudarshana Homam & Abhishekam via official portal",
+        notes: "Online seva tickets & hill cottages book cleanly on yadadritemple.telangana.gov.in.",
+        officialUrl: "https://yadadritemple.telangana.gov.in",
+        officialLabel: "Devasthanam"
+      },
+      {
+        id: "bhadrachalam",
+        name: "Bhadrachalam Ramachandra",
+        cityState: "Bhadrachalam, Telangana",
+        trustName: "Sri Sita Ramachandra Devasthanam",
+        bookingMode: "Online Portal + Counter",
+        modeKey: "online",
+        darshanEntry: "Free Walk-In • ₹100 / ₹200 Seeghra Darshan",
+        specialPuja: "₹1,000 – ₹1,500 Nitya Kalyanam (Daily Wedding Seva)",
+        majorSeva: "Sudarshana Homam & Ramadasu Chintaku seva via portal",
+        notes: "Book Nitya Kalyanam & riverfront cottages directly on bhadrachalamonline.com.",
+        officialUrl: "https://bhadrachalamonline.com",
+        officialLabel: "Devasthanam"
+      },
+      {
+        id: "belur",
+        name: "Belur Chennakesava",
+        cityState: "Belur, Karnataka",
+        trustName: "Karnataka Muzrai Department",
+        bookingMode: "Free Walk-In • Counter",
+        modeKey: "onsite",
+        darshanEntry: "Free Walk-In Darshan",
+        specialPuja: "₹50 – ₹250 Sahasranama Archana & Panchamrita Seva",
+        majorSeva: "Kalyanotsava & Annual Rathotsava seva receipts at office",
+        notes: "UNESCO-listed living temple; zero entry charge for Indian pilgrims at sanctum.",
+        officialUrl: "https://itms.kar.nic.in",
+        officialLabel: "Muzrai Info"
+      },
+      {
+        id: "melukote",
+        name: "Melukote Cheluvanarayana",
+        cityState: "Melukote, Karnataka",
+        trustName: "Karnataka Muzrai Department",
+        bookingMode: "Free Walk-In • Counter",
+        modeKey: "onsite",
+        darshanEntry: "Free Walk-In Darshan",
+        specialPuja: "₹50 – ₹300 Archana & Kalyani Deepotsava",
+        majorSeva: "Thirumanjanam & Vairamudi festival seva via Muzrai desk",
+        notes: "Check festival crowd advisories during March–April Vairamudi nocturnal celebration.",
+        officialUrl: "https://itms.kar.nic.in",
+        officialLabel: "Muzrai Info"
+      },
+      {
+        id: "aranmula",
+        name: "Aranmula Parthasarathy",
+        cityState: "Aranmula, Kerala",
+        trustName: "Travancore Devaswom Board",
+        bookingMode: "Free Walk-In • TDB Counter",
+        modeKey: "onsite",
+        darshanEntry: "Free Walk-In (Kerala Traditional Attire)",
+        specialPuja: "₹50 – ₹300 Paalpayasam, Archana & Vazhipadu",
+        majorSeva: "Udayasthamana Puja & Valla Sadya booked at TDB office",
+        notes: "All vazhipadu & Valla Sadya bookings follow Travancore Devaswom Board receipts.",
+        officialUrl: "https://travancoredevaswomboard.org",
+        officialLabel: "TDB Portal"
+      },
+      {
+        id: "dakor",
+        name: "Dakor Ranchhodrai",
+        cityState: "Dakor, Gujarat",
+        trustName: "Shree Ranchhodraiji Maharaj Mandir Trust",
+        bookingMode: "Free Walk-In • Trust Office",
+        modeKey: "onsite",
+        darshanEntry: "Free All Daily Jhaanki Windows",
+        specialPuja: "Customary Thal, Kesar & Shringar bhent inside trust counter",
+        majorSeva: "Manorath & Gaushala sponsorships strictly with Dakor Trust",
+        notes: "Confirm daily opening/closing minute-windows on ranchhodraiji.org.",
+        officialUrl: "https://ranchhodraiji.org",
+        officialLabel: "Trust Info"
+      },
+      {
+        id: "orchha",
+        name: "Orchha Ram Raja",
+        cityState: "Orchha, Madhya Pradesh",
+        trustName: "Ram Raja Mandir Trust & Niwari Admin",
+        bookingMode: "Free Walk-In • Trust Desk",
+        modeKey: "onsite",
+        darshanEntry: "Free Walk-In + 4 Daily Police Guard Salutes",
+        specialPuja: "Customary Rajbhog & Aarti bhent inside palace courtyard",
+        majorSeva: "Ram Navami & Vivah Panchami sevas overseen by District Trust",
+        notes: "No paid VIP skip queues; check winter/summer opening windows carefully.",
+        officialUrl: "https://www.mptourism.com",
+        officialLabel: "Orchha Info"
+      },
+      {
+        id: "gaya_vishnupad",
+        name: "Gaya Vishnupad Mandir",
+        cityState: "Gaya, Bihar",
+        trustName: "Vishnupad Mandir Prabandhakarini Samiti",
+        bookingMode: "Free Walk-In • Samiti / Gayawal",
+        modeKey: "onsite",
+        darshanEntry: "Free Walk-In Darshan",
+        specialPuja: "Customary Tulasi Archana & Vishnupad Shringar",
+        majorSeva: "Pitru Shraddha & Akshaya Vata guidance via District guidelines",
+        notes: "Verify official Pitru Paksha priest rates on gaya.nic.in before performing rituals.",
+        officialUrl: "https://gaya.nic.in",
+        officialLabel: "District Info"
+      },
+      {
+        id: "hayagriva_hajo",
+        name: "Hayagriva Madhava",
+        cityState: "Hajo, Assam",
+        trustName: "Hayagriva Madhava Temple Committee",
+        bookingMode: "Free Walk-In • Hill Counter",
+        modeKey: "onsite",
+        darshanEntry: "Free Walk-In Darshan",
+        specialPuja: "Modest Naam–Prasanga & Archana offerings at sanctum desk",
+        majorSeva: "Doul Utsav & Ashokastami sponsorships via Temple Committee",
+        notes: "Peaceful hilltop darshan; combine cleanly with Kamakhya Devi on a Guwahati circuit.",
+        officialUrl: "https://kamrup.assam.gov.in",
+        officialLabel: "Kamrup Info"
       }
     ]
   }
 };
+
