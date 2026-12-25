@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore the 12 Jyotirlingas</title>
+  <link rel="icon" type="image/png" href="assets/ic_launcher_art.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/ic_launcher_art.png" alt="Jyotirlinga Emblem" />
+        <span class="brand-text">
+          <span class="brand-title">Jyotirlinga</span>
+          <span class="brand-tagline">Explore the sacred shrines</span>
+        </span>
+      </a>
+      <a class="nav-btn nav-link-explore" href="index.html">← Main page</a>
+    </div>
+  </header>
+
+  <main class="container explore-page">
+    <div class="section-heading">
+      <div>
+        <div class="section-eyebrow">Dwadasha Jyotirlinga</div>
+        <h1>The Twelve Sacred Shrines</h1>
+      </div>
+      <span class="muted" id="templeCountLabel">12 shrines</span>
+    </div>
+
+    <div class="filter-bar">
+      <input class="search-input" id="exploreSearch" type="search" placeholder="Search temple, city, or state..." aria-label="Search temples" />
+      <div class="chip-row" id="exploreRegions"></div>
+    </div>
+
+    <div class="temple-grid" id="exploreGrid"></div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="data.js"></script>
+  <script>
+    (() => {
+      const DATA = window.JYOTIRLINGA_DATA;
+      const TEMPLES = DATA.temples;
+      const regions = ["All", "West", "Central", "North", "East", "South"];
+      let region = "All";
+      let query = "";
+
+      const el = (tag, attrs = {}, children = []) => {
+        const node = document.createElement(tag);
+        Object.entries(attrs).forEach(([key, value]) => {
+          if (key === "class") node.className = value;
+          else if (key === "text") node.textContent = value;
+          else if (key === "src") node.src = value;
+          else if (key === "alt") node.alt = value;
+          else if (key === "loading") node.loading = value;
+          else if (key === "href") node.href = value;
+        });
+        (Array.isArray(children) ? children : [children]).forEach((child) => {
+          if (child) node.appendChild(typeof child === "string" ? document.createTextNode(child) : child);
+        });
+        return node;
+      };
+
+      function render() {
+        const filtered = TEMPLES.filter((temple) => {
+          const regionMatch = region === "All" || temple.region === region;
+          const searchMatch = !query || [temple.name, temple.city, temple.state, temple.tagline]
+            .some((value) => value.toLowerCase().includes(query));
+          return regionMatch && searchMatch;
+        });
+
+        document.getElementById("templeCountLabel").textContent =
+          `${filtered.length} shrine${filtered.length === 1 ? "" : "s"}`;
+        document.getElementById("exploreRegions").replaceChildren(
+          ...regions.map((name) => el("button", {
+            class: `chip${region === name ? " active" : ""}`,
+            text: name,
+            onclick: null
+          }, []))
+        );
+        document.querySelectorAll("#exploreRegions .chip").forEach((chip) => {
+          chip.addEventListener("click", () => {
+            region = chip.textContent;
+            render();
+          });
+        });
+
+        const grid = document.getElementById("exploreGrid");
+        grid.replaceChildren(...filtered.map((temple) =>
+          el("article", { class: "temple-card" }, [
+            el("div", { class: "card-media" }, [
+              el("img", { src: temple.heroImage, alt: `${temple.name} Jyotirlinga temple`, loading: "lazy" }),
+              el("div", { class: "card-media-scrim" }),
+              el("div", { class: "card-top-badges" }, [
+                el("span", { class: "seq-badge", text: String(temple.order).padStart(2, "0") }),
+                el("span", { class: "live-badge dark", text: temple.liveDarshan.status === "LIVE_24X7" ? "Live" : temple.liveDarshan.label })
+              ]),
+              el("div", { class: "card-title-overlay" }, [
+                el("div", { class: "stotram-mini", text: temple.stotramLine }),
+                el("h3", { text: temple.name })
+              ])
+            ]),
+            el("div", { class: "card-body" }, [
+              el("div", { class: "card-meta-row" }, [
+                el("span", { text: `⌖ ${temple.city}, ${temple.state}` }),
+                el("span", { class: "region-tag", text: temple.region })
+              ]),
+              el("p", { class: "card-tagline", text: temple.tagline }),
+              el("a", { class: "text-btn", href: `index.html?temple=${encodeURIComponent(temple.id)}`, text: "View shrine details →" })
+            ])
+          ])
+        ));
+      }
+
+      document.getElementById("exploreSearch").addEventListener("input", (event) => {
+        query = event.target.value.trim().toLowerCase();
+        render();
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
