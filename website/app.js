@@ -45,7 +45,7 @@
 
   const saved = loadPersisted();
   const state = {
-    view: "explore",
+    view: "about",
     theme: saved.theme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
     search: "",
     region: "All",
@@ -192,19 +192,38 @@
   }
 
   function switchView(view) {
-    state.view = view;
+    const allowed = new Set(["about", "explore", "map", "rudra", "astro", "live", "yatra"]);
+    const target = allowed.has(view) ? view : "about";
+    state.view = target;
     document.querySelectorAll(".view-panel").forEach((p) => p.classList.remove("active"));
-    document.getElementById(`view-${view}`).classList.add("active");
-    document.querySelectorAll(".nav-btn").forEach((b) => {
-      b.classList.toggle("active", b.dataset.nav === view);
+    const panel = document.getElementById(`view-${target}`);
+    if (panel) panel.classList.add("active");
+
+    // Top-level nav: About Us | Jyotirlingas
+    const isAbout = target === "about";
+    const topAbout = document.getElementById("topNavAbout");
+    const topJyo = document.getElementById("topNavJyotirlingas");
+    if (topAbout) topAbout.classList.toggle("active", isAbout);
+    if (topJyo) topJyo.classList.toggle("active", !isAbout);
+
+    // Unified sub-navigation bar inside Jyotirlingas
+    const subnav = document.getElementById("jyotirlingaSubnav");
+    if (subnav) {
+      if (isAbout) subnav.setAttribute("hidden", "hidden");
+      else subnav.removeAttribute("hidden");
+    }
+    document.querySelectorAll(".subnav-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.nav === target);
     });
-    document.getElementById("heroBanner").style.display = view === "explore" ? "flex" : "none";
+
+    document.getElementById("heroBanner").style.display = target === "explore" ? "flex" : "none";
     window.scrollTo({ top: 0, behavior: "smooth" });
-    if (view === "map") renderMap();
-    if (view === "rudra") renderRudrabhishek();
-    if (view === "astro") renderAstrology();
-    if (view === "live") renderLiveAudio();
-    if (view === "yatra") renderPlanner();
+    if (target === "explore") renderExplore();
+    if (target === "map") renderMap();
+    if (target === "rudra") renderRudrabhishek();
+    if (target === "astro") renderAstrology();
+    if (target === "live") renderLiveAudio();
+    if (target === "yatra") renderPlanner();
   }
 
   // Audio Guide Controller (Neural storytelling MP3s in EN-IN / Hindi / Marathi with Web Speech fallback)
@@ -1196,7 +1215,17 @@
   function renderRudrabhishek() {
     const host = document.getElementById("rudraContent");
     const rData = window.RUDRABHISHEK_DATA;
-    if (!host || !rData) return;
+    if (!host) return;
+    if (!rData || !Array.isArray(rData.scales)) {
+      host.textContent = "";
+      host.appendChild(
+        el("div", {
+          class: "rudra-disclaimer-box",
+          text: "Rudrabhishek data could not load. Please do a hard refresh (Ctrl+Shift+R) or confirm rudrabhishek-data.js is published in your repository.",
+        })
+      );
+      return;
+    }
     if (rudraRendered && host.childNodes.length > 0) return;
 
     host.textContent = "";
@@ -1646,10 +1675,21 @@
   function renderAstrology() {
     const host = document.getElementById("astroContent");
     const aData = window.ASTROLOGY_DATA;
-    if (!host || !aData || !Array.isArray(aData.rashis)) return;
+    if (!host) return;
+    if (!aData || !Array.isArray(aData.rashis)) {
+      host.textContent = "";
+      host.appendChild(
+        el("div", {
+          class: "rudra-disclaimer-box",
+          text: "Astrology data could not load. Please do a hard refresh (Ctrl+Shift+R) or confirm astrology-data.js is published in your repository.",
+        })
+      );
+      return;
+    }
     if (astroRendered && host.childNodes.length > 0) return;
 
-    host.textContent = "";
+    try {
+      host.textContent = "";
 
     // 1. Hero Header
     host.appendChild(
@@ -1887,7 +1927,16 @@
       })
     );
 
-    astroRendered = true;
+      astroRendered = true;
+    } catch (err) {
+      host.textContent = "";
+      host.appendChild(
+        el("div", {
+          class: "rudra-disclaimer-box",
+          text: `Could not render Astrology section: ${err && err.message ? err.message : "unexpected error"}. Please refresh the page.`,
+        })
+      );
+    }
   }
 
   // Bind UI Events
@@ -2029,4 +2078,8 @@
   updateHeroStats();
   renderExplore();
   updateMiniPlayer();
+  const initialHash = (window.location && window.location.hash ? window.location.hash.replace("#", "").trim() : "");
+  if (["about", "explore", "map", "rudra", "astro", "live", "yatra"].includes(initialHash)) {
+    switchView(initialHash);
+  }
 })();

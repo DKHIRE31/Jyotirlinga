@@ -2363,6 +2363,303 @@ img { max-width: 100%; display: block; }
   .rudra-hero-copy { padding: 18px; }
 }
 
+/* =========================================================
+   REBRANDED DEVANAGARI HEADER, SUB-NAV BAR & ABOUT US PAGE
+   ========================================================= */
+.brand-title.brand-devanagari {
+  font-family: "Noto Serif Devanagari", "Cormorant Garamond", serif;
+  font-weight: 700;
+  font-size: clamp(1.38rem, 2.2vw, 1.72rem);
+  letter-spacing: 0;
+  line-height: 1.1;
+}
+
+.subnav-bar {
+  position: sticky;
+  top: 70px;
+  z-index: 35;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--outline-soft);
+}
+.subnav-bar[hidden] {
+  display: none !important;
+}
+
+.subnav-inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.subnav-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--primary);
+  padding-right: 12px;
+  border-right: 1px solid var(--outline);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.subnav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.subnav-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+.subnav-btn:hover {
+  color: var(--text);
+  background: var(--surface-variant);
+}
+.subnav-btn.active {
+  background: var(--primary);
+  color: var(--primary-on);
+  border-color: var(--primary);
+}
+
+/* About Us Main Landing Page */
+.about-hero {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  min-height: 410px;
+  display: flex;
+  align-items: flex-end;
+  margin-top: 8px;
+  box-shadow: var(--shadow-lg);
+  background: #23150e;
+}
+
+.about-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.about-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(95deg, rgba(22, 13, 9, 0.88) 0%, rgba(28, 17, 11, 0.68) 54%, rgba(22, 13, 9, 0.28) 100%),
+    linear-gradient(180deg, rgba(22, 13, 9, 0.2) 0%, rgba(18, 11, 8, 0.82) 100%);
+}
+
+.about-hero-content {
+  position: relative;
+  z-index: 2;
+  padding: clamp(28px, 4.5vw, 54px);
+  max-width: 720px;
+  color: #fff7ec;
+}
+
+.about-brand-heading {
+  margin: 14px 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.08;
+}
+
+.about-devanagari {
+  font-family: "Noto Serif Devanagari", serif;
+  font-size: clamp(2.5rem, 5.4vw, 4rem);
+  font-weight: 700;
+  color: #fff8ef;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+}
+
+.about-subtitle {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+  color: #ffd994;
+}
+
+.about-lead {
+  margin: 0 0 22px;
+  font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+  line-height: 1.66;
+  color: rgba(255, 246, 232, 0.92);
+}
+
+.about-cta-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.about-cta-primary {
+  background: linear-gradient(135deg, #f4a843 0%, #c85224 100%);
+  color: #fffaf3;
+  border: none;
+  box-shadow: 0 10px 26px rgba(166, 58, 31, 0.35);
+}
+.about-cta-primary:hover {
+  filter: brightness(1.06);
+}
+
+.about-cta-ghost {
+  background: rgba(255, 248, 238, 0.14);
+  color: #fff8ee;
+  border: 1px solid rgba(255, 230, 194, 0.44);
+  backdrop-filter: blur(8px);
+}
+.about-cta-ghost:hover {
+  background: rgba(255, 248, 238, 0.24);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.about-card {
+  background: var(--surface-elevated);
+  border: 1px solid var(--outline-soft);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  transition: transform 0.18s ease, border-color 0.2s ease;
+}
+.about-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+}
+
+.about-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: color-mix(in srgb, var(--primary-soft) 75%, transparent);
+  margin-bottom: 12px;
+}
+
+.about-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.48rem;
+  color: var(--text);
+}
+
+.about-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: var(--text-muted);
+}
+
+.about-featured {
+  margin-top: 28px;
+  border-radius: 24px;
+  padding: clamp(24px, 3.6vw, 38px);
+  background: linear-gradient(145deg, #3c2419 0%, #2a1a13 55%, #173439 100%);
+  color: #fff6ea;
+  border: 1px solid rgba(244, 168, 67, 0.34);
+  box-shadow: var(--shadow-lg);
+}
+
+.about-featured h2 {
+  margin: 4px 0 10px;
+  font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+  color: #fff8ef;
+}
+
+.about-featured p {
+  margin: 0 0 20px;
+  max-width: 720px;
+  color: rgba(255, 245, 232, 0.88);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.about-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.about-quick-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 14px 16px;
+  border-radius: 15px;
+  border: 1px solid rgba(244, 168, 67, 0.28);
+  background: rgba(255, 245, 232, 0.08);
+  color: #fff7ec;
+  text-align: left;
+  transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease;
+}
+.about-quick-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(244, 168, 67, 0.18);
+  border-color: #f4a843;
+}
+.about-quick-btn strong {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.24rem;
+  color: #ffe2ad;
+}
+.about-quick-btn span {
+  font-size: 0.78rem;
+  color: rgba(248, 239, 228, 0.82);
+}
+
+.about-note {
+  margin-top: 20px;
+  padding: 15px 18px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--outline-soft);
+  border-left: 4px solid var(--primary);
+  font-size: 0.86rem;
+  line-height: 1.56;
+  color: var(--text-muted);
+}
+
+.astro-stage {
+  min-height: 360px;
+}
+
+@media (max-width: 900px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .about-quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .about-hero { min-height: 360px; border-radius: 18px; }
+  .about-quick-grid { grid-template-columns: 1fr; }
+  .subnav-bar { top: 64px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rudra-3d-bg,
   .astro-3d-bg,
