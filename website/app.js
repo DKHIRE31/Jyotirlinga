@@ -408,9 +408,7 @@
         state.audio.progress = 1;
         state.audio.srcKey = null;
         updateMiniPlayer();
-        if (state.view === "live") renderLiveAudio();
-        if (state.view === "vishnu-live") renderVishnuLiveAudio();
-        if (state.view === "shakti-live") renderShaktiLiveAudio();
+        refreshAudioViews();
         if (state.modalTempleId) renderModalTab();
       }
     });
@@ -422,6 +420,16 @@
     });
     state.audio.el = a;
     return a;
+  }
+  function refreshAudioViews() {
+    if (state.view === "live") renderLiveAudio();
+    else if (state.view === "vishnu-live") renderVishnuLiveAudio();
+    else if (state.view === "shakti-live") renderShaktiLiveAudio();
+    else if (state.view === "ganapati-live") renderGanapatiLiveAudio();
+    else if (state.view === "explore") renderExplore();
+    else if (state.view === "vishnu-explore") renderVishnuExplore();
+    else if (state.view === "shakti-explore") renderShaktiExplore();
+    else if (state.view === "ganapati-explore") renderGanapatiExplore();
   }
   function startProgressTicker(script, advanceOnEnd = false) {
     stopSpeechTicker();
@@ -487,8 +495,7 @@
       fallbackSpeech(temple, ch);
     }
     updateMiniPlayer();
-    if (state.view === "live") renderLiveAudio();
-    if (state.view === "vishnu-live") renderVishnuLiveAudio();
+    refreshAudioViews();
     if (state.modalTempleId === temple.id && state.modalTab === "media") renderModalTab();
   }
   function playTempleChapter(templeId, chapterIdx = 0) {
@@ -511,8 +518,7 @@
       try { window.speechSynthesis.cancel(); } catch {}
     }
     updateMiniPlayer();
-    if (state.view === "live") renderLiveAudio();
-    if (state.view === "vishnu-live") renderVishnuLiveAudio();
+    refreshAudioViews();
     if (state.modalTempleId) renderModalTab();
   }
   function stopAudio() {
@@ -524,8 +530,7 @@
     state.audio.templeId = null;
     state.audio.progress = 0;
     updateMiniPlayer();
-    if (state.view === "live") renderLiveAudio();
-    if (state.view === "vishnu-live") renderVishnuLiveAudio();
+    refreshAudioViews();
     if (state.modalTempleId) renderModalTab();
   }
   function nextChapter() {
@@ -550,12 +555,10 @@
   function cycleSpeed() {
     state.audio.rate = state.audio.rate === 0.85 ? 1 : state.audio.rate === 1 ? 1.25 : 0.85;
     persist();
-    const s1 = document.getElementById("hubSpeedBtn");
-    const s2 = document.getElementById("vishnuHubSpeedBtn");
-    const s3 = document.getElementById("shaktiHubSpeedBtn");
-    if (s1) s1.textContent = `Speed: ${state.audio.rate}×`;
-    if (s2) s2.textContent = `Speed: ${state.audio.rate}×`;
-    if (s3) s3.textContent = `Speed: ${state.audio.rate}×`;
+    for (const id of ["hubSpeedBtn", "vishnuHubSpeedBtn", "shaktiHubSpeedBtn", "ganapatiHubSpeedBtn"]) {
+      const btn = document.getElementById(id);
+      if (btn) btn.textContent = `Speed: ${state.audio.rate}×`;
+    }
     if (state.audio.el) state.audio.el.playbackRate = state.audio.rate;
     updateMiniPlayer();
     if (state.modalTempleId) renderModalTab();
@@ -576,9 +579,7 @@
     if (state.audio.playing && state.audio.templeId) {
       speakCurrent(true);
     } else {
-      if (state.view === "live") renderLiveAudio();
-      if (state.view === "vishnu-live") renderVishnuLiveAudio();
-      if (state.view === "shakti-live") renderShaktiLiveAudio();
+      refreshAudioViews();
       if (state.modalTempleId && state.modalTab === "media") renderModalTab();
     }
     showToast(`Audio language: ${AUDIO_LANGS[lang].label}`);

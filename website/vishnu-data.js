@@ -153,7 +153,8 @@ window.MAHAVISHNU_DATA = {
           duration: "2 min",
           script: "High above the plains of Rayalaseema rise the sacred Seshachalam hills, honored as the physical body of Adisesha. Here stands Tirumala, where Lord Venkateswara appeared in Kaliyuga to shelter seekers through devotion. For over two millennia, Tamil Alvars, Sanskrit poets, and Telugus alike have sung before the golden Ananda Nilayam tower.",
           hi: { title: "सप्तगिरि के स्वामी श्रीनिवास", script: "रायलसीमा की वादियों के ऊपर शेषाचल पर्वत की सात पवित्र चोटियां उठती हैं। यहाँ भगवान वेंकटेश्वर कलियुग में भक्तों के उद्धार हेतु स्वयंभू रूप में विराजमान हैं। सहस्र वर्षों से आलवार संतों और अन्नमाचार्य के कीर्तन इस पावन शिखर पर गूंजते रहे हैं।" },
-          mr: { title: "सप्तगिरीचे स्वामी व्यंकटेश", script: "आंध्र प्रदेशातील पवित्र शेषाचल पर्वताच्या सात शिखरांवर भगवान श्री व्यंकटेश्वरांचे भव्य मंदिर विराजमान आहे. कलियुगातील भक्तांच्या कल्याणासाठी येथे प्रभू स्वयंभू रूपात प्रकटले. सुवर्ण आनंद निलयम विमानासमोर शतकानुशतके संतांची भक्तीगीते अखंड गुंजत आहेत." }
+          mr: { title: "सप्तगिरीचे स्वामी व्यंकटेश", script: "आंध्र प्रदेशातील पवित्र शेषाचल पर्वताच्या सात शिखरांवर भगवान श्री व्यंकटेश्वरांचे भव्य मंदिर विराजमान आहे. कलियुगातील भक्तांच्या कल्याणासाठी येथे प्रभू स्वयंभू रूपात प्रकटले. सुवर्ण आनंद निलयम विमानासमोर शतकानुशतके संतांची भक्तीगीते अखंड गुंजत आहेत." },
+          audio: { en: "assets/audio/en/tirupati_1.mp3", hi: "assets/audio/hi/tirupati_1.mp3", mr: "assets/audio/mr/tirupati_1.mp3" }
         },
         {
           number: 2,
@@ -161,7 +162,8 @@ window.MAHAVISHNU_DATA = {
           duration: "2 min",
           script: "Inside the fortified stone walls, Vijayanagara emperor Krishnadevaraya donated priceless gold and installed bronze statues depicting himself with his queens in eternal namaskara. Just outside the sanctum steps, 15th-century saint-poet Annamacharya composed thirty-two thousand Telugu kirtans celebrating Sri Venkateswara's compassion.",
           hi: { title: "विजयनगर वैभव और अन्नमाचार्य", script: "प्राकार के भीतर सम्राट कृष्णदेवराय ने स्वर्ण दान दिया और अपनी कांस्य प्रतिमा हाथ जोड़े स्थापित करवाई। पंद्रहवीं सदी के संत कवि अन्नमाचार्य ने यहीं भगवान की स्तुति में बत्तीस हजार संकीर्तनों की रचना की।" },
-          mr: { title: "विजयनगर वैभव आणि अन्नमाचार्य", script: "मंदिराच्या प्राकारात सम्राट कृष्णदेवरायांनी सुवर्ण अर्पण केले आणि प्रभूंसमोर हात जोडून उभे असलेले स्वतःचे शिल्प बसवले. पंधराव्या शतकातील संत अन्नमाचार्यांनी येथे प्रभूंच्या स्तुतीसाठी बत्तीस हजार कीर्तनांची रचना केली." }
+          mr: { title: "विजयनगर वैभव आणि अन्नमाचार्य", script: "मंदिराच्या प्राकारात सम्राट कृष्णदेवरायांनी सुवर्ण अर्पण केले आणि प्रभूंसमोर हात जोडून उभे असलेले स्वतःचे शिल्प बसवले. पंधराव्या शतकातील संत अन्नमाचार्यांनी येथे प्रभूंच्या स्तुतीसाठी बत्तीस हजार कीर्तनांची रचना केली." },
+          audio: { en: "assets/audio/en/tirupati_2.mp3", hi: "assets/audio/hi/tirupati_2.mp3", mr: "assets/audio/mr/tirupati_2.mp3" }
         },
         {
           number: 3,
@@ -169,7 +171,8 @@ window.MAHAVISHNU_DATA = {
           duration: "1 min",
           script: "Whether climbing the stone Alipiri steps before dawn or arriving via the hillside ghat road, every pilgrim begins by taking a sacred dip or sprinkle from Swami Pushkarini and offering prayers at the Varahaswamy shrine before entering the main temple queue.",
           hi: { title: "यात्रा नियम और दर्शन क्रम", script: "अलीपिरी की सीढ़ियों से पदयात्रा हो या बस मार्ग, परंपरा के अनुसार पहले स्वामी पुष्करिणी और श्री वराहस्वामी के दर्शन के बाद मुख्य मंदिर में प्रवेश किया जाता है। सभी पास केवल आधिकारिक टीटीडी पोर्टल से ही प्राप्त करें।" },
-          mr: { title: "यात्रा नियम व दर्शन क्रम", script: "अलिपिरीच्या पायऱ्या चढून येणे असो वा घाट मार्ग, परंपरेनुसार प्रथम स्वामी पुष्करिणी आणि श्री वराहस्वामींचे दर्शन घेऊन नंतर मुख्य रांगेत प्रवेश केला जातो. दर्शनाचे सर्व पास फक्त अधिकृत टीटीडी पोर्टलवरूनच घ्यावेत." }
+          mr: { title: "यात्रा नियम व दर्शन क्रम", script: "अलिपिरीच्या पायऱ्या चढून येणे असो वा घाट मार्ग, परंपरेनुसार प्रथम स्वामी पुष्करिणी आणि श्री वराहस्वामींचे दर्शन घेऊन नंतर मुख्य रांगेत प्रवेश केला जातो. दर्शनाचे सर्व पास फक्त अधिकृत टीटीडी पोर्टलवरूनच घ्यावेत." },
+          audio: { en: "assets/audio/en/tirupati_3.mp3", hi: "assets/audio/hi/tirupati_3.mp3", mr: "assets/audio/mr/tirupati_3.mp3" }
         }
       ]
     },
@@ -257,7 +260,8 @@ window.MAHAVISHNU_DATA = {
           duration: "2 min",
           script: "Framed by the twin streams of the Kaveri and Kollidam rivers, Srirangam is not merely a temple—it is an entire sacred city nested inside seven concentric enclosures. Here Lord Ranganatha reclines gracefully upon Adisesha, facing south in eternal blessing toward Vibhishana and Lanka.",
           hi: { title: "कावेरी द्वीप पर भूलोक वैकुंठ", script: "कावेरी और कोल्लिडम की दो पावन धाराओं के बीच बसा श्रीरंगम केवल एक मंदिर नहीं, सात परकोटे वाला जीवंत तीर्थ नगर है। यहाँ भगवान रंगनाथ शेषनाग पर शयन मुद्रा में दक्षिण दिशा की ओर कृपा बरसाते हैं।" },
-          mr: { title: "कावेरीच्या बेटावरील भूलोक वैकुंठ", script: "कावेरी नदीच्या दोन प्रवाहांच्या कुशीत वसलेले श्रीरंगम हे सात भव्य प्राकारांचे अद्वितीय मंदिर-नगर आहे. येथे भगवान श्री रंगनाथ शेषनागावर पहुडलेले असून आपल्या भक्तांना अखंड आशीर्वाद देतात." }
+          mr: { title: "कावेरीच्या बेटावरील भूलोक वैकुंठ", script: "कावेरी नदीच्या दोन प्रवाहांच्या कुशीत वसलेले श्रीरंगम हे सात भव्य प्राकारांचे अद्वितीय मंदिर-नगर आहे. येथे भगवान श्री रंगनाथ शेषनागावर पहुडलेले असून आपल्या भक्तांना अखंड आशीर्वाद देतात." },
+          audio: { en: "assets/audio/en/srirangam_1.mp3", hi: "assets/audio/hi/srirangam_1.mp3", mr: "assets/audio/mr/srirangam_1.mp3" }
         },
         {
           number: 2,
@@ -265,7 +269,8 @@ window.MAHAVISHNU_DATA = {
           duration: "2 min",
           script: "Walking inward through the twenty-one gopurams feels like stepping back across eras of Chola, Pandya, and Vijayanagara stone art. Outside the inner sanctum stands the historic mandapam where philosopher Ramanujacharya taught, and every corner echoes with Tamil Divya Prabandham verses.",
           hi: { title: "इक्कीस गोपुरम और आलवार परंपरा", script: "इक्कीस गगनचुंबी गोपुरमों से भीतर प्रवेश करते ही चोल, पांड्य और विजयनगर की पाषाण कला जीवंत हो उठती है। यहीं आचार्य रामानुज ने विशिष्टाद्वैत का दिव्य संदेश जन-जन तक पहुंचाया।" },
-          mr: { title: "एकवीस गोपुरे आणि आळवार परंपरा", script: "एकवीस भव्य गोपुरांतून आत जाताना चोळ, पांड्य आणि विजयनगर शिल्पकलेचे दर्शन घडते. याच पावन स्थानी रामानुजाचार्यांनी भक्ती आणि विशिष्टाद्वैताचा संदेश दिला." }
+          mr: { title: "एकवीस गोपुरे आणि आळवार परंपरा", script: "एकवीस भव्य गोपुरांतून आत जाताना चोळ, पांड्य आणि विजयनगर शिल्पकलेचे दर्शन घडते. याच पावन स्थानी रामानुजाचार्यांनी भक्ती आणि विशिष्टाद्वैताचा संदेश दिला." },
+          audio: { en: "assets/audio/en/srirangam_2.mp3", hi: "assets/audio/hi/srirangam_2.mp3", mr: "assets/audio/mr/srirangam_2.mp3" }
         }
       ]
     },
@@ -354,7 +359,8 @@ window.MAHAVISHNU_DATA = {
           duration: "2 min",
           script: "Inside Thiruvananthapuram's East Fort stands one of India's most awe-inspiring sanctuaries. Across the Padmatheertham pond rises a seven-tiered stone gopuram guarding an eighteen-foot image of Lord Mahavishnu made from twelve thousand Shaligram stones. Devotees stand atop the single-slab Ottakkal Mandapam and behold the Lord through three separate sanctum doors: head and chest, navel-lotus Brahma, and sacred feet.",
           hi: { title: "तीन द्वारों से अनंत शयन दर्शन", script: "तिरुवनंतपुरम के ईस्ट फोर्ट में स्थित श्री पद्मनाभस्वामी मंदिर में बारह हजार शालिग्राम शिलाओं से निर्मित अठारह फुट लंबी शयन मूर्ति विराजमान है। भक्त तीन गर्भगृह द्वारों से प्रभु के मुख, नाभि-कमल ब्रह्मा और श्रीचरणों के दिव्य दर्शन करते हैं।" },
-          mr: { title: "तीन दारांतून अनंतशयन दर्शन", script: "तिरुवनंतपुरम येथील श्री पद्मनाभस्वामी मंदिरात बारा हजार शाळिग्राम शिळांपासून घडवलेली अठरा फूट लांब अनंतशयन मूर्ती आहे. भाविक तीन स्वतंत्र गाभाऱ्याच्या दारांतून प्रभूंचे मुख, नाभीकमल आणि श्रीचरणांचे दर्शन घेतात." }
+          mr: { title: "तीन दारांतून अनंतशयन दर्शन", script: "तिरुवनंतपुरम येथील श्री पद्मनाभस्वामी मंदिरात बारा हजार शाळिग्राम शिळांपासून घडवलेली अठरा फूट लांब अनंतशयन मूर्ती आहे. भाविक तीन स्वतंत्र गाभाऱ्याच्या दारांतून प्रभूंचे मुख, नाभीकमल आणि श्रीचरणांचे दर्शन घेतात." },
+          audio: { en: "assets/audio/en/padmanabhaswamy_1.mp3", hi: "assets/audio/hi/padmanabhaswamy_1.mp3", mr: "assets/audio/mr/padmanabhaswamy_1.mp3" }
         },
         {
           number: 2,
@@ -362,7 +368,8 @@ window.MAHAVISHNU_DATA = {
           duration: "1 min",
           script: "In 1750, Maharaja Marthanda Varma symbolically laid his royal sword at the sanctum steps, dedicating Travancore to Sree Padmanabha and ruling thereafter as His humble servant, Padmanabha Dasa. Today the temple continues preserving strict traditional Kerala attire and sacred silence inside its stone corridors.",
           hi: { title: "पद्मनाभ दास की परंपरा", script: "सन 1750 में राजा मार्तंड वर्मा ने अपना राज्य श्री पद्मनाभ के चरणों में समर्पित कर स्वयं को उनका सेवक घोषित किया। आज भी यहाँ पारंपरिक केरल वेशभूषा और शांत वैदिक आराधना की परंपरा अक्षुण्ण है।" },
-          mr: { title: "पद्मनाभ दास परंपरा", script: "१७५० साली महाराजा मार्तंड वर्मा यांनी आपले राज्य श्री पद्मनाभाच्या चरणी अर्पण करून स्वतःला प्रभूंचा सेवक मानले. आजही या मंदिरात पारंपरिक केरळी वेशभूषा आणि पवित्र शांतता काटेकोरपणे जपली जाते." }
+          mr: { title: "पद्मनाभ दास परंपरा", script: "१७५० साली महाराजा मार्तंड वर्मा यांनी आपले राज्य श्री पद्मनाभाच्या चरणी अर्पण करून स्वतःला प्रभूंचा सेवक मानले. आजही या मंदिरात पारंपरिक केरळी वेशभूषा आणि पवित्र शांतता काटेकोरपणे जपली जाते." },
+          audio: { en: "assets/audio/en/padmanabhaswamy_2.mp3", hi: "assets/audio/hi/padmanabhaswamy_2.mp3", mr: "assets/audio/mr/padmanabhaswamy_2.mp3" }
         }
       ]
     },
@@ -450,7 +457,8 @@ window.MAHAVISHNU_DATA = {
           duration: "2 min",
           script: "When ancient Dwarka prepared to slip beneath the Arabian Sea, Krishna bade Brihaspati—Guru of the gods—and Vayu, the Wind God, carry His cherished four-armed image southward. Beside a lotus-filled lake in Kerala, Lord Shiva Himself welcomed them, bestowing the enduring name Guruvayupura—Guruvayur.",
           hi: { title: "गुरु और वायु द्वारा स्थापित दक्षिण द्वारका", script: "जब प्राचीन द्वारका समुद्र में विलीन होने को थी, तब भगवान कृष्ण के निर्देश पर देवगुरु बृहस्पति और वायुदेव पावन विग्रह को केरल की कमल झील के तट पर लाए। इसी कारण यह पावन धाम गुरुवायूर कहलाया।" },
-          mr: { title: "गुरू आणि वायू यांनी स्थापन केलेली दक्षिण द्वारका", script: "प्राचीन द्वारका समुद्रात विलीन होण्यापूर्वी भगवान श्रीकृष्णांच्या आज्ञेने देवगुरू बृहस्पती आणि वायुदेव ही पावन मूर्ती केरळमध्ये घेऊन आले. शिव-पार्वतीच्या संमतीने या तीर्थाला गुरुवायूर नाव मिळाले." }
+          mr: { title: "गुरू आणि वायू यांनी स्थापन केलेली दक्षिण द्वारका", script: "प्राचीन द्वारका समुद्रात विलीन होण्यापूर्वी भगवान श्रीकृष्णांच्या आज्ञेने देवगुरू बृहस्पती आणि वायुदेव ही पावन मूर्ती केरळमध्ये घेऊन आले. शिव-पार्वतीच्या संमतीने या तीर्थाला गुरुवायूर नाव मिळाले." },
+          audio: { en: "assets/audio/en/guruvayur_1.mp3", hi: "assets/audio/hi/guruvayur_1.mp3", mr: "assets/audio/mr/guruvayur_1.mp3" }
         },
         {
           number: 2,
@@ -458,7 +466,8 @@ window.MAHAVISHNU_DATA = {
           duration: "1 min",
           script: "In the late sixteenth century, crippled scholar Melpathur Narayana Bhattathiri stayed inside this wooden courtyard for one hundred days, composing a decad of Sanskrit verses daily directly from the Bhagavata Purana until he stood healed on day one hundred. Even today, hundreds of golden oil lamps glow along the temple walls while Sopana music fills the dusk.",
           hi: { title: "नारायणीयम और दीपों की आभा", script: "सोलहवीं सदी में मेलपुत्तूर नारायण भट्टतिरि ने यहीं सौ दिनों तक रहकर 'नारायणीयम' महाकाव्य की रचना की और अद्भुत स्वास्थ्य प्राप्त किया। संध्या समय हजारों दीपों की रोशनी में मंदिर जगमगा उठता है।" },
-          mr: { title: "नारायणीयम आणि दीपमाळांची आभा", script: "सोळाव्या शतकात मेलपुत्तूर नारायण भट्टतिरी यांनी याच मंदिरात शंभर दिवस राहून 'नारायणीयम' ग्रंथाची रचना केली. संध्याकाळी हजारो तेलदिव्यांच्या प्रकाशात सोपान संगीताचे स्वर येथे घुमतात." }
+          mr: { title: "नारायणीयम आणि दीपमाळांची आभा", script: "सोळाव्या शतकात मेलपुत्तूर नारायण भट्टतिरी यांनी याच मंदिरात शंभर दिवस राहून 'नारायणीयम' ग्रंथाची रचना केली. संध्याकाळी हजारो तेलदिव्यांच्या प्रकाशात सोपान संगीताचे स्वर येथे घुमतात." },
+          audio: { en: "assets/audio/en/guruvayur_2.mp3", hi: "assets/audio/hi/guruvayur_2.mp3", mr: "assets/audio/mr/guruvayur_2.mp3" }
         }
       ]
     },
@@ -547,7 +556,8 @@ window.MAHAVISHNU_DATA = {
           duration: "2 min",
           script: "Framed between the snow-dusted Nar and Narayana peaks beside the roaring Alaknanda, Badrinath rises like a jewel in the Garhwal Himalayas. As the Purana tells, when Vishnu sat immersed in meditation through mountain storms, Goddess Lakshmi became a protective jujube—Badari—tree to shield Him, forever naming this sanctuary Badarikashrama.",
           hi: { title: "बदरी वृक्ष और नारायण तपस्या", script: "अलकनंदा के तट और नर-नारायण पर्वतों के बीच तीन हजार मीटर से अधिक ऊंचाई पर श्री बद्रीनाथ धाम विराजमान है। कथा है कि हिमपात में ध्यानमग्न भगवान की रक्षा के लिए माता लक्ष्मी ने स्वयं बदरी वृक्ष का रूप धारण किया था।" },
-          mr: { title: "बदरी वृक्षाची छाया व नारायण तपश्चर्या", script: "अलकनंदा नदीच्या तीरावर नर आणि नारायण पर्वतांच्या मधोमध श्री बद्रीनाथ धाम उभे आहे. हिमवर्षावात तपश्चर्या करणाऱ्या विष्णूंना सावली देण्यासाठी लक्ष्मीमातेने बदरी वृक्षाचे रूप घेतले, अशी पवित्र कथा आहे." }
+          mr: { title: "बदरी वृक्षाची छाया व नारायण तपश्चर्या", script: "अलकनंदा नदीच्या तीरावर नर आणि नारायण पर्वतांच्या मधोमध श्री बद्रीनाथ धाम उभे आहे. हिमवर्षावात तपश्चर्या करणाऱ्या विष्णूंना सावली देण्यासाठी लक्ष्मीमातेने बदरी वृक्षाचे रूप घेतले, अशी पवित्र कथा आहे." },
+          audio: { en: "assets/audio/en/badrinath_1.mp3", hi: "assets/audio/hi/badrinath_1.mp3", mr: "assets/audio/mr/badrinath_1.mp3" }
         },
         {
           number: 2,
@@ -555,7 +565,8 @@ window.MAHAVISHNU_DATA = {
           duration: "1 min",
           script: "In the eighth century, Adi Shankaracharya recovered the black Shaligram murti from the icy waters of Narad Kund and established the temple tradition still led today by Kerala's Namboodiri Rawal priests. Moments before stepping through the painted Singhadwara gate, pilgrims soak in the natural steaming sulfur waters of Tapt Kund.",
           hi: { title: "आदि शंकराचार्य और तप्त कुंड", script: "आठवीं सदी में आदि शंकराचार्य ने नारद कुंड से भगवान बद्रीविशाल की शालिग्राम मूर्ति को पुनः स्थापित किया। मंदिर की सीढ़ियों के नीचे प्राकृतिक गर्म जल का तप्त कुंड यात्रियों को हिमालयी ठंड में स्फूर्ति देता है।" },
-          mr: { title: "आदि शंकराचार्य आणि तप्त कुंड", script: "आठव्या शतकात आद्य शंकराचार्यांनी नारद कुंडातून शाळिग्राम मूर्ती काढून पुन्हा स्थापन केली. आजही केरळमधील नंबुदिरी रावळ येथील पूजा करतात. दर्शनापूर्वी भाविक खालील गरम पाण्याच्या तप्त कुंडात स्नान करतात." }
+          mr: { title: "आदि शंकराचार्य आणि तप्त कुंड", script: "आठव्या शतकात आद्य शंकराचार्यांनी नारद कुंडातून शाळिग्राम मूर्ती काढून पुन्हा स्थापन केली. आजही केरळमधील नंबुदिरी रावळ येथील पूजा करतात. दर्शनापूर्वी भाविक खालील गरम पाण्याच्या तप्त कुंडात स्नान करतात." },
+          audio: { en: "assets/audio/en/badrinath_2.mp3", hi: "assets/audio/hi/badrinath_2.mp3", mr: "assets/audio/mr/badrinath_2.mp3" }
         }
       ]
     },
@@ -644,7 +655,8 @@ window.MAHAVISHNU_DATA = {
           duration: "2 min",
           script: "Beside the shimmering waters of the Sarayu stands Ayodhya, counted first among India's seven sacred liberation cities. At its spiritual heart rises the monumental Nagara temple crafted completely from interlocking pink sandstone without a single ounce of steel, housing five-year-old Balak Ram Lalla carved in luminous black stone.",
           hi: { title: "सरयू तट की पावन अयोध्या", script: "सरयू नदी के किनारे बसी अयोध्या सप्तपुरियों में प्रथम मानी जाती है। राजस्थान के गुलाबी बलुआ पत्थर से बिना लोहे के नागर शैली में निर्मित भव्य मंदिर में बालक रामलला विराजमान हैं।" },
-          mr: { title: "सरयू तीरावरील पावन अयोध्या", script: "सरयू नदीच्या काठी वसलेली अयोध्या ही सप्तपुऱ्यांपैकी प्रथम तीर्थनगरी मानली जाते. राजस्थानातील गुलाबी दगडातून लोखंडाचा वापर न करता नागर शैलीत उभारलेल्या भव्य मंदिरात बालक रामलला विराजमान आहेत." }
+          mr: { title: "सरयू तीरावरील पावन अयोध्या", script: "सरयू नदीच्या काठी वसलेली अयोध्या ही सप्तपुऱ्यांपैकी प्रथम तीर्थनगरी मानली जाते. राजस्थानातील गुलाबी दगडातून लोखंडाचा वापर न करता नागर शैलीत उभारलेल्या भव्य मंदिरात बालक रामलला विराजमान आहेत." },
+          audio: { en: "assets/audio/en/ayodhya_1.mp3", hi: "assets/audio/hi/ayodhya_1.mp3", mr: "assets/audio/mr/ayodhya_1.mp3" }
         },
         {
           number: 2,
@@ -652,7 +664,8 @@ window.MAHAVISHNU_DATA = {
           duration: "1 min",
           script: "Pilgrims traditionally climb the seventy-six steps of Hanuman Garhi first to seek Lord Hanuman's permission before walking the lantern-lined Ram Path into the Birthplace Sanctuary. Free lockers, wheelchairs, and Sugam passes ensure every family experiences peaceful darshan.",
           hi: { title: "हनुमान गढ़ी से राम पथ तक", script: "परंपरा के अनुसार यात्री पहले हनुमानगढ़ी के दर्शन कर आज्ञा लेते हैं और फिर राम पथ से होते हुए मुख्य जन्मभूमि मंदिर पहुंचते हैं। ट्रस्ट के सभी सुगम दर्शन और आरती पास पूर्णतः निःशुल्क हैं।" },
-          mr: { title: "हनुमान गढी ते राम पथ", script: "परंपरेनुसार भाविक प्रथम हनुमान गढीचे दर्शन घेऊन नंतर राम पथावरून मुख्य जन्मभूमी मंदिरात प्रवेश करतात. ट्रस्टचे सुगम दर्शन आणि आरती पास पूर्णपणे मोफत आहेत." }
+          mr: { title: "हनुमान गढी ते राम पथ", script: "परंपरेनुसार भाविक प्रथम हनुमान गढीचे दर्शन घेऊन नंतर राम पथावरून मुख्य जन्मभूमी मंदिरात प्रवेश करतात. ट्रस्टचे सुगम दर्शन आणि आरती पास पूर्णपणे मोफत आहेत." },
+          audio: { en: "assets/audio/en/ayodhya_2.mp3", hi: "assets/audio/hi/ayodhya_2.mp3", mr: "assets/audio/mr/ayodhya_2.mp3" }
         }
       ]
     },
@@ -740,7 +753,8 @@ window.MAHAVISHNU_DATA = {
           duration: "2 min",
           script: "At the edge of Saurashtra where the Gomti meets the Arabian Sea rises Dwarkadhish Jagat Mandir, five tiers of pale gold limestone resting upon seventy-two pillars. Ascend the fifty-six steps of Swarga Dwara to behold Krishna as Dwarakadhisha—Sovereign of Golden Dwarka—under a giant flag billowing across the ocean wind.",
           hi: { title: "गोमती संगम और जगत मंदिर", script: "सौराष्ट्र के पश्चिमी तट पर जहाँ गोमती नदी अरब सागर से मिलती है, वहाँ बहत्तर स्तंभों पर टिका पांच मंजिला जगत मंदिर खड़ा है। स्वर्ग द्वार की छप्पन सीढ़ियां चढ़कर भक्त द्वारकाधीश भगवान के दर्शन करते हैं।" },
-          mr: { title: "गोमती संगम आणि द्वारकाधीश जगत मंदिर", script: "अरबी समुद्र आणि गोमती नदीच्या संगमावर बहात्तर खांबांवर आधारलेले पाच मजली द्वारकाधीश जगत मंदिर उभे आहे. स्वर्गद्वाराच्या छप्पन पायऱ्या चढून भाविक द्वारकाधीशांचे दर्शन घेतात." }
+          mr: { title: "गोमती संगम आणि द्वारकाधीश जगत मंदिर", script: "अरबी समुद्र आणि गोमती नदीच्या संगमावर बहात्तर खांबांवर आधारलेले पाच मजली द्वारकाधीश जगत मंदिर उभे आहे. स्वर्गद्वाराच्या छप्पन पायऱ्या चढून भाविक द्वारकाधीशांचे दर्शन घेतात." },
+          audio: { en: "assets/audio/en/dwarkadhish_1.mp3", hi: "assets/audio/hi/dwarkadhish_1.mp3", mr: "assets/audio/mr/dwarkadhish_1.mp3" }
         },
         {
           number: 2,
@@ -748,7 +762,8 @@ window.MAHAVISHNU_DATA = {
           duration: "1 min",
           script: "Five times every day, devotees joyfully escort a new fifty-two-yard flag through the temple lanes with drums and conch shells before climbers hoist it atop the spire. Pair your Dwarkadhish pilgrimage with nearby Rukmini Mandir, Beyt Dwarka, and Nageshwar Jyotirlinga.",
           hi: { title: "बावन गज की ध्वजा परंपरा", script: "प्रतिदिन पाँच बार भक्त ढोल-नगाड़ों के साथ बावन गज की पावन ध्वजा लेकर मंदिर पहुंचते हैं। द्वारका यात्रा के साथ रुक्मिणी मंदिर, बेट द्वारका और नागेश्वर ज्योतिर्लिंग के दर्शन अवश्य करें।" },
-          mr: { title: "बावन गज ध्वजाची परंपरा", script: "दररोज पाच वेळा भक्त ढोल-ताशांच्या गजरात बावन गजांचा ध्वज मंदिराकडे आणतात आणि शिखरावर चढवतात. द्वारका यात्रेत रुक्मिणी मंदिर, बेट द्वारका आणि नागेश्वर ज्योतिर्लिंग यांचाही समावेश करा." }
+          mr: { title: "बावन गज ध्वजाची परंपरा", script: "दररोज पाच वेळा भक्त ढोल-ताशांच्या गजरात बावन गजांचा ध्वज मंदिराकडे आणतात आणि शिखरावर चढवतात. द्वारका यात्रेत रुक्मिणी मंदिर, बेट द्वारका आणि नागेश्वर ज्योतिर्लिंग यांचाही समावेश करा." },
+          audio: { en: "assets/audio/en/dwarkadhish_2.mp3", hi: "assets/audio/hi/dwarkadhish_2.mp3", mr: "assets/audio/mr/dwarkadhish_2.mp3" }
         }
       ]
     },
@@ -837,7 +852,8 @@ window.MAHAVISHNU_DATA = {
           duration: "2 min",
           script: "No landscape in India rings louder with Krishna's flute than Braj Mandal. Beginning at Keshav Dev and Shri Krishna Janmasthan in Mathura—where Krishna took midnight birth—the pilgrimage crosses twelve short kilometers to Vrindavan's winding lanes, ancient temples, and river ghats.",
           hi: { title: "मथुरा जन्मभूमि से वृंदावन कुंज", script: "ब्रज मंडल की धरती भगवान श्रीकृष्ण की बाल लीलाओं से स्पंदित है। मथुरा में केशवदेव व जन्मस्थान के दर्शन से आरंभ होकर यह यात्रा यमुना तीरे वृंदावन के मंदिरों और कुंजों तक पहुंचती है।" },
-          mr: { title: "मथुरा जन्मभूमी ते वृंदावन कुंज", script: "यमुनेच्या तीरावर पसरलेली मथुरा आणि वृंदावन ही श्रीकृष्णांच्या बाललीलांची पावन भूमी आहे. मथुरेतील श्रीकृष्ण जन्मस्थान आणि वृंदावनातील प्राचीन मंदिरे भक्तांना भक्तीरसात न्हाऊ घालतात." }
+          mr: { title: "मथुरा जन्मभूमी ते वृंदावन कुंज", script: "यमुनेच्या तीरावर पसरलेली मथुरा आणि वृंदावन ही श्रीकृष्णांच्या बाललीलांची पावन भूमी आहे. मथुरेतील श्रीकृष्ण जन्मस्थान आणि वृंदावनातील प्राचीन मंदिरे भक्तांना भक्तीरसात न्हाऊ घालतात." },
+          audio: { en: "assets/audio/en/vrindavan_1.mp3", hi: "assets/audio/hi/vrindavan_1.mp3", mr: "assets/audio/mr/vrindavan_1.mp3" }
         },
         {
           number: 2,
@@ -845,7 +861,8 @@ window.MAHAVISHNU_DATA = {
           duration: "1 min",
           script: "Unlike grand royal darbars, Swami Haridas's Banke Bihari sanctuary treats the Lord as an endearing child. There is no harsh dawn bell, and priests draw a gentle silk curtain at intervals so the sweetness of Bihariji's glance rests playfully with devotees.",
           hi: { title: "बांके बिहारी की झांकी परंपरा", script: "स्वामी हरिदास के आराध्य श्री बांके बिहारी मंदिर में प्रभु को नन्हे बालक के समान लाड़ लड़ाया जाता है। यहाँ नियमित झांकी में परदा खुलता और बंद होता है, ताकि भक्त भाव-विभोर होकर दर्शन कर सकें।" },
-          mr: { title: "बांके बिहारीची झांकी परंपरा", script: "स्वामी हरिदासांच्या बांके बिहारी मंदिरात प्रभूंची सेवा लाडक्या बालकाप्रमाणे केली जाते. येथे झांकीच्या रूपात काही क्षणांनी पडदा उघडला व बंद केला जातो, हा अनुभव अत्यंत अनोखा आहे." }
+          mr: { title: "बांके बिहारीची झांकी परंपरा", script: "स्वामी हरिदासांच्या बांके बिहारी मंदिरात प्रभूंची सेवा लाडक्या बालकाप्रमाणे केली जाते. येथे झांकीच्या रूपात काही क्षणांनी पडदा उघडला व बंद केला जातो, हा अनुभव अत्यंत अनोखा आहे." },
+          audio: { en: "assets/audio/en/vrindavan_2.mp3", hi: "assets/audio/hi/vrindavan_2.mp3", mr: "assets/audio/mr/vrindavan_2.mp3" }
         }
       ]
     },
@@ -933,7 +950,8 @@ window.MAHAVISHNU_DATA = {
           duration: "2 min",
           script: "Beside the golden sands of the Bay of Bengal stands Puri's towering twelfth-century Shrimandir, eastern pillar of India's Char Dham. Unlike stone icons elsewhere, Lord Jagannath, elder brother Balabhadra, and sister Subhadra shine in sacred painted neem wood—embracing devotees with wide, all-compassionate eyes.",
           hi: { title: "समुद्र तट पर महाप्रभु श्री जगन्नाथ", script: "बंगाल की खाड़ी के तट पर पुरी का बारहवीं सदी का श्रीमंदिर भारत के चार धामों का पूर्वी स्तंभ है। यहाँ नीम की पवित्र दारु लकड़ी से निर्मित भगवान जगन्नाथ, बलभद्र और सुभद्रा की त्रिमूर्ति करुणा से निहारती है।" },
-          mr: { title: "पूर्व किनाऱ्यावरील श्री जगन्नाथ धाम", script: "बंगालच्या उपसागराकाठी पुरी येथील बाराव्या शतकातील श्रीमंदिर हे चारधामांपैकी पूर्व दिशेचे पवित्र स्थान आहे. येथे कडुनिंबाच्या लाकडापासून घडवलेल्या श्री जगन्नाथ, बलभद्र आणि सुभद्रा यांच्या मूर्ती अद्वितीय आहेत." }
+          mr: { title: "पूर्व किनाऱ्यावरील श्री जगन्नाथ धाम", script: "बंगालच्या उपसागराकाठी पुरी येथील बाराव्या शतकातील श्रीमंदिर हे चारधामांपैकी पूर्व दिशेचे पवित्र स्थान आहे. येथे कडुनिंबाच्या लाकडापासून घडवलेल्या श्री जगन्नाथ, बलभद्र आणि सुभद्रा यांच्या मूर्ती अद्वितीय आहेत." },
+          audio: { en: "assets/audio/en/jagannath_1.mp3", hi: "assets/audio/hi/jagannath_1.mp3", mr: "assets/audio/mr/jagannath_1.mp3" }
         },
         {
           number: 2,
@@ -941,7 +959,8 @@ window.MAHAVISHNU_DATA = {
           duration: "1 min",
           script: "Every afternoon inside Ananda Bazaar, thousands of earthen pots stacked one atop another over wood fires cook Mahaprasad blessed first for Goddess Vimala before sharing equally among pilgrims of every background. Overhead at sunset, temple servitors scale the soaring spire barefoot to unfurl a fresh Patitapabana flag.",
           hi: { title: "आनंद बाजार और महाप्रसाद परंपरा", script: "आनंद बाजार में लकड़ी के चूल्हों पर मिट्टी की हांडियों में महाप्रसाद पकाया जाता है और समभाव से सबमें बंटता है। सूर्यास्त के समय सेवक ऊंचे नीलचक्र पर चढ़कर नई ध्वजा फहराते हैं।" },
-          mr: { title: "आनंद बाजार आणि महाप्रसाद परंपरा", script: "मंदिरातील आनंद बाजारात मातीच्या भांड्यांमध्ये बनवलेला महाप्रसाद सर्व भाविकांना समभावाने मिळतो. रोज संध्याकाळी मंदिर सेवक उंच नीलचक्रावर चढून नवीन ध्वज फडकावतात." }
+          mr: { title: "आनंद बाजार आणि महाप्रसाद परंपरा", script: "मंदिरातील आनंद बाजारात मातीच्या भांड्यांमध्ये बनवलेला महाप्रसाद सर्व भाविकांना समभावाने मिळतो. रोज संध्याकाळी मंदिर सेवक उंच नीलचक्रावर चढून नवीन ध्वज फडकावतात." },
+          audio: { en: "assets/audio/en/jagannath_2.mp3", hi: "assets/audio/hi/jagannath_2.mp3", mr: "assets/audio/mr/jagannath_2.mp3" }
         }
       ]
     },
@@ -1030,7 +1049,8 @@ window.MAHAVISHNU_DATA = {
           duration: "2 min",
           script: "Beside the gentle curve of the Chandrabhaga river stands the spiritual capital of Maharashtra: Pandharpur. Here Lord Vitthal is not an unreachable emperor, but a loving mother-and-friend—'Vithu Mauli'—still standing atop a humble brick with hands resting on His waist ever since young Pundalik asked Him to wait while he served his aging parents.",
           hi: { title: "भक्त पुंडलिक और ईंट पर खड़े विठ्ठल", script: "चंद्रभागा नदी के पावन तट पर पंढरपुर में भगवान विठ्ठल एक प्रेमी माता 'विठू माऊली' के रूप में पूजे जाते हैं। माता-पिता की सेवा में लीन पुंडलिक द्वारा फेंकी गई ईंट पर भगवान आज भी कमर पर हाथ रखे प्रतीक्षा कर रहे हैं।" },
-          mr: { title: "पुंडलिकाची वीट आणि विठू माऊली", script: "चंद्रभागा नदीच्या तीरावरील पंढरपूर हे महाराष्ट्राचे आध्यात्मिक माहेरघर आहे. आपल्या आई-वडिलांच्या सेवेत मग्न असलेल्या पुंडलिकाने दिलेली वीट स्वीकारून प्रभू कमरेवर हात ठेवून आजही भक्तांची वाट पाहत उभे आहेत." }
+          mr: { title: "पुंडलिकाची वीट आणि विठू माऊली", script: "चंद्रभागा नदीच्या तीरावरील पंढरपूर हे महाराष्ट्राचे आध्यात्मिक माहेरघर आहे. आपल्या आई-वडिलांच्या सेवेत मग्न असलेल्या पुंडलिकाने दिलेली वीट स्वीकारून प्रभू कमरेवर हात ठेवून आजही भक्तांची वाट पाहत उभे आहेत." },
+          audio: { en: "assets/audio/en/pandharpur_1.mp3", hi: "assets/audio/hi/pandharpur_1.mp3", mr: "assets/audio/mr/pandharpur_1.mp3" }
         },
         {
           number: 2,
@@ -1038,7 +1058,8 @@ window.MAHAVISHNU_DATA = {
           duration: "1 min",
           script: "Every Ashadhi and Kartiki Ekadashi, hundreds of thousands walk weeks across Maharashtra singing Dnyaneshwar's and Tukaram's abhangas with saffron flags and clashing tal cymbals. At Namdev Payari, the very first step of the main gate, pilgrims touch their foreheads where saint Namdev prayed to become the dust beneath devotees' feet.",
           hi: { title: "वारकरी संतों की पावन वारी", script: "आषाढ़ी और कार्तिकी एकादशी पर लाखों वारकरी ज्ञानदेव और तुकाराम के अभंग गाते हुए पैदल पंढरपुर आते हैं। मुख्य द्वार की नामदेव पायरी पर संत नामदेव ने भक्तों के चरणों की धूल बनने की प्रार्थना की थी।" },
-          mr: { title: "संत नामदेव पायरी आणि पावन वारी", script: "आषाढी आणि कार्तिकी एकादशीला लाखो वारकरी ज्ञानोबा-तुकारामांचा गजर करत पंढरीला येतात. महाद्वारातील नामदेव पायरीवर मस्तक टेकवूनच प्रत्येक भाविक विठुरायाच्या दर्शनासाठी आत पाऊल ठेवतो." }
+          mr: { title: "संत नामदेव पायरी आणि पावन वारी", script: "आषाढी आणि कार्तिकी एकादशीला लाखो वारकरी ज्ञानोबा-तुकारामांचा गजर करत पंढरीला येतात. महाद्वारातील नामदेव पायरीवर मस्तक टेकवूनच प्रत्येक भाविक विठुरायाच्या दर्शनासाठी आत पाऊल ठेवतो." },
+          audio: { en: "assets/audio/en/pandharpur_2.mp3", hi: "assets/audio/hi/pandharpur_2.mp3", mr: "assets/audio/mr/pandharpur_2.mp3" }
         }
       ]
     },
@@ -1126,7 +1147,8 @@ window.MAHAVISHNU_DATA = {
           duration: "2 min",
           script: "In peaceful Udupi near the Karnataka coast, pilgrims first approach not the front door—but a small nine-holed golden window in the western wall called Kanakana Kindi. Centuries ago, when poet-saint Kanakadasa stood outside singing in longing, Lord Krishna miraculously turned inside the sanctum to face west through this very window, proving devotion knows no barriers.",
           hi: { title: "कनकन किंडी और करुणामय उडुपी कृष्ण", script: "कर्नाटक के उडुपी में माधवाचार्य द्वारा स्थापित श्रीकृष्ण मठ में भक्त पहले बाहर बनी नौ छिद्रों वाली 'कनकन किंडी' खिड़की से दर्शन करते हैं। संत कनकदास की अनन्य भक्ति पर प्रभु की मूर्ति स्वयं पश्चिम की ओर घूम गई थी।" },
-          mr: { title: "कनकन किंडी आणि उडुपी श्रीकृष्ण मठ", script: "कर्नाटकच्या उडुपी येथील मध्वाचार्य स्थापित श्रीकृष्ण मठात भाविक प्रथम 'कनकन किंडी' या नऊ छिद्रांच्या खिडकीतून दर्शन घेतात. संत कनकदासांच्या निस्सीम भक्तीमुळे प्रत्यक्ष श्रीकृष्णांची मूर्ती पश्चिमेकडे वळली होती." }
+          mr: { title: "कनकन किंडी आणि उडुपी श्रीकृष्ण मठ", script: "कर्नाटकच्या उडुपी येथील मध्वाचार्य स्थापित श्रीकृष्ण मठात भाविक प्रथम 'कनकन किंडी' या नऊ छिद्रांच्या खिडकीतून दर्शन घेतात. संत कनकदासांच्या निस्सीम भक्तीमुळे प्रत्यक्ष श्रीकृष्णांची मूर्ती पश्चिमेकडे वळली होती." },
+          audio: { en: "assets/audio/en/udupi_1.mp3", hi: "assets/audio/hi/udupi_1.mp3", mr: "assets/audio/mr/udupi_1.mp3" }
         },
         {
           number: 2,
@@ -1134,7 +1156,8 @@ window.MAHAVISHNU_DATA = {
           duration: "1 min",
           script: "Around Car Street, eight historic monasteries trade stewardship every two years in the grand Paryaya ceremony. Every afternoon, visitors share warm sattvic Udupi dishes served serenely on banana leaves inside the Matha's vast Anna Prasada hall.",
           hi: { title: "अष्ट मठ पर्याय और अन्न प्रसाद", script: "रथ मार्ग के चारों ओर स्थित आठ मठ हर दो वर्ष में पर्याय उत्सव के साथ सेवा का दायित्व संभालते हैं। दोपहर में हजारों श्रद्धालु केले के पत्तों पर सात्विक अन्न प्रसाद ग्रहण करते हैं।" },
-          mr: { title: "अष्टमठ पर्याय आणि अन्नप्रसाद", script: "येथील आठ मठ दर दोन वर्षांनी पर्याय महोत्सवात मंदिर सेवेची जबाबदारी स्वीकारतात. दुपारी हजारो भाविकांसाठी केळीच्या पानावर सात्विक अन्नप्रसाद दिला जातो." }
+          mr: { title: "अष्टमठ पर्याय आणि अन्नप्रसाद", script: "येथील आठ मठ दर दोन वर्षांनी पर्याय महोत्सवात मंदिर सेवेची जबाबदारी स्वीकारतात. दुपारी हजारो भाविकांसाठी केळीच्या पानावर सात्विक अन्नप्रसाद दिला जातो." },
+          audio: { en: "assets/audio/en/udupi_2.mp3", hi: "assets/audio/hi/udupi_2.mp3", mr: "assets/audio/mr/udupi_2.mp3" }
         }
       ]
     },
@@ -1222,7 +1245,8 @@ window.MAHAVISHNU_DATA = {
           duration: "2 min",
           script: "Hidden behind whitewashed Mewar lanes north of Udaipur stands Nanda's House—the Shrinathji Haveli of Nathdwara. In 1672, when the sacred image of Govardhan Giridhari travelled from Braj to safety, the chariot wheel sank firmly into Sinhad village here, signaling that the Lord chose to dwell amid Rajasthan's Aravalli hills.",
           hi: { title: "मेवाड़ की हवेली में श्रीनाथजी का आगमन", script: "उदयपुर से उत्तर में बनास नदी के पास नाथद्वारा की श्वेत हवेली पुष्टिमार्ग का हृदय है। सन 1672 में ब्रज से पधारते समय जब रथ का पहिया सिंहाड़ गांव में थम गया, तब यहीं गिरिधर श्रीनाथजी विराजमान हो गए।" },
-          mr: { title: "मेवाडच्या हवेलीत श्रीनाथजींचे वास्तव्य", script: "उदयपूरजवळील नाथद्वारा येथील श्रीनाथजी हवेली हे पुष्टिमार्गाचे प्रमुख केंद्र आहे. १६७२ मध्ये ब्रजमधून येताना रथाचे चाक येथे थांबले आणि प्रभूंनी अरावलीच्या या भूमीत वास केला." }
+          mr: { title: "मेवाडच्या हवेलीत श्रीनाथजींचे वास्तव्य", script: "उदयपूरजवळील नाथद्वारा येथील श्रीनाथजी हवेली हे पुष्टिमार्गाचे प्रमुख केंद्र आहे. १६७२ मध्ये ब्रजमधून येताना रथाचे चाक येथे थांबले आणि प्रभूंनी अरावलीच्या या भूमीत वास केला." },
+          audio: { en: "assets/audio/en/nathdwara_1.mp3", hi: "assets/audio/hi/nathdwara_1.mp3", mr: "assets/audio/mr/nathdwara_1.mp3" }
         },
         {
           number: 2,
@@ -1230,7 +1254,8 @@ window.MAHAVISHNU_DATA = {
           duration: "1 min",
           script: "Unlike temples ringing with continuous bells, Nathdwara follows the loving rhythm of a child's day across eight brief Jhaanki viewings—waking gently at Mangala, dressing at Shringar, mid-day Rajbhog, and cozy dusk Shayan—accompanied by classical Dhrupad Haveli music and priceless Pichwai paintings.",
           hi: { title: "आठ झांकियां और हवेली संगीत", script: "यहाँ मंगला, श्रृंगार, ग्वाल, राजभोग, उत्थापन, भोग, संध्या और शयन—इन आठ झांकियों के रूप में बालकृष्ण की स्नेहभरी सेवा होती है। पिछवाई कला और हवेली संगीत इस धाम की अनुपम पहचान हैं।" },
-          mr: { title: "आठ झांकी आणि हवेली संगीत", script: "नाथद्वारात मंगला ते शयन अशा आठ झांक्यांच्या माध्यमातून बालकृष्णाची लाडकी सेवा केली जाते. पिछवाई चित्रकला आणि हवेली संगीत हे येथील जिवंत वैभव आहे." }
+          mr: { title: "आठ झांकी आणि हवेली संगीत", script: "नाथद्वारात मंगला ते शयन अशा आठ झांक्यांच्या माध्यमातून बालकृष्णाची लाडकी सेवा केली जाते. पिछवाई चित्रकला आणि हवेली संगीत हे येथील जिवंत वैभव आहे." },
+          audio: { en: "assets/audio/en/nathdwara_2.mp3", hi: "assets/audio/hi/nathdwara_2.mp3", mr: "assets/audio/mr/nathdwara_2.mp3" }
         }
       ]
     },
@@ -1316,7 +1341,8 @@ window.MAHAVISHNU_DATA = {
           duration: "2 min",
           script: "In Vishnu Kanchi atop Hastigiri hill stands Varadaraja Perumal, revered as one of the three supreme Vaishnava kshetras of South India alongside Srirangam and Tirumala. Emerging from Lord Brahma's great yajna fire, the Lord blessed philosophy teachers Ramanuja and Vedanta Desika across centuries.",
           hi: { title: "हस्तिगिरि पर वरदराज पेरुमल", script: "कांचीपुरम की हस्तिगिरि पहाड़ी पर विराजमान वरदराज पेरुमल दक्षिण के तीन प्रमुख वैष्णव तीर्थों में गिने जाते हैं। ब्रह्माजी के यज्ञ से प्रकट होकर भगवान ने यहाँ भक्तों को वरदान दिए।" },
-          mr: { title: "हस्तिगिरीवरील वरदराज पेरुमल", script: "कांचीपुरम येथील हस्तिगिरी टेकडीवर वरदराज पेरुमल हे दक्षिण भारतातील अत्यंत पूज्य वैष्णव क्षेत्र आहे. ब्रह्मदेवाच्या यज्ञातून प्रगट झालेल्या प्रभूंचे येथील स्तंभशिल्प जगप्रसिद्ध आहे." }
+          mr: { title: "हस्तिगिरीवरील वरदराज पेरुमल", script: "कांचीपुरम येथील हस्तिगिरी टेकडीवर वरदराज पेरुमल हे दक्षिण भारतातील अत्यंत पूज्य वैष्णव क्षेत्र आहे. ब्रह्मदेवाच्या यज्ञातून प्रगट झालेल्या प्रभूंचे येथील स्तंभशिल्प जगप्रसिद्ध आहे." },
+          audio: { en: "assets/audio/en/kanchipuram_1.mp3", hi: "assets/audio/hi/kanchipuram_1.mp3", mr: "assets/audio/mr/kanchipuram_1.mp3" }
         },
         {
           number: 2,
@@ -1324,7 +1350,8 @@ window.MAHAVISHNU_DATA = {
           duration: "1 min",
           script: "Inside the hundred-pillared Vijayanagara pavilion hang stone chains carved from single boulders, while in the sacred Anantasaras tank rests Athi Varadar—emerging once every forty years in one of India's rarest living temple traditions.",
           hi: { title: "अति वरदर और पाषाण श्रृंखला", script: "विजयनगर काल के सौ स्तंभों वाले मंडप में एक ही पत्थर से उकेरी जंजीरें हैं, और अनंतसरस सरोवर में चालीस वर्ष में एक बार प्रकट होने वाले अत्ति वरदर की अद्भुत परंपरा जुड़ी है।" },
-          mr: { title: "पाषाण शृंखला आणि अत्ति वरदर", script: "विजयनगरकालीन शंभर खांबांच्या मंडपातील दगडी साखळ्या आणि चाळीस वर्षांतून एकदा दर्शन देणारे अत्ति वरदर ही येथील अनोखी परंपरा आहे." }
+          mr: { title: "पाषाण शृंखला आणि अत्ति वरदर", script: "विजयनगरकालीन शंभर खांबांच्या मंडपातील दगडी साखळ्या आणि चाळीस वर्षांतून एकदा दर्शन देणारे अत्ति वरदर ही येथील अनोखी परंपरा आहे." },
+          audio: { en: "assets/audio/en/kanchipuram_2.mp3", hi: "assets/audio/hi/kanchipuram_2.mp3", mr: "assets/audio/mr/kanchipuram_2.mp3" }
         }
       ]
     },
@@ -1409,7 +1436,8 @@ window.MAHAVISHNU_DATA = {
           duration: "2 min",
           script: "Beside Kumbakonam's Golden Lotus tank rises Sarangapani Temple, praised by seven Alvars and shaped like a towering stone chariot. Inside, the Lord slightly raises His head in compassion—forever answering Thirumazhisai Azhwar's hymn.",
           hi: { title: "शारंगपाणि का रथ-मंदिर", script: "कुंभकोणम के स्वर्णकमल सरोवर के पास स्थित शारंगपाणि मंदिर रथ के आकार में निर्मित है। यहाँ नाथमुनि ने चार हजार दिव्य प्रबंधम पदों का संकलन किया था।" },
-          mr: { title: "कुंभकोणमचे रथ-आकाराचे शारंगपाणी मंदिर", script: "पोट्टामराई तलावाशेजारील शारंगपाणी मंदिर रथाच्या आकारात बांधले असून येथेच नाथमुनींनी दिव्य प्रबंधमचे संकलन केले." }
+          mr: { title: "कुंभकोणमचे रथ-आकाराचे शारंगपाणी मंदिर", script: "पोट्टामराई तलावाशेजारील शारंगपाणी मंदिर रथाच्या आकारात बांधले असून येथेच नाथमुनींनी दिव्य प्रबंधमचे संकलन केले." },
+          audio: { en: "assets/audio/en/kumbakonam_1.mp3", hi: "assets/audio/hi/kumbakonam_1.mp3", mr: "assets/audio/mr/kumbakonam_1.mp3" }
         }
       ]
     },
@@ -1494,7 +1522,8 @@ window.MAHAVISHNU_DATA = {
           duration: "2 min",
           script: "In Srivilliputtur's tranquil Tulasi garden, Periyalvar discovered infant Andal—who grew into India's beloved poetess of bhakti. Even today, flower garlands sanctified at Srivilliputtur travel all the way to Tirupati Balaji during Brahmotsavam.",
           hi: { title: "आंडाल माता की जन्मभूमि श्रीविल्लिपुत्तूर", script: "श्रीविल्लिपुत्तूर के तुलसी उपवन में आंडाल माता प्रकट हुई थीं। उनके रचे तिरुप्पावै आज भी देश भर के विष्णु मंदिरों में गाए जाते हैं और यहाँ से तिरुपति बालाजी के लिए माला भेजी जाती है।" },
-          mr: { title: "संत आंडाल यांचे श्रीविल्लिपुत्तूर", script: "श्रीविल्लिपुत्तूर येथे संत आंडाल माता तुलसी वनात सापडल्या. येथील भव्य गोपुर तामिळनाडूच्या राजचिन्हावर अभिमानाने झळकते." }
+          mr: { title: "संत आंडाल यांचे श्रीविल्लिपुत्तूर", script: "श्रीविल्लिपुत्तूर येथे संत आंडाल माता तुलसी वनात सापडल्या. येथील भव्य गोपुर तामिळनाडूच्या राजचिन्हावर अभिमानाने झळकते." },
+          audio: { en: "assets/audio/en/srivilliputtur_1.mp3", hi: "assets/audio/hi/srivilliputtur_1.mp3", mr: "assets/audio/mr/srivilliputtur_1.mp3" }
         }
       ]
     },
@@ -1578,7 +1607,8 @@ window.MAHAVISHNU_DATA = {
           duration: "2 min",
           script: "Atop wooded Simhagiri above the Bay of Bengal dwells Varaha Lakshmi Narasimha, worshipped by Prahlada and celebrated by Chola and Gajapati kings. To soothe the fiery radiance of the Man-Lion, devotees keep Him covered in sandalwood paste all year—except for the single radiant day of Chandanotsavam.",
           hi: { title: "चंदन से आच्छादित सिंहाचलम नरसिंह", script: "विशाखापत्तनम की सिंहगिरि पहाड़ी पर स्थित सिंहाचलम में भगवान वराह-नरसिंह स्वरूप में विराजमान हैं। वर्ष भर वे शीतल चंदन लेप से ढके रहते हैं और केवल अक्षय तृतीया के दिन निजरूप दर्शन देते हैं।" },
-          mr: { title: "चंदनाच्छादित सिंहाचलम नरसिंह", script: "विशाखापट्टणमच्या सिंहगिरी पर्वतावर वराह लक्ष्मी नरसिंह मंदिर आहे. वर्षभर चंदनाच्या लेपात असलेले प्रभू केवळ अक्षय्य तृतीयेलाच निजरूपात दर्शन देतात." }
+          mr: { title: "चंदनाच्छादित सिंहाचलम नरसिंह", script: "विशाखापट्टणमच्या सिंहगिरी पर्वतावर वराह लक्ष्मी नरसिंह मंदिर आहे. वर्षभर चंदनाच्या लेपात असलेले प्रभू केवळ अक्षय्य तृतीयेलाच निजरूपात दर्शन देतात." },
+          audio: { en: "assets/audio/en/simhachalam_1.mp3", hi: "assets/audio/hi/simhachalam_1.mp3", mr: "assets/audio/mr/simhachalam_1.mp3" }
         }
       ]
     },
@@ -1663,7 +1693,8 @@ window.MAHAVISHNU_DATA = {
           duration: "2 min",
           script: "Hidden deep within Andhra Pradesh's Nallamala hills, Ahobilam is a pilgrimage unlike any other—nine distinct Narasimha shrines scattered across waterfalls, caves, and mountain paths where Lord Vishnu shattered the pillar for little Prahlada.",
           hi: { title: "नल्लामला वन में नव नरसिंह अहोबिलम", script: "आंध्र प्रदेश की नल्लामला पहाड़ियों में बसा अहोबिलम वह दिव्य वन क्षेत्र है जहाँ प्रह्लाद की रक्षा हेतु खंभे से नरसिंह भगवान प्रकट हुए थे। यहाँ नौ अलग-अलग नरसिंह मंदिर हैं।" },
-          mr: { title: "नल्लामला जंगलातील नव नरसिंह अहोबिलम", script: "आंध्र प्रदेशातील नल्लामला डोंगरात अहोबिलम हे नऊ नरसिंह मंदिरांचे अद्भुत दिव्य देशम आहे. येथे प्रल्हादाच्या भक्तीसाठी स्तंभातून नरसिंह प्रगट झाले." }
+          mr: { title: "नल्लामला जंगलातील नव नरसिंह अहोबिलम", script: "आंध्र प्रदेशातील नल्लामला डोंगरात अहोबिलम हे नऊ नरसिंह मंदिरांचे अद्भुत दिव्य देशम आहे. येथे प्रल्हादाच्या भक्तीसाठी स्तंभातून नरसिंह प्रगट झाले." },
+          audio: { en: "assets/audio/en/ahobilam_1.mp3", hi: "assets/audio/hi/ahobilam_1.mp3", mr: "assets/audio/mr/ahobilam_1.mp3" }
         }
       ]
     },
@@ -1748,7 +1779,8 @@ window.MAHAVISHNU_DATA = {
           duration: "2 min",
           script: "Northeast of Hyderabad rises Yadadri, where young sage Yadarishi beheld Narasimha in five sacred manifestations inside a rocky cave. Today, towering black-granite gopurams crown the hill—carved without steel or concrete in timeless Agamic harmony.",
           hi: { title: "यादाद्रि की कृष्णशिला में पंच-नरसिंह", script: "तेलंगाना के यादागिरिगुट्टा में ऋषि यदरिशि की तपस्या से प्रसन्न होकर भगवान नरसिंह पांच रूपों में प्रकट हुए। आज यह कृष्णशिला से निर्मित भव्य पाषाण मंदिर पूरे भारत से भक्तों को आकर्षित करता है।" },
-          mr: { title: "यादाद्रीचे कृष्णशिला लक्ष्मी नरसिंह", script: "तेलंगणातील यादाद्री डोंगरावर यदऋषींच्या तपश्चर्येने प्रगट झालेले पंचनरसिंह कृष्णशिला दगडात भव्य मंदिराच्या रूपाने उभे आहेत." }
+          mr: { title: "यादाद्रीचे कृष्णशिला लक्ष्मी नरसिंह", script: "तेलंगणातील यादाद्री डोंगरावर यदऋषींच्या तपश्चर्येने प्रगट झालेले पंचनरसिंह कृष्णशिला दगडात भव्य मंदिराच्या रूपाने उभे आहेत." },
+          audio: { en: "assets/audio/en/yadadri_1.mp3", hi: "assets/audio/hi/yadadri_1.mp3", mr: "assets/audio/mr/yadadri_1.mp3" }
         }
       ]
     },
@@ -1833,7 +1865,8 @@ window.MAHAVISHNU_DATA = {
           duration: "2 min",
           script: "Beside the broad Godavari river sits Bhadrachalam, where Lord Rama blessed sage Bhadra as four-armed Vaikuntha Narayana. In the 17th century, saint Ramadasu poured both his life savings and timeless poetry into this hill shrine—becoming one of Indian bhakti's most cherished legends.",
           hi: { title: "भक्त रामदास और भद्राचलम के वैकुंठ राम", script: "गोदावरी तट पर भद्राचलम में भगवान राम चतुर्भुज वैकुंठ रूप में शंख-चक्र व धनुष-बाण सहित विराजते हैं। सत्रहवीं सदी में भक्त रामदास जी के अनन्य प्रेम से यह धाम विश्व विख्यात हुआ।" },
-          mr: { title: "भक्त रामदास आणि भद्राचलमचे वैकुंठ राम", script: "गोदावरीच्या तीरावर भद्राचलम येथे प्रभू श्रीराम चतुर्भुज वैकुंठ रूपात दर्शनास आहेत. भक्त रामदासांच्या भक्तीगीतांनी ही भूमी आजही भारावलेली आहे." }
+          mr: { title: "भक्त रामदास आणि भद्राचलमचे वैकुंठ राम", script: "गोदावरीच्या तीरावर भद्राचलम येथे प्रभू श्रीराम चतुर्भुज वैकुंठ रूपात दर्शनास आहेत. भक्त रामदासांच्या भक्तीगीतांनी ही भूमी आजही भारावलेली आहे." },
+          audio: { en: "assets/audio/en/bhadrachalam_1.mp3", hi: "assets/audio/hi/bhadrachalam_1.mp3", mr: "assets/audio/mr/bhadrachalam_1.mp3" }
         }
       ]
     },
@@ -1918,7 +1951,8 @@ window.MAHAVISHNU_DATA = {
           duration: "2 min",
           script: "Commissioned in 1117 CE along the Yagachi river, Belur's Chennakesava Temple is where devotion turned hard chloritic schist into delicate lace. Consecrated with blessings from Ramanujacharya, this UNESCO heritage complex still rings with daily bells and morning Suprabhatam.",
           hi: { title: "बेलूर का विश्व-धरोहर चेन्नकेशव मंदिर", script: "1117 ईस्वी में होयसल राजा विष्णुवर्धन द्वारा स्थापित बेलूर का चेन्नकेशव मंदिर सोपस्टोन पर सूक्ष्म शिल्पकला और जीवंत विष्णु उपासना का अद्भुत संगम है।" },
-          mr: { title: "बेलूरचे होयसळ चेन्नकेशव मंदिर", script: "१११७ मध्ये होयसळ राजा विष्णुवर्धन यांनी उभारलेले बेलूरचे चेन्नकेशव मंदिर सोपस्टोन शिल्पकलेचा अद्वितीय नमुना आणि जागतिक वारसा स्थळ आहे." }
+          mr: { title: "बेलूरचे होयसळ चेन्नकेशव मंदिर", script: "१११७ मध्ये होयसळ राजा विष्णुवर्धन यांनी उभारलेले बेलूरचे चेन्नकेशव मंदिर सोपस्टोन शिल्पकलेचा अद्वितीय नमुना आणि जागतिक वारसा स्थळ आहे." },
+          audio: { en: "assets/audio/en/belur_1.mp3", hi: "assets/audio/hi/belur_1.mp3", mr: "assets/audio/mr/belur_1.mp3" }
         }
       ]
     },
@@ -2003,7 +2037,8 @@ window.MAHAVISHNU_DATA = {
           duration: "2 min",
           script: "Crowning the granite crest of Yadugiri stands Melukote, where philosopher Ramanujacharya spent twelve serene years and lovingly brought back the festival icon he called Cheluva-Pillai—honored each spring with the sparkling Vairamudi diamond crown.",
           hi: { title: "रामानुजाचार्य की तपोभूमि मेलुकोटे", script: "कर्नाटक की यदुगिरि पहाड़ी पर बसा मेलुकोटे वह पावन तीर्थ है जहाँ आचार्य रामानुज ने बारह वर्ष निवास किया। यहाँ का वैरमुडी हीरा-मुकुट उत्सव विश्व प्रसिद्ध है।" },
-          mr: { title: "रामानुजाचार्यांची भूमी मेलुकोटे", script: "यदुगिरी टेकडीवर वसलेल्या मेलुकोटे येथे आचार्य रामानुज बारा वर्षे राहिले. येथील वार्षिक वैरमुडी हिरे-मुकुट उत्सव अत्यंत प्रसिद्ध आहे." }
+          mr: { title: "रामानुजाचार्यांची भूमी मेलुकोटे", script: "यदुगिरी टेकडीवर वसलेल्या मेलुकोटे येथे आचार्य रामानुज बारा वर्षे राहिले. येथील वार्षिक वैरमुडी हिरे-मुकुट उत्सव अत्यंत प्रसिद्ध आहे." },
+          audio: { en: "assets/audio/en/melukote_1.mp3", hi: "assets/audio/hi/melukote_1.mp3", mr: "assets/audio/mr/melukote_1.mp3" }
         }
       ]
     },
@@ -2088,7 +2123,8 @@ window.MAHAVISHNU_DATA = {
           duration: "2 min",
           script: "On the verdant curve of Kerala's Pamba River stands Aranmula Parthasarathy, a Malainadu Divya Desam consecrated by Arjuna. Each Onam season, ornate Palliyodam snake boats glide beneath the temple steps singing folk hymns before sharing the joyful Valla Sadya feast.",
           hi: { title: "पम्बा तट पर आरनमुला पार्थसारथी", script: "केरल की पम्बा नदी के किनारे स्थित आरनमुला पार्थसारथी मंदिर अर्जुन द्वारा प्रतिष्ठित दिव्य देशम है। यहाँ का नौका-गीत उत्सव और विशाल वल्ल सद्य भोज अनूठा है।" },
-          mr: { title: "पंपा तीरावरील आरनमुला पार्थसारथी", script: "केरळच्या पंपा नदीकिनारी अर्जुनाने स्थापन केलेले आरनमुला पार्थसारथी हे दिव्य देशम प्रसिद्ध वल्ल सद्य महाप्रसादासाठी ओळखले जाते." }
+          mr: { title: "पंपा तीरावरील आरनमुला पार्थसारथी", script: "केरळच्या पंपा नदीकिनारी अर्जुनाने स्थापन केलेले आरनमुला पार्थसारथी हे दिव्य देशम प्रसिद्ध वल्ल सद्य महाप्रसादासाठी ओळखले जाते." },
+          audio: { en: "assets/audio/en/aranmula_1.mp3", hi: "assets/audio/hi/aranmula_1.mp3", mr: "assets/audio/mr/aranmula_1.mp3" }
         }
       ]
     },
@@ -2173,7 +2209,8 @@ window.MAHAVISHNU_DATA = {
           duration: "2 min",
           script: "Beside Dakor's Gomti Lake resides Ranchhodrai—who left royal Dwarka in an old farmer's bullock cart out of sheer love for aged devotee Bodana. When weighed against gold by anxious priests, Bodana's wife offered one modest gold nose-ring and a Tulasi leaf—proving devotion weighs heavier than mountains.",
           hi: { title: "भक्त बोडाणा और डाकोर के रणछोड़राय", script: "गुजरात के डाकोर में गोमती सरोवर के तट पर विराजमान रणछोड़राय जी अपने भक्त विजयानंद बोडाणा के प्रेमवश द्वारका से बैलगाड़ी में यहाँ पधारे थे।" },
-          mr: { title: "भक्त बोडाणा आणि डाकोरचे रणछोडराय", script: "गुजरातच्या डाकोर येथे गोमती तलावाशेजारी रणछोडराय विराजमान आहेत. वृद्ध भक्त बोडाणांच्या प्रेमासाठी द्वारकाधीश स्वतः बैलगाडीतून येथे आले अशी भावपूर्ण कथा आहे." }
+          mr: { title: "भक्त बोडाणा आणि डाकोरचे रणछोडराय", script: "गुजरातच्या डाकोर येथे गोमती तलावाशेजारी रणछोडराय विराजमान आहेत. वृद्ध भक्त बोडाणांच्या प्रेमासाठी द्वारकाधीश स्वतः बैलगाडीतून येथे आले अशी भावपूर्ण कथा आहे." },
+          audio: { en: "assets/audio/en/dakor_1.mp3", hi: "assets/audio/hi/dakor_1.mp3", mr: "assets/audio/mr/dakor_1.mp3" }
         }
       ]
     },
@@ -2258,7 +2295,8 @@ window.MAHAVISHNU_DATA = {
           duration: "2 min",
           script: "Above the rocky Betwa river in Bundelkhand stands Ram Raja Temple—once Queen Ganesh Kunwari's palace. Since child Rama stayed happily inside her royal halls, He has reigned over Orchha not merely as an icon, but as the living King honored by a daily Armed Police salute.",
           hi: { title: "ओरछा के श्री राम राजा सरकार", script: "बेतवा नदी के तट पर बसा ओरछा भारत का एकमात्र धाम है जहाँ भगवान श्रीराम को 'राजा' मानकर प्रतिदिन सलामी दी जाती है। रानी कुंवरि गणेश जी ने अयोध्या से लाकर उन्हें अपने महल में विराजमान किया था।" },
-          mr: { title: "ओरछाचे श्री राम राजा सरकार", script: "मध्य प्रदेशातील ओरछा येथे श्रीराम हे 'राजा' म्हणून पुजले जातात आणि त्यांना दररोज पोलीस सलामी दिली जाते. राणी कुंवरी गणेश यांनी अयोध्येतून आणलेले प्रभू राजवाड्यातच स्थायिक झाले." }
+          mr: { title: "ओरछाचे श्री राम राजा सरकार", script: "मध्य प्रदेशातील ओरछा येथे श्रीराम हे 'राजा' म्हणून पुजले जातात आणि त्यांना दररोज पोलीस सलामी दिली जाते. राणी कुंवरी गणेश यांनी अयोध्येतून आणलेले प्रभू राजवाड्यातच स्थायिक झाले." },
+          audio: { en: "assets/audio/en/orchha_1.mp3", hi: "assets/audio/hi/orchha_1.mp3", mr: "assets/audio/mr/orchha_1.mp3" }
         }
       ]
     },
@@ -2343,7 +2381,8 @@ window.MAHAVISHNU_DATA = {
           duration: "2 min",
           script: "Beside the broad sands of the Phalgu river in Gaya stands Vishnupad—built in radiant black basalt by Queen Ahilyabai Holkar in 1787. Inside rests a forty-centimeter sacred footprint of Lord Vishnu where families gather from across the world to honor their ancestors with peace.",
           hi: { title: "फल्गु तट पर गया विष्णुपद मंदिर", script: "बिहार में फल्गु नदी के तट पर महारानी अहिल्याबाई होल्कर द्वारा निर्मित विष्णुपद मंदिर में भगवान गदाधर के चालीस सेमी पावन चरणचिह्न स्थापित हैं। यहाँ पितरों की शांति हेतु देश-विदेश से श्रद्धालु आते हैं।" },
-          mr: { title: "फल्गू तीरावरील गया विष्णुपद मंदिर", script: "पुण्यश्लोक अहिल्याबाई होळकर यांनी काळ्या पाषाणात बांधलेले गया येथील विष्णुपद मंदिर आणि प्रभू गदाधरांची चरणपादुका भारतीय संस्कृतीचा अनमोल ठेवा आहे." }
+          mr: { title: "फल्गू तीरावरील गया विष्णुपद मंदिर", script: "पुण्यश्लोक अहिल्याबाई होळकर यांनी काळ्या पाषाणात बांधलेले गया येथील विष्णुपद मंदिर आणि प्रभू गदाधरांची चरणपादुका भारतीय संस्कृतीचा अनमोल ठेवा आहे." },
+          audio: { en: "assets/audio/en/gaya_vishnupad_1.mp3", hi: "assets/audio/hi/gaya_vishnupad_1.mp3", mr: "assets/audio/mr/gaya_vishnupad_1.mp3" }
         }
       ]
     },
@@ -2427,7 +2466,8 @@ window.MAHAVISHNU_DATA = {
           duration: "2 min",
           script: "Rising across the Brahmaputra plains west of Guwahati stands Manikut Hill, home to Assam's revered Hayagriva Madhava Temple. Resting upon carved stone elephants and welcomed by sacred turtles in the pond below, the hilltop sanctuary unites Kamarupa's Vaishnava devotion with timeless Himalayan peace.",
           hi: { title: "मनीकूट पर्वत पर हयग्रीव माधव (असम)", script: "गुवाहाटी से पश्चिम में हाजो की मनीकूट पहाड़ी पर स्थित हयग्रीव माधव मंदिर पूर्वोत्तर भारत का प्रसिद्ध विष्णु धाम है, जिसकी नींव पर उकेरे पाषाण हाथी अनूठे हैं।" },
-          mr: { title: "मणीकूट पर्वतावरील हयग्रीव माधव (आसाम)", script: "गुवाहाटीजवळील हाजो येथील मणीकूट टेकडीवर हयग्रीव माधव मंदिर आहे. दगडी हत्तींची मालिका असलेले हे ईशान्य भारतातील पवित्र विष्णू क्षेत्र आहे." }
+          mr: { title: "मणीकूट पर्वतावरील हयग्रीव माधव (आसाम)", script: "गुवाहाटीजवळील हाजो येथील मणीकूट टेकडीवर हयग्रीव माधव मंदिर आहे. दगडी हत्तींची मालिका असलेले हे ईशान्य भारतातील पवित्र विष्णू क्षेत्र आहे." },
+          audio: { en: "assets/audio/en/hayagriva_hajo_1.mp3", hi: "assets/audio/hi/hayagriva_hajo_1.mp3", mr: "assets/audio/mr/hayagriva_hajo_1.mp3" }
         }
       ]
     }
