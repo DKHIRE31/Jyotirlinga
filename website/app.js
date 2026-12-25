@@ -7,14 +7,26 @@
   const VISHNU_DATA = window.MAHAVISHNU_DATA || { stotramInvocation: "", presets: [], temples: [], sevaGuide: null };
   const V_TEMPLES = VISHNU_DATA.temples || [];
   const V_BY_ID = Object.fromEntries(V_TEMPLES.map((t) => [t.id, t]));
+  const SHAKTI_DATA = window.SHAKTI_DATA || { stotramInvocation: "", presets: [], temples: [], pujaGuide: null };
+  const S_TEMPLES = SHAKTI_DATA.temples || [];
+  const S_BY_ID = Object.fromEntries(S_TEMPLES.map((t) => [t.id, t]));
   const REGIONS = ["All", "West", "Central", "North", "East", "South"];
+  const SHAKTI_REGIONS = ["All", "North", "West", "Central", "East", "Northeast", "South"];
   const STORAGE_KEY = "jyotirlinga_web_state_v1";
 
   function isVishnuId(id) {
     return Boolean(V_BY_ID[id] && !BY_ID[id]);
   }
+  function isShaktiId(id) {
+    return Boolean(S_BY_ID[id] && !BY_ID[id] && !V_BY_ID[id]);
+  }
   function findTemple(id) {
-    return BY_ID[id] || V_BY_ID[id] || null;
+    return BY_ID[id] || V_BY_ID[id] || S_BY_ID[id] || null;
+  }
+  function sectionForId(id) {
+    if (isShaktiId(id)) return { key: "shakti", sec: state.shakti, byId: S_BY_ID, temples: S_TEMPLES };
+    if (isVishnuId(id)) return { key: "vishnu", sec: state.vishnu, byId: V_BY_ID, temples: V_TEMPLES };
+    return { key: "mahadev", sec: state, byId: BY_ID, temples: TEMPLES };
   }
 
   // Safe DOM factory preventing raw HTML injection
@@ -55,6 +67,7 @@
 
   const saved = loadPersisted();
   const savedV = saved.vishnu || {};
+  const savedS = saved.shakti || {};
   const state = {
     view: "about",
     theme: saved.theme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
@@ -83,6 +96,21 @@
         ? savedV.draftIds.filter((id) => V_BY_ID[id])
         : ["ayodhya", "vrindavan"].filter((id) => V_BY_ID[id]),
       savedTrips: Array.isArray(savedV.savedTrips) ? savedV.savedTrips : [],
+    },
+    shakti: {
+      search: "",
+      region: "All",
+      mapRegion: "All",
+      selectedMapId: S_TEMPLES[0] ? S_TEMPLES[0].id : "kamakhya",
+      liveSubTab: "live",
+      visited: new Set(savedS.visited || []),
+      bookmarked: new Set(savedS.bookmarked || []),
+      notes: savedS.notes || {},
+      draftTitle: savedS.draftTitle || "My Shakti Pīṭha Yatra",
+      draftIds: Array.isArray(savedS.draftIds)
+        ? savedS.draftIds.filter((id) => S_BY_ID[id])
+        : ["kolhapur", "tuljapur", "mahur", "saptashrungi"].filter((id) => S_BY_ID[id]),
+      savedTrips: Array.isArray(savedS.savedTrips) ? savedS.savedTrips : [],
     },
     modalTempleId: null,
     modalTab: "overview",
@@ -135,6 +163,14 @@
             draftTitle: state.vishnu.draftTitle,
             draftIds: state.vishnu.draftIds,
             savedTrips: state.vishnu.savedTrips,
+          },
+          shakti: {
+            visited: [...state.shakti.visited],
+            bookmarked: [...state.shakti.bookmarked],
+            notes: state.shakti.notes,
+            draftTitle: state.shakti.draftTitle,
+            draftIds: state.shakti.draftIds,
+            savedTrips: state.shakti.savedTrips,
           },
         })
       );
@@ -227,27 +263,32 @@
 
   function switchView(view) {
     const vishnuViews = new Set(["vishnu-explore", "vishnu-map", "vishnu-seva", "vishnu-live", "vishnu-yatra"]);
+    const shaktiViews = new Set(["shakti-explore", "shakti-map", "shakti-puja", "shakti-live", "shakti-yatra"]);
     const mahadevViews = new Set(["explore", "map", "rudra", "astro", "live", "yatra"]);
-    const target = view === "about" || vishnuViews.has(view) || mahadevViews.has(view) ? view : "about";
+    const target = view === "about" || vishnuViews.has(view) || shaktiViews.has(view) || mahadevViews.has(view) ? view : "about";
     state.view = target;
     document.querySelectorAll(".view-panel").forEach((p) => p.classList.remove("active"));
     const panel = document.getElementById(`view-${target}`);
     if (panel) panel.classList.add("active");
 
-    // Top-level nav: About Us | Mahadev | Mahavishnu
+    // Top-level nav: About Us | Mahadev | Mahavishnu | Shakti
     const isAbout = target === "about";
     const isVishnu = vishnuViews.has(target);
+    const isShakti = shaktiViews.has(target);
     const isMahadev = mahadevViews.has(target);
 
     const topAbout = document.getElementById("topNavAbout");
     const topMahadev = document.getElementById("topNavMahadev");
     const topVishnu = document.getElementById("topNavMahavishnu");
+    const topShakti = document.getElementById("topNavShakti");
     if (topAbout) topAbout.classList.toggle("active", isAbout);
     if (topMahadev) topMahadev.classList.toggle("active", isMahadev);
     if (topVishnu) topVishnu.classList.toggle("active", isVishnu);
+    if (topShakti) topShakti.classList.toggle("active", isShakti);
 
     const mSub = document.getElementById("mahadevSubnav");
     const vSub = document.getElementById("mahavishnuSubnav");
+    const sSub = document.getElementById("shaktiSubnav");
     if (mSub) {
       if (isMahadev) mSub.removeAttribute("hidden");
       else mSub.setAttribute("hidden", "hidden");
@@ -256,14 +297,20 @@
       if (isVishnu) vSub.removeAttribute("hidden");
       else vSub.setAttribute("hidden", "hidden");
     }
+    if (sSub) {
+      if (isShakti) sSub.removeAttribute("hidden");
+      else sSub.setAttribute("hidden", "hidden");
+    }
     document.querySelectorAll(".subnav-btn").forEach((b) => {
       b.classList.toggle("active", b.dataset.nav === target);
     });
 
     const hero = document.getElementById("heroBanner");
     const vHero = document.getElementById("vishnuHeroBanner");
+    const sHero = document.getElementById("shaktiHeroBanner");
     if (hero) hero.style.display = target === "explore" ? "flex" : "none";
     if (vHero) vHero.style.display = target === "vishnu-explore" ? "flex" : "none";
+    if (sHero) sHero.style.display = target === "shakti-explore" ? "flex" : "none";
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (target === "explore") renderExplore();
     if (target === "map") renderMap();
@@ -276,6 +323,11 @@
     if (target === "vishnu-seva") renderVishnuSeva();
     if (target === "vishnu-live") renderVishnuLiveAudio();
     if (target === "vishnu-yatra") renderVishnuPlanner();
+    if (target === "shakti-explore") renderShaktiExplore();
+    if (target === "shakti-map") renderShaktiMap();
+    if (target === "shakti-puja") renderShaktiPuja();
+    if (target === "shakti-live") renderShaktiLiveAudio();
+    if (target === "shakti-yatra") renderShaktiPlanner();
   }
 
   // Audio Guide Controller (Neural storytelling MP3s in EN-IN / Hindi / Marathi with Web Speech fallback)
@@ -308,6 +360,7 @@
         updateMiniPlayer();
         if (state.view === "live") renderLiveAudio();
         if (state.view === "vishnu-live") renderVishnuLiveAudio();
+        if (state.view === "shakti-live") renderShaktiLiveAudio();
         if (state.modalTempleId) renderModalTab();
       }
     });
@@ -449,8 +502,10 @@
     persist();
     const s1 = document.getElementById("hubSpeedBtn");
     const s2 = document.getElementById("vishnuHubSpeedBtn");
+    const s3 = document.getElementById("shaktiHubSpeedBtn");
     if (s1) s1.textContent = `Speed: ${state.audio.rate}×`;
     if (s2) s2.textContent = `Speed: ${state.audio.rate}×`;
+    if (s3) s3.textContent = `Speed: ${state.audio.rate}×`;
     if (state.audio.el) state.audio.el.playbackRate = state.audio.rate;
     updateMiniPlayer();
     if (state.modalTempleId) renderModalTab();
@@ -473,6 +528,7 @@
     } else {
       if (state.view === "live") renderLiveAudio();
       if (state.view === "vishnu-live") renderVishnuLiveAudio();
+      if (state.view === "shakti-live") renderShaktiLiveAudio();
       if (state.modalTempleId && state.modalTab === "media") renderModalTab();
     }
     showToast(`Audio language: ${AUDIO_LANGS[lang].label}`);
@@ -504,6 +560,13 @@
     if (vLiveBtn) {
       const vLiveCount = V_TEMPLES.filter((t) => t.liveDarshan.status === "LIVE_24X7" || t.liveDarshan.status === "SEASONAL").length;
       vLiveBtn.textContent = `● ${vLiveCount} Live / Seasonal Feeds`;
+    }
+    const sVisBtn = document.getElementById("shaktiVisitedBtn");
+    const sLiveBtn = document.getElementById("shaktiLiveBtn");
+    if (sVisBtn) sVisBtn.textContent = `✓ ${state.shakti.visited.size}/${S_TEMPLES.length} Visited`;
+    if (sLiveBtn) {
+      const sLiveCount = S_TEMPLES.filter((t) => t.liveDarshan.status === "LIVE_24X7" || t.liveDarshan.status === "SEASONAL").length;
+      sLiveBtn.textContent = `● ${sLiveCount} Live Streams • ${S_TEMPLES.length} Guides`;
     }
   }
 
@@ -796,8 +859,7 @@
   function toggleInDraft(templeId) {
     const t = findTemple(templeId);
     if (!t) return;
-    const isV = isVishnuId(templeId);
-    const sec = isV ? state.vishnu : state;
+    const { key, sec } = sectionForId(templeId);
     if (sec.draftIds.includes(templeId)) {
       sec.draftIds = sec.draftIds.filter((id) => id !== templeId);
       showToast(`Removed ${t.name} from route`);
@@ -810,7 +872,9 @@
     if (state.view === "yatra") renderPlanner();
     if (state.view === "vishnu-map") renderVishnuMap();
     if (state.view === "vishnu-yatra") renderVishnuPlanner();
-    if (state.modalTempleId === templeId) {
+    if (state.view === "shakti-map") renderShaktiMap();
+    if (state.view === "shakti-yatra") renderShaktiPlanner();
+    if (state.modalTempleId === templeId && key) {
       document.getElementById("modalTripBtn").textContent = sec.draftIds.includes(templeId) ? "✓ In Road Trip" : "+ Add to Road Trip";
     }
   }
@@ -1016,12 +1080,11 @@
     renderPlanner();
   }
 
-  // Detail Modal (Unified for Mahadev & Mahavishnu shrines)
+  // Detail Modal (Unified for Mahadev, Mahavishnu & Shakti shrines)
   function openModal(templeId, tab = "overview") {
     const t = findTemple(templeId);
     if (!t) return;
-    const isV = isVishnuId(templeId);
-    const sec = isV ? state.vishnu : state;
+    const { sec } = sectionForId(templeId);
     state.modalTempleId = templeId;
     state.modalTab = tab;
 
@@ -1051,8 +1114,8 @@
   function renderModalTab() {
     const t = findTemple(state.modalTempleId);
     if (!t) return;
-    const isV = isVishnuId(t.id);
-    const sec = isV ? state.vishnu : state;
+    const { key, sec } = sectionForId(t.id);
+    const isV = key === "vishnu" || key === "shakti";
     document.querySelectorAll("#modalTabs .chip").forEach((b) => {
       b.classList.toggle("active", b.dataset.dtab === state.modalTab);
     });
@@ -2456,8 +2519,8 @@
     syncLangSwitchers();
 
     if (state.vishnu.liveSubTab === "live") {
-      const rank = { LIVE_24X7: 0, SEASONAL: 1, FESTIVAL_ONLY: 2, UNAVAILABLE: 3 };
-      const sorted = [...V_TEMPLES].sort((a, b) => rank[a.liveDarshan.status] - rank[b.liveDarshan.status]);
+      const rank = { LIVE_24X7: 0, SEASONAL: 1, TIMED_AARTI: 2, FESTIVAL_ONLY: 2, UNAVAILABLE: 3 };
+      const sorted = [...V_TEMPLES].sort((a, b) => (rank[a.liveDarshan.status] ?? 3) - (rank[b.liveDarshan.status] ?? 3));
       grid.replaceChildren(
         ...sorted.map((t) =>
           el("div", { class: "list-card" }, [
@@ -2647,7 +2710,692 @@
     renderVishnuPlanner();
   }
 
-  // Bind Interactive 3D Front Page Hero Tilt
+  // =========================================================================
+  // SHAKTI SECTION (Explore, Map, Shakti Puja, Live & Stories, Yatra Planner)
+  // =========================================================================
+  function renderShaktiExplore() {
+    const chipWrap = document.getElementById("shaktiRegionChips");
+    if (!chipWrap) return;
+    chipWrap.replaceChildren(
+      ...SHAKTI_REGIONS.map((r) =>
+        el("button", {
+          class: `chip${state.shakti.region === r ? " active" : ""}`,
+          text: r,
+          onclick: () => { state.shakti.region = r; renderShaktiExplore(); },
+        })
+      )
+    );
+
+    const q = state.shakti.search.trim().toLowerCase();
+    const filtered = S_TEMPLES.filter((t) => {
+      const okR = state.shakti.region === "All" || t.region === state.shakti.region;
+      const okQ = !q || [t.name, t.city, t.state, t.tagline, t.subtitle].some((s) => s.toLowerCase().includes(q));
+      return okR && okQ;
+    });
+
+    document.getElementById("shaktiExploreHeading").textContent =
+      state.shakti.region === "All" ? `${S_TEMPLES.length} Sacred Shakti Sanctuaries` : `${state.shakti.region} India Shakti Sanctuaries`;
+    document.getElementById("shaktiCountLabel").textContent = `${filtered.length} shrine${filtered.length === 1 ? "" : "s"}`;
+    document.getElementById("shaktiStotramVerse").textContent = SHAKTI_DATA.stotramInvocation;
+
+    const grid = document.getElementById("shaktiGrid");
+    if (!filtered.length) {
+      grid.replaceChildren(
+        el("div", { class: "panel-card", style: "grid-column:1/-1; text-align:center; padding:48px 20px;" }, [
+          el("h3", { text: "No matching shrines", style: "margin:0 0 8px; font-size:1.7rem;" }),
+          el("p", { class: "muted", text: `Clear your search or choose 'All' regions to view all ${S_TEMPLES.length} Shakti sanctuaries.` }),
+        ])
+      );
+      return;
+    }
+
+    grid.replaceChildren(
+      ...filtered.map((t) => {
+        const isVis = state.shakti.visited.has(t.id);
+        const isBm = state.shakti.bookmarked.has(t.id);
+        const playingThis = state.audio.templeId === t.id && state.audio.playing;
+        return el("article", { class: "temple-card", onclick: () => openModal(t.id) }, [
+          el("div", { class: "card-media" }, [
+            el("img", { src: t.heroImage, alt: `${t.name} temple in ${t.city}, ${t.state}`, loading: "lazy" }),
+            el("div", { class: "card-media-scrim" }),
+            el("div", { class: "card-top-badges" }, [
+              el("span", { class: "seq-badge", text: String(t.order).padStart(2, "0") }),
+              el("div", { style: "display:flex; gap:6px; align-items:center;" }, [
+                (t.liveDarshan.status === "LIVE_24X7" || t.liveDarshan.status === "SEASONAL") && liveBadgeEl(t, true),
+                isVis && el("span", { class: "seq-badge", style: "background:var(--live); color:#fff;", text: "✓" }),
+              ]),
+            ]),
+            el("div", { class: "card-title-overlay" }, [
+              el("div", { class: "stotram-mini", text: t.stotramLine }),
+              el("h3", { text: t.name }),
+            ]),
+          ]),
+          el("div", { class: "card-body" }, [
+            el("div", { class: "card-meta-row" }, [
+              el("span", { text: `⌖ ${t.city}, ${t.state}` }),
+              el("span", { class: "region-tag", text: t.region }),
+            ]),
+            el("p", { class: "card-tagline", text: t.tagline }),
+            el("div", { class: "card-actions" }, [
+              el("button", {
+                class: "text-btn",
+                text: playingThis ? "⏸ Playing story..." : `♪ ${t.audioChapters.length} chapters • ${t.gallery.length} photos`,
+                onclick: (e) => { e.stopPropagation(); playTempleChapter(t.id, 0); },
+              }),
+              el("button", {
+                class: "text-btn",
+                "aria-label": isBm ? "Remove bookmark" : "Bookmark shrine",
+                text: isBm ? "★ Saved" : "☆ Save",
+                onclick: (e) => {
+                  e.stopPropagation();
+                  if (state.shakti.bookmarked.has(t.id)) state.shakti.bookmarked.delete(t.id);
+                  else state.shakti.bookmarked.add(t.id);
+                  persist();
+                  renderShaktiExplore();
+                  updateHeroStats();
+                },
+              }),
+            ]),
+          ]),
+        ]);
+      })
+    );
+  }
+
+  function renderShaktiMap() {
+    const svg = document.getElementById("shaktiIndiaMapSvg");
+    if (!svg || !S_TEMPLES.length) return;
+
+    document.getElementById("shaktiMapRegionChips").replaceChildren(
+      ...SHAKTI_REGIONS.map((r) =>
+        el("button", {
+          class: `chip${state.shakti.mapRegion === r ? " active" : ""}`,
+          text: r,
+          onclick: () => { state.shakti.mapRegion = r; renderShaktiMap(); },
+        })
+      )
+    );
+    document.getElementById("shaktiMapPresetChips").replaceChildren(
+      ...SHAKTI_DATA.presets.map((p) =>
+        el("button", {
+          class: "chip",
+          text: `${p.title} (${p.templeIds.length})`,
+          onclick: () => {
+            state.shakti.draftTitle = p.title;
+            state.shakti.draftIds = [...p.templeIds];
+            state.shakti.selectedMapId = p.templeIds[0];
+            persist();
+            showToast(`Loaded ${p.title}`);
+            renderShaktiMap();
+          },
+        })
+      )
+    );
+
+    renderBaseIndiaSvg(svg, {
+      temples: S_TEMPLES,
+      byId: S_BY_ID,
+      draftIds: state.shakti.draftIds,
+      visited: state.shakti.visited,
+      selectedMapId: state.shakti.selectedMapId,
+      mapRegion: state.shakti.mapRegion,
+      onSelect: (id) => { state.shakti.selectedMapId = id; renderShaktiMap(); },
+    });
+
+    const sel = S_BY_ID[state.shakti.selectedMapId] || S_TEMPLES[0];
+    renderMapSidePanel(document.getElementById("shaktiMapSelectedPanel"), sel, state.shakti, S_BY_ID);
+  }
+
+  let shaktiPujaRendered = false;
+  function renderShaktiPuja() {
+    const host = document.getElementById("shaktiPujaContent");
+    const pg = SHAKTI_DATA.pujaGuide;
+    if (!host || !pg) return;
+    if (shaktiPujaRendered && host.childNodes.length > 0) return;
+
+    host.textContent = "";
+
+    const artShowcase = el("figure", { class: "rudra-art-showcase" }, [
+      el("img", {
+        src: "assets/shakti/kamakhya_2.jpg",
+        alt: "Maa Kamakhya Devi Shrine atop Nilachal Hill in Assam",
+        loading: "eager",
+      }),
+      el("figcaption", { class: "rudra-art-caption", text: "Śākta Arcanā — Caṇḍī Pāṭha, Kumkumārcana & Śrī Cakra Vidhi" }),
+    ]);
+    attach3DTilt(artShowcase);
+
+    host.appendChild(
+      el("header", { class: "rudra-hero-split" }, [
+        el("div", { class: "rudra-hero-copy" }, [
+          el("div", { class: "rudra-eyebrow", text: "Śākta Āgama & Purāṇic Upāsanā" }),
+          el("h2", { class: "rudra-title", text: "Shakti Puja" }),
+          el("div", { class: "rudra-sanskrit-sub", text: pg.sanskritHeading }),
+          el("p", {
+            class: "rudra-intro",
+            text: pg.pithaTraditionNote || "Explore the sacred worship traditions of Adi Shakti across India — Chandi Path, Lalita Kumkumarchana, Shatachandi Yajña, and Sri Chakra Puja — plus official INR darshan & seva rates across 25 Devi sanctuaries.",
+          }),
+          el("div", { style: "margin-top:16px;" }, [
+            el("button", {
+              class: "rudra-cta-btn",
+              type: "button",
+              text: `Explore ${S_TEMPLES.length} Sanctuaries →`,
+              onclick: () => switchView("shakti-explore"),
+            }),
+          ]),
+        ]),
+        artShowcase,
+      ])
+    );
+
+    if (pg.invocationQuote) {
+      host.appendChild(
+        el("blockquote", { class: "rudra-quote-card" }, [
+          el("div", { class: "rudra-quote-sanskrit", text: pg.invocationQuote.sanskrit }),
+          el("div", { class: "rudra-quote-translit", text: pg.invocationQuote.transliteration }),
+          el("div", { class: "rudra-quote-meaning", text: `“${pg.invocationQuote.meaning}”` }),
+          el("footer", { class: "rudra-quote-source", text: `Source: ${pg.invocationQuote.source}` }),
+        ])
+      );
+    }
+
+    const ritualsPane = el("div", { class: "rudra-subpane", id: "shaktiPaneRituals", role: "tabpanel" });
+    const feesPane = el("div", { class: "rudra-subpane", id: "shaktiPaneFees", role: "tabpanel", hidden: "hidden" });
+
+    let activeSubtab = "rituals";
+    const subBtns = {};
+    function setSubtab(key) {
+      activeSubtab = key;
+      Object.entries(subBtns).forEach(([k, btn]) => {
+        btn.classList.toggle("active", k === activeSubtab);
+        btn.setAttribute("aria-selected", k === activeSubtab ? "true" : "false");
+      });
+      if (key === "rituals") {
+        ritualsPane.removeAttribute("hidden");
+        feesPane.setAttribute("hidden", "hidden");
+      } else {
+        feesPane.removeAttribute("hidden");
+        ritualsPane.setAttribute("hidden", "hidden");
+      }
+    }
+
+    subBtns.rituals = el("button", {
+      class: "rudra-subtab-btn active",
+      type: "button",
+      role: "tab",
+      "aria-selected": "true",
+      text: "Rituals & Scripture",
+      onclick: () => setSubtab("rituals"),
+    });
+    subBtns.fees = el("button", {
+      class: "rudra-subtab-btn",
+      type: "button",
+      role: "tab",
+      "aria-selected": "false",
+      text: `Temple Fees (${pg.templeFees.length} Shrines)`,
+      onclick: () => setSubtab("fees"),
+    });
+
+    host.appendChild(
+      el("div", { class: "rudra-subtabs", role: "tablist", "aria-label": "Shakti Puja sections" }, [
+        subBtns.rituals,
+        subBtns.fees,
+      ])
+    );
+    host.appendChild(ritualsPane);
+    host.appendChild(feesPane);
+
+    const ritualsGrid = el("div", { class: "rudra-cards-grid" });
+    pg.rituals.forEach((rt) => {
+      const card = el("article", { class: "rudra-3d-card" }, [
+        el("div", { class: "rudra-card-top" }, [
+          el("span", { class: "rudra-power-pill", text: rt.duration }),
+          el("span", { class: "rudra-level-badge", text: rt.badge }),
+        ]),
+        el("div", { class: "rudra-card-title-row" }, [
+          el("h3", { class: "rudra-card-title", text: rt.name }),
+          el("span", { class: "rudra-card-sanskrit", text: rt.sanskrit }),
+        ]),
+        el("div", { class: "rudra-steps-label", text: "Key Observances" }),
+        el("ol", { class: "rudra-steps" }, rt.highlights.map((h) => el("li", { text: h }))),
+        el("div", { class: "rudra-card-ref", text: rt.reference }),
+      ]);
+      attach3DTilt(card);
+      ritualsGrid.appendChild(card);
+    });
+    ritualsPane.appendChild(ritualsGrid);
+
+    ritualsPane.appendChild(
+      el("div", { class: "rudra-subhead" }, [
+        el("div", { class: "rudra-eyebrow", text: "Primary Sources" }),
+        el("h3", { text: "Vedic, Purāṇic & Śākta Tantra References" }),
+      ])
+    );
+    const refsGrid = el("div", { class: "rudra-refs-grid" });
+    pg.references.forEach((ref) => {
+      refsGrid.appendChild(
+        el("article", { class: "rudra-ref-card" }, [
+          el("span", { class: "rudra-ref-cat", text: ref.category }),
+          el("h4", { class: "rudra-ref-name", style: "margin:2px 0 0;", text: ref.textName }),
+          el("div", { class: "rudra-ref-cite", text: ref.citation }),
+          el("p", { class: "rudra-ref-detail", text: ref.detail }),
+        ])
+      );
+    });
+    ritualsPane.appendChild(refsGrid);
+
+    ritualsPane.appendChild(
+      el("div", { class: "rudra-subhead" }, [
+        el("div", { class: "rudra-eyebrow", text: "Sacred Offerings" }),
+        el("h3", { text: "Traditional Devi Offerings" }),
+      ])
+    );
+    const offGrid = el("div", { class: "rudra-dravyas-grid" });
+    pg.offerings.forEach((o) => {
+      offGrid.appendChild(
+        el("article", { class: "rudra-dravya-card" }, [
+          el("div", { class: "rudra-dravya-top" }, [
+            el("span", { class: "rudra-dravya-name", text: o.name }),
+            el("span", { class: "rudra-dravya-sa", text: o.sanskrit }),
+          ]),
+          el("div", { class: "rudra-dravya-sym", text: o.symbol }),
+          el("p", { class: "rudra-dravya-ben", text: o.benefit }),
+        ])
+      );
+    });
+    ritualsPane.appendChild(offGrid);
+
+    feesPane.appendChild(
+      el("div", { class: "rudra-subhead", style: "margin-top:4px;" }, [
+        el("div", { class: "rudra-eyebrow", text: "Official Trust Tariffs & Free Entry (INR)" }),
+        el("h3", { text: `Darshan & Puja Monetary Guide Across ${pg.templeFees.length} Shrines` }),
+      ])
+    );
+
+    const feeTbody = el("tbody");
+    pg.templeFees.forEach((tf) => {
+      feeTbody.appendChild(
+        el("tr", {}, [
+          el("td", {}, [
+            el("div", { class: "rudra-tbl-name", text: tf.name }),
+            el("span", { style: "font-size:0.75rem; color:rgba(248,239,228,0.68);", text: tf.cityState }),
+          ]),
+          el("td", { text: tf.bookingMode }),
+          el("td", { style: "color:#ffe3b0;", text: tf.darshanEntry }),
+          el("td", { text: tf.specialPuja }),
+          el("td", { text: tf.majorSeva }),
+        ])
+      );
+    });
+    feesPane.appendChild(
+      el("div", { class: "rudra-table-wrap", style: "margin-bottom:20px;" }, [
+        el("table", { class: "rudra-table", style: "min-width:860px;" }, [
+          el("thead", {}, [
+            el("tr", {}, [
+              el("th", { text: "Shrine" }),
+              el("th", { text: "Booking" }),
+              el("th", { text: "Darshan Entry" }),
+              el("th", { text: "Special Puja / Archana" }),
+              el("th", { text: "Major Sevas" }),
+            ]),
+          ]),
+          feeTbody,
+        ]),
+      ])
+    );
+
+    let activeMode = "all";
+    let searchTerm = "";
+    const controls = el("div", { class: "rudra-fee-controls" });
+    const pillsWrap = el("div", { class: "rudra-filter-pills", role: "group", "aria-label": "Filter Shakti shrines" });
+    const searchInput = el("input", { class: "rudra-fee-search", type: "search", placeholder: "Search shrine or state…", "aria-label": "Search Shakti fee details" });
+    const feeGrid = el("div", { class: "rudra-fee-grid" });
+
+    function renderSFees() {
+      feeGrid.textContent = "";
+      const q = searchTerm.trim().toLowerCase();
+      const matches = pg.templeFees.filter((tf) => {
+        const modeOk = activeMode === "all" || tf.modeKey === activeMode;
+        if (!modeOk) return false;
+        if (!q) return true;
+        return `${tf.name} ${tf.cityState} ${tf.trustName} ${tf.bookingMode}`.toLowerCase().includes(q);
+      });
+      if (!matches.length) {
+        feeGrid.appendChild(el("div", { class: "rudra-fee-empty", text: "No shrine matches that filter." }));
+        return;
+      }
+      matches.forEach((tf) => {
+        const badgeClass = tf.modeKey === "online" ? "mode-online" : "mode-onsite";
+        const actions = [
+          el("a", {
+            class: "rudra-link-btn primary",
+            href: safeUrl(tf.officialUrl),
+            target: "_blank",
+            rel: "noopener noreferrer",
+            text: `${tf.officialLabel} ↗`,
+          }),
+        ];
+        if (S_BY_ID[tf.id]) {
+          actions.push(
+            el("button", { class: "rudra-link-btn secondary", type: "button", text: "Temple Guide", onclick: () => openModal(tf.id, "overview") })
+          );
+        }
+        feeGrid.appendChild(
+          el("article", { class: "rudra-temple-card" }, [
+            el("div", { class: "rudra-temple-head" }, [
+              el("div", {}, [
+                el("h4", { class: "rudra-temple-name", text: tf.name }),
+                el("div", { class: "rudra-temple-loc", text: tf.cityState }),
+                el("div", { class: "rudra-temple-trust", text: tf.trustName }),
+              ]),
+              el("span", { class: `rudra-mode-badge ${badgeClass}`, text: tf.bookingMode }),
+            ]),
+            el("div", { class: "rudra-fee-rows" }, [
+              el("div", { class: "rudra-fee-row" }, [el("span", { class: "rudra-fee-k", text: "Darshan Entry" }), el("span", { class: "rudra-fee-v", text: tf.darshanEntry })]),
+              el("div", { class: "rudra-fee-row" }, [el("span", { class: "rudra-fee-k", text: "Special Puja" }), el("span", { class: "rudra-fee-v", text: tf.specialPuja })]),
+              el("div", { class: "rudra-fee-row" }, [el("span", { class: "rudra-fee-k", text: "Major Sevas" }), el("span", { class: "rudra-fee-v", text: tf.majorSeva })]),
+            ]),
+            el("p", { class: "rudra-temple-notes", text: tf.notes }),
+            el("div", { class: "rudra-temple-actions" }, actions),
+          ])
+        );
+      });
+    }
+
+    const pillDefs = [
+      { key: "all", label: `All ${pg.templeFees.length} Shrines` },
+      { key: "online", label: "Official Online Portal" },
+      { key: "onsite", label: "On-Site / Free Queue" },
+    ];
+    const pillEls = [];
+    pillDefs.forEach((pd) => {
+      const btn = el("button", {
+        class: `rudra-filter-pill${pd.key === "all" ? " active" : ""}`,
+        type: "button",
+        text: pd.label,
+        onclick: () => {
+          activeMode = pd.key;
+          pillEls.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderSFees();
+        },
+      });
+      pillEls.push(btn);
+      pillsWrap.appendChild(btn);
+    });
+    searchInput.addEventListener("input", (e) => { searchTerm = e.target.value; renderSFees(); });
+    controls.appendChild(pillsWrap);
+    controls.appendChild(searchInput);
+    feesPane.appendChild(controls);
+    feesPane.appendChild(feeGrid);
+    renderSFees();
+
+    feesPane.appendChild(
+      el("div", {
+        class: "rudra-disclaimer-box",
+        text: "Important notice: Almost all Shakti Pīṭhas and Devi temples across India welcome devotees with completely free general queue entry. Never pay unauthorized middlemen in temple lanes; verify any optional ropeway or pass exclusively through official trust counters.",
+      })
+    );
+
+    shaktiPujaRendered = true;
+  }
+
+  function renderShaktiLiveAudio() {
+    const grid = document.getElementById("shaktiLiveAudioGrid");
+    if (!grid) return;
+    document.getElementById("shaktiSegLiveBtn").classList.toggle("active", state.shakti.liveSubTab === "live");
+    document.getElementById("shaktiSegAudioBtn").classList.toggle("active", state.shakti.liveSubTab === "audio");
+    document.getElementById("shaktiHubSpeedBtn").textContent = `Speed: ${state.audio.rate}×`;
+    syncLangSwitchers();
+
+    if (state.shakti.liveSubTab === "live") {
+      const rank = { LIVE_24X7: 0, SEASONAL: 1, TIMED_AARTI: 2, FESTIVAL_ONLY: 2, UNAVAILABLE: 3 };
+      const sorted = [...S_TEMPLES].sort((a, b) => (rank[a.liveDarshan.status] ?? 3) - (rank[b.liveDarshan.status] ?? 3));
+      grid.replaceChildren(
+        ...sorted.map((t) =>
+          el("div", { class: "list-card" }, [
+            el("div", { class: "list-card-head" }, [
+              el("img", { src: t.heroImage, alt: t.name, class: "thumb-sm" }),
+              el("div", { style: "flex:1; min-width:0;" }, [
+                el("div", { style: "display:flex; gap:6px; align-items:center; flex-wrap:wrap;" }, [
+                  el("span", { class: "seq-badge light", text: String(t.order).padStart(2, "0") }),
+                  liveBadgeEl(t),
+                ]),
+                el("h3", { style: "margin:4px 0 0; font-size:1.45rem;", text: t.name }),
+                el("div", { class: "muted", style: "font-size:0.82rem;", text: `${t.city}, ${t.state}` }),
+              ]),
+            ]),
+            el("div", { style: "font-size:0.88rem; font-weight:600;", text: t.liveDarshan.timingNote }),
+            el("div", { class: "muted", style: "font-size:0.84rem;", text: t.liveDarshan.channelNote }),
+            el("div", { class: "btn-row", style: "margin-top:4px;" }, [
+              t.liveDarshan.streamUrl
+                ? el("a", {
+                    class: "btn btn-primary",
+                    style: "flex:1;",
+                    href: safeUrl(t.liveDarshan.streamUrl),
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                    text: t.liveDarshan.status === "LIVE_24X7" ? "Watch Official Live ↗" : "Official Portal ↗",
+                  })
+                : el("span", { class: "muted", style: "font-size:0.83rem;", text: "No continuous official webcam stream" }),
+              el("button", { class: "btn btn-outline", text: "Details", onclick: () => openModal(t.id) }),
+            ]),
+          ])
+        )
+      );
+    } else {
+      const isDev = state.audio.lang === "hi" || state.audio.lang === "mr";
+      grid.replaceChildren(
+        ...S_TEMPLES.map((t) => {
+          const isActive = state.audio.templeId === t.id;
+          const isPlaying = isActive && state.audio.playing;
+          const ch = t.audioChapters[isActive ? state.audio.chapterIdx : 0];
+          const loc = chapterText(ch);
+          return el("div", { class: "list-card", style: isActive ? "border-color:var(--primary);" : "" }, [
+            el("div", { class: "list-card-head" }, [
+              el("button", {
+                class: "icon-btn",
+                style: `width:48px; height:48px; flex-shrink:0; background:${isPlaying ? "var(--primary)" : "var(--secondary-soft)"}; color:${isPlaying ? "var(--primary-on)" : "var(--secondary-on)"};`,
+                text: isPlaying ? "⏸" : "▶",
+                "aria-label": isPlaying ? `Pause ${t.name}` : `Play ${t.name}`,
+                onclick: () => playTempleChapter(t.id, isActive ? state.audio.chapterIdx : 0),
+              }),
+              el("div", { style: "flex:1; min-width:0;" }, [
+                el("h3", { style: "margin:0; font-size:1.4rem;", text: `${String(t.order).padStart(2, "0")} • ${t.name}` }),
+                el("div", {
+                  class: `muted${isDev ? " chapter-devanagari" : ""}`,
+                  style: "font-size:0.84rem;",
+                  text: isActive ? `Ch. ${ch.number}: ${loc.title}` : `${t.audioChapters.length} chapters • ${AUDIO_LANGS[state.audio.lang].short} • ${t.city}`,
+                }),
+              ]),
+              el("button", { class: "text-btn", text: "Chapters →", onclick: () => openModal(t.id, "media") }),
+            ]),
+          ]);
+        })
+      );
+    }
+  }
+
+  function renderShaktiPlanner() {
+    const pct = Math.round((state.shakti.visited.size / Math.max(1, S_TEMPLES.length)) * 100);
+    document.getElementById("shaktiProgressTitle").textContent = `${state.shakti.visited.size} of ${S_TEMPLES.length} Shakti Shrines Visited`;
+    document.getElementById("shaktiProgressSub").textContent = `${state.shakti.bookmarked.size} bookmarked for future yatras`;
+    document.getElementById("shaktiProgressPct").textContent = `${pct}%`;
+    document.getElementById("shaktiProgressBar").style.width = `${pct}%`;
+    document.getElementById("shaktiTripTitleInput").value = state.shakti.draftTitle;
+
+    const totalKm = totalRouteKm(state.shakti.draftIds, S_BY_ID);
+    document.getElementById("shaktiDraftTripSummary").textContent =
+      state.shakti.draftIds.length >= 2
+        ? `${state.shakti.draftIds.length} stops • Est. ~${totalKm} km • ${formatHours(totalKm)} driving`
+        : state.shakti.draftIds.length === 1
+          ? "1 stop selected — add another shrine to compute driving distance."
+          : "No stops yet — load a curated circuit below or add from Explore / Map.";
+
+    const stopsWrap = document.getElementById("shaktiDraftStopsList");
+    stopsWrap.replaceChildren();
+    state.shakti.draftIds.forEach((id, idx) => {
+      const t = S_BY_ID[id];
+      if (!t) return;
+      stopsWrap.appendChild(
+        el("div", { class: "stop-row" }, [
+          el("span", { class: "stop-num", text: String(idx + 1) }),
+          el("div", { style: "flex:1; min-width:0; cursor:pointer;", onclick: () => openModal(t.id) }, [
+            el("div", { style: "font-weight:700;", text: t.name }),
+            el("div", { class: "muted", style: "font-size:0.82rem;", text: `${t.city}, ${t.state}` }),
+          ]),
+          el("button", { class: "icon-btn", style: "width:34px; height:34px;", text: "↑", disabled: idx === 0, onclick: () => { moveShaktiStop(idx, -1); }, "aria-label": "Move up" }),
+          el("button", { class: "icon-btn", style: "width:34px; height:34px;", text: "↓", disabled: idx === state.shakti.draftIds.length - 1, onclick: () => { moveShaktiStop(idx, 1); }, "aria-label": "Move down" }),
+          el("button", { class: "icon-btn", style: "width:34px; height:34px;", text: "✕", onclick: () => toggleInDraft(t.id), "aria-label": "Remove stop" }),
+        ])
+      );
+      if (idx < state.shakti.draftIds.length - 1) {
+        const next = S_BY_ID[state.shakti.draftIds[idx + 1]];
+        if (next) {
+          const leg = roadKm(t, next);
+          stopsWrap.appendChild(el("div", { class: "leg-indicator", text: `↓ ~${leg} km • ${formatHours(leg)} estimate` }));
+        }
+      }
+    });
+
+    document.getElementById("shaktiPresetsList").replaceChildren(
+      ...SHAKTI_DATA.presets.map((p) =>
+        el("div", { class: "portal-link", style: "cursor:pointer;", onclick: () => {
+          state.shakti.draftTitle = p.title;
+          state.shakti.draftIds = [...p.templeIds];
+          persist();
+          showToast(`Loaded ${p.title}`);
+          renderShaktiPlanner();
+        } }, [
+          el("div", {}, [
+            el("div", { class: "section-eyebrow", text: p.durationLabel }),
+            el("div", { style: "font-weight:700;", text: p.title }),
+            el("div", { class: "muted", style: "font-size:0.83rem;", text: p.subtitle }),
+          ]),
+          el("span", { style: "color:var(--primary); font-weight:700;", text: "Load →" }),
+        ])
+      )
+    );
+
+    const savedWrap = document.getElementById("shaktiSavedTripsList");
+    if (!state.shakti.savedTrips.length) {
+      savedWrap.replaceChildren(el("p", { class: "muted", style: "margin:0; font-size:0.9rem;", text: "Save your custom route above to keep it in your browser." }));
+    } else {
+      savedWrap.replaceChildren(
+        ...state.shakti.savedTrips.map((trip) =>
+          el("div", { class: "portal-link" }, [
+            el("div", { style: "flex:1; cursor:pointer;", onclick: () => {
+              state.shakti.draftTitle = trip.title;
+              state.shakti.draftIds = [...trip.stopIds];
+              persist();
+              showToast(`Loaded '${trip.title}'`);
+              renderShaktiPlanner();
+            } }, [
+              el("div", { style: "font-weight:700;", text: trip.title }),
+              el("div", { class: "muted", style: "font-size:0.82rem;", text: `${trip.stopIds.length} stops • ~${totalRouteKm(trip.stopIds, S_BY_ID)} km` }),
+            ]),
+            el("button", { class: "text-btn", style: "color:var(--danger);", text: "Delete", onclick: () => {
+              state.shakti.savedTrips = state.shakti.savedTrips.filter((s) => s.id !== trip.id);
+              persist();
+              renderShaktiPlanner();
+            } }),
+          ])
+        )
+      );
+    }
+
+    document.getElementById("shaktiChecklistContainer").replaceChildren(
+      ...S_TEMPLES.map((t) => {
+        const isVis = state.shakti.visited.has(t.id);
+        return el("div", {
+          class: `checklist-row${isVis ? " visited" : ""}`,
+          onclick: () => {
+            if (state.shakti.visited.has(t.id)) state.shakti.visited.delete(t.id);
+            else state.shakti.visited.add(t.id);
+            persist();
+            updateHeroStats();
+            renderShaktiPlanner();
+          },
+        }, [
+          el("span", { style: `font-weight:700; color:${isVis ? "var(--live)" : "var(--text-muted)"}; font-size:1.1rem;`, text: isVis ? "✓" : "○" }),
+          el("span", { class: "seq-badge light", text: String(t.order).padStart(2, "0") }),
+          el("div", { style: "flex:1;" }, [
+            el("div", { style: "font-weight:600; font-size:0.92rem;", text: t.name }),
+            el("div", { class: "muted", style: "font-size:0.78rem;", text: `${t.city}, ${t.state}` }),
+          ]),
+          state.shakti.bookmarked.has(t.id) && el("span", { style: "color:var(--primary);", text: "★" }),
+        ]);
+      })
+    );
+  }
+
+  function moveShaktiStop(idx, dir) {
+    const target = idx + dir;
+    if (target < 0 || target >= state.shakti.draftIds.length) return;
+    const copy = [...state.shakti.draftIds];
+    const [item] = copy.splice(idx, 1);
+    copy.splice(target, 0, item);
+    state.shakti.draftIds = copy;
+    persist();
+    renderShaktiPlanner();
+  }
+
+  // Live 60fps Cosmic Starfield Canvas Animation on Huge Front-Page Banner (Zero Text, Zero AI)
+  function initCosmicStarfield() {
+    const canvas = document.getElementById("cosmicVideoCanvas");
+    if (!canvas || !canvas.getContext) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const stars = Array.from({ length: 120 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 0.6 + Math.random() * 1.9,
+      speed: 0.00018 + Math.random() * 0.00045,
+      twinkleSpeed: 0.8 + Math.random() * 2.4,
+      phase: Math.random() * Math.PI * 2,
+      warm: Math.random() > 0.45,
+    }));
+
+    function resize() {
+      const box = canvas.parentElement;
+      if (!box) return;
+      const w = box.clientWidth || 1200;
+      const h = box.clientHeight || 480;
+      canvas.width = w;
+      canvas.height = h;
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    let t0 = Date.now();
+    function tick() {
+      const w = canvas.width;
+      const h = canvas.height;
+      if (state.view === "about" && w > 0 && h > 0) {
+        const dt = (Date.now() - t0) * 0.001;
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.y -= s.speed;
+          s.x += s.speed * 0.25;
+          if (s.y < -0.02) s.y = 1.02;
+          if (s.x > 1.02) s.x = -0.02;
+          const alpha = 0.28 + 0.68 * (0.5 + 0.5 * Math.sin(dt * s.twinkleSpeed + s.phase));
+          ctx.beginPath();
+          ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.warm ? `rgba(255, 224, 150, ${alpha.toFixed(2)})` : `rgba(195, 232, 255, ${alpha.toFixed(2)})`;
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  initCosmicStarfield();
+
+  // Bind Interactive 3D Front Page Adhyatma Hero Tilt
   const aboutHeroEl = document.getElementById("aboutHero3D");
   if (aboutHeroEl && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
     aboutHeroEl.addEventListener("pointermove", (e) => {
@@ -2802,6 +3550,67 @@
     );
   });
 
+  // Shakti UI Event Bindings
+  document.getElementById("shaktiSearchInput").addEventListener("input", (e) => {
+    state.shakti.search = e.target.value;
+    renderShaktiExplore();
+  });
+  document.getElementById("shaktiSegLiveBtn").addEventListener("click", () => { state.shakti.liveSubTab = "live"; renderShaktiLiveAudio(); });
+  document.getElementById("shaktiSegAudioBtn").addEventListener("click", () => { state.shakti.liveSubTab = "audio"; renderShaktiLiveAudio(); });
+  document.getElementById("shaktiHubSpeedBtn").addEventListener("click", cycleSpeed);
+  document.querySelectorAll("#shaktiHubLangGroup .lang-pill").forEach((btn) => {
+    btn.addEventListener("click", () => setAudioLang(btn.dataset.lang));
+  });
+  document.getElementById("shaktiTripTitleInput").addEventListener("input", (e) => {
+    state.shakti.draftTitle = e.target.value;
+    persist();
+  });
+  document.getElementById("shaktiClearTripBtn").addEventListener("click", () => {
+    state.shakti.draftIds = [];
+    persist();
+    renderShaktiPlanner();
+  });
+  document.getElementById("shaktiOptimizeBtn").addEventListener("click", () => {
+    state.shakti.draftIds = optimizeOrder(state.shakti.draftIds, S_BY_ID);
+    persist();
+    showToast("Optimized Shakti route for shortest leg distance");
+    renderShaktiPlanner();
+  });
+  document.getElementById("shaktiSaveTripBtn").addEventListener("click", () => {
+    if (!state.shakti.draftIds.length) { showToast("Add at least one shrine first"); return; }
+    state.shakti.savedTrips.unshift({
+      id: Date.now(),
+      title: state.shakti.draftTitle.trim() || "Custom Shakti Yatra",
+      stopIds: [...state.shakti.draftIds],
+    });
+    persist();
+    showToast("Road trip saved locally");
+    renderShaktiPlanner();
+  });
+  document.getElementById("shaktiOpenMapsRouteBtn").addEventListener("click", () => {
+    if (!state.shakti.draftIds.length) { showToast("Add stops to open route"); return; }
+    window.open(safeUrl(googleMapsRouteUrl(state.shakti.draftIds, S_BY_ID)), "_blank", "noopener,noreferrer");
+  });
+  document.getElementById("shaktiCopyItineraryBtn").addEventListener("click", () => {
+    if (!state.shakti.draftIds.length) return;
+    const km = totalRouteKm(state.shakti.draftIds, S_BY_ID);
+    const lines = [
+      `Shakti Sanctuary Road Trip: ${state.shakti.draftTitle}`,
+      `${state.shakti.draftIds.length} stops • Est. ~${km} km (~${formatHours(km)} driving)`,
+      "",
+      ...state.shakti.draftIds.map((id, i) => {
+        const t = S_BY_ID[id];
+        return `${i + 1}. ${t.name} (${t.city}, ${t.state})`;
+      }),
+      "",
+      `Google Maps: ${googleMapsRouteUrl(state.shakti.draftIds, S_BY_ID)}`,
+    ];
+    navigator.clipboard?.writeText(lines.join("\n")).then(
+      () => showToast("Itinerary copied to clipboard"),
+      () => showToast("Could not copy automatically")
+    );
+  });
+
   // Modal & Lightbox events
   document.getElementById("closeModalBtn").addEventListener("click", closeModal);
   document.getElementById("detailModal").addEventListener("click", (e) => {
@@ -2817,27 +3626,27 @@
   document.getElementById("modalVisitedBtn").addEventListener("click", () => {
     const id = state.modalTempleId;
     if (!id) return;
-    const isV = isVishnuId(id);
-    const sec = isV ? state.vishnu : state;
+    const { key, sec } = sectionForId(id);
     if (sec.visited.has(id)) sec.visited.delete(id);
     else sec.visited.add(id);
     persist();
     document.getElementById("modalVisitedBtn").style.background = sec.visited.has(id) ? "var(--live)" : "";
     updateHeroStats();
-    if (isV) renderVishnuExplore();
+    if (key === "shakti") renderShaktiExplore();
+    else if (key === "vishnu") renderVishnuExplore();
     else renderExplore();
   });
   document.getElementById("modalBookmarkBtn").addEventListener("click", () => {
     const id = state.modalTempleId;
     if (!id) return;
-    const isV = isVishnuId(id);
-    const sec = isV ? state.vishnu : state;
+    const { key, sec } = sectionForId(id);
     if (sec.bookmarked.has(id)) sec.bookmarked.delete(id);
     else sec.bookmarked.add(id);
     persist();
     document.getElementById("modalBookmarkBtn").textContent = sec.bookmarked.has(id) ? "★" : "☆";
     updateHeroStats();
-    if (isV) renderVishnuExplore();
+    if (key === "shakti") renderShaktiExplore();
+    else if (key === "vishnu") renderVishnuExplore();
     else renderExplore();
   });
 
@@ -2876,7 +3685,11 @@
   renderExplore();
   updateMiniPlayer();
   const initialHash = (window.location && window.location.hash ? window.location.hash.replace("#", "").trim() : "");
-  if (["about", "explore", "map", "rudra", "astro", "live", "yatra", "vishnu-explore", "vishnu-map", "vishnu-seva", "vishnu-live", "vishnu-yatra"].includes(initialHash)) {
+  if ([
+    "about", "explore", "map", "rudra", "astro", "live", "yatra",
+    "vishnu-explore", "vishnu-map", "vishnu-seva", "vishnu-live", "vishnu-yatra",
+    "shakti-explore", "shakti-map", "shakti-puja", "shakti-live", "shakti-yatra"
+  ].includes(initialHash)) {
     switchView(initialHash);
   }
 })();
