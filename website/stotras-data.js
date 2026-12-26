@@ -794,33 +794,39 @@ window.STOTRAS_DATA = {
             devanagari: "नमो व्रातपतये । नमो गणपतये । नमः प्रमथपतये ।\nनमस्तेऽस्तु लम्बोदरायैकदन्ताय विघ्ननाशिने शिवसुताय श्रीवरदमूर्तये नमः ॥ १० ॥",
             english: "namo vrātapataye | namo gaṇapataye | namaḥ pramathapataye |\nnamaste'stu lambodarāyaikadantāya vighnanāśine śivasutāya śrīvaradamūrtaye namaḥ || 10 ||",
             meaning: "Salutations to the Lord of all multitudes, Lord of cosmic hosts, and leader of Shiva's attendants. Reverent bows to Lambodara, Ekadanta, remover of obstacles, dear son of Shiva, the gracious bestower of boons."
-          },
-          {
-            num: "11 • फलश्रुतिः (Fruit of Study)",
-            devanagari: "एतदथर्वशीर्षं योऽधीते । स ब्रह्मभूयाय कल्पते ।\nस सर्वविघ्नैर्न बाध्यते । स सर्वतः सुखमेधते ।\nस पञ्चमहापापात्प्रमुच्यते ।\nसायमधीयानो दिवसकृतं पापं नाशयति ।\nप्रातरधीयानो रात्रिकृतं पापं नाशयति ।\nसायंप्रातः प्रयुञ्जानोऽपापो भवति ।\nसर्वत्राधीयानोऽपविघ्नो भवति । धर्मार्थकाममोक्षं च विन्दति ॥ ११ ॥",
-            english: "etadatharvaśīrṣaṃ yo'dhīte | sa brahmabhūyāya kalpate |\nsa sarvavighnairna bādhyate | sa sarvataḥ sukhamedhate |\nsa pañcamahāpāpātpramucyate |\nsāyamadhīyāno divasakṛtaṃ pāpaṃ nāśayati |\nprātaradhīyāno rātrikṛtaṃ pāpaṃ nāśayati |\nsāyaṃprātaḥ prayuñjāno'pāpo bhavati |\nsarvatrādhīyāno'pavighno bhavati | dharmārthakāmamokṣaṃ ca vindati || 11 ||",
-            meaning: "One who studies this Atharvashirsha grows worthy of realizing Brahman, remains untroubled by obstacles, prospers everywhere in serenity, and is cleansed of grave burdens. Reciting at dusk dissolves the day's errors; reciting at dawn dissolves the night's. Chanting both times purifies the heart, clears obstacles everywhere, and brings Dharma, Artha, Kama, and Moksha."
-          },
-          {
-            num: "12 • अधिकारः व सहस्रावर्तनम् (Eligibility & 1,000 Recitations)",
-            devanagari: "इदमथर्वशीर्षमशिष्याय न देयम् ।\nयो यदि मोहाद्दास्यति स पापीयान् भवति ।\nसहस्रावर्तनात् यं यं काममधीते तं तमनेन साधयेत् ॥ १२ ॥",
-            english: "idamatharvaśīrṣamaśiṣyāya na deyam |\nyo yadi mohāddāsyati sa pāpīyān bhavati |\nsahasrāvartanāt yaṃ yaṃ kāmamadhīte taṃ tamanena sādhayet || 12 ||",
-            meaning: "This sacred Atharvashirsha should not be imparted carelessly to an unready or irreverent listener; sharing it out of delusion incurs harm. When chanted faithfully a thousand times, whatever noble wish the seeker holds in heart is fulfilled by its grace."
-          },
-          {
-            num: "13 • अभिषेकः व अर्चनफलम् (Abhisheka & Sacred Offerings)",
-            devanagari: "अनेन गणपतिमभिषिञ्चति स वाग्मी भवति ।\nचतुर्थ्यामनश्नञ्जपति स विद्यावान् भवति ।\nइत्यथर्वणवाक्यम् । ब्रह्माद्यावरणं विद्यान्न बिभेति कदाचनेति ॥\nयो दूर्वाङ्कुरैर्यजति स वैश्रवणोपमो भवति ।\nयो लाजैर्यजति स यशोवान् भवति स मेधावान् भवति ।\nयो मोदकसहस्रेण यजति स वाञ्छितफलमवाप्नोति ।\nयः साज्यसमिद्भिर्यजति स सर्वं लभते स सर्वं लभते ॥ १३ ॥",
-            english: "anena gaṇapatimabhiṣiñcati sa vāgmī bhavati |\ncaturthyāmanaśnañjapati sa vidyāvān bhavati |\nityatharvaṇavākyam | brahmādyāvaraṇaṃ vidyānna bibheti kadācaneti ||\nyo dūrvāṅkurairyajati sa vaiśravaṇopamo bhavati |\nyo lājairyajati sa yaśovān bhavati sa medhāvān bhavati |\nyo modakasahasreṇa yajati sa vāñchitaphalamavāpnoti |\nyaḥ sājyasamidbhiryajati sa sarvaṃ labhate sa sarvaṃ labhate || 13 ||",
-            meaning: "One who performs Abhisheka to Ganapati with this hymn becomes eloquent; fasting on Chaturthi while chanting brings true knowledge. This is the Atharvavedic teaching — knowing it as a divine shield, one knows no fear. Offering Durva grass brings abundance like Kubera; puffed rice brings renown and sharp intellect; a thousand modaks fulfill sincere prayers; ghee-dipped twigs bring complete fulfillment."
-          },
-          {
-            num: "14 • सिद्धमन्त्रः (Perfection of the Mantra)",
-            devanagari: "अष्टौ ब्राह्मणान् सम्यग्ग्राहयित्वा सूर्यवर्चस्वी भवति ।\nसूर्यग्रहे महानद्यां प्रतिमासन्निधौ वा जप्त्वा सिद्धमन्त्रो भवति ।\nमहाविघ्नात्प्रमुच्यते । महादोषात्प्रमुच्यते । महापापात्प्रमुच्यते ।\nस सर्वविद्भवति । स सर्वविद्भवति । य एवं वेद । इत्युपनिषद् ॥ १४ ॥",
-            english: "aṣṭau brāhmaṇān samyaggrāhayitvā sūryavarcasvī bhavati |\nsūryagrahe mahānadyāṃ pratimāsannidhau vā japtvā siddhamantro bhavati |\nmahāvighnātpramucyate | mahādoṣātpramucyate | mahāpāpātpramucyate |\nsa sarvavidbhavati | sa sarvavidbhavati | ya evaṃ veda | ityupaniṣad || 14 ||",
-            meaning: "Teaching this accurately to eight sincere scholars confers solar radiance. Chanting during a solar eclipse beside a great river or before the sacred image perfects the mantra. The devotee is released from grave obstacles, serious flaws, and deep burdens — and attains all-encompassing wisdom. Thus concludes the Upanishad."
           }
         ],
         phalashruti: {
+          label: "फलश्रुतिः • Phalashruti (Verses 11–14)",
+          items: [
+            {
+              num: "11 • फलश्रुतिः (Fruit of Study)",
+              devanagari: "एतदथर्वशीर्षं योऽधीते । स ब्रह्मभूयाय कल्पते ।\nस सर्वविघ्नैर्न बाध्यते । स सर्वतः सुखमेधते ।\nस पञ्चमहापापात्प्रमुच्यते ।\nसायमधीयानो दिवसकृतं पापं नाशयति ।\nप्रातरधीयानो रात्रिकृतं पापं नाशयति ।\nसायंप्रातः प्रयुञ्जानोऽपापो भवति ।\nसर्वत्राधीयानोऽपविघ्नो भवति । धर्मार्थकाममोक्षं च विन्दति ॥ ११ ॥",
+              english: "etadatharvaśīrṣaṃ yo'dhīte | sa brahmabhūyāya kalpate |\nsa sarvavighnairna bādhyate | sa sarvataḥ sukhamedhate |\nsa pañcamahāpāpātpramucyate |\nsāyamadhīyāno divasakṛtaṃ pāpaṃ nāśayati |\nprātaradhīyāno rātrikṛtaṃ pāpaṃ nāśayati |\nsāyaṃprātaḥ prayuñjāno'pāpo bhavati |\nsarvatrādhīyāno'pavighno bhavati | dharmārthakāmamokṣaṃ ca vindati || 11 ||",
+              meaning: "One who studies this Atharvashirsha grows worthy of realizing Brahman, remains untroubled by obstacles, prospers everywhere in serenity, and is cleansed of grave burdens. Reciting at dusk dissolves the day's errors; reciting at dawn dissolves the night's. Chanting both times purifies the heart, clears obstacles everywhere, and brings Dharma, Artha, Kama, and Moksha."
+            },
+            {
+              num: "12 • अधिकारः व सहस्रावर्तनम् (Eligibility & 1,000 Recitations)",
+              devanagari: "इदमथर्वशीर्षमशिष्याय न देयम् ।\nयो यदि मोहाद्दास्यति स पापीयान् भवति ।\nसहस्रावर्तनात् यं यं काममधीते तं तमनेन साधयेत् ॥ १२ ॥",
+              english: "idamatharvaśīrṣamaśiṣyāya na deyam |\nyo yadi mohāddāsyati sa pāpīyān bhavati |\nsahasrāvartanāt yaṃ yaṃ kāmamadhīte taṃ tamanena sādhayet || 12 ||",
+              meaning: "This sacred Atharvashirsha should not be imparted carelessly to an unready or irreverent listener; sharing it out of delusion incurs harm. When chanted faithfully a thousand times, whatever noble wish the seeker holds in heart is fulfilled by its grace."
+            },
+            {
+              num: "13 • अभिषेकः व अर्चनफलम् (Abhisheka & Sacred Offerings)",
+              devanagari: "अनेन गणपतिमभिषिञ्चति स वाग्मी भवति ।\nचतुर्थ्यामनश्नञ्जपति स विद्यावान् भवति ।\nइत्यथर्वणवाक्यम् । ब्रह्माद्यावरणं विद्यान्न बिभेति कदाचनेति ॥\nयो दूर्वाङ्कुरैर्यजति स वैश्रवणोपमो भवति ।\nयो लाजैर्यजति स यशोवान् भवति स मेधावान् भवति ।\nयो मोदकसहस्रेण यजति स वाञ्छितफलमवाप्नोति ।\nयः साज्यसमिद्भिर्यजति स सर्वं लभते स सर्वं लभते ॥ १३ ॥",
+              english: "anena gaṇapatimabhiṣiñcati sa vāgmī bhavati |\ncaturthyāmanaśnañjapati sa vidyāvān bhavati |\nityatharvaṇavākyam | brahmādyāvaraṇaṃ vidyānna bibheti kadācaneti ||\nyo dūrvāṅkurairyajati sa vaiśravaṇopamo bhavati |\nyo lājairyajati sa yaśovān bhavati sa medhāvān bhavati |\nyo modakasahasreṇa yajati sa vāñchitaphalamavāpnoti |\nyaḥ sājyasamidbhiryajati sa sarvaṃ labhate sa sarvaṃ labhate || 13 ||",
+              meaning: "One who performs Abhisheka to Ganapati with this hymn becomes eloquent; fasting on Chaturthi while chanting brings true knowledge. This is the Atharvavedic teaching — knowing it as a divine shield, one knows no fear. Offering Durva grass brings abundance like Kubera; puffed rice brings renown and sharp intellect; a thousand modaks fulfill sincere prayers; ghee-dipped twigs bring complete fulfillment."
+            },
+            {
+              num: "14 • सिद्धमन्त्रः (Perfection of the Mantra)",
+              devanagari: "अष्टौ ब्राह्मणान् सम्यग्ग्राहयित्वा सूर्यवर्चस्वी भवति ।\nसूर्यग्रहे महानद्यां प्रतिमासन्निधौ वा जप्त्वा सिद्धमन्त्रो भवति ।\nमहाविघ्नात्प्रमुच्यते । महादोषात्प्रमुच्यते । महापापात्प्रमुच्यते ।\nस सर्वविद्भवति । स सर्वविद्भवति । य एवं वेद । इत्युपनिषद् ॥ १४ ॥",
+              english: "aṣṭau brāhmaṇān samyaggrāhayitvā sūryavarcasvī bhavati |\nsūryagrahe mahānadyāṃ pratimāsannidhau vā japtvā siddhamantro bhavati |\nmahāvighnātpramucyate | mahādoṣātpramucyate | mahāpāpātpramucyate |\nsa sarvavidbhavati | sa sarvavidbhavati | ya evaṃ veda | ityupaniṣad || 14 ||",
+              meaning: "Teaching this accurately to eight sincere scholars confers solar radiance. Chanting during a solar eclipse beside a great river or before the sacred image perfects the mantra. The devotee is released from grave obstacles, serious flaws, and deep burdens — and attains all-encompassing wisdom. Thus concludes the Upanishad."
+            }
+          ]
+        },
+        closing: {
+          label: "शान्तिपाठः • Closing Shanti Path & Colophon",
           devanagari: "ॐ भद्रं कर्णेभिः शृणुयाम देवाः । भद्रं पश्येमाक्षभिर्यजत्राः ।\nस्थिरैरङ्गैस्तुष्टुवांसस्तनूभिः । व्यशेम देवहितं यदायुः ॥\nस्वस्ति न इन्द्रो वृद्धश्रवाः । स्वस्ति नः पूषा विश्ववेदाः ।\nस्वस्ति नस्तार्क्ष्यो अरिष्टनेमिः । स्वस्ति नो बृहस्पतिर्दधातु ॥\nॐ शान्तिः शान्तिः शान्तिः ॥\nइति श्रीगणपत्यथर्वशीर्षं समाप्तम् ॥",
           english: "oṃ bhadraṃ karṇebhiḥ śṛṇuyāma devāḥ | bhadraṃ paśyemākṣabhiryajatrāḥ |\nsthirairaṅgaistuṣṭuvāṃsastanūbhiḥ | vyaśema devahitaṃ yadāyuḥ ||\nsvasti na indro vṛddhaśravāḥ | svasti naḥ pūṣā viśvavedāḥ |\nsvasti nastārkṣyo ariṣṭanemiḥ | svasti no bṛhaspatirdadhātu ||\noṃ śāntiḥ śāntiḥ śāntiḥ ||\niti śrīgaṇapatyatharvaśīrṣaṃ samāptam ||",
           meaning: "May we listen only to the auspicious and behold only the sacred, living out a harmonious lifespan protected by divine grace. Om Peace, Peace, Peace. Thus concludes the complete Sri Ganapati Atharvashirsha."

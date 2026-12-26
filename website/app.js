@@ -5065,11 +5065,32 @@
       lines.push("");
     });
     if (stotra.phalashruti) {
-      lines.push("Phalashruti");
-      if (mode !== "english") lines.push(stotra.phalashruti.devanagari);
+      lines.push(stotra.phalashruti.label || "Phalashruti");
+      if (Array.isArray(stotra.phalashruti.items)) {
+        stotra.phalashruti.items.forEach((p) => {
+          lines.push(`Verse ${p.num}`);
+          if (mode !== "english") lines.push(p.devanagari);
+          if (mode !== "devanagari") {
+            lines.push(p.english);
+            lines.push(`Meaning: ${p.meaning}`);
+          }
+          lines.push("");
+        });
+      } else {
+        if (mode !== "english") lines.push(stotra.phalashruti.devanagari);
+        if (mode !== "devanagari") {
+          lines.push(stotra.phalashruti.english);
+          lines.push(`Meaning: ${stotra.phalashruti.meaning}`);
+        }
+        lines.push("");
+      }
+    }
+    if (stotra.closing) {
+      lines.push(stotra.closing.label || "Closing Shanti Path");
+      if (mode !== "english") lines.push(stotra.closing.devanagari);
       if (mode !== "devanagari") {
-        lines.push(stotra.phalashruti.english);
-        lines.push(`Meaning: ${stotra.phalashruti.meaning}`);
+        lines.push(stotra.closing.english);
+        lines.push(`Meaning: ${stotra.closing.meaning}`);
       }
     }
     return lines.join("\n").trim();
@@ -5207,12 +5228,38 @@
 
     const readerChildren = [metaCard, versesList];
     if (activeStotra.phalashruti) {
+      const phalaLabel = activeStotra.phalashruti.label || "फलश्रुतिः • Phalashruti (Concluding Blessing)";
+      if (Array.isArray(activeStotra.phalashruti.items)) {
+        const phalaChildren = [el("div", { class: "stotra-phala-label", text: phalaLabel })];
+        activeStotra.phalashruti.items.forEach((p, idx) => {
+          phalaChildren.push(
+            el("div", { class: "stotra-phala-item", style: idx > 0 ? "margin-top:16px; padding-top:16px; border-top:1px solid #e4c89c;" : "" }, [
+              el("span", { class: "stotra-verse-num", text: `Verse ${p.num}` }),
+              el("p", { class: "stotra-devanagari", text: p.devanagari }),
+              el("p", { class: "stotra-english", text: p.english }),
+              el("p", { class: "stotra-meaning", text: p.meaning })
+            ])
+          );
+        });
+        readerChildren.push(el("aside", { class: "stotra-phalashruti", "aria-label": "Phalashruti" }, phalaChildren));
+      } else {
+        readerChildren.push(
+          el("aside", { class: "stotra-phalashruti", "aria-label": "Phalashruti" }, [
+            el("div", { class: "stotra-phala-label", text: phalaLabel }),
+            el("p", { class: "stotra-devanagari", text: activeStotra.phalashruti.devanagari }),
+            el("p", { class: "stotra-english", text: activeStotra.phalashruti.english }),
+            el("p", { class: "stotra-meaning", text: activeStotra.phalashruti.meaning })
+          ])
+        );
+      }
+    }
+    if (activeStotra.closing) {
       readerChildren.push(
-        el("aside", { class: "stotra-phalashruti", "aria-label": "Phalashruti" }, [
-          el("div", { class: "stotra-phala-label", text: "फलश्रुतिः • Phalashruti (Concluding Blessing)" }),
-          el("p", { class: "stotra-devanagari", text: activeStotra.phalashruti.devanagari }),
-          el("p", { class: "stotra-english", text: activeStotra.phalashruti.english }),
-          el("p", { class: "stotra-meaning", text: activeStotra.phalashruti.meaning })
+        el("article", { class: "stotra-verse-card", style: "margin-top:16px;" }, [
+          el("span", { class: "stotra-verse-num", text: activeStotra.closing.label || "Closing Shanti Path" }),
+          el("p", { class: "stotra-devanagari", text: activeStotra.closing.devanagari }),
+          el("p", { class: "stotra-english", text: activeStotra.closing.english }),
+          el("p", { class: "stotra-meaning", text: activeStotra.closing.meaning })
         ])
       );
     }
