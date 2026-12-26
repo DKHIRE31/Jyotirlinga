@@ -295,10 +295,10 @@
   }
 
   function switchView(view) {
-    const vishnuViews = new Set(["vishnu-explore", "vishnu-map", "vishnu-seva", "vishnu-live", "vishnu-yatra"]);
-    const shaktiViews = new Set(["shakti-explore", "shakti-map", "shakti-puja", "shakti-live", "shakti-yatra"]);
-    const ganapatiViews = new Set(["ganapati-explore", "ganapati-map", "ganapati-ashtavinayak", "ganapati-puja", "ganapati-live", "ganapati-yatra"]);
-    const mahadevViews = new Set(["explore", "map", "rudra", "astro", "live", "yatra"]);
+    const vishnuViews = new Set(["vishnu-explore", "vishnu-map", "vishnu-seva", "vishnu-stotras", "vishnu-live", "vishnu-yatra"]);
+    const shaktiViews = new Set(["shakti-explore", "shakti-map", "shakti-puja", "shakti-stotras", "shakti-live", "shakti-yatra"]);
+    const ganapatiViews = new Set(["ganapati-explore", "ganapati-map", "ganapati-ashtavinayak", "ganapati-puja", "ganapati-stotras", "ganapati-live", "ganapati-yatra"]);
+    const mahadevViews = new Set(["explore", "map", "rudra", "astro", "mahadev-stotras", "live", "yatra"]);
     const target = view === "about" || vishnuViews.has(view) || shaktiViews.has(view) || ganapatiViews.has(view) || mahadevViews.has(view) ? view : "about";
     state.view = target;
     document.querySelectorAll(".view-panel").forEach((p) => p.classList.remove("active"));
@@ -360,22 +360,26 @@
     if (target === "map") renderMap();
     if (target === "rudra") renderRudrabhishek();
     if (target === "astro") renderAstrology();
+    if (target === "mahadev-stotras") renderStotrasSection("mahadev", "mahadevStotrasContent");
     if (target === "live") renderLiveAudio();
     if (target === "yatra") renderPlanner();
     if (target === "vishnu-explore") renderVishnuExplore();
     if (target === "vishnu-map") renderVishnuMap();
     if (target === "vishnu-seva") renderVishnuSeva();
+    if (target === "vishnu-stotras") renderStotrasSection("mahavishnu", "vishnuStotrasContent");
     if (target === "vishnu-live") renderVishnuLiveAudio();
     if (target === "vishnu-yatra") renderVishnuPlanner();
     if (target === "shakti-explore") renderShaktiExplore();
     if (target === "shakti-map") renderShaktiMap();
     if (target === "shakti-puja") renderShaktiPuja();
+    if (target === "shakti-stotras") renderStotrasSection("shakti", "shaktiStotrasContent");
     if (target === "shakti-live") renderShaktiLiveAudio();
     if (target === "shakti-yatra") renderShaktiPlanner();
     if (target === "ganapati-explore") renderGanapatiExplore();
     if (target === "ganapati-map") renderGanapatiMap();
     if (target === "ganapati-ashtavinayak") renderAshtavinayak();
     if (target === "ganapati-puja") renderGanapatiPuja();
+    if (target === "ganapati-stotras") renderStotrasSection("ganapati", "ganapatiStotrasContent");
     if (target === "ganapati-live") renderGanapatiLiveAudio();
     if (target === "ganapati-yatra") renderGanapatiPlanner();
   }
@@ -5041,6 +5045,185 @@
     }
   });
 
+  // =====================================================
+  // SACRED STOTRAS VIEW (Dropdown + Devanagari & English)
+  // =====================================================
+  const stotraUiState = {
+    selectedByDeity: {},
+    scriptMode: "both"
+  };
+
+  function buildStotraPlainText(stotra, mode) {
+    const lines = [stotra.sanskritTitle, stotra.title, `Composer / Source: ${stotra.composer}`, ""];
+    stotra.verses.forEach((v) => {
+      lines.push(`Verse ${v.num}`);
+      if (mode !== "english") lines.push(v.devanagari);
+      if (mode !== "devanagari") {
+        lines.push(v.english);
+        lines.push(`Meaning: ${v.meaning}`);
+      }
+      lines.push("");
+    });
+    if (stotra.phalashruti) {
+      lines.push("Phalashruti");
+      if (mode !== "english") lines.push(stotra.phalashruti.devanagari);
+      if (mode !== "devanagari") {
+        lines.push(stotra.phalashruti.english);
+        lines.push(`Meaning: ${stotra.phalashruti.meaning}`);
+      }
+    }
+    return lines.join("\n").trim();
+  }
+
+  function copyStotraText(stotra) {
+    const text = buildStotraPlainText(stotra, stotraUiState.scriptMode);
+    if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(
+        () => showToast(`Copied ${stotra.title}`),
+        () => fallbackCopyText(text, stotra.title)
+      );
+    } else {
+      fallbackCopyText(text, stotra.title);
+    }
+  }
+
+  function fallbackCopyText(text, label) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "readonly");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(`Copied ${label}`);
+    } catch {
+      showToast("Copy unavailable in this browser.");
+    }
+  }
+
+  function renderStotrasSection(deityKey, hostId) {
+    const host = document.getElementById(hostId);
+    const dataset = window.STOTRAS_DATA && window.STOTRAS_DATA[deityKey];
+    if (!host || !dataset || !Array.isArray(dataset.stotras) || !dataset.stotras.length) return;
+
+    const currentId = stotraUiState.selectedByDeity[deityKey] || dataset.stotras[0].id;
+    const activeStotra = dataset.stotras.find((s) => s.id === currentId) || dataset.stotras[0];
+    stotraUiState.selectedByDeity[deityKey] = activeStotra.id;
+
+    const header = el("div", { class: "stotra-header" }, [
+      el("span", { class: "stotra-eyebrow", text: dataset.sanskritDeity }),
+      el("h2", { text: dataset.heading }),
+      el("p", { text: dataset.subtitle })
+    ]);
+
+    const selectId = `${deityKey}StotraSelect`;
+    const dropdown = el("select", {
+      id: selectId,
+      class: "stotra-dropdown",
+      "aria-label": `Select ${dataset.deityLabel} stotra`,
+      onchange: (e) => {
+        stotraUiState.selectedByDeity[deityKey] = e.target.value;
+        renderStotrasSection(deityKey, hostId);
+      }
+    }, dataset.stotras.map((s) => {
+      const opt = el("option", { value: s.id, text: `${s.title} — ${s.sanskritTitle}` });
+      if (s.id === activeStotra.id) opt.selected = true;
+      return opt;
+    }));
+
+    const modeWrap = el("div", { class: "stotra-script-toggle", role: "group", "aria-label": "Script display mode" });
+    [
+      { id: "both", label: "Both" },
+      { id: "devanagari", label: "देवनागरी" },
+      { id: "english", label: "English" }
+    ].forEach((m) => {
+      const btn = el("button", {
+        type: "button",
+        class: `stotra-mode-btn${stotraUiState.scriptMode === m.id ? " active" : ""}`,
+        "aria-pressed": stotraUiState.scriptMode === m.id ? "true" : "false",
+        text: m.label,
+        onclick: () => {
+          stotraUiState.scriptMode = m.id;
+          renderStotrasSection(deityKey, hostId);
+        }
+      });
+      modeWrap.appendChild(btn);
+    });
+
+    const copyBtn = el("button", {
+      type: "button",
+      class: "stotra-copy-btn",
+      text: "Copy Stotra",
+      onclick: () => copyStotraText(activeStotra)
+    });
+
+    const toolbar = el("div", { class: "stotra-toolbar" }, [
+      el("div", { class: "stotra-select-group" }, [
+        el("label", { class: "stotra-select-label", for: selectId, text: `Choose Stotra (${dataset.stotras.length} Available)` }),
+        dropdown
+      ]),
+      el("div", { class: "stotra-controls-right" }, [modeWrap, copyBtn])
+    ]);
+
+    const metaCard = el("article", { class: "stotra-meta-card" }, [
+      el("div", { class: "stotra-meta-top" }, [
+        el("div", {}, [
+          el("h3", { class: "stotra-meta-sanskrit", text: activeStotra.sanskritTitle }),
+          el("div", { class: "stotra-meta-title", text: activeStotra.title })
+        ]),
+        el("span", {
+          class: "stotra-count-badge",
+          text: `${activeStotra.verses.length} ${activeStotra.verses.length === 1 ? "Verse" : "Verses"}${activeStotra.phalashruti ? " + Phalashruti" : ""}`
+        })
+      ]),
+      el("p", { class: "stotra-meta-summary", text: activeStotra.summary }),
+      el("div", { class: "stotra-meta-facts" }, [
+        el("div", {}, [
+          el("div", { class: "stotra-fact-label", text: "Composer / Tradition" }),
+          el("div", { class: "stotra-fact-val", text: activeStotra.composer })
+        ]),
+        el("div", {}, [
+          el("div", { class: "stotra-fact-label", text: "Scripture" }),
+          el("div", { class: "stotra-fact-val", text: activeStotra.scripture })
+        ]),
+        el("div", {}, [
+          el("div", { class: "stotra-fact-label", text: "When to Chant" }),
+          el("div", { class: "stotra-fact-val", text: activeStotra.chantWhen })
+        ])
+      ])
+    ]);
+
+    const versesList = el("div", { class: "stotra-verses-list" }, activeStotra.verses.map((v) =>
+      el("article", { class: "stotra-verse-card" }, [
+        el("span", { class: "stotra-verse-num", text: `Verse ${v.num}` }),
+        el("p", { class: "stotra-devanagari", text: v.devanagari }),
+        el("p", { class: "stotra-english", text: v.english }),
+        el("p", { class: "stotra-meaning", text: v.meaning })
+      ])
+    ));
+
+    const readerChildren = [metaCard, versesList];
+    if (activeStotra.phalashruti) {
+      readerChildren.push(
+        el("aside", { class: "stotra-phalashruti", "aria-label": "Phalashruti" }, [
+          el("div", { class: "stotra-phala-label", text: "फलश्रुतिः • Phalashruti (Concluding Blessing)" }),
+          el("p", { class: "stotra-devanagari", text: activeStotra.phalashruti.devanagari }),
+          el("p", { class: "stotra-english", text: activeStotra.phalashruti.english }),
+          el("p", { class: "stotra-meaning", text: activeStotra.phalashruti.meaning })
+        ])
+      );
+    }
+
+    const readerWrap = el("div", {
+      class: `stotra-reader-wrap mode-${stotraUiState.scriptMode}`
+    }, readerChildren);
+
+    host.replaceChildren(header, toolbar, readerWrap);
+  }
+
   // Boot
   applyTheme();
   syncLangSwitchers();
@@ -5049,10 +5232,10 @@
   updateMiniPlayer();
   const initialHash = (window.location && window.location.hash ? window.location.hash.replace("#", "").trim() : "");
   if ([
-    "about", "explore", "map", "rudra", "astro", "live", "yatra",
-    "vishnu-explore", "vishnu-map", "vishnu-seva", "vishnu-live", "vishnu-yatra",
-    "shakti-explore", "shakti-map", "shakti-puja", "shakti-live", "shakti-yatra",
-    "ganapati-explore", "ganapati-map", "ganapati-ashtavinayak", "ganapati-puja", "ganapati-live", "ganapati-yatra"
+    "about", "explore", "map", "rudra", "astro", "mahadev-stotras", "live", "yatra",
+    "vishnu-explore", "vishnu-map", "vishnu-seva", "vishnu-stotras", "vishnu-live", "vishnu-yatra",
+    "shakti-explore", "shakti-map", "shakti-puja", "shakti-stotras", "shakti-live", "shakti-yatra",
+    "ganapati-explore", "ganapati-map", "ganapati-ashtavinayak", "ganapati-puja", "ganapati-stotras", "ganapati-live", "ganapati-yatra"
   ].includes(initialHash)) {
     switchView(initialHash);
   }
