@@ -722,48 +722,108 @@ window.STOTRAS_DATA = {
       },
       {
         id: "ganapati-atharvashirsha",
-        title: "Ganapati Atharvashirsha (Core Passages)",
-        sanskritTitle: "श्री गणपत्यथर्वशीर्षम्",
+        title: "Ganapati Atharvashirsha (Complete)",
+        sanskritTitle: "श्रीगणपत्यथर्वशीर्षम्",
         composer: "Vedic Rishi Ganaka (Atharvaveda Upanishad)",
-        scripture: "Ganapati Upanishad — Core Meditative Recitation",
+        scripture: "Ganapati Upanishad (Complete Text • sanskritdocuments.org)",
         chantWhen: "Traditional morning chant across Maharashtra, Ashtavinayak & Ganesh Chaturthi",
-        summary: "The supreme Vedic Upanishad recognizing Lord Ganapati as the directly perceptible Brahman — Creator, Sustainer, Dissolver, and our own innermost Self.",
+        summary: "The complete sacred Atharvavedic Upanishad recognizing Lord Ganapati as the directly perceptible Brahman — with opening Shanti Path, all ten core sections, Ganesha Vidya, Dhyana, and full Phalashruti.",
         verses: [
           {
-            num: "1 • ब्रह्मस्वरूप (Pratyaksha Brahman)",
+            num: "शान्तिपाठः (Opening Shanti Path)",
+            devanagari: "ॐ भद्रं कर्णेभिः शृणुयाम देवाः । भद्रं पश्येमाक्षभिर्यजत्राः ।\nस्थिरैरङ्गैस्तुष्टुवांसस्तनूभिः । व्यशेम देवहितं यदायुः ॥\nस्वस्ति न इन्द्रो वृद्धश्रवाः । स्वस्ति नः पूषा विश्ववेदाः ।\nस्वस्ति नस्तार्क्ष्यो अरिष्टनेमिः । स्वस्ति नो बृहस्पतिर्दधातु ॥\nॐ शान्तिः शान्तिः शान्तिः ॥",
+            english: "oṃ bhadraṃ karṇebhiḥ śṛṇuyāma devāḥ | bhadraṃ paśyemākṣabhiryajatrāḥ |\nsthirairaṅgaistuṣṭuvāṃsastanūbhiḥ | vyaśema devahitaṃ yadāyuḥ ||\nsvasti na indro vṛddhaśravāḥ | svasti naḥ pūṣā viśvavedāḥ |\nsvasti nastārkṣyo ariṣṭanemiḥ | svasti no bṛhaspatirdadhātu ||\noṃ śāntiḥ śāntiḥ śāntiḥ ||",
+            meaning: "O Devas, may we hear with our ears what is auspicious and behold with our eyes what is noble. With steady limbs and grateful bodies, may we live a lifespan pleasing to the Divine. May Indra, Pushan, Garuda, and Brihaspati bestow well-being upon us. Om Peace, Peace, Peace."
+          },
+          {
+            num: "1",
             devanagari: "ॐ नमस्ते गणपतये ॥\nत्वमेव प्रत्यक्षं तत्त्वमसि । त्वमेव केवलं कर्ताऽसि ।\nत्वमेव केवलं धर्ताऽसि । त्वमेव केवलं हर्ताऽसि ।\nत्वमेव सर्वं खल्विदं ब्रह्मासि । त्वं साक्षादात्माऽसि नित्यम् ॥ १ ॥",
             english: "oṃ namaste gaṇapataye ||\ntvameva pratyakṣaṃ tattvamasi | tvameva kevalaṃ kartā'si |\ntvameva kevalaṃ dhartā'si | tvameva kevalaṃ hartā'si |\ntvameva sarvaṃ khalvidaṃ brahmāsi | tvaṃ sākṣādātmā'si nityam || 1 ||",
-            meaning: "Om, salutations to You, O Ganapati! You alone are the directly perceptible Reality. You alone create, sustain, and dissolve. Indeed all this universe is You — Brahman, eternally the manifest Inner Self."
+            meaning: "Om, salutations to You, O Ganapati! You alone are the directly perceptible Reality. You alone are the Creator, the Sustainer, and the Dissolver. Indeed all this universe is You — Brahman, eternally the manifest Inner Self."
           },
           {
-            num: "2 • रक्षा प्रार्थना (Protection Prayer)",
-            devanagari: "अव त्वं माम् । अव वक्तारम् । अव श्रोतारम् ।\nअव दातारम् । अव धातारम् । अवानूचानमव शिष्यम् ।\nअव पश्चात्तात् । अव पुरस्तात् । अवोत्तरात्तात् । अव दक्षिणात्तात् ।\nअव चोर्ध्वात्तात् । अवाधरात्तात् । सर्वतो मां पाहि पाहि समन्तात् ॥",
-            english: "ava tvaṃ mām | ava vaktāram | ava śrotāram |\nava dātāram | ava dhātāram | avānūcānamava śiṣyam |\nava paścāttāt | ava purastāt | avottarāttāt | ava dakṣiṇāttāt |\nava cordhvāttāt | avādharāttāt | sarvato māṃ pāhi pāhi samantāt ||",
-            meaning: "Protect me, protect speaker and listener, giver and sustainer, teacher and student. Shield us from behind, before, north, south, above, and below — guard us wholly from every direction."
+            num: "2",
+            devanagari: "ऋतं वच्मि । सत्यं वच्मि ॥ २ ॥",
+            english: "ṛtaṃ vacmi | satyaṃ vacmi || 2 ||",
+            meaning: "I speak cosmic order (Ritam — rightness and harmony). I speak ultimate truth (Satyam)."
           },
           {
-            num: "3 • गणेश विद्या (Ganesha Vidya)",
-            devanagari: "गणादिं पूर्वमुच्चार्य वर्णादींस्तदनन्तरम् ।\nअनुस्वारः परतरः । अर्धेन्दुलसितम् । तारेण ऋद्धम् ।\nएतत्तव मनुस्वरूपम् ॥\nसैषा गणेशविद्या । गणक ऋषिः । निचृद्गायत्रीच्छन्दः । गणपतिर्देवता ।\nॐ गं गणपतये नमः ॥",
-            english: "gaṇādiṃ pūrvamuccārya varṇādīṃstadanantaram |\nanusvāraḥ parataraḥ | ardhendulasitam | tāreṇa ṛddham |\netattava manusvarūpam ||\nsaiṣā gaṇeśavidyā | gaṇaka ṛṣiḥ | nicṛdgāyatrīcchandaḥ | gaṇapatirdevatā |\noṃ gaṃ gaṇapataye namaḥ ||",
-            meaning: "Uniting the primal syllable 'Ga' with 'a' and the nasal crescent sound crowned by Om forms the sacred mantra of Ganesha — revealed by Rishi Ganaka: 'Om Gam Ganapataye Namah'."
+            num: "3",
+            devanagari: "अव त्वं माम् । अव वक्तारम् । अव श्रोतारम् ।\nअव दातारम् । अव धातारम् । अवानूचानमव शिष्यम् ।\nअव पश्चात्तात् । अव पुरस्तात् । अवोत्तरात्तात् । अव दक्षिणात्तात् ।\nअव चोर्ध्वात्तात् । अवाधरात्तात् । सर्वतो मां पाहि पाहि समन्तात् ॥ ३ ॥",
+            english: "ava tvaṃ mām | ava vaktāram | ava śrotāram |\nava dātāram | ava dhātāram | avānūcānamava śiṣyam |\nava paścāttāt | ava purastāt | avottarāttāt | ava dakṣiṇāttāt |\nava cordhvāttāt | avādharāttāt | sarvato māṃ pāhi pāhi samantāt || 3 ||",
+            meaning: "Protect me, protect the speaker and the listener, the giver and the sustainer, the teacher and the disciple. Guard us from behind, before, north, south, above, and below — protect me wholly from every direction."
           },
           {
-            num: "4 • गणेश गायत्री (Ganesha Gayatri)",
-            devanagari: "एकदन्ताय विद्महे वक्रतुण्डाय धीमहि ।\nतन्नो दन्तिः प्रचोदयात् ॥",
-            english: "ekadantāya vidmahe vakratuṇḍāya dhīmahi |\ntanno dantiḥ pracodayāt ||",
-            meaning: "We contemplate the Single-Tusked Lord; we meditate upon the Curved-Trunk One. May that noble Lord illuminate and inspire our intellect."
+            num: "4",
+            devanagari: "त्वं वाङ्मयस्त्वं चिन्मयः । त्वमानन्दमयस्त्वं ब्रह्ममयः ।\nत्वं सच्चिदानन्दाद्वितीयोऽसि । त्वं प्रत्यक्षं ब्रह्मासि ।\nत्वं ज्ञानमयो विज्ञानमयोऽसि ॥ ४ ॥",
+            english: "tvaṃ vāṅmayastvaṃ cinmayaḥ | tvamānandamayastvaṃ brahmamayaḥ |\ntvaṃ saccidānandādvitīyo'si | tvaṃ pratyakṣaṃ brahmāsi |\ntvaṃ jñānamayo vijñānamayo'si || 4 ||",
+            meaning: "You are speech, pure consciousness, bliss, and Brahman itself. You are non-dual Existence–Consciousness–Bliss (Sat–Chit–Ananda). You are the visible Brahman, composed of wisdom and direct spiritual realization."
           },
           {
-            num: "5 • वन्दनम् (Salutations)",
-            devanagari: "नमो व्रातपतये । नमो गणपतये । नमः प्रमथपतये ।\nनमस्तेऽस्तु लम्बोदरायैकदन्ताय विघ्ननाशिने शिवसुताय वरदमूर्तये नमः ॥",
-            english: "namo vrātapataye | namo gaṇapataye | namaḥ pramathapataye |\nnamaste'stu lambodarāyaikadantāya vighnanāśine śivasutāya varadamūrtaye namaḥ ||",
-            meaning: "Salutations to the Lord of all beings, Lord of hosts, and Lord of Shiva's attendants. Bowing to Lambodara, Ekadanta, remover of obstacles, dear son of Shiva, bestower of boons."
+            num: "5",
+            devanagari: "सर्वं जगदिदं त्वत्तो जायते । सर्वं जगदिदं त्वत्तस्तिष्ठति ।\nसर्वं जगदिदं त्वयि लयमेष्यति । सर्वं जगदिदं त्वयि प्रत्येति ।\nत्वं भूमिरापोऽनलोऽनिलो नभः । त्वं चत्वारि वाक्पदानि ॥ ५ ॥",
+            english: "sarvaṃ jagadidaṃ tvatto jāyate | sarvaṃ jagadidaṃ tvattastiṣṭhati |\nsarvaṃ jagadidaṃ tvayi layameṣyati | sarvaṃ jagadidaṃ tvayi pratyeti |\ntvaṃ bhūmirāpo'nalo'nilo nabhaḥ | tvaṃ catvāri vākpadāni || 5 ||",
+            meaning: "This entire universe arises from You, is sustained by You, dissolves back into You, and is known within You. You are earth, water, fire, air, and ether; You are the four levels of sacred speech (Para, Pashyanti, Madhyama, and Vaikhari)."
+          },
+          {
+            num: "6",
+            devanagari: "त्वं गुणत्रयातीतः । त्वमवस्थात्रयातीतः ।\nत्वं देहत्रयातीतः । त्वं कालत्रयातीतः ।\nत्वं मूलाधारस्थितोऽसि नित्यम् । त्वं शक्तित्रयात्मकः ।\nत्वां योगिनो ध्यायन्ति नित्यम् ।\nत्वं ब्रह्मा त्वं विष्णुस्त्वं रुद्रस्त्वमिन्द्रस्त्वमग्निः ।\nत्वं वायुस्त्वं सूर्यस्त्वं चन्द्रमास्त्वं ब्रह्म भूर्भुवःस्वरोम् ॥ ६ ॥",
+            english: "tvaṃ guṇatrayātītaḥ | tvamavasthātrayātītaḥ |\ntvaṃ dehatrayātītaḥ | tvaṃ kālatrayātītaḥ |\ntvaṃ mūlādhārasthito'si nityam | tvaṃ śaktitrayātmakaḥ |\ntvāṃ yogino dhyāyanti nityam |\ntvaṃ brahmā tvaṃ viṣṇustvaṃ rudrastvamindrastvamagniḥ |\ntvaṃ vāyustvaṃ sūryastvaṃ candramāstvaṃ brahma bhūrbhuvaḥsvarom || 6 ||",
+            meaning: "You transcend the three gunas, three states of awareness, three bodies, and past–present–future. Ever seated in the Muladhara chakra and embodying the three powers (will, knowledge, and action), yogis meditate upon You ceaselessly. You are Brahma, Vishnu, Rudra, Indra, Fire, Wind, Sun, Moon — You are Brahman and the cosmic realms Bhuh, Bhuvah, Svah, and Om."
+          },
+          {
+            num: "7 • गणेश विद्या (Ganesha Vidya)",
+            devanagari: "गणादिं पूर्वमुच्चार्य वर्णादींस्तदनन्तरम् ।\nअनुस्वारः परतरः । अर्धेन्दुलसितम् । तारेण ऋद्धम् ।\nएतत्तव मनुस्वरूपम् ॥\nगकारः पूर्वरूपम् । अकारो मध्यरूपम् । अनुस्वारश्चान्त्यरूपम् ।\nबिन्दुरुत्तररूपम् । नादस्सन्धानम् । संहिता सन्धिः ॥\nसैषा गणेशविद्या । गणक ऋषिः । निचृद्गायत्रीच्छन्दः ।\nगणपतिर्देवता । ॐ गं गणपतये नमः ॥ ७ ॥",
+            english: "gaṇādiṃ pūrvamuccārya varṇādīṃstadanantaram |\nanusvāraḥ parataraḥ | ardhendulasitam | tāreṇa ṛddham |\netattava manusvarūpam ||\ngakāraḥ pūrvarūpam | akāro madhyarūpam | anusvāraścāntyarūpam |\nbinduruttararūpam | nādassandhānam | saṃhitā sandhiḥ ||\nsaiṣā gaṇeśavidyā | gaṇaka ṛṣiḥ | nicṛdgāyatrīcchandaḥ |\ngaṇapatirdevatā | oṃ gaṃ gaṇapataye namaḥ || 7 ||",
+            meaning: "Uttering 'Ga' first, followed by 'a', the nasal resonance, crescent, and sacred Om forms Your root mantra. 'G' is the initial form, 'a' the middle, the nasal the ending, the Bindu above, and Nada their union. This is Ganesha Vidya — Rishi Ganaka is its seer, Nichrid Gayatri its meter, Ganapati its deity: 'Om Gam Ganapataye Namah'."
+          },
+          {
+            num: "8 • गणेश गायत्री (Ganesha Gayatri)",
+            devanagari: "एकदन्ताय विद्महे वक्रतुण्डाय धीमहि ।\nतन्नो दन्तिः प्रचोदयात् ॥ ८ ॥",
+            english: "ekadantāya vidmahe vakratuṇḍāya dhīmahi |\ntanno dantiḥ pracodayāt || 8 ||",
+            meaning: "We contemplate the Single-Tusked Lord; we meditate upon the Curved-Trunk One. May that noble Lord awaken and illumine our intellect."
+          },
+          {
+            num: "9 • ध्यानम् (Dhyana)",
+            devanagari: "एकदन्तं चतुर्हस्तं पाशमङ्कुशधारिणम् ।\nरदं च वरदं हस्तैर्बिभ्राणं मूषकध्वजम् ।\nरक्तं लम्बोदरं शूर्पकर्णकं रक्तवाससम् ।\nरक्तगन्धानुलिप्ताङ्गं रक्तपुष्पैः सुपूजितम् ।\nभक्तानुकम्पिनं देवं जगत्कारणमच्युतम् ।\nआविर्भूतं च सृष्ट्यादौ प्रकृतेः पुरुषात्परम् ।\nएवं ध्यायति यो नित्यं स योगी योगिनां वरः ॥ ९ ॥",
+            english: "ekadantaṃ caturhastaṃ pāśamaṅkuśadhāriṇam |\nradaṃ ca varadaṃ hastairbibhrāṇaṃ mūṣakadhvajam |\nraktaṃ lambodaraṃ śūrpakarṇakaṃ raktavāsasam |\nraktagandhānuliptāṅgaṃ raktapuṣpaiḥ supūjitam |\nbhaktānukampinaṃ devaṃ jagatkāraṇamacyutam |\nāvirbhūtaṃ ca sṛṣṭyādau prakṛteḥ puruṣātparam |\nevaṃ dhyāyati yo nityaṃ sa yogī yogināṃ varaḥ || 9 ||",
+            meaning: "Single-tusked, four-armed, holding noose, goad, broken tusk, and boon-granting gesture, bearing the mouse emblem; crimson-hued, large-bellied, winnow-eared, draped in red silk, anointed with red sandalwood and worshipped with red flowers; compassionate to devotees, imperishable cause of creation manifesting beyond Prakriti and Purusha — one who meditates thus daily is foremost among yogis."
+          },
+          {
+            num: "10 • वन्दनम् (Salutations)",
+            devanagari: "नमो व्रातपतये । नमो गणपतये । नमः प्रमथपतये ।\nनमस्तेऽस्तु लम्बोदरायैकदन्ताय विघ्ननाशिने शिवसुताय श्रीवरदमूर्तये नमः ॥ १० ॥",
+            english: "namo vrātapataye | namo gaṇapataye | namaḥ pramathapataye |\nnamaste'stu lambodarāyaikadantāya vighnanāśine śivasutāya śrīvaradamūrtaye namaḥ || 10 ||",
+            meaning: "Salutations to the Lord of all multitudes, Lord of cosmic hosts, and leader of Shiva's attendants. Reverent bows to Lambodara, Ekadanta, remover of obstacles, dear son of Shiva, the gracious bestower of boons."
+          },
+          {
+            num: "11 • फलश्रुतिः (Fruit of Study)",
+            devanagari: "एतदथर्वशीर्षं योऽधीते । स ब्रह्मभूयाय कल्पते ।\nस सर्वविघ्नैर्न बाध्यते । स सर्वतः सुखमेधते ।\nस पञ्चमहापापात्प्रमुच्यते ।\nसायमधीयानो दिवसकृतं पापं नाशयति ।\nप्रातरधीयानो रात्रिकृतं पापं नाशयति ।\nसायंप्रातः प्रयुञ्जानोऽपापो भवति ।\nसर्वत्राधीयानोऽपविघ्नो भवति । धर्मार्थकाममोक्षं च विन्दति ॥ ११ ॥",
+            english: "etadatharvaśīrṣaṃ yo'dhīte | sa brahmabhūyāya kalpate |\nsa sarvavighnairna bādhyate | sa sarvataḥ sukhamedhate |\nsa pañcamahāpāpātpramucyate |\nsāyamadhīyāno divasakṛtaṃ pāpaṃ nāśayati |\nprātaradhīyāno rātrikṛtaṃ pāpaṃ nāśayati |\nsāyaṃprātaḥ prayuñjāno'pāpo bhavati |\nsarvatrādhīyāno'pavighno bhavati | dharmārthakāmamokṣaṃ ca vindati || 11 ||",
+            meaning: "One who studies this Atharvashirsha grows worthy of realizing Brahman, remains untroubled by obstacles, prospers everywhere in serenity, and is cleansed of grave burdens. Reciting at dusk dissolves the day's errors; reciting at dawn dissolves the night's. Chanting both times purifies the heart, clears obstacles everywhere, and brings Dharma, Artha, Kama, and Moksha."
+          },
+          {
+            num: "12 • अधिकारः व सहस्रावर्तनम् (Eligibility & 1,000 Recitations)",
+            devanagari: "इदमथर्वशीर्षमशिष्याय न देयम् ।\nयो यदि मोहाद्दास्यति स पापीयान् भवति ।\nसहस्रावर्तनात् यं यं काममधीते तं तमनेन साधयेत् ॥ १२ ॥",
+            english: "idamatharvaśīrṣamaśiṣyāya na deyam |\nyo yadi mohāddāsyati sa pāpīyān bhavati |\nsahasrāvartanāt yaṃ yaṃ kāmamadhīte taṃ tamanena sādhayet || 12 ||",
+            meaning: "This sacred Atharvashirsha should not be imparted carelessly to an unready or irreverent listener; sharing it out of delusion incurs harm. When chanted faithfully a thousand times, whatever noble wish the seeker holds in heart is fulfilled by its grace."
+          },
+          {
+            num: "13 • अभिषेकः व अर्चनफलम् (Abhisheka & Sacred Offerings)",
+            devanagari: "अनेन गणपतिमभिषिञ्चति स वाग्मी भवति ।\nचतुर्थ्यामनश्नञ्जपति स विद्यावान् भवति ।\nइत्यथर्वणवाक्यम् । ब्रह्माद्यावरणं विद्यान्न बिभेति कदाचनेति ॥\nयो दूर्वाङ्कुरैर्यजति स वैश्रवणोपमो भवति ।\nयो लाजैर्यजति स यशोवान् भवति स मेधावान् भवति ।\nयो मोदकसहस्रेण यजति स वाञ्छितफलमवाप्नोति ।\nयः साज्यसमिद्भिर्यजति स सर्वं लभते स सर्वं लभते ॥ १३ ॥",
+            english: "anena gaṇapatimabhiṣiñcati sa vāgmī bhavati |\ncaturthyāmanaśnañjapati sa vidyāvān bhavati |\nityatharvaṇavākyam | brahmādyāvaraṇaṃ vidyānna bibheti kadācaneti ||\nyo dūrvāṅkurairyajati sa vaiśravaṇopamo bhavati |\nyo lājairyajati sa yaśovān bhavati sa medhāvān bhavati |\nyo modakasahasreṇa yajati sa vāñchitaphalamavāpnoti |\nyaḥ sājyasamidbhiryajati sa sarvaṃ labhate sa sarvaṃ labhate || 13 ||",
+            meaning: "One who performs Abhisheka to Ganapati with this hymn becomes eloquent; fasting on Chaturthi while chanting brings true knowledge. This is the Atharvavedic teaching — knowing it as a divine shield, one knows no fear. Offering Durva grass brings abundance like Kubera; puffed rice brings renown and sharp intellect; a thousand modaks fulfill sincere prayers; ghee-dipped twigs bring complete fulfillment."
+          },
+          {
+            num: "14 • सिद्धमन्त्रः (Perfection of the Mantra)",
+            devanagari: "अष्टौ ब्राह्मणान् सम्यग्ग्राहयित्वा सूर्यवर्चस्वी भवति ।\nसूर्यग्रहे महानद्यां प्रतिमासन्निधौ वा जप्त्वा सिद्धमन्त्रो भवति ।\nमहाविघ्नात्प्रमुच्यते । महादोषात्प्रमुच्यते । महापापात्प्रमुच्यते ।\nस सर्वविद्भवति । स सर्वविद्भवति । य एवं वेद । इत्युपनिषद् ॥ १४ ॥",
+            english: "aṣṭau brāhmaṇān samyaggrāhayitvā sūryavarcasvī bhavati |\nsūryagrahe mahānadyāṃ pratimāsannidhau vā japtvā siddhamantro bhavati |\nmahāvighnātpramucyate | mahādoṣātpramucyate | mahāpāpātpramucyate |\nsa sarvavidbhavati | sa sarvavidbhavati | ya evaṃ veda | ityupaniṣad || 14 ||",
+            meaning: "Teaching this accurately to eight sincere scholars confers solar radiance. Chanting during a solar eclipse beside a great river or before the sacred image perfects the mantra. The devotee is released from grave obstacles, serious flaws, and deep burdens — and attains all-encompassing wisdom. Thus concludes the Upanishad."
           }
         ],
         phalashruti: {
-          devanagari: "एतदथर्वशीर्षं योऽधीते स ब्रह्मभूयाय कल्पते ।\nस सर्वविघ्नैर्न बाध्यते । स सर्वत्र सुखमेधते ।\nस पञ्चमहापापात्प्रमुच्यते ॥",
-          english: "etadatharvaśīrṣaṃ yo'dhīte sa brahmabhūyāya kalpate |\nsa sarvavighnairna bādhyate | sa sarvatra sukhamedhate |\nsa pañcamahāpāpātpramucyate ||",
-          meaning: "One who studies and chants this Atharvashirsha grows worthy of realizing Brahman, remains unshaken by obstacles, flourishes in lasting peace everywhere, and is freed from deep burdens."
+          devanagari: "ॐ भद्रं कर्णेभिः शृणुयाम देवाः । भद्रं पश्येमाक्षभिर्यजत्राः ।\nस्थिरैरङ्गैस्तुष्टुवांसस्तनूभिः । व्यशेम देवहितं यदायुः ॥\nस्वस्ति न इन्द्रो वृद्धश्रवाः । स्वस्ति नः पूषा विश्ववेदाः ।\nस्वस्ति नस्तार्क्ष्यो अरिष्टनेमिः । स्वस्ति नो बृहस्पतिर्दधातु ॥\nॐ शान्तिः शान्तिः शान्तिः ॥\nइति श्रीगणपत्यथर्वशीर्षं समाप्तम् ॥",
+          english: "oṃ bhadraṃ karṇebhiḥ śṛṇuyāma devāḥ | bhadraṃ paśyemākṣabhiryajatrāḥ |\nsthirairaṅgaistuṣṭuvāṃsastanūbhiḥ | vyaśema devahitaṃ yadāyuḥ ||\nsvasti na indro vṛddhaśravāḥ | svasti naḥ pūṣā viśvavedāḥ |\nsvasti nastārkṣyo ariṣṭanemiḥ | svasti no bṛhaspatirdadhātu ||\noṃ śāntiḥ śāntiḥ śāntiḥ ||\niti śrīgaṇapatyatharvaśīrṣaṃ samāptam ||",
+          meaning: "May we listen only to the auspicious and behold only the sacred, living out a harmonious lifespan protected by divine grace. Om Peace, Peace, Peace. Thus concludes the complete Sri Ganapati Atharvashirsha."
         }
       }
     ]
