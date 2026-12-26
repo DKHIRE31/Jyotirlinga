@@ -4265,6 +4265,186 @@
   }
   initCosmicStarfield();
 
+  // Continuous Falling Temple Flowers (Pushpa Varsha) on the Front Page (#view-about)
+  function initFallingFlowers() {
+    const canvas = document.getElementById("fallingFlowersCanvas");
+    if (!canvas || !canvas.getContext) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      canvas.classList.add("is-hidden");
+      return;
+    }
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const TYPES = ["marigold", "marigold", "lotus", "lotus", "rose", "jasmine", "petal_gold", "petal_rose"];
+    let viewW = 1280;
+    let viewH = 720;
+
+    function resize() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      viewW = window.innerWidth || 1280;
+      viewH = window.innerHeight || 720;
+      canvas.width = Math.round(viewW * dpr);
+      canvas.height = Math.round(viewH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    function makeFlower(randomY) {
+      const type = TYPES[Math.floor(Math.random() * TYPES.length)];
+      const depth = 0.55 + Math.random() * 0.75; // parallax scale & speed
+      const isFull = type === "marigold" || type === "jasmine";
+      const baseSize = isFull ? 8.5 + Math.random() * 7.5 : 8 + Math.random() * 8;
+      return {
+        type,
+        depth,
+        size: baseSize * depth,
+        x: Math.random() * viewW,
+        y: randomY ? Math.random() * (viewH + 80) - 40 : -36 - Math.random() * 60,
+        vy: (0.48 + Math.random() * 0.72) * depth,
+        drift: (Math.random() - 0.5) * 0.28,
+        swayAmp: 0.45 + Math.random() * 0.9,
+        swayFreq: 0.65 + Math.random() * 0.95,
+        swayPhase: Math.random() * Math.PI * 2,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.024,
+        tiltPhase: Math.random() * Math.PI * 2,
+        tiltSpeed: 0.9 + Math.random() * 1.4,
+        alpha: Math.min(0.92, 0.5 + depth * 0.34),
+      };
+    }
+
+    const flowerCount = Math.min(54, Math.max(32, Math.round((viewW || 1200) / 28)));
+    const flowers = Array.from({ length: flowerCount }, () => makeFlower(true));
+
+    function drawMarigold(r) {
+      // Soft glowing saffron-amber marigold blossom with layered scalloped petals
+      const layers = [
+        { n: 10, rx: r * 0.44, ry: r * 0.98, fill: "#d95b16" },
+        { n: 8, rx: r * 0.36, ry: r * 0.76, fill: "#f2921d" },
+        { n: 6, rx: r * 0.25, ry: r * 0.48, fill: "#ffd059" },
+      ];
+      layers.forEach((ly, li) => {
+        ctx.fillStyle = ly.fill;
+        for (let i = 0; i < ly.n; i++) {
+          ctx.save();
+          ctx.rotate((i * Math.PI * 2) / ly.n + li * 0.32);
+          ctx.beginPath();
+          ctx.ellipse(0, -ly.ry * 0.52, ly.rx, ly.ry * 0.58, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      });
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.2, 0, Math.PI * 2);
+      ctx.fillStyle = "#8c3108";
+      ctx.fill();
+    }
+
+    function drawJasmine(r) {
+      // Delicate five-petal white mogra blossom with golden heart
+      ctx.fillStyle = "#fff9ef";
+      for (let i = 0; i < 5; i++) {
+        ctx.save();
+        ctx.rotate((i * Math.PI * 2) / 5);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(r * 0.44, -r * 0.42, 0, -r * 0.96);
+        ctx.quadraticCurveTo(-r * 0.44, -r * 0.42, 0, 0);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.22, 0, Math.PI * 2);
+      ctx.fillStyle = "#f4be54";
+      ctx.fill();
+    }
+
+    function drawLotusPetal(r) {
+      const g = ctx.createLinearGradient(0, r * 0.85, 0, -r * 1.05);
+      g.addColorStop(0, "#fff2e6");
+      g.addColorStop(0.55, "#f7a4be");
+      g.addColorStop(1, "#df4d80");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.moveTo(0, r * 0.85);
+      ctx.bezierCurveTo(r * 0.82, r * 0.22, r * 0.68, -r * 0.62, 0, -r * 1.08);
+      ctx.bezierCurveTo(-r * 0.68, -r * 0.62, -r * 0.82, r * 0.22, 0, r * 0.85);
+      ctx.fill();
+    }
+
+    function drawRosePetal(r, golden) {
+      const g = ctx.createRadialGradient(0, -r * 0.25, r * 0.1, 0, 0, r * 1.05);
+      if (golden) {
+        g.addColorStop(0, "#ffe48f");
+        g.addColorStop(0.65, "#f59d2a");
+        g.addColorStop(1, "#c75814");
+      } else {
+        g.addColorStop(0, "#ff99a8");
+        g.addColorStop(0.58, "#d9344f");
+        g.addColorStop(1, "#8f182e");
+      }
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.moveTo(0, r * 0.72);
+      ctx.bezierCurveTo(r * 0.9, r * 0.45, r * 0.96, -r * 0.65, r * 0.22, -r * 0.78);
+      ctx.quadraticCurveTo(0, -r * 0.56, -r * 0.22, -r * 0.78);
+      ctx.bezierCurveTo(-r * 0.96, -r * 0.65, -r * 0.9, r * 0.45, 0, r * 0.72);
+      ctx.fill();
+    }
+
+    let t0 = Date.now();
+    let lastHidden = null;
+
+    function tick() {
+      const isAbout = state.view === "about";
+      if (lastHidden !== !isAbout) {
+        lastHidden = !isAbout;
+        canvas.classList.toggle("is-hidden", lastHidden);
+      }
+
+      if (isAbout && viewW > 0 && viewH > 0) {
+        const dt = (Date.now() - t0) * 0.001;
+        const breeze = Math.sin(dt * 0.35) * 0.35;
+        ctx.clearRect(0, 0, viewW, viewH);
+
+        for (let i = 0; i < flowers.length; i++) {
+          const f = flowers[i];
+          f.y += f.vy;
+          f.x += f.drift + breeze + Math.sin(dt * f.swayFreq + f.swayPhase) * f.swayAmp;
+          f.rot += f.rotSpeed;
+
+          if (f.y > viewH + 40) {
+            flowers[i] = makeFlower(false);
+            continue;
+          }
+          if (f.x < -50) f.x = viewW + 40;
+          else if (f.x > viewW + 50) f.x = -40;
+
+          const tiltY = 0.55 + 0.45 * Math.cos(dt * f.tiltSpeed + f.tiltPhase);
+          ctx.save();
+          ctx.globalAlpha = f.alpha;
+          ctx.translate(f.x, f.y);
+          ctx.rotate(f.rot);
+          ctx.scale(1, tiltY);
+          if (f.type === "marigold") drawMarigold(f.size);
+          else if (f.type === "jasmine") drawJasmine(f.size);
+          else if (f.type === "lotus") drawLotusPetal(f.size);
+          else if (f.type === "petal_gold") drawRosePetal(f.size * 0.85, true);
+          else drawRosePetal(f.size, false);
+          ctx.restore();
+        }
+      } else if (!isAbout) {
+        ctx.clearRect(0, 0, viewW, viewH);
+      }
+
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  initFallingFlowers();
+
   // Bind Interactive 3D Front Page Adhyatma Hero Tilt
   const aboutHeroEl = document.getElementById("aboutHero3D");
   if (aboutHeroEl && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
