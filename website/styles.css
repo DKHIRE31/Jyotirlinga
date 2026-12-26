@@ -1,12 +1,12 @@
 :root {
-  --bg: #faf5ee;
-  --surface: #f3ece2;
+  --bg: #fcf7ef;
+  --surface: #f5ede1;
   --surface-elevated: #fffdf9;
-  --surface-variant: #eae0d3;
-  --text: #211713;
-  --text-muted: #6a5950;
-  --primary: #a63a1f;
-  --primary-hover: #892e17;
+  --surface-variant: #ece2d4;
+  --text: #241913;
+  --text-muted: #665448;
+  --primary: #b3421a;
+  --primary-hover: #963412;
   --primary-soft: #ffdfd3;
   --primary-on: #fffbf7;
   --secondary: #1e5f66;
@@ -63,7 +63,7 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  background: #050814;
+  background: #1b2542;
   color: var(--text);
   line-height: 1.55;
   transition: background 0.25s ease, color 0.25s ease;
@@ -72,14 +72,14 @@ body {
   overflow-x: clip;
 }
 
-/* Full-Page Fixed Cosmic Background (NASA Pillars of Creation + Starfield Canvas + Soft Readability Veil) */
+/* Full-Page Fixed Cosmic Background (NASA Pillars of Creation + Starfield Canvas + Soft Luminous Veil) */
 .cosmic-page-bg {
   position: fixed;
   inset: 0;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  background: #050814;
+  background: #1b2542;
 }
 .cosmic-page-img {
   position: absolute;
@@ -88,7 +88,7 @@ body {
   height: 116%;
   object-fit: cover;
   object-position: center 42%;
-  filter: saturate(1.14) brightness(0.98) contrast(1.04);
+  filter: saturate(1.18) brightness(1.18) contrast(1.01);
   animation: cosmicVideoDrift 34s ease-in-out infinite alternate;
   will-change: transform;
 }
@@ -127,11 +127,11 @@ body {
 .cosmic-page-veil {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 35%, rgba(6, 10, 26, 0.18) 0%, rgba(5, 8, 20, 0.44) 100%);
+  background: radial-gradient(circle at 50% 35%, rgba(255, 244, 224, 0.12) 0%, rgba(36, 48, 86, 0.20) 64%, rgba(24, 34, 62, 0.30) 100%);
   pointer-events: none;
 }
 [data-theme="dark"] .cosmic-page-veil {
-  background: radial-gradient(circle at 50% 35%, rgba(4, 7, 18, 0.30) 0%, rgba(3, 5, 14, 0.58) 100%);
+  background: radial-gradient(circle at 50% 35%, rgba(8, 12, 28, 0.24) 0%, rgba(6, 10, 24, 0.48) 100%);
 }
 
 /* Front-page continuous falling flowers overlay (non-blocking, fades off on other tabs) */
@@ -169,15 +169,15 @@ img { max-width: 100%; display: block; }
   margin: 0 auto;
 }
 
-/* Top Navigation — Translucent Deep-Cosmos Glass */
+/* Top Navigation — Warm Translucent Twilight Glass */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(8, 12, 28, 0.78);
+  background: rgba(42, 34, 56, 0.72);
   backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(255, 223, 181, 0.16);
-  color: #fff7eb;
+  border-bottom: 1px solid rgba(255, 229, 188, 0.24);
+  color: #fff9f0;
 }
 .topbar-inner {
   display: flex;
@@ -321,8 +321,8 @@ img { max-width: 100%; display: block; }
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(22, 15, 11, 0.52) 0%, rgba(22, 15, 11, 0.18) 56%, rgba(22, 15, 11, 0.08) 100%),
-    linear-gradient(180deg, rgba(22, 15, 11, 0.55) 0%, rgba(22, 15, 11, 0.22) 40%, rgba(22, 15, 11, 0.88) 100%);
+    linear-gradient(90deg, rgba(36, 22, 16, 0.44) 0%, rgba(36, 22, 16, 0.14) 56%, rgba(36, 22, 16, 0.04) 100%),
+    linear-gradient(180deg, rgba(36, 22, 16, 0.38) 0%, rgba(36, 22, 16, 0.16) 42%, rgba(30, 18, 12, 0.74) 100%);
 }
 .hero-content {
   position: relative;
@@ -1010,10 +1010,10 @@ img { max-width: 100%; display: block; }
   position: relative;
   border-radius: 26px;
   overflow: hidden;
-  background: #160f0b;
-  border: 1px solid rgba(244, 168, 67, 0.24);
-  box-shadow: 0 28px 70px rgba(10, 6, 4, 0.45);
-  color: #f8efe4;
+  background: linear-gradient(165deg, #6a4733 0%, #53382b 48%, #3f2f28 100%);
+  border: 1px solid rgba(255, 214, 150, 0.38);
+  box-shadow: 0 24px 60px rgba(18, 12, 18, 0.34);
+  color: #fff9f2;
 }
 
 .rudra-3d-bg-wrap {
@@ -1032,13 +1032,13 @@ img { max-width: 100%; display: block; }
   height: min(920px, 100%);
   object-fit: cover;
   object-position: center 20%;
-  opacity: 0.62;
+  opacity: 0.72;
   transform: scale(1.06);
-  filter: saturate(1.12) contrast(1.06);
+  filter: brightness(1.16) saturate(1.16) contrast(1.02);
   animation: rudraBreath 22s ease-in-out infinite alternate;
   will-change: transform;
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 66%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 66%, transparent 100%);
 }
 
 @keyframes rudraBreath {
@@ -1050,10 +1050,10 @@ img { max-width: 100%; display: block; }
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 68% 48% at 78% 12%, rgba(244, 168, 67, 0.20), transparent 62%),
-    radial-gradient(ellipse 60% 50% at 14% 24%, rgba(166, 58, 31, 0.22), transparent 64%),
-    radial-gradient(ellipse 58% 45% at 88% 72%, rgba(30, 95, 102, 0.26), transparent 68%),
-    linear-gradient(180deg, rgba(16, 10, 7, 0.55) 0%, rgba(18, 12, 9, 0.78) 42%, rgba(14, 9, 6, 0.92) 100%);
+    radial-gradient(ellipse 68% 48% at 78% 12%, rgba(255, 206, 122, 0.24), transparent 62%),
+    radial-gradient(ellipse 60% 50% at 14% 24%, rgba(206, 98, 52, 0.22), transparent 64%),
+    radial-gradient(ellipse 58% 45% at 88% 72%, rgba(56, 146, 156, 0.24), transparent 68%),
+    linear-gradient(180deg, rgba(76, 48, 32, 0.34) 0%, rgba(64, 42, 30, 0.54) 44%, rgba(48, 34, 28, 0.72) 100%);
 }
 
 .rudra-particles {
@@ -1162,14 +1162,14 @@ img { max-width: 100%; display: block; }
 }
 
 .rudra-quote-card {
-  background: linear-gradient(135deg, rgba(35, 21, 14, 0.84) 0%, rgba(20, 31, 33, 0.82) 100%);
-  border: 1px solid rgba(244, 168, 67, 0.34);
-  border-left: 4px solid #f4a843;
+  background: linear-gradient(135deg, rgba(84, 54, 38, 0.78) 0%, rgba(44, 72, 76, 0.76) 100%);
+  border: 1px solid rgba(255, 214, 150, 0.44);
+  border-left: 4px solid #f6b656;
   border-radius: 18px;
   padding: 20px 24px;
   margin-bottom: 24px;
   backdrop-filter: blur(14px);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 12px 30px rgba(24, 14, 10, 0.24);
 }
 
 .rudra-quote-sanskrit {
@@ -1220,20 +1220,19 @@ img { max-width: 100%; display: block; }
   gap: 2px;
   padding: 14px 16px;
   border-radius: 16px;
-  background: rgba(26, 17, 12, 0.72);
-  border: 1px solid rgba(255, 223, 181, 0.22);
-  color: #fff6ea;
+  background: rgba(82, 54, 38, 0.72);
+  border: 1px solid rgba(255, 229, 188, 0.32);
+  color: #fff9f2;
   text-align: left;
   cursor: pointer;
   backdrop-filter: blur(10px);
-  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
 .rudra-scale-btn:hover {
-  transform: translateY(-3px);
-  border-color: #f4a843;
-  background: rgba(48, 26, 16, 0.86);
-  box-shadow: 0 12px 28px rgba(166, 58, 31, 0.28);
+  border-color: #f6b656;
+  background: rgba(102, 66, 44, 0.84);
+  box-shadow: 0 10px 22px rgba(42, 22, 12, 0.24);
 }
 
 .rudra-scale-power {
@@ -1269,9 +1268,9 @@ img { max-width: 100%; display: block; }
   flex-direction: column;
   padding: 24px;
   border-radius: 22px;
-  background: linear-gradient(155deg, rgba(28, 18, 13, 0.88) 0%, rgba(19, 13, 10, 0.86) 68%, rgba(18, 33, 35, 0.84) 100%);
-  border: 1px solid rgba(244, 168, 67, 0.26);
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 228, 184, 0.14);
+  background: linear-gradient(155deg, rgba(84, 56, 40, 0.80) 0%, rgba(64, 44, 34, 0.78) 68%, rgba(44, 72, 78, 0.76) 100%);
+  border: 1px solid rgba(255, 214, 150, 0.36);
+  box-shadow: 0 14px 36px rgba(24, 14, 10, 0.28), inset 0 1px 0 rgba(255, 236, 204, 0.22);
   backdrop-filter: blur(14px);
   transform: none;
   transition: box-shadow 0.22s ease, border-color 0.22s ease;
@@ -1519,8 +1518,8 @@ img { max-width: 100%; display: block; }
 .rudra-ref-card {
   padding: 18px;
   border-radius: 18px;
-  background: rgba(26, 17, 12, 0.8);
-  border: 1px solid rgba(105, 190, 199, 0.24);
+  background: rgba(78, 52, 38, 0.76);
+  border: 1px solid rgba(132, 214, 222, 0.36);
   backdrop-filter: blur(12px);
   display: flex;
   flex-direction: column;
@@ -1582,8 +1581,8 @@ img { max-width: 100%; display: block; }
 .rudra-dravya-card {
   padding: 16px 18px;
   border-radius: 16px;
-  background: linear-gradient(160deg, rgba(35, 22, 14, 0.8) 0%, rgba(22, 14, 10, 0.82) 100%);
-  border: 1px solid rgba(244, 168, 67, 0.2);
+  background: linear-gradient(160deg, rgba(84, 56, 40, 0.78) 0%, rgba(62, 42, 32, 0.80) 100%);
+  border: 1px solid rgba(255, 214, 150, 0.30);
   backdrop-filter: blur(10px);
 }
 
@@ -1628,10 +1627,10 @@ img { max-width: 100%; display: block; }
   padding: 6px;
   margin-bottom: 24px;
   border-radius: 999px;
-  background: rgba(20, 13, 9, 0.8);
-  border: 1px solid rgba(244, 168, 67, 0.3);
+  background: rgba(66, 44, 32, 0.76);
+  border: 1px solid rgba(255, 214, 150, 0.38);
   backdrop-filter: blur(12px);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+  box-shadow: 0 10px 24px rgba(24, 14, 10, 0.22);
   flex-wrap: wrap;
 }
 
@@ -1712,18 +1711,18 @@ img { max-width: 100%; display: block; }
   flex: 1 1 220px;
   padding: 9px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(244, 168, 67, 0.3);
-  background: rgba(20, 13, 9, 0.82);
-  color: #fff6ea;
+  border: 1px solid rgba(255, 214, 150, 0.38);
+  background: rgba(58, 38, 28, 0.76);
+  color: #fff9f2;
   font-size: 0.86rem;
   outline: none;
 }
 .rudra-fee-search::placeholder {
-  color: rgba(248, 239, 228, 0.5);
+  color: rgba(255, 244, 228, 0.62);
 }
 .rudra-fee-search:focus {
   border-color: #f4a843;
-  box-shadow: 0 0 0 3px rgba(244, 168, 67, 0.18);
+  box-shadow: 0 0 0 3px rgba(244, 168, 67, 0.22);
 }
 
 .rudra-fee-grid {
@@ -1738,16 +1737,15 @@ img { max-width: 100%; display: block; }
   flex-direction: column;
   padding: 20px;
   border-radius: 20px;
-  background: linear-gradient(155deg, rgba(28, 18, 13, 0.88) 0%, rgba(19, 13, 10, 0.86) 72%, rgba(18, 33, 35, 0.82) 100%);
-  border: 1px solid rgba(244, 168, 67, 0.24);
+  background: linear-gradient(155deg, rgba(84, 56, 40, 0.80) 0%, rgba(62, 42, 32, 0.78) 72%, rgba(44, 72, 78, 0.76) 100%);
+  border: 1px solid rgba(255, 214, 150, 0.34);
   backdrop-filter: blur(12px);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
-  transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 12px 30px rgba(24, 14, 10, 0.26);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .rudra-temple-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(244, 168, 67, 0.56);
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.48);
+  border-color: rgba(255, 214, 150, 0.64);
+  box-shadow: 0 16px 36px rgba(24, 14, 10, 0.32);
 }
 
 .rudra-temple-head {
@@ -1916,13 +1914,14 @@ img { max-width: 100%; display: block; }
    ASTROLOGICAL RELEVANCE (12 RASHIS) VIEW
    ========================================================= */
 .astro-stage {
-  border-color: rgba(105, 190, 199, 0.28);
-  background: #120d0b;
+  border-color: rgba(132, 214, 222, 0.40);
+  background: linear-gradient(165deg, #324468 0%, #2a3a59 50%, #222f4a 100%);
 }
 
 .astro-3d-bg {
-  opacity: 0.72;
+  opacity: 0.78;
   object-position: center 22%;
+  filter: brightness(1.16) saturate(1.14);
   animation: astroDrift 28s ease-in-out infinite alternate;
 }
 
@@ -1933,10 +1932,10 @@ img { max-width: 100%; display: block; }
 
 .astro-3d-scrim {
   background:
-    radial-gradient(ellipse 65% 45% at 80% 14%, rgba(244, 168, 67, 0.16), transparent 64%),
-    radial-gradient(ellipse 62% 52% at 18% 28%, rgba(30, 95, 102, 0.24), transparent 66%),
-    radial-gradient(ellipse 52% 40% at 85% 76%, rgba(166, 58, 31, 0.18), transparent 68%),
-    linear-gradient(180deg, rgba(13, 10, 9, 0.5) 0%, rgba(16, 11, 9, 0.78) 42%, rgba(12, 9, 8, 0.94) 100%);
+    radial-gradient(ellipse 65% 45% at 80% 14%, rgba(255, 206, 122, 0.22), transparent 64%),
+    radial-gradient(ellipse 62% 52% at 18% 28%, rgba(62, 148, 162, 0.24), transparent 66%),
+    radial-gradient(ellipse 52% 40% at 85% 76%, rgba(196, 98, 56, 0.16), transparent 68%),
+    linear-gradient(180deg, rgba(34, 46, 72, 0.34) 0%, rgba(36, 48, 76, 0.54) 42%, rgba(28, 38, 62, 0.74) 100%);
 }
 
 .astro-particles span {
@@ -1970,23 +1969,22 @@ img { max-width: 100%; display: block; }
   gap: 9px;
   padding: 10px 12px;
   border-radius: 14px;
-  background: rgba(24, 17, 13, 0.78);
-  border: 1px solid rgba(244, 168, 67, 0.22);
-  color: #fff6ea;
+  background: rgba(54, 70, 108, 0.72);
+  border: 1px solid rgba(255, 224, 174, 0.30);
+  color: #fff9f2;
   text-align: left;
   cursor: pointer;
   backdrop-filter: blur(10px);
-  transition: transform 0.16s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+  transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
 }
 .astro-rashi-chip:hover {
-  transform: translateY(-2px);
-  border-color: rgba(244, 168, 67, 0.62);
-  background: rgba(44, 28, 18, 0.88);
+  border-color: rgba(255, 214, 150, 0.7);
+  background: rgba(70, 88, 130, 0.84);
 }
 .astro-rashi-chip.active {
-  background: linear-gradient(135deg, rgba(244, 168, 67, 0.28) 0%, rgba(30, 95, 102, 0.34) 100%);
-  border-color: #f4a843;
-  box-shadow: 0 10px 24px rgba(244, 168, 67, 0.2);
+  background: linear-gradient(135deg, rgba(244, 168, 67, 0.36) 0%, rgba(44, 128, 140, 0.44) 100%);
+  border-color: #ffd588;
+  box-shadow: 0 8px 20px rgba(244, 168, 67, 0.22);
 }
 
 .astro-chip-sym {
@@ -2025,9 +2023,9 @@ img { max-width: 100%; display: block; }
   padding: 22px 24px;
   border-radius: 22px;
   margin-bottom: 24px;
-  background: linear-gradient(135deg, rgba(36, 22, 14, 0.88) 0%, rgba(18, 34, 37, 0.86) 100%);
-  border: 1px solid rgba(244, 168, 67, 0.42);
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.44);
+  background: linear-gradient(135deg, rgba(64, 78, 114, 0.82) 0%, rgba(42, 74, 84, 0.80) 100%);
+  border: 1px solid rgba(255, 214, 150, 0.46);
+  box-shadow: 0 14px 36px rgba(18, 24, 42, 0.30);
   backdrop-filter: blur(14px);
   display: grid;
   grid-template-columns: auto 1fr;
@@ -2110,9 +2108,9 @@ img { max-width: 100%; display: block; }
   flex-direction: column;
   padding: 20px;
   border-radius: 20px;
-  background: linear-gradient(155deg, rgba(28, 19, 14, 0.88) 0%, rgba(18, 13, 10, 0.86) 68%, rgba(16, 30, 33, 0.84) 100%);
-  border: 1px solid rgba(244, 168, 67, 0.22);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 228, 184, 0.12);
+  background: linear-gradient(155deg, rgba(58, 72, 108, 0.80) 0%, rgba(46, 58, 88, 0.78) 68%, rgba(36, 68, 76, 0.76) 100%);
+  border: 1px solid rgba(255, 214, 150, 0.30);
+  box-shadow: 0 14px 34px rgba(18, 24, 42, 0.28), inset 0 1px 0 rgba(255, 236, 204, 0.20);
   backdrop-filter: blur(13px);
   transform: none;
   transition: box-shadow 0.22s ease, border-color 0.22s ease;
@@ -2351,10 +2349,10 @@ img { max-width: 100%; display: block; }
    Scoped to #view-rudra so #view-astro stays dark cosmic.
    ========================================================= */
 #view-rudra .rudra-stage {
-  background: linear-gradient(165deg, #563524 0%, #41281c 40%, #2f1f18 100%);
-  border-color: rgba(244, 168, 67, 0.42);
-  box-shadow: 0 26px 64px rgba(34, 18, 10, 0.34);
-  color: #fff8ef;
+  background: linear-gradient(165deg, #6e4a36 0%, #583b2c 44%, #423028 100%);
+  border-color: rgba(255, 214, 150, 0.46);
+  box-shadow: 0 24px 58px rgba(24, 14, 12, 0.30);
+  color: #fff9f2;
 }
 
 #view-rudra .rudra-3d-bg {
@@ -2532,9 +2530,9 @@ img { max-width: 100%; display: block; }
   position: sticky;
   top: 70px;
   z-index: 35;
-  background: rgba(11, 16, 36, 0.82);
+  background: rgba(50, 42, 66, 0.74);
   backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(255, 223, 181, 0.14);
+  border-bottom: 1px solid rgba(255, 229, 188, 0.22);
 }
 .subnav-bar[hidden] {
   display: none !important;
@@ -2814,8 +2812,8 @@ img { max-width: 100%; display: block; }
 .ashta-fact-box {
   padding: 14px 16px;
   border-radius: 16px;
-  background: rgba(24, 16, 12, 0.72);
-  border: 1px solid rgba(244, 168, 67, 0.28);
+  background: rgba(82, 56, 40, 0.76);
+  border: 1px solid rgba(255, 214, 150, 0.36);
   backdrop-filter: blur(8px);
 }
 .ashta-fact-k {
@@ -2842,14 +2840,14 @@ img { max-width: 100%; display: block; }
   flex-direction: column;
   border-radius: 20px;
   overflow: hidden;
-  background: linear-gradient(155deg, rgba(28, 18, 13, 0.88) 0%, rgba(19, 13, 10, 0.86) 72%, rgba(18, 33, 35, 0.82) 100%);
-  border: 1px solid rgba(244, 168, 67, 0.28);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+  background: linear-gradient(155deg, rgba(84, 56, 40, 0.80) 0%, rgba(62, 42, 32, 0.78) 72%, rgba(44, 72, 78, 0.76) 100%);
+  border: 1px solid rgba(255, 214, 150, 0.36);
+  box-shadow: 0 12px 30px rgba(24, 14, 10, 0.28);
   cursor: pointer;
   transition: border-color 0.2s ease;
 }
 .ashta-stop-card:hover {
-  border-color: rgba(244, 168, 67, 0.65);
+  border-color: rgba(255, 214, 150, 0.72);
 }
 .ashta-stop-media {
   position: relative;
@@ -2934,29 +2932,30 @@ img { max-width: 100%; display: block; }
   min-height: 360px;
 }
 
-/* Reach Out to Us Contact Card on Landing Page */
+/* Reach Out to Us Contact Card — Warm Sunlit Ivory Matching About Us Cards */
 .contact-section {
   margin-top: 34px;
 }
 .contact-card {
-  background: linear-gradient(155deg, rgba(26, 17, 12, 0.9) 0%, rgba(18, 12, 9, 0.88) 70%, rgba(16, 29, 34, 0.86) 100%);
-  border: 1px solid rgba(244, 168, 67, 0.3);
+  background: rgba(255, 252, 246, 0.96);
+  border: 1px solid var(--outline-soft);
+  border-top: 4px solid var(--primary);
   border-radius: 22px;
   padding: 28px 30px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 228, 184, 0.14);
-  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 44px rgba(18, 14, 24, 0.22);
+  backdrop-filter: blur(12px);
 }
 .contact-head h2 {
   margin: 4px 0 8px;
   font-size: clamp(1.55rem, 2.5vw, 2.05rem);
-  color: #fff6ea;
+  color: var(--text);
 }
 .contact-lead {
   margin: 0 0 20px;
   max-width: 720px;
   font-size: 0.95rem;
   line-height: 1.6;
-  color: rgba(248, 239, 228, 0.84);
+  color: var(--text-muted);
 }
 .contact-form {
   display: flex;
@@ -2977,7 +2976,7 @@ img { max-width: 100%; display: block; }
   font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.03em;
-  color: #ffd996;
+  color: #4f3528;
 }
 .contact-field input,
 .contact-field select,
@@ -2985,27 +2984,27 @@ img { max-width: 100%; display: block; }
   width: 100%;
   font-family: inherit;
   font-size: 0.94rem;
-  color: #fff7ed;
-  background: rgba(12, 9, 7, 0.72);
-  border: 1px solid rgba(244, 168, 67, 0.28);
+  color: var(--text);
+  background: #fffefb;
+  border: 1px solid var(--outline);
   border-radius: 12px;
   padding: 11px 14px;
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .contact-field select option {
-  background: #1b120c;
-  color: #fff7ed;
+  background: #fffefb;
+  color: var(--text);
 }
 .contact-field input::placeholder,
 .contact-field textarea::placeholder {
-  color: rgba(240, 226, 208, 0.48);
+  color: #9b887a;
 }
 .contact-field input:focus,
 .contact-field select:focus,
 .contact-field textarea:focus {
-  border-color: #f4a843;
-  box-shadow: 0 0 0 3px rgba(244, 168, 67, 0.2);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(179, 66, 26, 0.16);
 }
 .contact-field textarea {
   resize: vertical;
@@ -3032,17 +3031,18 @@ img { max-width: 100%; display: block; }
 }
 .contact-status {
   font-size: 0.9rem;
-  color: rgba(248, 239, 228, 0.88);
+  color: var(--text-muted);
 }
 .contact-status.is-success {
-  color: #6ce5a3;
+  color: #167a4b;
   font-weight: 600;
 }
 .contact-status.is-error {
-  color: #ffb09c;
+  color: #a6261a;
+  font-weight: 600;
 }
 .contact-status a {
-  color: #ffd884;
+  color: var(--primary);
   text-decoration: underline;
   font-weight: 600;
 }
