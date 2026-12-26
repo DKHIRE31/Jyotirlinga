@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>अध्यात्म - journey seeking Lord</title>
-  <link rel="icon" type="image/png" href="assets/ic_launcher_art.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/om_logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Serif+Devanagari:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261230" />
+  <link rel="stylesheet" href="styles.css?v=20261231" />
 </head>
 <body>
   <!-- FULL-PAGE COSMIC BACKGROUND (ZERO TEXT, NASA HUBBLE PILLARS OF CREATION + 60FPS STARFIELD) -->
@@ -25,7 +25,7 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="#about" data-nav="about">
-        <img src="assets/ic_launcher_art.png" alt="अध्यात्म Emblem" />
+        <span class="brand-om-mark" aria-hidden="true">ॐ</span>
         <span class="brand-text">
           <span class="brand-title brand-devanagari">अध्यात्म</span>
           <span class="brand-tagline">journey seeking Lord</span>
@@ -163,14 +163,16 @@
   <main class="container">
     <!-- ABOUT US (MAIN LANDING PAGE FLOATING OVER FULL-PAGE COSMIC BACKGROUND) -->
     <section class="view-panel active" id="view-about" aria-label="अध्यात्म — journey seeking Lord">
-      <div class="about-hero about-3d-stage" id="aboutHero3D">
-        <div class="about-3d-media-wrap" aria-hidden="true">
-          <img class="about-hero-bg about-3d-pan" src="assets/adhyatma_hero_3d.jpg" alt="Luminous 3D sunlit Indian temple sanctuaries beside golden lotus waters" />
-          <div class="about-3d-sunray"></div>
-          <div class="about-3d-motes">
-            <span></span><span></span><span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span><span></span><span></span>
-          </div>
+      <div class="about-hero" id="aboutHero3D">
+        <div class="about-collage-bg" aria-hidden="true">
+          <div class="about-collage-tile"><img src="assets/temples/kedarnath_1.jpg" alt="Kedarnath Temple, Uttarakhand" /></div>
+          <div class="about-collage-tile"><img src="assets/vishnu/badrinath_1.jpg" alt="Badrinath Dham, Uttarakhand" /></div>
+          <div class="about-collage-tile"><img src="assets/vishnu/srirangam_3.jpg" alt="Sri Ranganathaswamy Temple, Srirangam" /></div>
+          <div class="about-collage-tile"><img src="assets/shakti/meenakshi_3.jpg" alt="Meenakshi Amman Temple, Madurai" style="object-position: center 22%;" /></div>
+          <div class="about-collage-tile"><img src="assets/temples/hero_real.jpg" alt="Shree Somnath Temple, Gujarat" /></div>
+          <div class="about-collage-tile"><img src="assets/shakti/kamakhya_2.jpg" alt="Maa Kamakhya Temple, Assam" /></div>
+          <div class="about-collage-tile"><img src="assets/ganapati/dagdusheth_2.jpg" alt="Dagdusheth Halwai Ganpati Temple, Pune" style="object-position: center 30%;" /></div>
+          <div class="about-collage-tile"><img src="assets/ganapati/kanipakam_1.jpg" alt="Varasiddhi Vinayaka Temple, Kanipakam" style="object-position: center 35%;" /></div>
         </div>
         <div class="about-hero-scrim"></div>
         <div class="about-hero-content">
@@ -228,6 +230,52 @@
       <div class="about-note">
         <strong>Note:</strong> <em>अध्यात्म — journey seeking Lord</em> is an educational and informational platform only. We are not an official temple trust, do not sell puja tickets, and do not charge booking fees. Always verify live timings, dress codes, and ritual charges directly on the official temple trust website or physical counter before planning your visit.
       </div>
+
+      <section class="contact-section" id="reachOutSection" aria-labelledby="reachOutHeading">
+        <div class="contact-card">
+          <div class="contact-head">
+            <div class="section-eyebrow">Reach Out to Us</div>
+            <h2 id="reachOutHeading">Questions, Corrections &amp; Suggestions</h2>
+            <p class="contact-lead">
+              Have a question about a temple guide, spotted an outdated timing or portal link, or want to suggest a sacred place to add? Send us a note and our team will get back to you.
+            </p>
+          </div>
+          <form class="contact-form" id="contactForm" action="https://formsubmit.co/dkhire31@gmail.com" method="POST" novalidate>
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="contact-honeypot" aria-hidden="true" />
+            <input type="hidden" name="_subject" value="New message from अध्यात्म website" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+            <div class="contact-grid">
+              <div class="contact-field">
+                <label for="contactName">Your Name</label>
+                <input id="contactName" name="name" type="text" placeholder="Enter your name" required />
+              </div>
+              <div class="contact-field">
+                <label for="contactEmail">Your Email</label>
+                <input id="contactEmail" name="email" type="email" placeholder="you@example.com" required />
+              </div>
+            </div>
+            <div class="contact-field">
+              <label for="contactTopic">Topic</label>
+              <select id="contactTopic" name="topic">
+                <option value="General Question">General Question</option>
+                <option value="Temple Info Correction">Temple Information Correction</option>
+                <option value="Official Portal Update">Official Portal Link Update</option>
+                <option value="Suggest a Sacred Place">Suggest a Sacred Place</option>
+                <option value="Feedback & Appreciation">Feedback &amp; Appreciation</option>
+              </select>
+            </div>
+            <div class="contact-field">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" name="message" rows="4" placeholder="Write your message here..." required></textarea>
+            </div>
+            <div class="contact-actions">
+              <button type="submit" class="btn btn-primary contact-submit-btn" id="contactSubmitBtn">Send Message</button>
+              <span class="contact-status" id="contactStatus" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+      </section>
     </section>
 
     <!-- EXPLORE VIEW -->
@@ -938,6 +986,6 @@
   <script src="india-map.js?v=20261229"></script>
   <script src="rudrabhishek-data.js?v=20261229"></script>
   <script src="astrology-data.js?v=20261229"></script>
-  <script src="app.js?v=20261230"></script>
+  <script src="app.js?v=20261231"></script>
 </body>
 </html>

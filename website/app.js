@@ -802,37 +802,242 @@
       svg.appendChild(svgEl("polyline", { points: routePts, class: "map-route-line" }));
     }
 
-    cfg.temples.forEach((t) => {
+    const MAP_SHORT_LABELS = {
+      kashi_vishwanath: "Kashi",
+      mahakaleshwar: "Mahakal (Ujjain)",
+      tirupati: "Tirupati",
+      srirangam: "Srirangam",
+      padmanabhaswamy: "Padmanabhaswamy",
+      guruvayur: "Guruvayur",
+      badrinath: "Badrinath",
+      ayodhya: "Ayodhya",
+      dwarkadhish: "Dwarka",
+      vrindavan: "Vrindavan",
+      jagannath: "Puri Jagannath",
+      pandharpur: "Pandharpur",
+      udupi: "Udupi",
+      nathdwara: "Nathdwara",
+      kanchipuram: "Kanchipuram",
+      kumbakonam: "Kumbakonam",
+      srivilliputtur: "Srivilliputtur",
+      simhachalam: "Simhachalam",
+      ahobilam: "Ahobilam",
+      yadadri: "Yadadri",
+      bhadrachalam: "Bhadrachalam",
+      belur: "Belur",
+      melukote: "Melukote",
+      aranmula: "Aranmula",
+      dakor: "Dakor",
+      orchha: "Orchha",
+      gaya_vishnupad: "Gaya",
+      hayagriva_hajo: "Hajo",
+      kamakhya: "Kamakhya",
+      vaishnodevi: "Vaishno Devi",
+      kalighat: "Kalighat",
+      dakshineswar: "Dakshineswar",
+      tarapith: "Tarapith",
+      vimala: "Vimala (Puri)",
+      taratarini: "Taratarini",
+      vishalakshi: "Vishalakshi",
+      vindhyavasini: "Vindhyavasini",
+      jwalamukhi: "Jwalamukhi",
+      chintpurni: "Chintpurni",
+      nainadevi: "Naina Devi",
+      kangrabrajeshwari: "Kangra",
+      ambaji: "Ambaji",
+      pavagadh: "Pavagadh",
+      kolhapur: "Kolhapur",
+      tuljapur: "Tuljapur",
+      saptashrungi: "Saptashrungi",
+      mahur: "Mahur",
+      harsiddhi: "Harsiddhi",
+      maihar: "Maihar",
+      meenakshi: "Meenakshi",
+      kamakshi: "Kamakshi",
+      chamundeshwari: "Chamundeshwari",
+      kanyakumari: "Kanyakumari",
+      morgaon: "Morgaon",
+      siddhatek: "Siddhatek",
+      pali: "Pali",
+      mahad: "Mahad",
+      theur: "Theur",
+      lenyadri: "Lenyadri",
+      ozar: "Ozar",
+      ranjangaon: "Ranjangaon",
+      siddhivinayak_mumbai: "Mumbai",
+      dagdusheth: "Pune",
+      ganpatipule: "Ganpatipule",
+      titwala: "Titwala",
+      chintaman_ujjain: "Ujjain",
+      khajrana: "Indore",
+      ranthambore: "Ranthambore",
+      moti_dungri: "Jaipur",
+      kanipakam: "Kanipakam",
+      pillayarpatti: "Pillayarpatti",
+      ucchi_pillayar: "Trichy",
+      manakula: "Puducherry",
+      idagunji: "Idagunji",
+      dodda_ganapathi: "Bengaluru",
+      kurudumale: "Kurudumale",
+      madhur: "Madhur",
+      ganesh_tok: "Gangtok",
+    };
+
+    const boxOverlapArea = (a, b) => {
+      const ix = Math.max(0, Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1));
+      const iy = Math.max(0, Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1));
+      return ix * iy;
+    };
+
+    // Project pins first and reserve bounding boxes for dots & region labels
+    const pinItems = cfg.temples.map((t) => {
       const [x, y] = projectSvg(t.lat, t.lon);
       const isSel = t.id === cfg.selectedMapId;
       const inRoute = cfg.draftIds.includes(t.id);
       const isVis = cfg.visited.has(t.id);
       const dimmed = cfg.mapRegion !== "All" && t.region !== cfg.mapRegion && !isSel && !inRoute;
-      const color = isSel ? "var(--primary)" : inRoute ? "var(--secondary)" : isVis ? "var(--live)" : "var(--gold)";
-      const r = isSel ? 11 : inRoute ? 9.5 : 8;
-
-      const g = svgEl("g", { class: `map-pin${isSel ? " map-pin-selected" : ""}`, opacity: dimmed ? "0.28" : "1" });
-      g.addEventListener("click", () => cfg.onSelect(t.id));
-      if (isSel) g.appendChild(svgEl("circle", { cx: x, cy: y, r: 10, fill: "var(--primary)", class: "pulse" }));
-      g.appendChild(svgEl("circle", { cx: x, cy: y, r: r + 2.5, fill: "#fff" }));
-      g.appendChild(svgEl("circle", { cx: x, cy: y, r, fill: color }));
-      if (inRoute) {
-        const seq = cfg.draftIds.indexOf(t.id) + 1;
-        const num = svgEl("text", { x, y: y + 3.5, "text-anchor": "middle", style: "fill:#fff; font-size:9.5px; font-weight:700;" }, [
-          document.createTextNode(String(seq)),
-        ]);
-        g.appendChild(num);
-      }
-      const [dx, dy] = t.labelOffset;
-      const anchor = dx < 0 ? "end" : "start";
-      const lbl = svgEl(
-        "text",
-        { x: x + dx, y: y + dy, "text-anchor": anchor, style: isSel ? "fill:var(--primary); font-size:12px;" : "" },
-        [document.createTextNode(t.name)]
-      );
-      g.appendChild(lbl);
-      svg.appendChild(g);
+      return { t, x, y, isSel, inRoute, isVis, dimmed, label: MAP_SHORT_LABELS[t.id] || t.name };
     });
+
+    const obstacles = pinItems.map((p) => ({
+      x1: p.x - 10,
+      y1: p.y - 10,
+      x2: p.x + 10,
+      y2: p.y + 10,
+      isDot: true,
+    }));
+    [
+      { lat: 9.25, lon: 71.1, w: 68 },
+      { lat: 11.75, lon: 94.7, w: 92 },
+    ].forEach((rl) => {
+      const [rx, ry] = projectSvg(rl.lat, rl.lon);
+      obstacles.push({ x1: rx - rl.w / 2, y1: ry - 12, x2: rx + rl.w / 2, y2: ry + 12 });
+    });
+
+    // Place densest pins first (selected pin highest priority) for zero-overlap decluttered map labels
+    const densityScore = new Map();
+    pinItems.forEach((p) => {
+      let score = p.isSel ? 9999 : 0;
+      pinItems.forEach((q) => {
+        if (p === q) return;
+        const d = Math.hypot(p.x - q.x, p.y - q.y);
+        if (d < 75) score += 75 - d;
+      });
+      densityScore.set(p.t.id, score);
+    });
+    const placementOrder = [...pinItems].sort((a, b) => densityScore.get(b.t.id) - densityScore.get(a.t.id));
+    const placedLabels = new Map();
+    const radii = [14, 24, 38, 54, 72, 92, 114, 138];
+    const angles = [
+      0, Math.PI, -Math.PI / 4, Math.PI / 4, -3 * Math.PI / 4, 3 * Math.PI / 4,
+      -Math.PI / 2, Math.PI / 2,
+      -Math.PI / 6, Math.PI / 6, -5 * Math.PI / 6, 5 * Math.PI / 6,
+      -Math.PI / 3, Math.PI / 3, -2 * Math.PI / 3, 2 * Math.PI / 3,
+      -Math.PI / 12, Math.PI / 12, -11 * Math.PI / 12, 11 * Math.PI / 12,
+    ];
+
+    placementOrder.forEach((p) => {
+      const textW = p.label.length * (p.isSel ? 6.4 : 6.0) + 6;
+      const textH = 12;
+      const [pdx] = p.t.labelOffset || [12, 4];
+      const prefDir = pdx < 0 ? -1 : 1;
+      let best = null;
+
+      for (const r of radii) {
+        for (const a of angles) {
+          const ax = Math.cos(a);
+          const ay = Math.sin(a);
+          const lx = p.x + ax * r;
+          const ly = p.y + ay * r;
+          const anchor = ax < -0.25 ? "end" : ax > 0.25 ? "start" : "middle";
+          const bx1 = anchor === "start" ? lx : anchor === "end" ? lx - textW : lx - textW / 2;
+          const bx2 = bx1 + textW;
+          const by1 = ly - textH + 2;
+          const by2 = ly + 2;
+          if (bx1 < 10 || bx2 > 730 || by1 < 12 || by2 > 728) continue;
+
+          const box = { x1: bx1 - 2, y1: by1 - 1, x2: bx2 + 2, y2: by2 + 1 };
+          let overlap = 0;
+          for (const o of obstacles) {
+            const oa = boxOverlapArea(box, o);
+            if (oa > 0) overlap += oa * (o.isDot ? 6 : 12);
+          }
+          const prefBonus = (ax * prefDir > 0.3 ? -6 : 0) + (Math.abs(ay) < 0.3 ? -4 : 0);
+          const totalScore = overlap * 10 + r * 0.9 + prefBonus;
+          if (!best || totalScore < best.totalScore) {
+            best = { lx, ly, anchor, dist: r, ax, ay, box, totalScore };
+          }
+        }
+        if (best && best.totalScore < r * 0.95 && r >= 14) break;
+      }
+
+      if (!best) {
+        const lx = Math.max(14, Math.min(726 - textW, p.x + 12));
+        const ly = Math.max(18, Math.min(724, p.y + 4));
+        best = { lx, ly, anchor: "start", dist: 14, ax: 1, ay: 0, box: { x1: lx, y1: ly - 10, x2: lx + textW, y2: ly + 2 } };
+      }
+      obstacles.push(best.box);
+      placedLabels.set(p.t.id, best);
+    });
+
+    // Draw subtle leader lines underneath dots & labels when offset
+    const leaderLayer = svgEl("g", { class: "map-leaders" });
+    pinItems.forEach((p) => {
+      const pos = placedLabels.get(p.t.id);
+      if (pos && pos.dist >= 22 && !p.dimmed) {
+        leaderLayer.appendChild(
+          svgEl("line", {
+            x1: (p.x + pos.ax * 9).toFixed(1),
+            y1: (p.y + pos.ay * 9).toFixed(1),
+            x2: (pos.lx - pos.ax * 2.5).toFixed(1),
+            y2: (pos.ly - 3).toFixed(1),
+            class: "map-leader-line",
+          })
+        );
+      }
+    });
+    svg.appendChild(leaderLayer);
+
+    // Draw clean pins (zero numbering inside pins)
+    const pinLayer = svgEl("g", { class: "map-pins" });
+    const labelLayer = svgEl("g", { class: "map-labels" });
+    const orderedDraw = [...pinItems].sort((a, b) => (a.isSel ? 1 : b.isSel ? -1 : 0));
+
+    orderedDraw.forEach((p) => {
+      const { t, x, y, isSel, inRoute, isVis, dimmed } = p;
+      const color = isSel ? "var(--primary)" : inRoute ? "var(--secondary)" : isVis ? "var(--live)" : "var(--gold)";
+      const r = isSel ? 9.5 : inRoute ? 8 : 6.8;
+
+      const g = svgEl("g", { class: `map-pin${isSel ? " map-pin-selected" : ""}`, opacity: dimmed ? "0.26" : "1" });
+      g.addEventListener("click", () => cfg.onSelect(t.id));
+      const tip = svgEl("title");
+      tip.textContent = `${t.name} — ${t.city}, ${t.state}`;
+      g.appendChild(tip);
+      if (isSel) g.appendChild(svgEl("circle", { cx: x, cy: y, r: 10, fill: "var(--primary)", class: "pulse" }));
+      g.appendChild(svgEl("circle", { cx: x, cy: y, r: r + 2.2, fill: "#fff" }));
+      g.appendChild(svgEl("circle", { cx: x, cy: y, r, fill: color }));
+      pinLayer.appendChild(g);
+
+      const pos = placedLabels.get(t.id);
+      if (pos) {
+        const lg = svgEl("g", { class: "map-pin", opacity: dimmed ? "0.24" : "1" });
+        lg.addEventListener("click", () => cfg.onSelect(t.id));
+        const lbl = svgEl(
+          "text",
+          {
+            x: pos.lx.toFixed(1),
+            y: pos.ly.toFixed(1),
+            "text-anchor": pos.anchor,
+            style: isSel ? "fill:var(--primary); font-size:11.2px;" : "",
+          },
+          [document.createTextNode(p.label)]
+        );
+        lg.appendChild(lbl);
+        labelLayer.appendChild(lg);
+      }
+    });
+    svg.appendChild(pinLayer);
+    svg.appendChild(labelLayer);
   }
 
   function renderMapSidePanel(panel, sel, secState, byId) {
@@ -841,7 +1046,7 @@
     panel.replaceChildren(
       el("img", { src: sel.heroImage, alt: sel.name, style: "width:100%; height:170px; object-fit:cover; border-radius:14px; margin-bottom:14px;" }),
       el("div", { style: "display:flex; justify-content:space-between; align-items:center; gap:8px;" }, [
-        el("span", { class: "seq-badge light", text: String(sel.order).padStart(2, "0") }),
+        el("span", { class: "seq-badge light", text: `${sel.region} India` }),
         liveBadgeEl(sel),
       ]),
       el("h3", { style: "margin:10px 0 2px; font-size:1.85rem;", text: sel.name }),
@@ -1393,25 +1598,8 @@
 
   // Rudrabhishek 3D Guide View (Ekadasha, Laghu, Maha & Ati Rudra)
   let rudraRendered = false;
-  function attach3DTilt(card) {
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    card.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse") return;
-      const r = card.getBoundingClientRect();
-      if (!r.width || !r.height) return;
-      const x = (e.clientX - r.left) / r.width;
-      const y = (e.clientY - r.top) / r.height;
-      const ry = (x - 0.5) * 9;
-      const rx = (0.5 - y) * 7;
-      card.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
-      card.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
-      card.style.setProperty("--gx", `${(x * 100).toFixed(1)}%`);
-      card.style.setProperty("--gy", `${(y * 100).toFixed(1)}%`);
-    });
-    card.addEventListener("pointerleave", () => {
-      card.style.setProperty("--rx", "0deg");
-      card.style.setProperty("--ry", "0deg");
-    });
+  function attach3DTilt(_card) {
+    // Cards kept stationary and immovable for serene, distraction-free reading.
   }
 
   function renderRudrabhishek() {
@@ -4445,25 +4633,85 @@
   }
   initFallingFlowers();
 
-  // Bind Interactive 3D Front Page Adhyatma Hero Tilt
-  const aboutHeroEl = document.getElementById("aboutHero3D");
-  if (aboutHeroEl && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
-    aboutHeroEl.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse") return;
-      const r = aboutHeroEl.getBoundingClientRect();
-      if (!r.width || !r.height) return;
-      const nx = (e.clientX - r.left) / r.width - 0.5;
-      const ny = (e.clientY - r.top) / r.height - 0.5;
-      aboutHeroEl.style.setProperty("--hx", `${(-ny * 5).toFixed(2)}deg`);
-      aboutHeroEl.style.setProperty("--hy", `${(nx * 6).toFixed(2)}deg`);
-      aboutHeroEl.style.setProperty("--px", `${(-nx * 14).toFixed(1)}px`);
-      aboutHeroEl.style.setProperty("--py", `${(-ny * 10).toFixed(1)}px`);
-    });
-    aboutHeroEl.addEventListener("pointerleave", () => {
-      aboutHeroEl.style.setProperty("--hx", "0deg");
-      aboutHeroEl.style.setProperty("--hy", "0deg");
-      aboutHeroEl.style.setProperty("--px", "0px");
-      aboutHeroEl.style.setProperty("--py", "0px");
+  // Bind Reach Out to Us Contact Form (delivers to dkhire31@gmail.com via FormSubmit AJAX + mailto fallback)
+  const contactForm = document.getElementById("contactForm");
+  if (contactForm) {
+    contactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById("contactName");
+      const emailInput = document.getElementById("contactEmail");
+      const topicInput = document.getElementById("contactTopic");
+      const msgInput = document.getElementById("contactMessage");
+      const submitBtn = document.getElementById("contactSubmitBtn");
+      const statusEl = document.getElementById("contactStatus");
+      const honey = contactForm.querySelector ? contactForm.querySelector('input[name="_honey"]') : null;
+      if (honey && honey.value) return;
+
+      const name = (nameInput && nameInput.value || "").trim();
+      const email = (emailInput && emailInput.value || "").trim();
+      const topic = (topicInput && topicInput.value || "General Question").trim();
+      const message = (msgInput && msgInput.value || "").trim();
+
+      const showStatus = (text, cls, mailtoHref) => {
+        if (!statusEl) return;
+        statusEl.className = "contact-status" + (cls ? " " + cls : "");
+        statusEl.replaceChildren();
+        statusEl.appendChild(document.createTextNode(text));
+        if (mailtoHref) {
+          statusEl.appendChild(document.createTextNode(" "));
+          const link = document.createElement("a");
+          link.href = mailtoHref;
+          link.textContent = "Open in your email app";
+          statusEl.appendChild(link);
+        }
+      };
+
+      if (!name || !email || !message) {
+        showStatus("Please fill in your name, email address, and message.", "is-error");
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showStatus("Please enter a valid email address.", "is-error");
+        return;
+      }
+
+      const subject = `[अध्यात्म] ${topic} — ${name}`;
+      const body = `Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\n${message}`;
+      const mailtoHref = `mailto:dkhire31@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+      if (submitBtn) submitBtn.disabled = true;
+      showStatus("Sending your message...", "");
+
+      try {
+        const res = await fetch("https://formsubmit.co/ajax/dkhire31@gmail.com", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            topic,
+            message,
+            _subject: subject,
+            _template: "table",
+            _captcha: "false",
+          }),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json().catch(() => ({}));
+        if (data && data.success === "false") {
+          throw new Error(data.message || "Submission rejected");
+        }
+        contactForm.reset();
+        showStatus("Thank you! Your message has been sent successfully.", "is-success");
+        showToast("Message sent — thank you for reaching out!");
+      } catch (_err) {
+        showStatus("Could not send automatically right now.", "is-error", mailtoHref);
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
     });
   }
 
