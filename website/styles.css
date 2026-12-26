@@ -2633,173 +2633,396 @@ img { max-width: 100%; display: block; }
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(96deg, rgba(22, 10, 5, 0.88) 0%, rgba(28, 13, 6, 0.68) 44%, rgba(24, 12, 6, 0.22) 78%, rgba(20, 10, 5, 0.16) 100%),
-    linear-gradient(180deg, rgba(16, 8, 4, 0.16) 0%, rgba(20, 10, 5, 0.32) 55%, rgba(18, 8, 4, 0.78) 100%);
+    linear-gradient(96deg, rgba(16, 8, 4, 0.92) 0%, rgba(22, 11, 5, 0.78) 48%, rgba(22, 11, 5, 0.34) 80%, rgba(18, 9, 4, 0.24) 100%),
+    linear-gradient(180deg, rgba(14, 7, 4, 0.22) 0%, rgba(18, 9, 4, 0.42) 55%, rgba(14, 7, 4, 0.86) 100%);
   pointer-events: none;
 }
 
 .about-hero-content {
   position: relative;
   z-index: 2;
-  padding: clamp(28px, 4.5vw, 52px);
-  max-width: 640px;
-  color: #fffaf2;
-  transform: translate3d(0, 0, 32px);
+  padding: clamp(30px, 4.8vw, 54px);
+  max-width: 720px;
+  color: #fffdf8;
 }
 
 .about-eyebrow-bright {
-  background: rgba(255, 245, 220, 0.22);
-  border-color: rgba(255, 224, 154, 0.6);
-  color: #fff6de;
+  background: rgba(255, 245, 220, 0.26);
+  border-color: rgba(255, 224, 154, 0.75);
+  color: #fffaf0;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-shadow: 0 1px 6px rgba(16, 6, 2, 0.5);
   backdrop-filter: blur(8px);
 }
 
 .about-brand-heading {
-  margin: 14px 0 10px;
+  margin: 14px 0 12px;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
   line-height: 1.06;
 }
 
 .about-devanagari {
   font-family: "Noto Serif Devanagari", serif;
-  font-size: clamp(2.6rem, 5.6vw, 4.2rem);
+  font-size: clamp(2.85rem, 6vw, 4.55rem);
   font-weight: 700;
-  color: #fffdf8;
-  text-shadow: 0 4px 26px rgba(42, 16, 4, 0.55);
+  color: #ffffff;
+  text-shadow: 0 4px 24px rgba(14, 5, 2, 0.82), 0 1px 4px rgba(14, 5, 2, 0.9);
 }
 
 .about-subtitle {
   font-family: "Cormorant Garamond", Georgia, serif;
   font-style: italic;
-  font-weight: 600;
-  font-size: clamp(1.38rem, 2.7vw, 1.95rem);
-  color: #ffe39e;
-  text-shadow: 0 2px 14px rgba(42, 16, 4, 0.45);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.9vw, 2.15rem);
+  color: #ffe69f;
+  text-shadow: 0 2px 14px rgba(14, 5, 2, 0.82);
 }
 
 .about-lead {
-  margin: 0 0 22px;
-  font-size: clamp(0.96rem, 1.35vw, 1.08rem);
-  line-height: 1.62;
-  color: rgba(255, 250, 242, 0.95);
-  text-shadow: 0 1px 10px rgba(34, 12, 4, 0.4);
+  margin: 0 0 24px;
+  font-size: clamp(1rem, 1.4vw, 1.12rem);
+  font-weight: 500;
+  line-height: 1.66;
+  color: #fffaf2;
+  text-shadow: 0 2px 12px rgba(14, 5, 2, 0.85);
+}
+.about-lead strong {
+  color: #ffeaad;
+  font-weight: 700;
 }
 .about-lead-compact {
-  max-width: 520px;
+  max-width: 610px;
 }
 
 .about-cta-row {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
+.about-cta-adhyatma {
+  background: linear-gradient(135deg, #4b5da2 0%, #2d3b75 100%);
+  color: #ffffff;
+  border: 1px solid rgba(196, 214, 255, 0.62);
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(20, 28, 64, 0.42);
+}
+.about-cta-adhyatma:hover { filter: brightness(1.08); }
+
+.about-cta-bhakti {
+  background: linear-gradient(135deg, #cf5678 0%, #8f2d4c 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 206, 218, 0.62);
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(84, 18, 40, 0.4);
+}
+.about-cta-bhakti:hover { filter: brightness(1.08); }
+
 .about-cta-primary {
-  background: linear-gradient(135deg, #f7b64a 0%, #c85224 100%);
-  color: #fffaf3;
-  border: none;
-  box-shadow: 0 10px 26px rgba(166, 58, 31, 0.38);
+  background: linear-gradient(135deg, #f5ae3f 0%, #c85224 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 232, 186, 0.55);
+  font-weight: 700;
+  box-shadow: 0 8px 22px rgba(148, 48, 20, 0.42);
 }
-.about-cta-primary:hover {
-  filter: brightness(1.08);
-}
+.about-cta-primary:hover { filter: brightness(1.08); }
 
 .about-cta-secondary {
-  background: linear-gradient(135deg, rgba(30, 95, 102, 0.92) 0%, rgba(20, 68, 74, 0.96) 100%);
-  color: #fffaf3;
-  border: 1px solid rgba(165, 232, 238, 0.45);
-  box-shadow: 0 10px 24px rgba(16, 48, 52, 0.32);
+  background: linear-gradient(135deg, rgba(28, 108, 118, 0.96) 0%, rgba(18, 72, 80, 0.98) 100%);
+  color: #ffffff;
+  border: 1px solid rgba(165, 236, 242, 0.55);
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(12, 46, 52, 0.38);
 }
-.about-cta-secondary:hover {
-  filter: brightness(1.1);
-}
+.about-cta-secondary:hover { filter: brightness(1.08); }
 
 .about-cta-tertiary {
-  background: linear-gradient(135deg, rgba(168, 42, 68, 0.94) 0%, rgba(122, 22, 46, 0.98) 100%);
-  color: #fffaf3;
-  border: 1px solid rgba(255, 204, 158, 0.5);
-  box-shadow: 0 10px 24px rgba(108, 18, 38, 0.34);
+  background: linear-gradient(135deg, rgba(176, 44, 72, 0.96) 0%, rgba(124, 24, 48, 0.98) 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 206, 174, 0.55);
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(96, 16, 36, 0.38);
 }
-.about-cta-tertiary:hover {
-  filter: brightness(1.1);
-}
+.about-cta-tertiary:hover { filter: brightness(1.08); }
 
 .about-cta-quaternary {
-  background: linear-gradient(135deg, rgba(212, 124, 24, 0.95) 0%, rgba(166, 72, 14, 0.98) 100%);
-  color: #fffaf3;
-  border: 1px solid rgba(255, 224, 168, 0.56);
-  box-shadow: 0 10px 24px rgba(136, 56, 10, 0.34);
+  background: linear-gradient(135deg, rgba(218, 128, 24, 0.96) 0%, rgba(168, 72, 14, 0.98) 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 226, 170, 0.62);
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(122, 48, 8, 0.38);
 }
-.about-cta-quaternary:hover {
-  filter: brightness(1.1);
+.about-cta-quaternary:hover { filter: brightness(1.08); }
+
+/* At-a-glance highlights strip */
+.about-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+.about-stat-tile {
+  background: rgba(255, 251, 244, 0.97);
+  border: 1px solid rgba(228, 194, 144, 0.8);
+  border-top: 4px solid #c97324;
+  border-radius: 18px;
+  padding: 18px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  box-shadow: 0 10px 26px rgba(16, 18, 32, 0.22);
+  transform: none;
+  transition: none;
+}
+.about-stat-num {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 2.35rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #9e3d18;
+}
+.about-stat-label {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #241710;
+}
+.about-stat-sub {
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #5a4335;
 }
 
+/* Featured new additions showcase */
+.about-discover-section {
+  margin-top: 34px;
+}
+.about-band-heading {
+  margin-bottom: 16px;
+}
+.about-band-heading .section-eyebrow {
+  color: #ffe29e;
+  font-size: 0.8rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.78);
+}
+.about-band-heading h2 {
+  color: #ffffff;
+  font-size: clamp(1.95rem, 3.2vw, 2.55rem);
+  font-weight: 700;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.8);
+}
+.about-discover-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.about-discover-card {
+  background: rgba(255, 252, 247, 0.97);
+  border: 1px solid rgba(232, 200, 158, 0.82);
+  border-top: 5px solid #c97324;
+  border-radius: 20px;
+  padding: 24px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #261810;
+  box-shadow: 0 12px 28px rgba(14, 16, 30, 0.24);
+  transform: none;
+  transition: none;
+}
+.about-discover-card.accent-adhyatma { border-top-color: #4658a0; }
+.about-discover-card.accent-bhakti   { border-top-color: #c84c70; }
+.about-discover-card.accent-stotras  { border-top-color: #d68524; }
+.about-discover-card.accent-yatra    { border-top-color: #23747e; }
+
+.discover-tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-family: "Plus Jakarta Sans", "Noto Serif Devanagari", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #5c3114;
+  background: #faedd8;
+  border: 1px solid #e6c695;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+.about-discover-card.accent-adhyatma .discover-tag { color: #273775; background: #eaeeff; border-color: #c4d0f7; }
+.about-discover-card.accent-bhakti .discover-tag   { color: #7b243f; background: #fdeaf0; border-color: #f0bdd0; }
+.about-discover-card.accent-yatra .discover-tag    { color: #164f57; background: #e3f4f6; border-color: #a9d8de; }
+
+.about-discover-card h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.72rem;
+  font-weight: 700;
+  line-height: 1.18;
+  color: #20140d;
+  margin: 0;
+}
+.about-discover-card p {
+  margin: 0;
+  font-size: 0.97rem;
+  line-height: 1.62;
+  color: #433228;
+}
+.discover-actions {
+  margin-top: auto;
+  padding-top: 6px;
+}
+.discover-btn {
+  border: 1px solid #b55422;
+  background: linear-gradient(135deg, #c95826 0%, #9b3814 100%);
+  color: #ffffff;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 10px 18px;
+  min-height: 44px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.about-discover-card.accent-adhyatma .discover-btn {
+  background: linear-gradient(135deg, #4b5da2 0%, #2d3b75 100%);
+  border-color: #2d3b75;
+}
+.about-discover-card.accent-bhakti .discover-btn {
+  background: linear-gradient(135deg, #cf5678 0%, #8f2d4c 100%);
+  border-color: #8f2d4c;
+}
+.discover-btn:hover { filter: brightness(1.08); }
+
+.discover-pills {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.discover-pill {
+  border: 1px solid #d4a66a;
+  background: #fdf4e4;
+  color: #5b2e10;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 8px 13px;
+  min-height: 38px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.about-discover-card.accent-yatra .discover-pill {
+  border-color: #7cc0c8;
+  background: #eaf7f8;
+  color: #164f57;
+}
+.discover-pill:hover {
+  filter: brightness(0.96);
+}
+
+/* High-contrast warm ivory About Us panel */
+.about-section-panel {
+  margin-top: 34px;
+  background: rgba(255, 250, 242, 0.96);
+  border: 1px solid rgba(232, 198, 152, 0.82);
+  border-radius: 26px;
+  padding: clamp(24px, 3.6vw, 38px);
+  box-shadow: 0 16px 40px rgba(14, 16, 30, 0.24);
+  color: #261810;
+}
+.about-panel-head {
+  margin-bottom: 22px;
+}
+.about-panel-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #9e3d18;
+  margin-bottom: 6px;
+}
+.about-panel-head h2 {
+  margin: 0 0 10px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.9rem, 3.2vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.14;
+  color: #21140c;
+}
 .about-intro-para {
-  margin: -6px 0 22px;
-  max-width: 820px;
-  font-size: 1rem;
+  margin: 0;
+  max-width: 860px;
+  font-size: 1.02rem;
+  font-weight: 500;
   line-height: 1.68;
-  color: rgba(248, 239, 228, 0.9);
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
+  color: #463327;
+  text-shadow: none;
 }
 
 .about-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 16px;
 }
 
 .about-card {
-  background: var(--surface-elevated);
-  border: 1px solid var(--outline-soft);
-  border-radius: 20px;
-  padding: 24px;
-  box-shadow: var(--shadow);
-  transition: border-color 0.2s ease;
+  background: #fffdf9;
+  border: 1px solid #ead4b5;
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 4px 14px rgba(58, 34, 14, 0.08);
+  transform: none;
+  transition: none;
 }
 .about-card:hover {
-  border-color: var(--primary);
+  border-color: #d69c5b;
 }
 
 .about-icon {
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   border-radius: 13px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.35rem;
+  font-size: 1.45rem;
   font-weight: 700;
-  color: var(--primary);
-  background: color-mix(in srgb, var(--primary-soft) 75%, transparent);
+  color: #9e3d18;
+  background: #fae8cf;
   margin-bottom: 12px;
 }
 
 .about-card h3 {
   margin: 0 0 8px;
-  font-size: 1.48rem;
-  color: var(--text);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.56rem;
+  font-weight: 700;
+  color: #20140c;
 }
 
 .about-card p {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
+  font-weight: 500;
   line-height: 1.62;
-  color: var(--text-muted);
+  color: #473428;
 }
 
 .about-note {
-  margin-top: 22px;
+  margin-top: 20px;
   padding: 15px 18px;
   border-radius: 14px;
-  background: var(--surface);
-  border: 1px solid var(--outline-soft);
-  border-left: 4px solid var(--primary);
-  font-size: 0.86rem;
-  line-height: 1.56;
-  color: var(--text-muted);
+  background: #fbf1df;
+  border: 1px solid #e6c695;
+  border-left: 5px solid #b5451d;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.58;
+  color: #453124;
 }
 
 /* Ashtavinayak Yatra Interactive Parikrama Cards */
@@ -2937,25 +3160,30 @@ img { max-width: 100%; display: block; }
   margin-top: 34px;
 }
 .contact-card {
-  background: rgba(255, 252, 246, 0.96);
-  border: 1px solid var(--outline-soft);
-  border-top: 4px solid var(--primary);
+  background: rgba(255, 252, 246, 0.97);
+  border: 1px solid #e6d1b6;
+  border-top: 4px solid #b3421a;
   border-radius: 22px;
   padding: 28px 30px;
-  box-shadow: 0 18px 44px rgba(18, 14, 24, 0.22);
+  color: #21140c;
+  box-shadow: 0 18px 44px rgba(18, 14, 24, 0.24);
   backdrop-filter: blur(12px);
+}
+.contact-card .section-eyebrow {
+  color: #9e3d18;
 }
 .contact-head h2 {
   margin: 4px 0 8px;
-  font-size: clamp(1.55rem, 2.5vw, 2.05rem);
-  color: var(--text);
+  font-size: clamp(1.65rem, 2.6vw, 2.2rem);
+  font-weight: 700;
+  color: #21140c;
 }
 .contact-lead {
   margin: 0 0 20px;
   max-width: 720px;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: var(--text-muted);
+  font-size: 0.98rem;
+  line-height: 1.62;
+  color: #463327;
 }
 .contact-form {
   display: flex;
@@ -2973,20 +3201,20 @@ img { max-width: 100%; display: block; }
   gap: 6px;
 }
 .contact-field label {
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 700;
   letter-spacing: 0.03em;
-  color: #4f3528;
+  color: #4a2f1f;
 }
 .contact-field input,
 .contact-field select,
 .contact-field textarea {
   width: 100%;
   font-family: inherit;
-  font-size: 0.94rem;
-  color: var(--text);
+  font-size: 0.95rem;
+  color: #21140c;
   background: #fffefb;
-  border: 1px solid var(--outline);
+  border: 1px solid #cdb8a2;
   border-radius: 12px;
   padding: 11px 14px;
   outline: none;
@@ -2994,16 +3222,16 @@ img { max-width: 100%; display: block; }
 }
 .contact-field select option {
   background: #fffefb;
-  color: var(--text);
+  color: #21140c;
 }
 .contact-field input::placeholder,
 .contact-field textarea::placeholder {
-  color: #9b887a;
+  color: #846f61;
 }
 .contact-field input:focus,
 .contact-field select:focus,
 .contact-field textarea:focus {
-  border-color: var(--primary);
+  border-color: #b3421a;
   box-shadow: 0 0 0 3px rgba(179, 66, 26, 0.16);
 }
 .contact-field textarea {
@@ -3028,10 +3256,11 @@ img { max-width: 100%; display: block; }
 .contact-submit-btn {
   padding: 12px 24px;
   font-size: 0.95rem;
+  font-weight: 700;
 }
 .contact-status {
-  font-size: 0.9rem;
-  color: var(--text-muted);
+  font-size: 0.92rem;
+  color: #463327;
 }
 .contact-status.is-success {
   color: #167a4b;
@@ -3698,12 +3927,14 @@ img { max-width: 100%; display: block; }
 }
 
 @media (max-width: 1020px) {
+  .about-stats-strip,
   .adhyatma-paths-grid,
   .adhyatma-daily-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nava-bhakti-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
   .about-grid,
+  .about-discover-grid,
   .ashtavinayak-stops-grid,
   .ashta-route-cards,
   .stotra-meta-facts,
@@ -3717,6 +3948,13 @@ img { max-width: 100%; display: block; }
   }
   .contact-grid {
     grid-template-columns: 1fr;
+  }
+  .about-section-panel {
+    padding: 20px 16px;
+    border-radius: 20px;
+  }
+  .about-discover-card {
+    padding: 20px 18px;
   }
   .contact-card {
     padding: 22px 18px;
@@ -3739,6 +3977,7 @@ img { max-width: 100%; display: block; }
 }
 @media (max-width: 600px) {
   .about-hero { min-height: 410px; border-radius: 18px; margin-top: 8px; }
+  .about-stats-strip { grid-template-columns: 1fr; }
   .subnav-bar { top: 64px; }
   .ashtavinayak-facts-grid { grid-template-columns: 1fr; }
   .stotra-controls-right { width: 100%; justify-content: space-between; }
