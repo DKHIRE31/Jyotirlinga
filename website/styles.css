@@ -3389,11 +3389,325 @@ img { max-width: 100%; display: block; }
   display: none;
 }
 
+/* =====================================================
+   ADHYATMA & BHAKTI VIEWS
+   Warm luminous translucent stage • Immovable cards
+   ===================================================== */
+.adhyatma-stage {
+  --adh-accent: #e79e4f;
+  --adh-accent-soft: rgba(231, 158, 79, 0.22);
+  --adh-accent-border: rgba(246, 198, 134, 0.42);
+  --adh-top: #4b4062;
+  --adh-bottom: #2c2d45;
+  background: linear-gradient(180deg, var(--adh-top) 0%, var(--adh-bottom) 100%);
+  border: 1px solid var(--adh-accent-border);
+  border-radius: 26px;
+  padding: 28px 26px 38px;
+  box-shadow: 0 18px 44px rgba(18, 22, 38, 0.28);
+  position: relative;
+  overflow: hidden;
+}
+.adhyatma-stage.adhyatma-theme-inner {
+  --adh-accent: #e6ab58;
+  --adh-accent-soft: rgba(230, 171, 88, 0.22);
+  --adh-accent-border: rgba(245, 206, 144, 0.44);
+  --adh-top: #3e4766;
+  --adh-bottom: #283047;
+}
+.adhyatma-stage.adhyatma-theme-bhakti {
+  --adh-accent: #ea8aa0;
+  --adh-accent-soft: rgba(234, 138, 160, 0.22);
+  --adh-accent-border: rgba(246, 176, 192, 0.44);
+  --adh-top: #5e384b;
+  --adh-bottom: #382636;
+}
+
+.adhyatma-header {
+  text-align: center;
+  max-width: 820px;
+  margin: 0 auto 24px;
+}
+.adhyatma-eyebrow {
+  display: inline-block;
+  font-family: "Noto Serif Devanagari", serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #fff6e8;
+  background: var(--adh-accent-soft);
+  border: 1px solid var(--adh-accent-border);
+  padding: 5px 16px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.adhyatma-header h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(2rem, 3.4vw, 2.7rem);
+  font-weight: 700;
+  color: #fffaf0;
+  margin: 4px 0 10px;
+  line-height: 1.15;
+}
+.adhyatma-intro {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.68;
+  color: rgba(255, 246, 232, 0.92);
+}
+
+.adhyatma-quote-card {
+  background: linear-gradient(135deg, rgba(255, 249, 238, 0.97) 0%, rgba(248, 235, 214, 0.96) 100%);
+  border: 1px solid #e4c18c;
+  border-top: 5px solid var(--adh-accent);
+  border-radius: 20px;
+  padding: 22px 26px;
+  text-align: center;
+  max-width: 880px;
+  margin: 0 auto 26px;
+  box-shadow: 0 8px 24px rgba(18, 14, 18, 0.16);
+}
+.adhyatma-quote-dev {
+  font-family: "Noto Serif Devanagari", serif;
+  font-size: clamp(1.18rem, 2vw, 1.48rem);
+  font-weight: 700;
+  line-height: 1.8;
+  color: #542812;
+  white-space: pre-line;
+  margin: 0 0 8px;
+}
+.adhyatma-quote-eng {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: clamp(1.06rem, 1.6vw, 1.24rem);
+  font-weight: 600;
+  line-height: 1.55;
+  color: #4f3524;
+  white-space: pre-line;
+  margin: 0 0 10px;
+}
+.adhyatma-quote-mean {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: #574337;
+  margin: 0;
+}
+
+.adhyatma-qa-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.adhyatma-qa-card {
+  background: rgba(255, 252, 247, 0.96);
+  border: 1px solid rgba(232, 204, 166, 0.72);
+  border-left: 5px solid var(--adh-accent);
+  border-radius: 18px;
+  padding: 20px 22px;
+  color: #2b1d14;
+  box-shadow: 0 6px 18px rgba(18, 14, 18, 0.12);
+  transform: none;
+  transition: none;
+}
+.adhyatma-qa-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.adhyatma-qa-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6b3519;
+  background: #faedd8;
+  border: 1px solid #e6c595;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+.adhyatma-qa-sanskrit {
+  font-family: "Noto Serif Devanagari", serif;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #8a5634;
+}
+.adhyatma-qa-card h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #2b1d14;
+  margin: 0 0 6px;
+  line-height: 1.22;
+}
+.adhyatma-qa-summary {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #4f3728;
+  line-height: 1.55;
+  margin: 0 0 10px;
+}
+.adhyatma-qa-list {
+  margin: 0;
+  padding-left: 18px;
+  color: #544236;
+  font-size: 0.91rem;
+  line-height: 1.58;
+}
+.adhyatma-qa-list li {
+  margin-bottom: 5px;
+}
+
+.adhyatma-subhead {
+  text-align: center;
+  max-width: 780px;
+  margin: 8px auto 18px;
+}
+.adhyatma-subhead h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(1.65rem, 2.7vw, 2.15rem);
+  font-weight: 700;
+  color: #fffaf0;
+  margin: 0 0 6px;
+}
+.adhyatma-subhead p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(255, 245, 230, 0.88);
+}
+
+.adhyatma-paths-grid,
+.adhyatma-daily-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 26px;
+}
+.adhyatma-mini-card {
+  background: rgba(255, 250, 242, 0.94);
+  border: 1px solid rgba(232, 204, 166, 0.72);
+  border-top: 4px solid var(--adh-accent);
+  border-radius: 16px;
+  padding: 16px 18px;
+  color: #2b1d14;
+  transform: none;
+  transition: none;
+}
+.adhyatma-mini-sanskrit {
+  font-family: "Noto Serif Devanagari", serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #8a4d22;
+  margin-bottom: 4px;
+}
+.adhyatma-mini-card h4 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.32rem;
+  font-weight: 700;
+  margin: 0 0 6px;
+  color: #2b1d14;
+}
+.adhyatma-mini-card p {
+  margin: 0;
+  font-size: 0.89rem;
+  line-height: 1.55;
+  color: #4f3d32;
+}
+
+.adhyatma-cta-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.nava-bhakti-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+.nava-bhakti-card {
+  background: rgba(255, 252, 247, 0.97);
+  border: 1px solid rgba(234, 198, 178, 0.78);
+  border-top: 5px solid var(--adh-accent);
+  border-radius: 18px;
+  padding: 18px 20px;
+  color: #2b1d14;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 6px 18px rgba(18, 14, 18, 0.12);
+  transform: none;
+  transition: none;
+}
+.nava-bhakti-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.nava-num-badge {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #6b2b3d;
+  background: #fde8ee;
+  border: 1px solid #f0becb;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.nava-sanskrit {
+  font-family: "Noto Serif Devanagari", serif;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #7c3044;
+}
+.nava-bhakti-card h4 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.44rem;
+  font-weight: 700;
+  color: #2b1d14;
+  margin: 2px 0 0;
+  line-height: 1.2;
+}
+.nava-sub {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #8f4759;
+  margin: 0 0 2px;
+}
+.nava-desc {
+  font-size: 0.9rem;
+  line-height: 1.56;
+  color: #4d3b32;
+  margin: 0 0 4px;
+}
+.nava-meta {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid #f0dce1;
+  font-size: 0.83rem;
+  line-height: 1.48;
+  color: #62463f;
+}
+.nava-exemplar {
+  font-weight: 700;
+  color: #7a2d43;
+  display: block;
+  margin-bottom: 2px;
+}
+
+@media (max-width: 1020px) {
+  .adhyatma-paths-grid,
+  .adhyatma-daily-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nava-bhakti-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 900px) {
   .about-grid,
   .ashtavinayak-stops-grid,
   .ashta-route-cards,
-  .stotra-meta-facts { grid-template-columns: 1fr; }
+  .stotra-meta-facts,
+  .adhyatma-qa-grid { grid-template-columns: 1fr; }
   .ashtavinayak-facts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
@@ -3407,15 +3721,21 @@ img { max-width: 100%; display: block; }
   .contact-card {
     padding: 22px 18px;
   }
-  .stotras-stage {
+  .stotras-stage,
+  .adhyatma-stage {
     padding: 20px 14px 26px;
     border-radius: 20px;
   }
   .stotra-meta-card,
   .stotra-verse-card,
-  .stotra-phalashruti {
+  .stotra-phalashruti,
+  .adhyatma-quote-card,
+  .adhyatma-qa-card {
     padding: 16px 15px;
   }
+  .nava-bhakti-grid,
+  .adhyatma-paths-grid,
+  .adhyatma-daily-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
   .about-hero { min-height: 410px; border-radius: 18px; margin-top: 8px; }

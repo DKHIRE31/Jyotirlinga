@@ -295,38 +295,47 @@
   }
 
   function switchView(view) {
+    const adhyatmaViews = new Set(["adhyatma-overview", "adhyatma-bhakti"]);
     const vishnuViews = new Set(["vishnu-explore", "vishnu-map", "vishnu-seva", "vishnu-stotras", "vishnu-live", "vishnu-yatra"]);
     const shaktiViews = new Set(["shakti-explore", "shakti-map", "shakti-puja", "shakti-stotras", "shakti-live", "shakti-yatra"]);
     const ganapatiViews = new Set(["ganapati-explore", "ganapati-map", "ganapati-ashtavinayak", "ganapati-puja", "ganapati-stotras", "ganapati-live", "ganapati-yatra"]);
     const mahadevViews = new Set(["explore", "map", "rudra", "astro", "mahadev-stotras", "live", "yatra"]);
-    const target = view === "about" || vishnuViews.has(view) || shaktiViews.has(view) || ganapatiViews.has(view) || mahadevViews.has(view) ? view : "about";
+    const target = view === "about" || adhyatmaViews.has(view) || vishnuViews.has(view) || shaktiViews.has(view) || ganapatiViews.has(view) || mahadevViews.has(view) ? view : "about";
     state.view = target;
     document.querySelectorAll(".view-panel").forEach((p) => p.classList.remove("active"));
     const panel = document.getElementById(`view-${target}`);
     if (panel) panel.classList.add("active");
 
-    // Top-level nav: About Us | Mahadev | Mahavishnu | Shakti | Ganapati
+    // Top-level nav: About Us | Adhyatma | Mahadev | Mahavishnu | Shakti | Ganapati
     const isAbout = target === "about";
+    const isAdhyatma = adhyatmaViews.has(target);
     const isVishnu = vishnuViews.has(target);
     const isShakti = shaktiViews.has(target);
     const isGanapati = ganapatiViews.has(target);
     const isMahadev = mahadevViews.has(target);
 
     const topAbout = document.getElementById("topNavAbout");
+    const topAdhyatma = document.getElementById("topNavAdhyatma");
     const topMahadev = document.getElementById("topNavMahadev");
     const topVishnu = document.getElementById("topNavMahavishnu");
     const topShakti = document.getElementById("topNavShakti");
     const topGanapati = document.getElementById("topNavGanapati");
     if (topAbout) topAbout.classList.toggle("active", isAbout);
+    if (topAdhyatma) topAdhyatma.classList.toggle("active", isAdhyatma);
     if (topMahadev) topMahadev.classList.toggle("active", isMahadev);
     if (topVishnu) topVishnu.classList.toggle("active", isVishnu);
     if (topShakti) topShakti.classList.toggle("active", isShakti);
     if (topGanapati) topGanapati.classList.toggle("active", isGanapati);
 
+    const aSub = document.getElementById("adhyatmaSubnav");
     const mSub = document.getElementById("mahadevSubnav");
     const vSub = document.getElementById("mahavishnuSubnav");
     const sSub = document.getElementById("shaktiSubnav");
     const gSub = document.getElementById("ganapatiSubnav");
+    if (aSub) {
+      if (isAdhyatma) aSub.removeAttribute("hidden");
+      else aSub.setAttribute("hidden", "hidden");
+    }
     if (mSub) {
       if (isMahadev) mSub.removeAttribute("hidden");
       else mSub.setAttribute("hidden", "hidden");
@@ -356,6 +365,8 @@
     if (sHero) sHero.style.display = target === "shakti-explore" ? "flex" : "none";
     if (gHero) gHero.style.display = target === "ganapati-explore" ? "flex" : "none";
     window.scrollTo({ top: 0, behavior: "smooth" });
+    if (target === "adhyatma-overview") renderAdhyatmaOverview();
+    if (target === "adhyatma-bhakti") renderAdhyatmaBhakti();
     if (target === "explore") renderExplore();
     if (target === "map") renderMap();
     if (target === "rudra") renderRudrabhishek();
@@ -5271,6 +5282,129 @@
     host.replaceChildren(header, toolbar, readerWrap);
   }
 
+  // =====================================================
+  // ADHYATMA & BHAKTI VIEWS (5W+H + Nava Vidha Bhakti)
+  // =====================================================
+  function buildAdhyatmaQuoteCard(quote) {
+    return el("aside", { class: "adhyatma-quote-card" }, [
+      el("p", { class: "adhyatma-quote-dev", text: quote.devanagari }),
+      el("p", { class: "adhyatma-quote-eng", text: quote.english }),
+      el("p", { class: "adhyatma-quote-mean", text: quote.meaning })
+    ]);
+  }
+
+  function buildAdhyatmaQaGrid(questions) {
+    return el("div", { class: "adhyatma-qa-grid" }, questions.map((q) =>
+      el("article", { class: "adhyatma-qa-card" }, [
+        el("div", { class: "adhyatma-qa-top" }, [
+          el("span", { class: "adhyatma-qa-pill", text: q.tag }),
+          el("span", { class: "adhyatma-qa-sanskrit", text: q.sanskrit })
+        ]),
+        el("h3", { text: q.heading }),
+        el("p", { class: "adhyatma-qa-summary", text: q.summary }),
+        el("ul", { class: "adhyatma-qa-list" }, q.points.map((pt) => el("li", { text: pt })))
+      ])
+    ));
+  }
+
+  function renderAdhyatmaOverview() {
+    const host = document.getElementById("adhyatmaOverviewContent");
+    const data = window.ADHYATMA_DATA && window.ADHYATMA_DATA.overview;
+    if (!host || !data) return;
+
+    const header = el("div", { class: "adhyatma-header" }, [
+      el("span", { class: "adhyatma-eyebrow", text: data.eyebrow }),
+      el("h2", { text: data.title }),
+      el("p", { class: "adhyatma-intro", text: data.intro })
+    ]);
+
+    const pathsHead = el("div", { class: "adhyatma-subhead" }, [
+      el("h3", { text: data.pathsTitle }),
+      el("p", { text: data.pathsSubtitle })
+    ]);
+
+    const pathsGrid = el("div", { class: "adhyatma-paths-grid" }, data.paths.map((p) =>
+      el("article", { class: "adhyatma-mini-card" }, [
+        el("div", { class: "adhyatma-mini-sanskrit", text: p.sanskrit }),
+        el("h4", { text: p.name }),
+        el("p", { text: p.desc })
+      ])
+    ));
+
+    const dailyHead = el("div", { class: "adhyatma-subhead" }, [
+      el("h3", { text: data.dailyTitle })
+    ]);
+
+    const dailyGrid = el("div", { class: "adhyatma-daily-grid" }, data.dailySteps.map((s) =>
+      el("article", { class: "adhyatma-mini-card" }, [
+        el("div", { class: "adhyatma-mini-sanskrit", text: `Step ${s.step} • ${s.time}` }),
+        el("p", { text: s.text })
+      ])
+    ));
+
+    const ctaRow = el("div", { class: "adhyatma-cta-row" }, [
+      el("button", {
+        type: "button",
+        class: "btn btn-primary",
+        text: "Explore Bhakti & Nava Vidha Bhakti →",
+        onclick: () => switchView("adhyatma-bhakti")
+      })
+    ]);
+
+    host.replaceChildren(
+      header,
+      buildAdhyatmaQuoteCard(data.sanskritQuote),
+      buildAdhyatmaQaGrid(data.questions),
+      pathsHead,
+      pathsGrid,
+      dailyHead,
+      dailyGrid,
+      ctaRow
+    );
+  }
+
+  function renderAdhyatmaBhakti() {
+    const host = document.getElementById("adhyatmaBhaktiContent");
+    const data = window.ADHYATMA_DATA && window.ADHYATMA_DATA.bhakti;
+    if (!host || !data) return;
+
+    const header = el("div", { class: "adhyatma-header" }, [
+      el("span", { class: "adhyatma-eyebrow", text: data.eyebrow }),
+      el("h2", { text: data.title }),
+      el("p", { class: "adhyatma-intro", text: data.intro })
+    ]);
+
+    const navaHead = el("div", { class: "adhyatma-subhead" }, [
+      el("h3", { text: data.navaTitle }),
+      el("p", { text: data.navaSubtitle })
+    ]);
+
+    const navaGrid = el("div", { class: "nava-bhakti-grid" }, data.navaForms.map((f) =>
+      el("article", { class: "nava-bhakti-card" }, [
+        el("div", { class: "nava-bhakti-head" }, [
+          el("span", { class: "nava-num-badge", text: `Form ${f.num}` }),
+          el("span", { class: "nava-sanskrit", text: f.sanskrit })
+        ]),
+        el("h4", { text: f.name }),
+        el("p", { class: "nava-sub", text: f.meaning }),
+        el("p", { class: "nava-desc", text: f.desc }),
+        el("div", { class: "nava-meta" }, [
+          el("span", { class: "nava-exemplar", text: f.exemplar }),
+          el("span", { text: `Practice: ${f.practice}` })
+        ])
+      ])
+    ));
+
+    host.replaceChildren(
+      header,
+      buildAdhyatmaQuoteCard(data.sanskritQuote),
+      buildAdhyatmaQaGrid(data.questions),
+      navaHead,
+      buildAdhyatmaQuoteCard(data.navaVerse),
+      navaGrid
+    );
+  }
+
   // Boot
   applyTheme();
   syncLangSwitchers();
@@ -5279,7 +5413,8 @@
   updateMiniPlayer();
   const initialHash = (window.location && window.location.hash ? window.location.hash.replace("#", "").trim() : "");
   if ([
-    "about", "explore", "map", "rudra", "astro", "mahadev-stotras", "live", "yatra",
+    "about", "adhyatma-overview", "adhyatma-bhakti",
+    "explore", "map", "rudra", "astro", "mahadev-stotras", "live", "yatra",
     "vishnu-explore", "vishnu-map", "vishnu-seva", "vishnu-stotras", "vishnu-live", "vishnu-yatra",
     "shakti-explore", "shakti-map", "shakti-puja", "shakti-stotras", "shakti-live", "shakti-yatra",
     "ganapati-explore", "ganapati-map", "ganapati-ashtavinayak", "ganapati-puja", "ganapati-stotras", "ganapati-live", "ganapati-yatra"

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Serif+Devanagari:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261233" />
+  <link rel="stylesheet" href="styles.css?v=20261236" />
 </head>
 <body>
   <!-- FULL-PAGE COSMIC BACKGROUND (ZERO TEXT, NASA HUBBLE PILLARS OF CREATION + 60FPS STARFIELD) -->
@@ -33,6 +33,7 @@
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
         <button class="nav-btn active" data-nav="about" id="topNavAbout">About Us</button>
+        <button class="nav-btn" data-nav="adhyatma-overview" id="topNavAdhyatma">Adhyatma</button>
         <button class="nav-btn" data-nav="explore" id="topNavMahadev">Mahadev</button>
         <button class="nav-btn" data-nav="vishnu-explore" id="topNavMahavishnu">Mahavishnu</button>
         <button class="nav-btn" data-nav="shakti-explore" id="topNavShakti">Shakti</button>
@@ -41,6 +42,17 @@
       </nav>
     </div>
   </header>
+
+  <!-- UNIFIED SUB-NAVIGATION FOR ADHYATMA SECTION -->
+  <div class="subnav-bar" id="adhyatmaSubnav" hidden aria-label="Adhyatma sections">
+    <div class="container subnav-inner">
+      <span class="subnav-label">Adhyatma</span>
+      <nav class="subnav-links" aria-label="Adhyatma tabs">
+        <button class="subnav-btn active" data-nav="adhyatma-overview">Adhyatma</button>
+        <button class="subnav-btn" data-nav="adhyatma-bhakti">Bhakti</button>
+      </nav>
+    </div>
+  </div>
 
   <!-- UNIFIED SUB-NAVIGATION FOR MAHADEV SECTION -->
   <div class="subnav-bar" id="mahadevSubnav" hidden aria-label="Mahadev sections">
@@ -937,6 +949,20 @@
         <div class="rudra-inner" id="ganapatiStotrasContent"></div>
       </div>
     </section>
+
+    <!-- ADHYATMA OVERVIEW VIEW -->
+    <section class="view-panel" id="view-adhyatma-overview" aria-label="What is Adhyatma — Complete Guide">
+      <div class="rudra-stage adhyatma-stage adhyatma-theme-inner">
+        <div class="rudra-inner" id="adhyatmaOverviewContent"></div>
+      </div>
+    </section>
+
+    <!-- ADHYATMA BHAKTI SUBTAB VIEW -->
+    <section class="view-panel" id="view-adhyatma-bhakti" aria-label="Bhakti and Nava Vidha Bhakti Guide">
+      <div class="rudra-stage adhyatma-stage adhyatma-theme-bhakti">
+        <div class="rudra-inner" id="adhyatmaBhaktiContent"></div>
+      </div>
+    </section>
   </main>
 
   <!-- TEMPLE DETAIL MODAL -->
@@ -1019,6 +1045,7 @@
   <script src="rudrabhishek-data.js?v=20261229"></script>
   <script src="astrology-data.js?v=20261229"></script>
   <script src="stotras-data.js?v=20261235"></script>
-  <script src="app.js?v=20261235"></script>
+  <script src="adhyatma-data.js?v=20261236"></script>
+  <script src="app.js?v=20261236"></script>
 </body>
 </html>
