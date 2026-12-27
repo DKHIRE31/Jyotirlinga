@@ -301,6 +301,73 @@ img { max-width: 100%; display: block; }
 }
 .topbar .icon-btn:hover { background: rgba(255, 240, 214, 0.2); }
 
+/* Top-Right Site Language Switcher (EN | हिन्दी | मराठी) */
+.lang-site-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  margin-left: 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 218, 152, 0.45);
+  background: rgba(255, 238, 204, 0.1);
+  flex-shrink: 0;
+}
+.lang-site-btn {
+  border: 0;
+  background: transparent;
+  color: rgba(255, 244, 224, 0.88);
+  font-family: "Plus Jakarta Sans", "Noto Serif Devanagari", system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 7px 10px;
+  min-height: 30px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+.lang-site-btn:hover {
+  background: rgba(255, 236, 204, 0.18);
+  color: #ffffff;
+}
+.lang-site-btn.active {
+  background: #d45d2a;
+  color: #fffaf3;
+  box-shadow: 0 2px 10px rgba(212, 93, 42, 0.42);
+}
+.lang-site-btn:focus-visible {
+  outline: 2px solid #ffd884;
+  outline-offset: 2px;
+}
+
+/* Hide Google Translate injected toolbar & tooltips for a seamless experience */
+.goog-te-banner-frame,
+.goog-te-balloon-frame,
+#goog-gt-tt,
+.goog-te-gadget,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+iframe.goog-te-menu-frame,
+iframe.skiptranslate {
+  display: none !important;
+  visibility: hidden !important;
+}
+body { top: 0 !important; }
+.goog-text-highlight {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+@media (max-width: 720px) {
+  .lang-site-switcher {
+    margin-left: 0;
+  }
+  .lang-site-btn {
+    padding: 6px 9px;
+    font-size: 0.75rem;
+  }
+}
+
 .icon-btn {
   width: 40px;
   height: 40px;

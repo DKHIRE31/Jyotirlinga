@@ -415,6 +415,9 @@
     if (target === "ganapati-stotras") renderStotrasSection("ganapati", "ganapatiStotrasContent");
     if (target === "ganapati-live") renderGanapatiLiveAudio();
     if (target === "ganapati-yatra") renderGanapatiPlanner();
+    if (window.ADHYATMA_I18N && window.ADHYATMA_I18N.reapply) {
+      window.ADHYATMA_I18N.reapply();
+    }
   }
 
   // Audio Guide Controller (Neural storytelling MP3s in EN-IN / Hindi / Marathi with Web Speech fallback)
@@ -5764,6 +5767,9 @@
   updateMiniPlayer();
   if (window.ADHYATMA_ACCOUNT && window.ADHYATMA_ACCOUNT.init) {
     window.ADHYATMA_ACCOUNT.init();
+  }
+  if (window.ADHYATMA_I18N && window.ADHYATMA_I18N.init) {
+    window.ADHYATMA_I18N.init();
   }
   const initialHash = (window.location && window.location.hash ? window.location.hash.replace("#", "").trim() : "");
   if ([
