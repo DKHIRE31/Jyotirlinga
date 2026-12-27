@@ -105,9 +105,9 @@ window.GANAPATI_DATA = {
         checkInTips: "Arrive by 6:00 AM on Tuesdays or Sankashti Chaturthi for unhurried sanctum darshan."
       },
       liveDarshan: {
-        status: "TIMED_AARTI",
-        label: "Festival Telecast",
-        streamUrl: "https://chinchwaddevasthan.org",
+        status: "UNAVAILABLE",
+        label: "No verified live link",
+        streamUrl: "",
         timingNote: "Open 5:00 AM – 10:00 PM daily; Maghi & Bhadrapada Ganesh Chaturthi draw lakhs",
         channelNote: "Official updates published by Shree Morya Gosavi Chinchwad Devasthan Trust."
       },
@@ -180,9 +180,9 @@ window.GANAPATI_DATA = {
         checkInTips: "Cross the Bhima bridge carefully from Daund side; morning darshan avoids midday Deccan heat."
       },
       liveDarshan: {
-        status: "TIMED_AARTI",
-        label: "Daily Worship Schedule",
-        streamUrl: "https://chinchwaddevasthan.org",
+        status: "UNAVAILABLE",
+        label: "No verified live link",
+        streamUrl: "",
         timingNote: "Open 5:00 AM – 10:00 PM; peaceful riverside mornings",
         channelNote: "Official trust updates published on chinchwaddevasthan.org."
       },
@@ -252,9 +252,9 @@ window.GANAPATI_DATA = {
         checkInTips: "Park in the marked Sansthan lots just outside town during weekend Ashtavinayak bus rushes."
       },
       liveDarshan: {
-        status: "TIMED_AARTI",
-        label: "Sansthan Schedule",
-        streamUrl: "https://ballaleshwar.com",
+        status: "UNAVAILABLE",
+        label: "No verified live link",
+        streamUrl: "",
         timingNote: "Open 5:30 AM – 10:30 PM; equinox sunbeams greet the sanctum",
         channelNote: "Official trust announcements posted at ballaleshwar.com."
       },
@@ -399,9 +399,9 @@ window.GANAPATI_DATA = {
         checkInTips: "Sankashti and weekends get bustling; reach early around 6:30 AM for peaceful wooden mandapam meditation."
       },
       liveDarshan: {
-        status: "TIMED_AARTI",
-        label: "Daily Worship",
-        streamUrl: "https://chinchwaddevasthan.org",
+        status: "UNAVAILABLE",
+        label: "No verified live link",
+        streamUrl: "",
         timingNote: "Open 5:30 AM – 10:00 PM daily",
         channelNote: "Official updates managed by Chinchwad Devasthan Trust."
       },
@@ -472,9 +472,9 @@ window.GANAPATI_DATA = {
         checkInTips: "Climb early morning (7:00 AM) before sun warms the 283 basalt steps; elderly pilgrims can hire official doli carriers at the lower counter."
       },
       liveDarshan: {
-        status: "TIMED_AARTI",
-        label: "Sunlight Cave Hours",
-        streamUrl: "https://lenyadri.org.in",
+        status: "UNAVAILABLE",
+        label: "No verified live link",
+        streamUrl: "",
         timingNote: "Open ~5:30 AM – 6:30 PM (closes dusk due to ASI cave rules & minimal artificial lighting)",
         channelNote: "Plan arrival BEFORE 5:00 PM so you ascend and descend the 283 steps safely in daylight!"
       },
@@ -546,9 +546,9 @@ window.GANAPATI_DATA = {
         checkInTips: "Overnight halts between Day 1 & Day 2 of Ashtavinayak fit naturally here at Ozar's peaceful trust complex."
       },
       liveDarshan: {
-        status: "TIMED_AARTI",
-        label: "Evening Open Till 10 PM",
-        streamUrl: "https://vighnaharozar.org",
+        status: "UNAVAILABLE",
+        label: "No verified live link",
+        streamUrl: "",
         timingNote: "Open 5:00 AM – 10:30 PM; luminous twilight Deepamala courtyard",
         channelNote: "Official festival & trust bulletins posted on vighnaharozar.org."
       },
@@ -619,9 +619,9 @@ window.GANAPATI_DATA = {
         checkInTips: "Pairs cleanly as Stop #8 right before heading south back via Shikrapur–Uruli Kanchan to Morgaon to close the Parikrama."
       },
       liveDarshan: {
-        status: "LIVE_24X7",
-        label: "Official Live Portal",
-        streamUrl: "https://mahaganapatiranjangaon.in",
+        status: "UNAVAILABLE",
+        label: "No verified live link",
+        streamUrl: "",
         timingNote: "Open 5:00 AM – 10:00 PM; live stream available on mahaganapatiranjangaon.in",
         channelNote: "Official broadcast hosted by Shree Kshetra Ranjangaon Mahaganapati Sansthan."
       },
@@ -1045,9 +1045,9 @@ window.GANAPATI_DATA = {
         checkInTips: "Arrive early morning before 8:00 AM on Wednesdays when festive queues swell."
       },
       liveDarshan: {
-        status: "LIVE_24X7",
-        label: "Official Webcast",
-        streamUrl: "https://khajranaganesh.in",
+        status: "UNAVAILABLE",
+        label: "No verified live link",
+        streamUrl: "",
         timingNote: "Open 5:00 AM – 11:30 PM daily",
         channelNote: "Official live stream & notices hosted on khajranaganesh.in."
       },
@@ -1255,9 +1255,9 @@ window.GANAPATI_DATA = {
         checkInTips: "Pairs seamlessly on a single morning drive from Tirupati Tirumala via Pakala–Chittoor."
       },
       liveDarshan: {
-        status: "TIMED_AARTI",
-        label: "Festival Live & Schedule",
-        streamUrl: "https://aptemples.ap.gov.in",
+        status: "UNAVAILABLE",
+        label: "No verified live link",
+        streamUrl: "",
         timingNote: "Open 4:00 AM – 9:30 PM daily",
         channelNote: "21-day Brahmotsavam begins on Vinayaka Chavithi."
       },
@@ -1467,9 +1467,9 @@ window.GANAPATI_DATA = {
         checkInTips: "Just 2 minutes walk from Sri Aurobindo Ashram and Puducherry Promenade Beach."
       },
       liveDarshan: {
-        status: "TIMED_AARTI",
-        label: "Open All Day",
-        streamUrl: "https://manakulavinayagar.py.gov.in",
+        status: "UNAVAILABLE",
+        label: "No verified live link",
+        streamUrl: "",
         timingNote: "Open 5:45 AM – 12:30 PM & 4:00 PM – 9:30 PM",
         channelNote: "Official updates published by Puducherry Hindu Religious Institutions."
       },
@@ -1538,9 +1538,9 @@ window.GANAPATI_DATA = {
         checkInTips: "Pairs effortlessly in a single Karavali coastal triangle: Idagunji → Murdeshwar → Gokarna!"
       },
       liveDarshan: {
-        status: "TIMED_AARTI",
-        label: "Open Daily",
-        streamUrl: "https://idagunjitemple.org",
+        status: "UNAVAILABLE",
+        label: "No verified live link",
+        streamUrl: "",
         timingNote: "Open 6:00 AM – 1:00 PM & 3:00 PM – 8:30 PM",
         channelNote: "Midday Annaprasadam welcomes all visitors calmly."
       },

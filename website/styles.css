@@ -530,6 +530,34 @@ img { max-width: 100%; display: block; }
   color: #ffd89e;
 }
 .seq-badge.light { background: var(--gold-soft); color: var(--gold-on); }
+.card-visit-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 1.5px solid rgba(255, 255, 255, 0.78);
+  background: rgba(24, 15, 10, 0.62);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  backdrop-filter: blur(4px);
+}
+.card-visit-btn:hover {
+  background: rgba(30, 142, 90, 0.72);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+.card-visit-btn.is-visited {
+  background: var(--live);
+  border-color: #d6ffe9;
+  color: #ffffff;
+  box-shadow: 0 2px 10px rgba(30, 142, 90, 0.45);
+}
 .live-badge {
   display: inline-flex;
   align-items: center;

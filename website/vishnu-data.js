@@ -1573,9 +1573,9 @@ window.MAHAVISHNU_DATA = {
         checkInTips: "Free APSRTC shuttle buses run up the ghat road from Simhachalam Foothills."
       },
       liveDarshan: {
-        status: "FESTIVAL_ONLY",
-        label: "Chandanotsavam Live",
-        streamUrl: "https://aptemples.ap.gov.in",
+        status: "UNAVAILABLE",
+        label: "No verified live link",
+        streamUrl: "",
         timingNote: "Continuous daily darshan; Akshaya Tritiya Nijaroopa Darshan televised state-wide",
         channelNote: "Official details published by Simhachalam Devasthanam."
       },
@@ -1745,9 +1745,9 @@ window.MAHAVISHNU_DATA = {
         checkInTips: "Private vehicles use multi-level foothills parking or permitted hill slots; battery buggies assist elders."
       },
       liveDarshan: {
-        status: "TIMED_AARTI",
-        label: "Festival Telecast",
-        streamUrl: "https://yadadritemple.telangana.gov.in",
+        status: "UNAVAILABLE",
+        label: "No verified live link",
+        streamUrl: "",
         timingNote: "Morning & evening pujas daily; Swati Nakshatra & Brahmotsavam broadcasts",
         channelNote: "Official updates published on yadadritemple.telangana.gov.in."
       },
@@ -1831,9 +1831,9 @@ window.MAHAVISHNU_DATA = {
         checkInTips: "Stay near the Godavari ghats for peaceful dawn bathing and morning Suprabhatam."
       },
       liveDarshan: {
-        status: "TIMED_AARTI",
-        label: "Navami Live Telecast",
-        streamUrl: "https://bhadrachalamonline.com",
+        status: "UNAVAILABLE",
+        label: "No verified live link",
+        streamUrl: "",
         timingNote: "Daily morning & evening Nitya Kalyanam timings; grand Sri Rama Navami telecast",
         channelNote: "Official streaming links shared on bhadrachalamonline.com."
       },

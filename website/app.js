@@ -732,7 +732,22 @@
               el("span", { class: "seq-badge", text: String(t.order).padStart(2, "0") }),
               el("div", { style: "display:flex; gap:6px; align-items:center;" }, [
                 (t.liveDarshan.status === "LIVE_24X7" || t.liveDarshan.status === "SEASONAL") && liveBadgeEl(t, true),
-                isVis && el("span", { class: "seq-badge", style: "background:var(--live); color:#fff;", text: "✓" }),
+                el("button", {
+                  type: "button",
+                  class: `card-visit-btn${isVis ? " is-visited" : ""}`,
+                  "aria-label": isVis ? `Mark ${t.name} as unvisited` : `Mark ${t.name} as visited`,
+                  "aria-pressed": String(isVis),
+                  title: isVis ? "Visited (click to undo)" : "Mark as visited",
+                  text: "✓",
+                  onclick: (e) => {
+                    e.stopPropagation();
+                    if (state.visited.has(t.id)) { state.visited.delete(t.id); showToast(`Removed ${t.name} from visited`); }
+                    else { state.visited.add(t.id); showToast(`Marked ${t.name} as visited ✓`); }
+                    persist();
+                    updateHeroStats();
+                    renderExplore();
+                  },
+                }),
               ]),
             ]),
             el("div", { class: "card-title-overlay" }, [
@@ -2436,7 +2451,22 @@
               el("span", { class: "seq-badge", text: String(t.order).padStart(2, "0") }),
               el("div", { style: "display:flex; gap:6px; align-items:center;" }, [
                 (t.liveDarshan.status === "LIVE_24X7" || t.liveDarshan.status === "SEASONAL") && liveBadgeEl(t, true),
-                isVis && el("span", { class: "seq-badge", style: "background:var(--live); color:#fff;", text: "✓" }),
+                el("button", {
+                  type: "button",
+                  class: `card-visit-btn${isVis ? " is-visited" : ""}`,
+                  "aria-label": isVis ? `Mark ${t.name} as unvisited` : `Mark ${t.name} as visited`,
+                  "aria-pressed": String(isVis),
+                  title: isVis ? "Visited (click to undo)" : "Mark as visited",
+                  text: "✓",
+                  onclick: (e) => {
+                    e.stopPropagation();
+                    if (state.vishnu.visited.has(t.id)) { state.vishnu.visited.delete(t.id); showToast(`Removed ${t.name} from visited`); }
+                    else { state.vishnu.visited.add(t.id); showToast(`Marked ${t.name} as visited ✓`); }
+                    persist();
+                    updateHeroStats();
+                    renderVishnuExplore();
+                  },
+                }),
               ]),
             ]),
             el("div", { class: "card-title-overlay" }, [
@@ -3066,7 +3096,22 @@
               el("span", { class: "seq-badge", text: String(t.order).padStart(2, "0") }),
               el("div", { style: "display:flex; gap:6px; align-items:center;" }, [
                 (t.liveDarshan.status === "LIVE_24X7" || t.liveDarshan.status === "SEASONAL") && liveBadgeEl(t, true),
-                isVis && el("span", { class: "seq-badge", style: "background:var(--live); color:#fff;", text: "✓" }),
+                el("button", {
+                  type: "button",
+                  class: `card-visit-btn${isVis ? " is-visited" : ""}`,
+                  "aria-label": isVis ? `Mark ${t.name} as unvisited` : `Mark ${t.name} as visited`,
+                  "aria-pressed": String(isVis),
+                  title: isVis ? "Visited (click to undo)" : "Mark as visited",
+                  text: "✓",
+                  onclick: (e) => {
+                    e.stopPropagation();
+                    if (state.shakti.visited.has(t.id)) { state.shakti.visited.delete(t.id); showToast(`Removed ${t.name} from visited`); }
+                    else { state.shakti.visited.add(t.id); showToast(`Marked ${t.name} as visited ✓`); }
+                    persist();
+                    updateHeroStats();
+                    renderShaktiExplore();
+                  },
+                }),
               ]),
             ]),
             el("div", { class: "card-title-overlay" }, [
@@ -3697,7 +3742,22 @@
               el("div", { style: "display:flex; gap:6px; align-items:center;" }, [
                 t.ashtavinayakOrder && el("span", { class: "seq-badge", style: "background:rgba(244,168,67,0.92); color:#1d1007;", text: `Ashtavinayak #${t.ashtavinayakOrder}` }),
                 (t.liveDarshan.status === "LIVE_24X7" || t.liveDarshan.status === "SEASONAL") && liveBadgeEl(t, true),
-                isVis && el("span", { class: "seq-badge", style: "background:var(--live); color:#fff;", text: "✓" }),
+                el("button", {
+                  type: "button",
+                  class: `card-visit-btn${isVis ? " is-visited" : ""}`,
+                  "aria-label": isVis ? `Mark ${t.name} as unvisited` : `Mark ${t.name} as visited`,
+                  "aria-pressed": String(isVis),
+                  title: isVis ? "Visited (click to undo)" : "Mark as visited",
+                  text: "✓",
+                  onclick: (e) => {
+                    e.stopPropagation();
+                    if (state.ganapati.visited.has(t.id)) { state.ganapati.visited.delete(t.id); showToast(`Removed ${t.name} from visited`); }
+                    else { state.ganapati.visited.add(t.id); showToast(`Marked ${t.name} as visited ✓`); }
+                    persist();
+                    updateHeroStats();
+                    renderGanapatiExplore();
+                  },
+                }),
               ]),
             ]),
             el("div", { class: "card-title-overlay" }, [
@@ -5556,33 +5616,12 @@
       ])
     ));
 
-    const tableCard = el("div", { class: "courses-table-card" }, [
-      el("div", { class: "courses-table-head" }, [
-        el("h3", { text: data.tableTitle }),
-        el("p", { text: data.tableSubtitle })
-      ]),
-      el("div", { class: "courses-table-wrap" }, [
-        el("table", { class: "courses-table" }, [
-          el("thead", {}, [
-            el("tr", {}, data.tableHeaders.map((h) => el("th", { text: h })))
-          ]),
-          el("tbody", {}, data.tableRows.map((row) =>
-            el("tr", {}, [
-              el("td", { text: row.course }),
-              el("td", { text: row.format }),
-              el("td", { text: row.notes })
-            ])
-          ))
-        ])
-      ])
-    ]);
-
     const noteBanner = el("div", { class: "courses-note-banner" }, [
       el("strong", { text: "Early Access: " }),
       el("span", { text: "Click “Register Interest” on any course above to send us a quick note via the Reach Out form — we will notify you first as each program opens." })
     ]);
 
-    host.replaceChildren(header, filterRow, grid, tableCard, noteBanner);
+    host.replaceChildren(header, filterRow, grid, noteBanner);
   }
 
   // Public bridge for Account / Login & Cloud Sync module (account.js)

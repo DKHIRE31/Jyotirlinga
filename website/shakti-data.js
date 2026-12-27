@@ -1350,9 +1350,9 @@ window.SHAKTI_DATA = {
         checkInTips: "Private cars park at Nanduri base on peak days; state MSRTC shuttle buses ascend to Gad safely."
       },
       liveDarshan: {
-        status: "LIVE_24X7",
-        label: "Live Darshan",
-        streamUrl: "https://saptashrungimata.org",
+        status: "UNAVAILABLE",
+        label: "No verified live link",
+        streamUrl: "",
         timingNote: "Open 5:00 AM – 9:30 PM daily",
         channelNote: "Official live stream & trust updates hosted on saptashrungimata.org."
       },
@@ -1569,9 +1569,9 @@ window.SHAKTI_DATA = {
         checkInTips: "Early morning hours before 7:00 AM offer cool stair climbing and short ropeway queues."
       },
       liveDarshan: {
-        status: "TIMED_AARTI",
-        label: "Daily Timings",
-        streamUrl: "https://maihardevi.mp.gov.in",
+        status: "UNAVAILABLE",
+        label: "No verified live link",
+        streamUrl: "",
         timingNote: "Open 5:00 AM – 9:30 PM (4:00 AM during Navaratri)",
         channelNote: "Official updates published at maihardevi.mp.gov.in."
       },
@@ -1787,9 +1787,9 @@ window.SHAKTI_DATA = {
         checkInTips: "Climb or pause midway on the 1,000-step trail to see the massive 1659 monolithic granite Nandi."
       },
       liveDarshan: {
-        status: "TIMED_AARTI",
-        label: "Official Schedule",
-        streamUrl: "https://chamundeshwaritemple.karnataka.gov.in",
+        status: "UNAVAILABLE",
+        label: "No verified live link",
+        streamUrl: "",
         timingNote: "Open 7:30 AM – 2:00 PM • 3:30 PM – 6:00 PM • 7:30 PM – 9:00 PM",
         channelNote: "Ashadha Fridays and Mysore Dasara feature extraordinary floral chariot processions."
       },
