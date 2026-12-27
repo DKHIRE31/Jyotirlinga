@@ -1,30 +1,18 @@
 /*
- * अध्यात्म — Optional Firebase Web Configuration
- * --------------------------------------------
- * To activate REAL Google Sign-In, passwordless Email Link, Phone OTP (+91),
- * and cross-device Firestore cloud sync for your GitHub Pages website:
- *
- * 1. Go to https://console.firebase.google.com/ and create a free project.
- * 2. Add a Web App (</>) and copy the firebaseConfig values below.
- * 3. In Authentication -> Sign-in method, enable:
- *      - Google
- *      - Email/Password -> turn ON "Email link (passwordless sign-in)"
- *      - Phone (optional; requires Firebase Blaze plan for SMS OTP quota)
- * 4. In Authentication -> Settings -> Authorized domains, add your domain
- *    (e.g., dkhire31.github.io and your custom domain).
- * 5. Create a Firestore Database (Production mode) with rule:
- *      match /users/{userId} {
- *        allow read, write: if request.auth != null && request.auth.uid == userId;
- *      }
- *
- * While these fields are empty, the website honestly runs in On-Device Profile
- * mode (saved locally in this browser) with zero fake OTPs or simulated cloud sync.
+ * अध्यात्म — Firebase Web Configuration
+ * -------------------------------------
+ * Enables real Google Sign-In, passwordless Email Link, optional Phone OTP,
+ * and cross-device Firestore cloud sync for the GitHub Pages website.
+ * Note: Firebase Web config keys are public identifiers by design; security
+ * is enforced by your Firestore Security Rules and Authorized Domains in
+ * the Firebase Console (project: adhyatma-aaadf).
  */
 window.ADHYATMA_FIREBASE_CONFIG = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyBqAWblyxkwkGdiT33D7n1I0R-0VJHuec8",
+  authDomain: "adhyatma-aaadf.firebaseapp.com",
+  projectId: "adhyatma-aaadf",
+  storageBucket: "adhyatma-aaadf.firebasestorage.app",
+  messagingSenderId: "106035096885",
+  appId: "1:106035096885:web:70a4848dcda342ff26b07c",
+  measurementId: "G-57B3E0ZMKS"
 };
