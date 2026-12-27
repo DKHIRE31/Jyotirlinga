@@ -153,6 +153,13 @@
       srcKey: null,
       fallbackMode: !("speechSynthesis" in window),
     },
+    profile: Object.assign(
+      { name: "", email: "", phone: "", homeCity: "", localActive: false, reminders: {} },
+      saved.profile || {}
+    ),
+    favoriteStotras: new Set(Array.isArray(saved.favoriteStotras) ? saved.favoriteStotras : []),
+    courseInterests: Array.isArray(saved.courseInterests) ? saved.courseInterests : [],
+    lastAudio: saved.lastAudio || null,
   };
 
   const AUDIO_LANGS = {
@@ -167,47 +174,55 @@
     return { title: ch.title, script: ch.script, src: ch.audio && ch.audio.en };
   }
 
-  function persist() {
+  function buildSnapshotObject() {
+    return {
+      theme: state.theme,
+      visited: [...state.visited],
+      bookmarked: [...state.bookmarked],
+      notes: state.notes,
+      draftTitle: state.draftTitle,
+      draftIds: state.draftIds,
+      savedTrips: state.savedTrips,
+      speechRate: state.audio.rate,
+      audioLang: state.audio.lang,
+      vishnu: {
+        visited: [...state.vishnu.visited],
+        bookmarked: [...state.vishnu.bookmarked],
+        notes: state.vishnu.notes,
+        draftTitle: state.vishnu.draftTitle,
+        draftIds: state.vishnu.draftIds,
+        savedTrips: state.vishnu.savedTrips,
+      },
+      shakti: {
+        visited: [...state.shakti.visited],
+        bookmarked: [...state.shakti.bookmarked],
+        notes: state.shakti.notes,
+        draftTitle: state.shakti.draftTitle,
+        draftIds: state.shakti.draftIds,
+        savedTrips: state.shakti.savedTrips,
+      },
+      ganapati: {
+        visited: [...state.ganapati.visited],
+        bookmarked: [...state.ganapati.bookmarked],
+        notes: state.ganapati.notes,
+        draftTitle: state.ganapati.draftTitle,
+        draftIds: state.ganapati.draftIds,
+        savedTrips: state.ganapati.savedTrips,
+      },
+      profile: Object.assign({}, state.profile),
+      favoriteStotras: [...state.favoriteStotras],
+      courseInterests: state.courseInterests,
+      lastAudio: state.lastAudio,
+    };
+  }
+
+  function persist(skipAccountNotify = false) {
     try {
-      localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify({
-          theme: state.theme,
-          visited: [...state.visited],
-          bookmarked: [...state.bookmarked],
-          notes: state.notes,
-          draftTitle: state.draftTitle,
-          draftIds: state.draftIds,
-          savedTrips: state.savedTrips,
-          speechRate: state.audio.rate,
-          audioLang: state.audio.lang,
-          vishnu: {
-            visited: [...state.vishnu.visited],
-            bookmarked: [...state.vishnu.bookmarked],
-            notes: state.vishnu.notes,
-            draftTitle: state.vishnu.draftTitle,
-            draftIds: state.vishnu.draftIds,
-            savedTrips: state.vishnu.savedTrips,
-          },
-          shakti: {
-            visited: [...state.shakti.visited],
-            bookmarked: [...state.shakti.bookmarked],
-            notes: state.shakti.notes,
-            draftTitle: state.shakti.draftTitle,
-            draftIds: state.shakti.draftIds,
-            savedTrips: state.shakti.savedTrips,
-          },
-          ganapati: {
-            visited: [...state.ganapati.visited],
-            bookmarked: [...state.ganapati.bookmarked],
-            notes: state.ganapati.notes,
-            draftTitle: state.ganapati.draftTitle,
-            draftIds: state.ganapati.draftIds,
-            savedTrips: state.ganapati.savedTrips,
-          },
-        })
-      );
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(buildSnapshotObject()));
     } catch {}
+    if (!skipAccountNotify && window.ADHYATMA_ACCOUNT && window.ADHYATMA_ACCOUNT.notifyDataChanged) {
+      window.ADHYATMA_ACCOUNT.notifyDataChanged();
+    }
   }
 
   // Geo utilities (mirrors GeoUtils.kt)
@@ -300,15 +315,16 @@
     const shaktiViews = new Set(["shakti-explore", "shakti-map", "shakti-puja", "shakti-stotras", "shakti-live", "shakti-yatra"]);
     const ganapatiViews = new Set(["ganapati-explore", "ganapati-map", "ganapati-ashtavinayak", "ganapati-puja", "ganapati-stotras", "ganapati-live", "ganapati-yatra"]);
     const mahadevViews = new Set(["explore", "map", "rudra", "astro", "mahadev-stotras", "live", "yatra"]);
-    const target = view === "about" || view === "courses" || adhyatmaViews.has(view) || vishnuViews.has(view) || shaktiViews.has(view) || ganapatiViews.has(view) || mahadevViews.has(view) ? view : "about";
+    const target = view === "about" || view === "courses" || view === "account" || adhyatmaViews.has(view) || vishnuViews.has(view) || shaktiViews.has(view) || ganapatiViews.has(view) || mahadevViews.has(view) ? view : "about";
     state.view = target;
     document.querySelectorAll(".view-panel").forEach((p) => p.classList.remove("active"));
     const panel = document.getElementById(`view-${target}`);
     if (panel) panel.classList.add("active");
 
-    // Top-level nav: About Us | Ganapati | Mahadev | Mahavishnu | Shakti | Adhyatma | Courses
+    // Top-level nav: About Us | Ganapati | Mahadev | Mahavishnu | Shakti | Adhyatma | Courses | Account
     const isAbout = target === "about";
     const isCourses = target === "courses";
+    const isAccount = target === "account";
     const isAdhyatma = adhyatmaViews.has(target);
     const isVishnu = vishnuViews.has(target);
     const isShakti = shaktiViews.has(target);
@@ -317,6 +333,7 @@
 
     const topAbout = document.getElementById("topNavAbout");
     const topCourses = document.getElementById("topNavCourses");
+    const topAccount = document.getElementById("topNavAccount");
     const topAdhyatma = document.getElementById("topNavAdhyatma");
     const topMahadev = document.getElementById("topNavMahadev");
     const topVishnu = document.getElementById("topNavMahavishnu");
@@ -324,6 +341,7 @@
     const topGanapati = document.getElementById("topNavGanapati");
     if (topAbout) topAbout.classList.toggle("active", isAbout);
     if (topCourses) topCourses.classList.toggle("active", isCourses);
+    if (topAccount) topAccount.classList.toggle("active", isAccount);
     if (topAdhyatma) topAdhyatma.classList.toggle("active", isAdhyatma);
     if (topMahadev) topMahadev.classList.toggle("active", isMahadev);
     if (topVishnu) topVishnu.classList.toggle("active", isVishnu);
@@ -369,6 +387,7 @@
     if (gHero) gHero.style.display = target === "ganapati-explore" ? "flex" : "none";
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (target === "courses") renderCourses();
+    if (target === "account" && window.ADHYATMA_ACCOUNT) window.ADHYATMA_ACCOUNT.render();
     if (target === "adhyatma-overview") renderAdhyatmaOverview();
     if (target === "adhyatma-bhakti") renderAdhyatmaBhakti();
     if (target === "explore") renderExplore();
@@ -513,6 +532,14 @@
     } else {
       fallbackSpeech(temple, ch);
     }
+    state.lastAudio = {
+      templeId: temple.id,
+      chapterIdx: state.audio.chapterIdx,
+      lang: state.audio.lang,
+      progress: state.audio.progress || 0,
+      updatedAt: new Date().toISOString()
+    };
+    persist();
     updateMiniPlayer();
     refreshAudioViews();
     if (state.modalTempleId === temple.id && state.modalTab === "media") renderModalTab();
@@ -535,6 +562,16 @@
     }
     if ("speechSynthesis" in window) {
       try { window.speechSynthesis.cancel(); } catch {}
+    }
+    if (state.audio.templeId) {
+      state.lastAudio = {
+        templeId: state.audio.templeId,
+        chapterIdx: state.audio.chapterIdx,
+        lang: state.audio.lang,
+        progress: state.audio.progress || 0,
+        updatedAt: new Date().toISOString()
+      };
+      persist();
     }
     updateMiniPlayer();
     refreshAudioViews();
@@ -5189,6 +5226,26 @@
       modeWrap.appendChild(btn);
     });
 
+    const favKey = `${deityKey}:${activeStotra.id}`;
+    const isFav = state.favoriteStotras.has(favKey);
+    const favBtn = el("button", {
+      type: "button",
+      class: `stotra-fav-btn${isFav ? " is-saved" : ""}`,
+      "aria-pressed": isFav ? "true" : "false",
+      text: isFav ? "★ Saved" : "☆ Save Favorite",
+      onclick: () => {
+        if (state.favoriteStotras.has(favKey)) {
+          state.favoriteStotras.delete(favKey);
+          showToast("Removed from stotra favorites.");
+        } else {
+          state.favoriteStotras.add(favKey);
+          showToast("Saved to your Account favorites!");
+        }
+        persist();
+        renderStotrasSection(deityKey, hostId);
+      }
+    });
+
     const copyBtn = el("button", {
       type: "button",
       class: "stotra-copy-btn",
@@ -5201,7 +5258,7 @@
         el("label", { class: "stotra-select-label", for: selectId, text: `Choose Stotra (${dataset.stotras.length} Available)` }),
         dropdown
       ]),
-      el("div", { class: "stotra-controls-right" }, [modeWrap, copyBtn])
+      el("div", { class: "stotra-controls-right" }, [modeWrap, favBtn, copyBtn])
     ]);
 
     const metaCard = el("article", { class: "stotra-meta-card" }, [
@@ -5413,6 +5470,15 @@
   let activeCourseFilter = "all";
 
   function openCourseInterest(course) {
+    if (course && course.id && !state.courseInterests.some((c) => c.id === course.id)) {
+      state.courseInterests.unshift({
+        id: course.id,
+        title: course.title,
+        format: course.format,
+        date: new Date().toISOString()
+      });
+      persist();
+    }
     switchView("about");
     setTimeout(() => {
       const topicEl = document.getElementById("contactTopic");
@@ -5525,15 +5591,150 @@
     host.replaceChildren(header, filterRow, grid, tableCard, noteBanner);
   }
 
+  // Public bridge for Account / Login & Cloud Sync module (account.js)
+  window.ADHYATMA_APP_BRIDGE = {
+    getSnapshot: () => buildSnapshotObject(),
+    applyCloudSnapshot: (cloudData) => {
+      if (!cloudData || typeof cloudData !== "object") return;
+      if (Array.isArray(cloudData.visited)) state.visited = new Set([...state.visited, ...cloudData.visited]);
+      if (Array.isArray(cloudData.bookmarked)) state.bookmarked = new Set([...state.bookmarked, ...cloudData.bookmarked]);
+      if (cloudData.notes) state.notes = Object.assign({}, state.notes, cloudData.notes);
+      if (Array.isArray(cloudData.savedTrips) && cloudData.savedTrips.length) state.savedTrips = cloudData.savedTrips;
+      if (cloudData.vishnu) {
+        if (Array.isArray(cloudData.vishnu.visited)) state.vishnu.visited = new Set([...state.vishnu.visited, ...cloudData.vishnu.visited]);
+        if (Array.isArray(cloudData.vishnu.bookmarked)) state.vishnu.bookmarked = new Set([...state.vishnu.bookmarked, ...cloudData.vishnu.bookmarked]);
+        if (cloudData.vishnu.notes) state.vishnu.notes = Object.assign({}, state.vishnu.notes, cloudData.vishnu.notes);
+        if (Array.isArray(cloudData.vishnu.savedTrips) && cloudData.vishnu.savedTrips.length) state.vishnu.savedTrips = cloudData.vishnu.savedTrips;
+      }
+      if (cloudData.shakti) {
+        if (Array.isArray(cloudData.shakti.visited)) state.shakti.visited = new Set([...state.shakti.visited, ...cloudData.shakti.visited]);
+        if (Array.isArray(cloudData.shakti.bookmarked)) state.shakti.bookmarked = new Set([...state.shakti.bookmarked, ...cloudData.shakti.bookmarked]);
+        if (cloudData.shakti.notes) state.shakti.notes = Object.assign({}, state.shakti.notes, cloudData.shakti.notes);
+        if (Array.isArray(cloudData.shakti.savedTrips) && cloudData.shakti.savedTrips.length) state.shakti.savedTrips = cloudData.shakti.savedTrips;
+      }
+      if (cloudData.ganapati) {
+        if (Array.isArray(cloudData.ganapati.visited)) state.ganapati.visited = new Set([...state.ganapati.visited, ...cloudData.ganapati.visited]);
+        if (Array.isArray(cloudData.ganapati.bookmarked)) state.ganapati.bookmarked = new Set([...state.ganapati.bookmarked, ...cloudData.ganapati.bookmarked]);
+        if (cloudData.ganapati.notes) state.ganapati.notes = Object.assign({}, state.ganapati.notes, cloudData.ganapati.notes);
+        if (Array.isArray(cloudData.ganapati.savedTrips) && cloudData.ganapati.savedTrips.length) state.ganapati.savedTrips = cloudData.ganapati.savedTrips;
+      }
+      if (Array.isArray(cloudData.favoriteStotras)) {
+        state.favoriteStotras = new Set([...state.favoriteStotras, ...cloudData.favoriteStotras]);
+      }
+      if (Array.isArray(cloudData.courseInterests) && cloudData.courseInterests.length) {
+        const seen = new Set(state.courseInterests.map((c) => c.id));
+        cloudData.courseInterests.forEach((c) => {
+          if (c && c.id && !seen.has(c.id)) {
+            state.courseInterests.push(c);
+            seen.add(c.id);
+          }
+        });
+      }
+      if (cloudData.lastAudio && cloudData.lastAudio.templeId) state.lastAudio = cloudData.lastAudio;
+      if (cloudData.profile) state.profile = Object.assign({}, state.profile, cloudData.profile);
+      if (cloudData.audioLang && AUDIO_LANGS[cloudData.audioLang]) {
+        state.audio.lang = cloudData.audioLang;
+        syncLangSwitchers();
+      }
+      persist(true);
+      updateHeroStats();
+    },
+    updateProfile: (patch) => {
+      state.profile = Object.assign({}, state.profile, patch || {});
+      persist();
+    },
+    setAudioLang: (lang) => setAudioLang(lang),
+    switchView: (view) => switchView(view),
+    openShrine: (id) => {
+      if (findTemple(id)) openModal(id, "overview");
+    },
+    getShrineMeta: (id) => {
+      const t = findTemple(id);
+      return t ? { id: t.id, name: t.name, city: t.city, state: t.state } : null;
+    },
+    resumeSavedAudio: () => {
+      if (!state.lastAudio || !state.lastAudio.templeId) return;
+      if (state.lastAudio.lang && AUDIO_LANGS[state.lastAudio.lang]) {
+        state.audio.lang = state.lastAudio.lang;
+        syncLangSwitchers();
+      }
+      playTempleChapter(state.lastAudio.templeId, state.lastAudio.chapterIdx || 0);
+    },
+    openStotra: (deityKey, stotraId, nav) => {
+      stotraUiState.selectedByDeity[deityKey] = stotraId;
+      switchView(nav);
+    },
+    toggleFavoriteStotra: (deityKey, stotraId) => {
+      const k = `${deityKey}:${stotraId}`;
+      if (state.favoriteStotras.has(k)) state.favoriteStotras.delete(k);
+      else state.favoriteStotras.add(k);
+      persist();
+    },
+    getDashboardStats: () => {
+      const mapShrine = (t, sec, tradition, traditionKey) => ({
+        id: t.id,
+        name: t.name,
+        city: t.city || "",
+        state: t.state || "",
+        tradition,
+        traditionKey,
+        visited: sec.visited.has(t.id),
+        bookmarked: sec.bookmarked.has(t.id),
+      });
+      return {
+        profile: state.profile,
+        traditions: [
+          { label: "Mahadev", cls: "is-mahadev", visited: state.visited.size, total: TEMPLES.length, plannerNav: "yatra" },
+          { label: "Mahavishnu", cls: "is-vishnu", visited: state.vishnu.visited.size, total: V_TEMPLES.length, plannerNav: "vishnu-yatra" },
+          { label: "Shakti", cls: "is-shakti", visited: state.shakti.visited.size, total: S_TEMPLES.length, plannerNav: "shakti-yatra" },
+          { label: "Ganapati", cls: "is-ganapati", visited: state.ganapati.visited.size, total: G_TEMPLES.length, plannerNav: "ganapati-yatra" },
+        ],
+        totalBookmarks:
+          state.bookmarked.size +
+          state.vishnu.bookmarked.size +
+          state.shakti.bookmarked.size +
+          state.ganapati.bookmarked.size,
+        totalSavedTrips:
+          state.savedTrips.length +
+          state.vishnu.savedTrips.length +
+          state.shakti.savedTrips.length +
+          state.ganapati.savedTrips.length,
+        allShrines: [
+          ...TEMPLES.map((t) => mapShrine(t, state, "Mahadev", "mahadev")),
+          ...G_TEMPLES.map((t) => mapShrine(t, state.ganapati, "Ganapati", "ganapati")),
+          ...V_TEMPLES.map((t) => mapShrine(t, state.vishnu, "Mahavishnu", "vishnu")),
+          ...S_TEMPLES.map((t) => mapShrine(t, state.shakti, "Shakti", "shakti")),
+        ],
+      };
+    },
+    clearAllUserData: () => {
+      state.visited.clear(); state.bookmarked.clear(); state.notes = {}; state.savedTrips = [];
+      state.vishnu.visited.clear(); state.vishnu.bookmarked.clear(); state.vishnu.notes = {}; state.vishnu.savedTrips = [];
+      state.shakti.visited.clear(); state.shakti.bookmarked.clear(); state.shakti.notes = {}; state.shakti.savedTrips = [];
+      state.ganapati.visited.clear(); state.ganapati.bookmarked.clear(); state.ganapati.notes = {}; state.ganapati.savedTrips = [];
+      state.favoriteStotras.clear();
+      state.courseInterests = [];
+      state.lastAudio = null;
+      state.profile = { name: "", email: "", phone: "", homeCity: "", localActive: false, reminders: {} };
+      try { localStorage.removeItem(STORAGE_KEY); } catch {}
+      updateHeroStats();
+      renderExplore();
+    },
+    showToast: (msg) => showToast(msg),
+  };
+
   // Boot
   applyTheme();
   syncLangSwitchers();
   updateHeroStats();
   renderExplore();
   updateMiniPlayer();
+  if (window.ADHYATMA_ACCOUNT && window.ADHYATMA_ACCOUNT.init) {
+    window.ADHYATMA_ACCOUNT.init();
+  }
   const initialHash = (window.location && window.location.hash ? window.location.hash.replace("#", "").trim() : "");
   if ([
-    "about", "courses", "adhyatma-overview", "adhyatma-bhakti",
+    "about", "courses", "account", "adhyatma-overview", "adhyatma-bhakti",
     "explore", "map", "rudra", "astro", "mahadev-stotras", "live", "yatra",
     "vishnu-explore", "vishnu-map", "vishnu-seva", "vishnu-stotras", "vishnu-live", "vishnu-yatra",
     "shakti-explore", "shakti-map", "shakti-puja", "shakti-stotras", "shakti-live", "shakti-yatra",
