@@ -80,7 +80,7 @@
   const savedG = saved.ganapati || {};
   const state = {
     view: "about",
-    theme: saved.theme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
+    theme: "light",
     search: "",
     region: "All",
     mapRegion: "All",
@@ -304,9 +304,8 @@
   }
 
   function applyTheme() {
-    document.documentElement.setAttribute("data-theme", state.theme);
-    const btn = document.getElementById("themeToggle");
-    btn.textContent = state.theme === "dark" ? "☀" : "◐";
+    state.theme = "light";
+    document.documentElement.setAttribute("data-theme", "light");
   }
 
   function switchView(view) {
@@ -4777,11 +4776,6 @@
       e.preventDefault();
       switchView(btn.dataset.nav);
     });
-  });
-  document.getElementById("themeToggle").addEventListener("click", () => {
-    state.theme = state.theme === "dark" ? "light" : "dark";
-    applyTheme();
-    persist();
   });
   document.getElementById("searchInput").addEventListener("input", (e) => {
     state.search = e.target.value;

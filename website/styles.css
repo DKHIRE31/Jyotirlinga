@@ -4716,6 +4716,144 @@ img { max-width: 100%; display: block; }
   .account-kpi-row { grid-template-columns: 1fr; }
 }
 
+/* Refreshed Landing Page — Clean 3x2 Bento & Compact About Strip */
+.about-cta-subrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.about-subcta-pill {
+  border: 1px solid rgba(255, 226, 168, 0.56);
+  background: rgba(24, 16, 12, 0.46);
+  color: #fff4df;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 8px 16px;
+  min-height: 40px;
+  border-radius: 999px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+.about-subcta-pill:hover {
+  background: rgba(255, 226, 168, 0.22);
+  color: #ffffff;
+}
+
+.about-bento-3x2 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.about-bento-3x2 .about-discover-card {
+  padding: 22px 22px 20px;
+  gap: 9px;
+}
+.about-bento-3x2 .about-discover-card h3 {
+  font-size: 1.58rem;
+}
+.about-bento-3x2 .about-discover-card p {
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+.about-discover-card.accent-courses { border-top-color: #c95820; }
+.about-discover-card.accent-account { border-top-color: #1f7a59; }
+.about-discover-card.accent-courses .discover-tag { color: #6e3010; background: #fdebd8; border-color: #ebc295; }
+.about-discover-card.accent-account .discover-tag { color: #12543c; background: #e1f6ed; border-color: #9ed7c0; }
+.about-discover-card.accent-account .discover-btn {
+  background: linear-gradient(135deg, #258763 0%, #155c42 100%);
+  border-color: #155c42;
+}
+.about-discover-card.accent-adhyatma .discover-pill {
+  border-color: #b4c2f2;
+  background: #edf1ff;
+  color: #273775;
+}
+.about-discover-card.accent-bhakti .discover-pill {
+  border-color: #eab3c6;
+  background: #fdedf2;
+  color: #7b243f;
+}
+
+.about-compact-panel {
+  margin-top: 30px;
+  background: rgba(255, 251, 244, 0.97);
+  border: 1px solid #e6cfa9;
+  border-top: 4px solid #c97324;
+  border-radius: 22px;
+  padding: clamp(22px, 3vw, 30px);
+  color: #21140c;
+  box-shadow: 0 14px 34px rgba(14, 16, 30, 0.22);
+}
+.about-compact-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+.about-compact-mark {
+  flex: 0 0 54px;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: #faead0;
+  border: 1px solid #e6c695;
+  color: #9e3d18;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Noto Serif Devanagari", serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+.about-compact-panel h2 {
+  margin: 0 0 6px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.65rem, 2.6vw, 2.15rem);
+  font-weight: 700;
+  color: #20130b;
+  line-height: 1.15;
+}
+.about-compact-copy {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.62;
+  color: #463327;
+  max-width: 780px;
+}
+.about-trust-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.about-trust-chips span {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #543218;
+  background: #f9eedc;
+  border: 1px solid #e4c69a;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+.about-compact-note {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #eedec6;
+  font-size: 0.85rem;
+  line-height: 1.54;
+  color: #5d4638;
+}
+
+@media (max-width: 1020px) {
+  .about-bento-3x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .about-bento-3x2 { grid-template-columns: 1fr; }
+  .about-compact-top { flex-direction: column; gap: 12px; }
+}
+
 @media (max-width: 1020px) {
   .about-stats-strip,
   .adhyatma-paths-grid,
