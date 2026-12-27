@@ -300,14 +300,15 @@
     const shaktiViews = new Set(["shakti-explore", "shakti-map", "shakti-puja", "shakti-stotras", "shakti-live", "shakti-yatra"]);
     const ganapatiViews = new Set(["ganapati-explore", "ganapati-map", "ganapati-ashtavinayak", "ganapati-puja", "ganapati-stotras", "ganapati-live", "ganapati-yatra"]);
     const mahadevViews = new Set(["explore", "map", "rudra", "astro", "mahadev-stotras", "live", "yatra"]);
-    const target = view === "about" || adhyatmaViews.has(view) || vishnuViews.has(view) || shaktiViews.has(view) || ganapatiViews.has(view) || mahadevViews.has(view) ? view : "about";
+    const target = view === "about" || view === "courses" || adhyatmaViews.has(view) || vishnuViews.has(view) || shaktiViews.has(view) || ganapatiViews.has(view) || mahadevViews.has(view) ? view : "about";
     state.view = target;
     document.querySelectorAll(".view-panel").forEach((p) => p.classList.remove("active"));
     const panel = document.getElementById(`view-${target}`);
     if (panel) panel.classList.add("active");
 
-    // Top-level nav: About Us | Adhyatma | Mahadev | Mahavishnu | Shakti | Ganapati
+    // Top-level nav: About Us | Ganapati | Mahadev | Mahavishnu | Shakti | Adhyatma | Courses
     const isAbout = target === "about";
+    const isCourses = target === "courses";
     const isAdhyatma = adhyatmaViews.has(target);
     const isVishnu = vishnuViews.has(target);
     const isShakti = shaktiViews.has(target);
@@ -315,12 +316,14 @@
     const isMahadev = mahadevViews.has(target);
 
     const topAbout = document.getElementById("topNavAbout");
+    const topCourses = document.getElementById("topNavCourses");
     const topAdhyatma = document.getElementById("topNavAdhyatma");
     const topMahadev = document.getElementById("topNavMahadev");
     const topVishnu = document.getElementById("topNavMahavishnu");
     const topShakti = document.getElementById("topNavShakti");
     const topGanapati = document.getElementById("topNavGanapati");
     if (topAbout) topAbout.classList.toggle("active", isAbout);
+    if (topCourses) topCourses.classList.toggle("active", isCourses);
     if (topAdhyatma) topAdhyatma.classList.toggle("active", isAdhyatma);
     if (topMahadev) topMahadev.classList.toggle("active", isMahadev);
     if (topVishnu) topVishnu.classList.toggle("active", isVishnu);
@@ -365,6 +368,7 @@
     if (sHero) sHero.style.display = target === "shakti-explore" ? "flex" : "none";
     if (gHero) gHero.style.display = target === "ganapati-explore" ? "flex" : "none";
     window.scrollTo({ top: 0, behavior: "smooth" });
+    if (target === "courses") renderCourses();
     if (target === "adhyatma-overview") renderAdhyatmaOverview();
     if (target === "adhyatma-bhakti") renderAdhyatmaBhakti();
     if (target === "explore") renderExplore();
@@ -5405,6 +5409,122 @@
     );
   }
 
+  // Courses Tab
+  let activeCourseFilter = "all";
+
+  function openCourseInterest(course) {
+    switchView("about");
+    setTimeout(() => {
+      const topicEl = document.getElementById("contactTopic");
+      const msgEl = document.getElementById("contactMessage");
+      const nameEl = document.getElementById("contactName");
+      const section = document.getElementById("reachOutSection");
+      if (topicEl) topicEl.value = "Course Inquiry & Early Access";
+      if (msgEl) {
+        msgEl.value = `Namaste! I would like early-access updates for the course: "${course.title}" (${course.format}).`;
+      }
+      if (section && section.scrollIntoView) {
+        section.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      if (nameEl && nameEl.focus) {
+        setTimeout(() => nameEl.focus({ preventScroll: true }), 420);
+      }
+    }, 80);
+  }
+
+  function renderCourses() {
+    const host = document.getElementById("coursesContent");
+    const data = window.COURSES_DATA;
+    if (!host || !data) return;
+
+    const header = el("div", { class: "courses-header" }, [
+      el("span", { class: "courses-eyebrow", text: data.eyebrow }),
+      el("h2", { text: data.title }),
+      el("p", { class: "courses-intro", text: data.intro })
+    ]);
+
+    const filterRow = el("div", { class: "courses-filter-row", role: "group", "aria-label": "Filter courses" },
+      data.filters.map((f) => el("button", {
+        type: "button",
+        class: `courses-filter-btn${activeCourseFilter === f.id ? " active" : ""}`,
+        text: f.label,
+        onclick: () => {
+          activeCourseFilter = f.id;
+          renderCourses();
+        }
+      }))
+    );
+
+    const visibleCourses = activeCourseFilter === "all"
+      ? data.courses
+      : data.courses.filter((c) => c.category === activeCourseFilter);
+
+    const grid = el("div", { class: "courses-grid" }, visibleCourses.map((c) =>
+      el("article", { class: `course-card ${c.accent}` }, [
+        el("div", { class: "course-card-head" }, [
+          el("span", { class: "course-badge", text: c.badge }),
+          el("span", { class: "course-sanskrit", text: c.sanskrit })
+        ]),
+        el("h3", { text: c.title }),
+        el("p", { class: "course-subtitle", text: c.subtitle }),
+        el("p", { class: "course-desc", text: c.description }),
+        el("div", { class: "course-meta-stack" }, [
+          el("div", { class: "course-meta-line" }, [
+            el("strong", { text: "Format: " }),
+            el("span", { text: c.format })
+          ]),
+          el("div", { class: "course-meta-line" }, [
+            el("strong", { text: "Why join: " }),
+            el("span", { text: c.highlight })
+          ])
+        ]),
+        el("ul", { class: "course-syllabus" }, c.modules.map((m) => el("li", { text: m }))),
+        el("div", { class: "course-actions" }, [
+          el("button", {
+            type: "button",
+            class: "course-enroll-btn",
+            text: "Register Interest →",
+            onclick: () => openCourseInterest(c)
+          }),
+          el("button", {
+            type: "button",
+            class: "course-preview-btn",
+            text: c.previewLabel,
+            onclick: () => switchView(c.previewNav)
+          })
+        ])
+      ])
+    ));
+
+    const tableCard = el("div", { class: "courses-table-card" }, [
+      el("div", { class: "courses-table-head" }, [
+        el("h3", { text: data.tableTitle }),
+        el("p", { text: data.tableSubtitle })
+      ]),
+      el("div", { class: "courses-table-wrap" }, [
+        el("table", { class: "courses-table" }, [
+          el("thead", {}, [
+            el("tr", {}, data.tableHeaders.map((h) => el("th", { text: h })))
+          ]),
+          el("tbody", {}, data.tableRows.map((row) =>
+            el("tr", {}, [
+              el("td", { text: row.course }),
+              el("td", { text: row.format }),
+              el("td", { text: row.notes })
+            ])
+          ))
+        ])
+      ])
+    ]);
+
+    const noteBanner = el("div", { class: "courses-note-banner" }, [
+      el("strong", { text: "Early Access: " }),
+      el("span", { text: "Click “Register Interest” on any course above to send us a quick note via the Reach Out form — we will notify you first as each program opens." })
+    ]);
+
+    host.replaceChildren(header, filterRow, grid, tableCard, noteBanner);
+  }
+
   // Boot
   applyTheme();
   syncLangSwitchers();
@@ -5413,7 +5533,7 @@
   updateMiniPlayer();
   const initialHash = (window.location && window.location.hash ? window.location.hash.replace("#", "").trim() : "");
   if ([
-    "about", "adhyatma-overview", "adhyatma-bhakti",
+    "about", "courses", "adhyatma-overview", "adhyatma-bhakti",
     "explore", "map", "rudra", "astro", "mahadev-stotras", "live", "yatra",
     "vishnu-explore", "vishnu-map", "vishnu-seva", "vishnu-stotras", "vishnu-live", "vishnu-yatra",
     "shakti-explore", "shakti-map", "shakti-puja", "shakti-stotras", "shakti-live", "shakti-yatra",
