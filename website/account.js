@@ -19,15 +19,13 @@
   ];
 
   const acState = {
-    authTab: "google", // google | email | phone
+    authTab: "google", // google | email
     cloudConfigured: false,
     sdkLoading: false,
     sdkReady: false,
     fbAuth: null,
     fbDb: null,
     fbUser: null,
-    phoneConfirmation: null,
-    recaptchaVerifier: null,
     syncStatus: "local", // local | syncing | synced | error
     lastSyncedAt: null,
     authMessage: "",
@@ -260,45 +258,6 @@
     }
   }
 
-  async function handleSendPhoneOtp(phoneInput) {
-    const phone = String(phoneInput || "").replace(/\s+/g, "");
-    if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
-      setAuthMsg("Enter phone number with country code (e.g., +919876543210).", "error");
-      return;
-    }
-    if (!acState.cloudConfigured) {
-      setAuthMsg("To send real SMS OTPs, configure Firebase Phone Auth in website/firebase-config.js.", "info");
-      return;
-    }
-    if (!acState.sdkReady) await initFirebaseIfConfigured();
-    if (!acState.fbAuth) return;
-    try {
-      const recaptchaEl = document.getElementById("firebaseRecaptchaHost");
-      if (recaptchaEl && !acState.recaptchaVerifier) {
-        acState.recaptchaVerifier = new window.firebase.auth.RecaptchaVerifier(recaptchaEl, { size: "invisible" });
-      }
-      acState.phoneConfirmation = await acState.fbAuth.signInWithPhoneNumber(phone, acState.recaptchaVerifier);
-      setAuthMsg(`OTP sent to ${phone}. Enter the 6-digit code below.`, "success");
-    } catch (err) {
-      setAuthMsg(err && err.message ? err.message : "Could not send OTP. Verify Phone Auth & billing in Firebase.", "error");
-    }
-  }
-
-  async function handleVerifyPhoneOtp(codeInput) {
-    const code = String(codeInput || "").trim();
-    if (!acState.phoneConfirmation || !/^\d{4,8}$/.test(code)) {
-      setAuthMsg("Enter the valid OTP code received by SMS.", "error");
-      return;
-    }
-    try {
-      await acState.phoneConfirmation.confirm(code);
-      acState.phoneConfirmation = null;
-      setAuthMsg("Phone verified! Cloud sync is now active.", "success");
-    } catch (err) {
-      setAuthMsg(err && err.message ? err.message : "Invalid OTP code. Please try again.", "error");
-    }
-  }
-
   async function handleSignOut() {
     if (acState.fbAuth && acState.fbUser) {
       await acState.fbAuth.signOut();
@@ -430,15 +389,14 @@
       card.appendChild(el("div", { class: "account-setup-notice" }, [
         el("strong", { text: "Honest status: " }),
         el("span", {
-          text: "Google Login, Email Link, Phone OTP & cross-device cloud sync activate automatically once you paste your free Firebase Web config into website/firebase-config.js. Until then, you can create a free On-Device Profile below and use the entire Personal Yatra Dashboard right away."
+          text: "Google Login, Email Link & cross-device cloud sync activate automatically once you paste your free Firebase Web config into website/firebase-config.js. Until then, you can create a free On-Device Profile below and use the entire Personal Yatra Dashboard right away."
         })
       ]));
     }
 
     const tabs = el("div", { class: "account-auth-tabs", role: "tablist" }, [
       { id: "google", label: "Google Login" },
-      { id: "email", label: "Email Link (OTP)" },
-      { id: "phone", label: "Phone OTP (+91)" }
+      { id: "email", label: "Email Link (OTP)" }
     ].map((t) => el("button", {
       type: "button",
       class: `account-tab-btn${acState.authTab === t.id ? " active" : ""}`,
@@ -457,7 +415,7 @@
           onclick: handleGoogleSignIn
         })
       ]));
-    } else if (acState.authTab === "email") {
+    } else {
       const emailInput = el("input", {
         type: "email",
         class: "account-input",
@@ -476,43 +434,6 @@
           })
         ])
       ]));
-    } else {
-      const phoneInput = el("input", {
-        type: "tel",
-        class: "account-input",
-        placeholder: "+919876543210",
-        value: prof.phone || "+91"
-      });
-      const otpInput = el("input", {
-        type: "text",
-        class: "account-input",
-        placeholder: "Enter 6-digit OTP"
-      });
-      const paneChildren = [
-        el("p", { class: "account-helper", text: "Preferred by Indian devotees — sign in with your mobile number via SMS OTP." }),
-        el("div", { class: "account-inline-form" }, [
-          phoneInput,
-          el("button", {
-            type: "button",
-            class: "account-primary-btn",
-            text: "Send OTP",
-            onclick: () => handleSendPhoneOtp(phoneInput.value)
-          })
-        ]),
-        el("div", { id: "firebaseRecaptchaHost" })
-      ];
-      if (acState.phoneConfirmation) {
-        paneChildren.push(el("div", { class: "account-inline-form", style: "margin-top:10px;" }, [
-          otpInput,
-          el("button", {
-            type: "button",
-            class: "account-secondary-btn",
-            text: "Verify OTP",
-            onclick: () => handleVerifyPhoneOtp(otpInput.value)
-          })
-        ]));
-      }
-      card.appendChild(el("div", { class: "account-auth-pane" }, paneChildren));
     }
 
     if (acState.authMessage) {
