@@ -75,9 +75,11 @@
   }
 
   const saved = loadPersisted();
-  const savedV = saved.vishnu || {};
-  const savedS = saved.shakti || {};
-  const savedG = saved.ganapati || {};
+  const hasSavedLocalSession = Boolean(saved.profile && saved.profile.localActive);
+  const savedV = hasSavedLocalSession ? (saved.vishnu || {}) : {};
+  const savedS = hasSavedLocalSession ? (saved.shakti || {}) : {};
+  const savedG = hasSavedLocalSession ? (saved.ganapati || {}) : {};
+  const savedBase = hasSavedLocalSession ? saved : {};
   const state = {
     view: "about",
     theme: "light",
@@ -86,12 +88,12 @@
     mapRegion: "All",
     selectedMapId: "somnath",
     liveSubTab: "live",
-    visited: new Set(saved.visited || []),
-    bookmarked: new Set(saved.bookmarked || []),
-    notes: saved.notes || {},
-    draftTitle: saved.draftTitle || "My Mahadev Yatra",
-    draftIds: Array.isArray(saved.draftIds) ? saved.draftIds.filter((id) => BY_ID[id]) : ["mahakaleshwar", "omkareshwar"],
-    savedTrips: Array.isArray(saved.savedTrips) ? saved.savedTrips : [],
+    visited: new Set(savedBase.visited || []),
+    bookmarked: new Set(savedBase.bookmarked || []),
+    notes: savedBase.notes || {},
+    draftTitle: savedBase.draftTitle || "",
+    draftIds: Array.isArray(savedBase.draftIds) ? savedBase.draftIds.filter((id) => BY_ID[id]) : [],
+    savedTrips: Array.isArray(savedBase.savedTrips) ? savedBase.savedTrips : [],
     vishnu: {
       search: "",
       region: "All",
@@ -101,10 +103,8 @@
       visited: new Set(savedV.visited || []),
       bookmarked: new Set(savedV.bookmarked || []),
       notes: savedV.notes || {},
-      draftTitle: savedV.draftTitle || "My Mahavishnu Yatra",
-      draftIds: Array.isArray(savedV.draftIds)
-        ? savedV.draftIds.filter((id) => V_BY_ID[id])
-        : ["ayodhya", "vrindavan"].filter((id) => V_BY_ID[id]),
+      draftTitle: savedV.draftTitle || "",
+      draftIds: Array.isArray(savedV.draftIds) ? savedV.draftIds.filter((id) => V_BY_ID[id]) : [],
       savedTrips: Array.isArray(savedV.savedTrips) ? savedV.savedTrips : [],
     },
     shakti: {
@@ -116,10 +116,8 @@
       visited: new Set(savedS.visited || []),
       bookmarked: new Set(savedS.bookmarked || []),
       notes: savedS.notes || {},
-      draftTitle: savedS.draftTitle || "My Shakti Pīṭha Yatra",
-      draftIds: Array.isArray(savedS.draftIds)
-        ? savedS.draftIds.filter((id) => S_BY_ID[id])
-        : ["kolhapur", "tuljapur", "mahur", "saptashrungi"].filter((id) => S_BY_ID[id]),
+      draftTitle: savedS.draftTitle || "",
+      draftIds: Array.isArray(savedS.draftIds) ? savedS.draftIds.filter((id) => S_BY_ID[id]) : [],
       savedTrips: Array.isArray(savedS.savedTrips) ? savedS.savedTrips : [],
     },
     ganapati: {
@@ -131,10 +129,8 @@
       visited: new Set(savedG.visited || []),
       bookmarked: new Set(savedG.bookmarked || []),
       notes: savedG.notes || {},
-      draftTitle: savedG.draftTitle || "Ashtavinayak Yatra Parikrama",
-      draftIds: Array.isArray(savedG.draftIds)
-        ? savedG.draftIds.filter((id) => G_BY_ID[id])
-        : ["morgaon", "siddhatek", "pali", "mahad", "theur", "lenyadri", "ozar", "ranjangaon"].filter((id) => G_BY_ID[id]),
+      draftTitle: savedG.draftTitle || "",
+      draftIds: Array.isArray(savedG.draftIds) ? savedG.draftIds.filter((id) => G_BY_ID[id]) : [],
       savedTrips: Array.isArray(savedG.savedTrips) ? savedG.savedTrips : [],
     },
     modalTempleId: null,
@@ -153,13 +149,12 @@
       srcKey: null,
       fallbackMode: !("speechSynthesis" in window),
     },
-    profile: Object.assign(
-      { name: "", email: "", phone: "", homeCity: "", localActive: false, reminders: {} },
-      saved.profile || {}
-    ),
-    favoriteStotras: new Set(Array.isArray(saved.favoriteStotras) ? saved.favoriteStotras : []),
-    courseInterests: Array.isArray(saved.courseInterests) ? saved.courseInterests : [],
-    lastAudio: saved.lastAudio || null,
+    profile: hasSavedLocalSession
+      ? Object.assign({ name: "", email: "", phone: "", homeCity: "", localActive: false, reminders: {} }, saved.profile || {})
+      : { name: "", email: "", phone: "", homeCity: "", localActive: false, reminders: {} },
+    favoriteStotras: new Set(Array.isArray(savedBase.favoriteStotras) ? savedBase.favoriteStotras : []),
+    courseInterests: Array.isArray(savedBase.courseInterests) ? savedBase.courseInterests : [],
+    lastAudio: savedBase.lastAudio || null,
   };
 
   const AUDIO_LANGS = {
@@ -216,9 +211,64 @@
     };
   }
 
+  function isUserLoggedIn() {
+    if (window.ADHYATMA_ACCOUNT && typeof window.ADHYATMA_ACCOUNT.isLoggedIn === "function") {
+      return window.ADHYATMA_ACCOUNT.isLoggedIn();
+    }
+    return Boolean(state.profile && state.profile.localActive);
+  }
+
+  function requireLoginForTracking() {
+    if (isUserLoggedIn()) return true;
+    showToast("Please login to track visited shrines & plan your yatra.");
+    return false;
+  }
+
+  function refreshAllPersonalViews() {
+    try { updateHeroStats(); } catch {}
+    try { renderExplore(); } catch {}
+    try { renderVishnuExplore(); } catch {}
+    try { renderShaktiExplore(); } catch {}
+    try { renderGanapatiExplore(); } catch {}
+    try { renderPlanner(); } catch {}
+    try { renderVishnuPlanner(); } catch {}
+    try { renderShaktiPlanner(); } catch {}
+    try { renderGanapatiPlanner(); } catch {}
+    if (state.view === "map") try { renderMap(); } catch {}
+    if (state.view === "vishnu-map") try { renderVishnuMap(); } catch {}
+    if (state.view === "shakti-map") try { renderShaktiMap(); } catch {}
+    if (state.view === "ganapati-map") try { renderGanapatiMap(); } catch {}
+    if (state.view === "ganapati-ashtavinayak") try { renderAshtavinayak(); } catch {}
+    if (state.view === "mahadev-stotras") try { renderStotrasSection("mahadev", "mahadevStotrasContent"); } catch {}
+    if (state.view === "vishnu-stotras") try { renderStotrasSection("mahavishnu", "vishnuStotrasContent"); } catch {}
+    if (state.view === "shakti-stotras") try { renderStotrasSection("shakti", "shaktiStotrasContent"); } catch {}
+    if (state.view === "ganapati-stotras") try { renderStotrasSection("ganapati", "ganapatiStotrasContent"); } catch {}
+    if (state.modalTempleId) {
+      const { sec } = sectionForId(state.modalTempleId);
+      const visBtn = document.getElementById("modalVisitedBtn");
+      const bmBtn = document.getElementById("modalBookmarkBtn");
+      const tripBtn = document.getElementById("modalTripBtn");
+      if (visBtn) visBtn.style.background = sec.visited.has(state.modalTempleId) ? "var(--live)" : "";
+      if (bmBtn) bmBtn.textContent = sec.bookmarked.has(state.modalTempleId) ? "★" : "☆";
+      if (tripBtn) tripBtn.textContent = sec.draftIds.includes(state.modalTempleId) ? "Remove from Road Trip" : "Add to Road Trip";
+    }
+    if (window.ADHYATMA_I18N && window.ADHYATMA_I18N.reapply) {
+      window.ADHYATMA_I18N.reapply();
+    }
+  }
+
   function persist(skipAccountNotify = false) {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(buildSnapshotObject()));
+      if (isUserLoggedIn()) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(buildSnapshotObject()));
+      } else {
+        // Keep only non-personal preferences when logged out
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          theme: state.theme,
+          speechRate: state.audio.rate,
+          audioLang: state.audio.lang,
+        }));
+      }
     } catch {}
     if (!skipAccountNotify && window.ADHYATMA_ACCOUNT && window.ADHYATMA_ACCOUNT.notifyDataChanged) {
       window.ADHYATMA_ACCOUNT.notifyDataChanged();
@@ -315,6 +365,7 @@
     const ganapatiViews = new Set(["ganapati-explore", "ganapati-map", "ganapati-ashtavinayak", "ganapati-puja", "ganapati-stotras", "ganapati-live", "ganapati-yatra"]);
     const mahadevViews = new Set(["explore", "map", "rudra", "astro", "mahadev-stotras", "live", "yatra"]);
     const target = view === "about" || view === "courses" || view === "account" || adhyatmaViews.has(view) || vishnuViews.has(view) || shaktiViews.has(view) || ganapatiViews.has(view) || mahadevViews.has(view) ? view : "about";
+    const prevView = state.view;
     state.view = target;
     document.querySelectorAll(".view-panel").forEach((p) => p.classList.remove("active"));
     const panel = document.getElementById(`view-${target}`);
@@ -417,6 +468,15 @@
     if (target === "ganapati-yatra") renderGanapatiPlanner();
     if (window.ADHYATMA_I18N && window.ADHYATMA_I18N.reapply) {
       window.ADHYATMA_I18N.reapply();
+    }
+    if (prevView !== target && typeof window.gtag === "function") {
+      try {
+        window.gtag("event", "page_view", {
+          page_title: `अध्यात्म — ${target}`,
+          page_path: `/#${target}`,
+          page_location: `${window.location.origin}${window.location.pathname}#${target}`
+        });
+      } catch {}
     }
   }
 
@@ -744,6 +804,7 @@
                   text: "✓",
                   onclick: (e) => {
                     e.stopPropagation();
+                    if (!requireLoginForTracking()) return;
                     if (state.visited.has(t.id)) { state.visited.delete(t.id); showToast(`Removed ${t.name} from visited`); }
                     else { state.visited.add(t.id); showToast(`Marked ${t.name} as visited ✓`); }
                     persist();
@@ -776,6 +837,7 @@
                 text: isBm ? "★ Saved" : "☆ Save",
                 onclick: (e) => {
                   e.stopPropagation();
+                  if (!requireLoginForTracking()) return;
                   if (state.bookmarked.has(t.id)) state.bookmarked.delete(t.id);
                   else state.bookmarked.add(t.id);
                   persist();
@@ -1193,6 +1255,7 @@
   }
 
   function toggleInDraft(templeId) {
+    if (!requireLoginForTracking()) return;
     const t = findTemple(templeId);
     if (!t) return;
     const { key, sec } = sectionForId(templeId);
@@ -1340,6 +1403,7 @@
     document.getElementById("presetsList").replaceChildren(
       ...DATA.presets.map((p) =>
         el("div", { class: "portal-link", style: "cursor:pointer;", onclick: () => {
+          if (!requireLoginForTracking()) return;
           state.draftTitle = p.title;
           state.draftIds = [...p.templeIds];
           persist();
@@ -1389,6 +1453,7 @@
         return el("div", {
           class: `checklist-row${isVis ? " visited" : ""}`,
           onclick: () => {
+            if (!requireLoginForTracking()) return;
             if (state.visited.has(t.id)) state.visited.delete(t.id);
             else state.visited.add(t.id);
             persist();
@@ -2463,6 +2528,7 @@
                   text: "✓",
                   onclick: (e) => {
                     e.stopPropagation();
+                    if (!requireLoginForTracking()) return;
                     if (state.vishnu.visited.has(t.id)) { state.vishnu.visited.delete(t.id); showToast(`Removed ${t.name} from visited`); }
                     else { state.vishnu.visited.add(t.id); showToast(`Marked ${t.name} as visited ✓`); }
                     persist();
@@ -2495,6 +2561,7 @@
                 text: isBm ? "★ Saved" : "☆ Save",
                 onclick: (e) => {
                   e.stopPropagation();
+                  if (!requireLoginForTracking()) return;
                   if (state.vishnu.bookmarked.has(t.id)) state.vishnu.bookmarked.delete(t.id);
                   else state.vishnu.bookmarked.add(t.id);
                   persist();
@@ -2968,6 +3035,7 @@
     document.getElementById("vishnuPresetsList").replaceChildren(
       ...VISHNU_DATA.presets.map((p) =>
         el("div", { class: "portal-link", style: "cursor:pointer;", onclick: () => {
+          if (!requireLoginForTracking()) return;
           state.vishnu.draftTitle = p.title;
           state.vishnu.draftIds = [...p.templeIds];
           persist();
@@ -3017,6 +3085,7 @@
         return el("div", {
           class: `checklist-row${isVis ? " visited" : ""}`,
           onclick: () => {
+            if (!requireLoginForTracking()) return;
             if (state.vishnu.visited.has(t.id)) state.vishnu.visited.delete(t.id);
             else state.vishnu.visited.add(t.id);
             persist();
@@ -3108,6 +3177,7 @@
                   text: "✓",
                   onclick: (e) => {
                     e.stopPropagation();
+                    if (!requireLoginForTracking()) return;
                     if (state.shakti.visited.has(t.id)) { state.shakti.visited.delete(t.id); showToast(`Removed ${t.name} from visited`); }
                     else { state.shakti.visited.add(t.id); showToast(`Marked ${t.name} as visited ✓`); }
                     persist();
@@ -3140,6 +3210,7 @@
                 text: isBm ? "★ Saved" : "☆ Save",
                 onclick: (e) => {
                   e.stopPropagation();
+                  if (!requireLoginForTracking()) return;
                   if (state.shakti.bookmarked.has(t.id)) state.shakti.bookmarked.delete(t.id);
                   else state.shakti.bookmarked.add(t.id);
                   persist();
@@ -3613,6 +3684,7 @@
     document.getElementById("shaktiPresetsList").replaceChildren(
       ...SHAKTI_DATA.presets.map((p) =>
         el("div", { class: "portal-link", style: "cursor:pointer;", onclick: () => {
+          if (!requireLoginForTracking()) return;
           state.shakti.draftTitle = p.title;
           state.shakti.draftIds = [...p.templeIds];
           persist();
@@ -3662,6 +3734,7 @@
         return el("div", {
           class: `checklist-row${isVis ? " visited" : ""}`,
           onclick: () => {
+            if (!requireLoginForTracking()) return;
             if (state.shakti.visited.has(t.id)) state.shakti.visited.delete(t.id);
             else state.shakti.visited.add(t.id);
             persist();
@@ -3754,6 +3827,7 @@
                   text: "✓",
                   onclick: (e) => {
                     e.stopPropagation();
+                    if (!requireLoginForTracking()) return;
                     if (state.ganapati.visited.has(t.id)) { state.ganapati.visited.delete(t.id); showToast(`Removed ${t.name} from visited`); }
                     else { state.ganapati.visited.add(t.id); showToast(`Marked ${t.name} as visited ✓`); }
                     persist();
@@ -3786,6 +3860,7 @@
                 text: isBm ? "★ Saved" : "☆ Save",
                 onclick: (e) => {
                   e.stopPropagation();
+                  if (!requireLoginForTracking()) return;
                   if (state.ganapati.bookmarked.has(t.id)) state.ganapati.bookmarked.delete(t.id);
                   else state.ganapati.bookmarked.add(t.id);
                   persist();
@@ -4438,6 +4513,7 @@
     document.getElementById("ganapatiPresetsList").replaceChildren(
       ...GANAPATI_DATA.presets.map((p) =>
         el("div", { class: "portal-link", style: "cursor:pointer;", onclick: () => {
+          if (!requireLoginForTracking()) return;
           state.ganapati.draftTitle = p.title;
           state.ganapati.draftIds = [...p.templeIds];
           persist();
@@ -4487,6 +4563,7 @@
         return el("div", {
           class: `checklist-row${isVis ? " visited" : ""}`,
           onclick: () => {
+            if (!requireLoginForTracking()) return;
             if (state.ganapati.visited.has(t.id)) state.ganapati.visited.delete(t.id);
             else state.ganapati.visited.add(t.id);
             persist();
@@ -4866,6 +4943,7 @@
     renderPlanner();
   });
   document.getElementById("saveTripBtn").addEventListener("click", () => {
+    if (!requireLoginForTracking()) return;
     if (!state.draftIds.length) { showToast("Add at least one temple first"); return; }
     state.savedTrips.unshift({
       id: Date.now(),
@@ -4873,7 +4951,7 @@
       stopIds: [...state.draftIds],
     });
     persist();
-    showToast("Road trip saved locally");
+    showToast("Road trip saved");
     renderPlanner();
   });
   document.getElementById("openMapsRouteBtn").addEventListener("click", () => {
@@ -4927,6 +5005,7 @@
     renderVishnuPlanner();
   });
   document.getElementById("vishnuSaveTripBtn").addEventListener("click", () => {
+    if (!requireLoginForTracking()) return;
     if (!state.vishnu.draftIds.length) { showToast("Add at least one shrine first"); return; }
     state.vishnu.savedTrips.unshift({
       id: Date.now(),
@@ -4934,7 +5013,7 @@
       stopIds: [...state.vishnu.draftIds],
     });
     persist();
-    showToast("Road trip saved locally");
+    showToast("Road trip saved");
     renderVishnuPlanner();
   });
   document.getElementById("vishnuOpenMapsRouteBtn").addEventListener("click", () => {
@@ -4988,6 +5067,7 @@
     renderShaktiPlanner();
   });
   document.getElementById("shaktiSaveTripBtn").addEventListener("click", () => {
+    if (!requireLoginForTracking()) return;
     if (!state.shakti.draftIds.length) { showToast("Add at least one shrine first"); return; }
     state.shakti.savedTrips.unshift({
       id: Date.now(),
@@ -4995,7 +5075,7 @@
       stopIds: [...state.shakti.draftIds],
     });
     persist();
-    showToast("Road trip saved locally");
+    showToast("Road trip saved");
     renderShaktiPlanner();
   });
   document.getElementById("shaktiOpenMapsRouteBtn").addEventListener("click", () => {
@@ -5049,6 +5129,7 @@
     renderGanapatiPlanner();
   });
   document.getElementById("ganapatiSaveTripBtn").addEventListener("click", () => {
+    if (!requireLoginForTracking()) return;
     if (!state.ganapati.draftIds.length) { showToast("Add at least one shrine first"); return; }
     state.ganapati.savedTrips.unshift({
       id: Date.now(),
@@ -5056,7 +5137,7 @@
       stopIds: [...state.ganapati.draftIds],
     });
     persist();
-    showToast("Road trip saved locally");
+    showToast("Road trip saved");
     renderGanapatiPlanner();
   });
   document.getElementById("ganapatiOpenMapsRouteBtn").addEventListener("click", () => {
@@ -5098,6 +5179,7 @@
   document.getElementById("modalVisitedBtn").addEventListener("click", () => {
     const id = state.modalTempleId;
     if (!id) return;
+    if (!requireLoginForTracking()) return;
     const { key, sec } = sectionForId(id);
     if (sec.visited.has(id)) sec.visited.delete(id);
     else sec.visited.add(id);
@@ -5114,6 +5196,7 @@
   document.getElementById("modalBookmarkBtn").addEventListener("click", () => {
     const id = state.modalTempleId;
     if (!id) return;
+    if (!requireLoginForTracking()) return;
     const { key, sec } = sectionForId(id);
     if (sec.bookmarked.has(id)) sec.bookmarked.delete(id);
     else sec.bookmarked.add(id);
@@ -5291,6 +5374,7 @@
       "aria-pressed": isFav ? "true" : "false",
       text: isFav ? "★ Saved" : "☆ Save Favorite",
       onclick: () => {
+        if (!requireLoginForTracking()) return;
         if (state.favoriteStotras.has(favKey)) {
           state.favoriteStotras.delete(favKey);
           showToast("Removed from stotra favorites.");
@@ -5630,50 +5714,50 @@
   // Public bridge for Account / Login & Cloud Sync module (account.js)
   window.ADHYATMA_APP_BRIDGE = {
     getSnapshot: () => buildSnapshotObject(),
+    isLocalProfileActive: () => Boolean(state.profile && state.profile.localActive),
     applyCloudSnapshot: (cloudData) => {
       if (!cloudData || typeof cloudData !== "object") return;
-      if (Array.isArray(cloudData.visited)) state.visited = new Set([...state.visited, ...cloudData.visited]);
-      if (Array.isArray(cloudData.bookmarked)) state.bookmarked = new Set([...state.bookmarked, ...cloudData.bookmarked]);
-      if (cloudData.notes) state.notes = Object.assign({}, state.notes, cloudData.notes);
-      if (Array.isArray(cloudData.savedTrips) && cloudData.savedTrips.length) state.savedTrips = cloudData.savedTrips;
-      if (cloudData.vishnu) {
-        if (Array.isArray(cloudData.vishnu.visited)) state.vishnu.visited = new Set([...state.vishnu.visited, ...cloudData.vishnu.visited]);
-        if (Array.isArray(cloudData.vishnu.bookmarked)) state.vishnu.bookmarked = new Set([...state.vishnu.bookmarked, ...cloudData.vishnu.bookmarked]);
-        if (cloudData.vishnu.notes) state.vishnu.notes = Object.assign({}, state.vishnu.notes, cloudData.vishnu.notes);
-        if (Array.isArray(cloudData.vishnu.savedTrips) && cloudData.vishnu.savedTrips.length) state.vishnu.savedTrips = cloudData.vishnu.savedTrips;
-      }
-      if (cloudData.shakti) {
-        if (Array.isArray(cloudData.shakti.visited)) state.shakti.visited = new Set([...state.shakti.visited, ...cloudData.shakti.visited]);
-        if (Array.isArray(cloudData.shakti.bookmarked)) state.shakti.bookmarked = new Set([...state.shakti.bookmarked, ...cloudData.shakti.bookmarked]);
-        if (cloudData.shakti.notes) state.shakti.notes = Object.assign({}, state.shakti.notes, cloudData.shakti.notes);
-        if (Array.isArray(cloudData.shakti.savedTrips) && cloudData.shakti.savedTrips.length) state.shakti.savedTrips = cloudData.shakti.savedTrips;
-      }
-      if (cloudData.ganapati) {
-        if (Array.isArray(cloudData.ganapati.visited)) state.ganapati.visited = new Set([...state.ganapati.visited, ...cloudData.ganapati.visited]);
-        if (Array.isArray(cloudData.ganapati.bookmarked)) state.ganapati.bookmarked = new Set([...state.ganapati.bookmarked, ...cloudData.ganapati.bookmarked]);
-        if (cloudData.ganapati.notes) state.ganapati.notes = Object.assign({}, state.ganapati.notes, cloudData.ganapati.notes);
-        if (Array.isArray(cloudData.ganapati.savedTrips) && cloudData.ganapati.savedTrips.length) state.ganapati.savedTrips = cloudData.ganapati.savedTrips;
-      }
-      if (Array.isArray(cloudData.favoriteStotras)) {
-        state.favoriteStotras = new Set([...state.favoriteStotras, ...cloudData.favoriteStotras]);
-      }
-      if (Array.isArray(cloudData.courseInterests) && cloudData.courseInterests.length) {
-        const seen = new Set(state.courseInterests.map((c) => c.id));
-        cloudData.courseInterests.forEach((c) => {
-          if (c && c.id && !seen.has(c.id)) {
-            state.courseInterests.push(c);
-            seen.add(c.id);
-          }
-        });
-      }
-      if (cloudData.lastAudio && cloudData.lastAudio.templeId) state.lastAudio = cloudData.lastAudio;
-      if (cloudData.profile) state.profile = Object.assign({}, state.profile, cloudData.profile);
+      state.visited = new Set(Array.isArray(cloudData.visited) ? cloudData.visited : []);
+      state.bookmarked = new Set(Array.isArray(cloudData.bookmarked) ? cloudData.bookmarked : []);
+      state.notes = cloudData.notes && typeof cloudData.notes === "object" ? Object.assign({}, cloudData.notes) : {};
+      state.draftTitle = typeof cloudData.draftTitle === "string" ? cloudData.draftTitle : "";
+      state.draftIds = Array.isArray(cloudData.draftIds) ? cloudData.draftIds.filter((id) => BY_ID[id]) : [];
+      state.savedTrips = Array.isArray(cloudData.savedTrips) ? cloudData.savedTrips : [];
+
+      const cv = cloudData.vishnu || {};
+      state.vishnu.visited = new Set(Array.isArray(cv.visited) ? cv.visited : []);
+      state.vishnu.bookmarked = new Set(Array.isArray(cv.bookmarked) ? cv.bookmarked : []);
+      state.vishnu.notes = cv.notes && typeof cv.notes === "object" ? Object.assign({}, cv.notes) : {};
+      state.vishnu.draftTitle = typeof cv.draftTitle === "string" ? cv.draftTitle : "";
+      state.vishnu.draftIds = Array.isArray(cv.draftIds) ? cv.draftIds.filter((id) => V_BY_ID[id]) : [];
+      state.vishnu.savedTrips = Array.isArray(cv.savedTrips) ? cv.savedTrips : [];
+
+      const cs = cloudData.shakti || {};
+      state.shakti.visited = new Set(Array.isArray(cs.visited) ? cs.visited : []);
+      state.shakti.bookmarked = new Set(Array.isArray(cs.bookmarked) ? cs.bookmarked : []);
+      state.shakti.notes = cs.notes && typeof cs.notes === "object" ? Object.assign({}, cs.notes) : {};
+      state.shakti.draftTitle = typeof cs.draftTitle === "string" ? cs.draftTitle : "";
+      state.shakti.draftIds = Array.isArray(cs.draftIds) ? cs.draftIds.filter((id) => S_BY_ID[id]) : [];
+      state.shakti.savedTrips = Array.isArray(cs.savedTrips) ? cs.savedTrips : [];
+
+      const cg = cloudData.ganapati || {};
+      state.ganapati.visited = new Set(Array.isArray(cg.visited) ? cg.visited : []);
+      state.ganapati.bookmarked = new Set(Array.isArray(cg.bookmarked) ? cg.bookmarked : []);
+      state.ganapati.notes = cg.notes && typeof cg.notes === "object" ? Object.assign({}, cg.notes) : {};
+      state.ganapati.draftTitle = typeof cg.draftTitle === "string" ? cg.draftTitle : "";
+      state.ganapati.draftIds = Array.isArray(cg.draftIds) ? cg.draftIds.filter((id) => G_BY_ID[id]) : [];
+      state.ganapati.savedTrips = Array.isArray(cg.savedTrips) ? cg.savedTrips : [];
+
+      state.favoriteStotras = new Set(Array.isArray(cloudData.favoriteStotras) ? cloudData.favoriteStotras : []);
+      state.courseInterests = Array.isArray(cloudData.courseInterests) ? cloudData.courseInterests : [];
+      state.lastAudio = cloudData.lastAudio && cloudData.lastAudio.templeId ? cloudData.lastAudio : null;
+      if (cloudData.profile) state.profile = Object.assign({}, state.profile, cloudData.profile, { localActive: false });
       if (cloudData.audioLang && AUDIO_LANGS[cloudData.audioLang]) {
         state.audio.lang = cloudData.audioLang;
         syncLangSwitchers();
       }
       persist(true);
-      updateHeroStats();
+      refreshAllPersonalViews();
     },
     updateProfile: (patch) => {
       state.profile = Object.assign({}, state.profile, patch || {});
@@ -5701,6 +5785,7 @@
       switchView(nav);
     },
     toggleFavoriteStotra: (deityKey, stotraId) => {
+      if (!requireLoginForTracking()) return;
       const k = `${deityKey}:${stotraId}`;
       if (state.favoriteStotras.has(k)) state.favoriteStotras.delete(k);
       else state.favoriteStotras.add(k);
@@ -5743,19 +5828,37 @@
         ],
       };
     },
+    resetToLoggedOutState: () => {
+      state.visited.clear(); state.bookmarked.clear(); state.notes = {}; state.draftTitle = ""; state.draftIds = []; state.savedTrips = [];
+      state.vishnu.visited.clear(); state.vishnu.bookmarked.clear(); state.vishnu.notes = {}; state.vishnu.draftTitle = ""; state.vishnu.draftIds = []; state.vishnu.savedTrips = [];
+      state.shakti.visited.clear(); state.shakti.bookmarked.clear(); state.shakti.notes = {}; state.shakti.draftTitle = ""; state.shakti.draftIds = []; state.shakti.savedTrips = [];
+      state.ganapati.visited.clear(); state.ganapati.bookmarked.clear(); state.ganapati.notes = {}; state.ganapati.draftTitle = ""; state.ganapati.draftIds = []; state.ganapati.savedTrips = [];
+      state.favoriteStotras.clear();
+      state.courseInterests = [];
+      state.lastAudio = null;
+      state.profile = { name: "", email: "", phone: "", homeCity: "", localActive: false, reminders: {} };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          theme: state.theme,
+          speechRate: state.audio.rate,
+          audioLang: state.audio.lang,
+        }));
+      } catch {}
+      refreshAllPersonalViews();
+    },
     clearAllUserData: () => {
-      state.visited.clear(); state.bookmarked.clear(); state.notes = {}; state.savedTrips = [];
-      state.vishnu.visited.clear(); state.vishnu.bookmarked.clear(); state.vishnu.notes = {}; state.vishnu.savedTrips = [];
-      state.shakti.visited.clear(); state.shakti.bookmarked.clear(); state.shakti.notes = {}; state.shakti.savedTrips = [];
-      state.ganapati.visited.clear(); state.ganapati.bookmarked.clear(); state.ganapati.notes = {}; state.ganapati.savedTrips = [];
+      state.visited.clear(); state.bookmarked.clear(); state.notes = {}; state.draftTitle = ""; state.draftIds = []; state.savedTrips = [];
+      state.vishnu.visited.clear(); state.vishnu.bookmarked.clear(); state.vishnu.notes = {}; state.vishnu.draftTitle = ""; state.vishnu.draftIds = []; state.vishnu.savedTrips = [];
+      state.shakti.visited.clear(); state.shakti.bookmarked.clear(); state.shakti.notes = {}; state.shakti.draftTitle = ""; state.shakti.draftIds = []; state.shakti.savedTrips = [];
+      state.ganapati.visited.clear(); state.ganapati.bookmarked.clear(); state.ganapati.notes = {}; state.ganapati.draftTitle = ""; state.ganapati.draftIds = []; state.ganapati.savedTrips = [];
       state.favoriteStotras.clear();
       state.courseInterests = [];
       state.lastAudio = null;
       state.profile = { name: "", email: "", phone: "", homeCity: "", localActive: false, reminders: {} };
       try { localStorage.removeItem(STORAGE_KEY); } catch {}
-      updateHeroStats();
-      renderExplore();
+      refreshAllPersonalViews();
     },
+    refreshAllPersonalViews: () => refreshAllPersonalViews(),
     showToast: (msg) => showToast(msg),
   };
 

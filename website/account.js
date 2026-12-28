@@ -158,6 +158,10 @@
           await pullFromCloud();
         } else {
           acState.syncStatus = "local";
+          const b = bridge();
+          if (b && !(b.isLocalProfileActive && b.isLocalProfileActive()) && b.resetToLoggedOutState) {
+            b.resetToLoggedOutState();
+          }
         }
         updateHeaderAccountButton();
         renderAccountView();
@@ -183,6 +187,7 @@
         b.applyCloudSnapshot(doc.data() || {});
       } else if (b) {
         await pushToCloudNow();
+        if (b.refreshAllPersonalViews) b.refreshAllPersonalViews();
       }
       acState.syncStatus = "synced";
       acState.lastSyncedAt = new Date().toISOString();
@@ -259,14 +264,32 @@
   }
 
   async function handleSignOut() {
-    if (acState.fbAuth && acState.fbUser) {
-      await acState.fbAuth.signOut();
-    } else {
-      const b = bridge();
-      if (b) b.updateProfile({ localActive: false });
+    if (acState.syncTimer) {
+      clearTimeout(acState.syncTimer);
+      acState.syncTimer = null;
     }
+    const wasCloud = Boolean(acState.fbUser);
+    if (acState.fbAuth && acState.fbUser) {
+      try {
+        await acState.fbAuth.signOut();
+      } catch {}
+    }
+    acState.fbUser = null;
+    acState.syncStatus = "local";
+    acState.lastSyncedAt = null;
     acState.deleteConfirmStep = false;
-    setAuthMsg("You have signed out. Local browser progress remains safely on this device.", "info");
+    const b = bridge();
+    if (b && b.resetToLoggedOutState) {
+      b.resetToLoggedOutState();
+    } else if (b) {
+      b.updateProfile({ localActive: false });
+    }
+    setAuthMsg(
+      wasCloud
+        ? "You have signed out. Your visited shrines and yatra planner are now cleared on screen — sign in again anytime to view your saved cloud data."
+        : "You have signed out. Your view has been reset to plain with no entries.",
+      "info"
+    );
     updateHeaderAccountButton();
   }
 
@@ -814,6 +837,10 @@
 
   window.ADHYATMA_ACCOUNT = {
     render: renderAccountView,
+    isLoggedIn: () => {
+      const b = bridge();
+      return Boolean(acState.fbUser || (b && b.isLocalProfileActive && b.isLocalProfileActive()));
+    },
     init: () => {
       updateHeaderAccountButton();
       initFirebaseIfConfigured();
