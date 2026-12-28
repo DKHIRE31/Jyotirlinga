@@ -81,7 +81,7 @@
   const savedG = hasSavedLocalSession ? (saved.ganapati || {}) : {};
   const savedBase = hasSavedLocalSession ? saved : {};
   const state = {
-    view: "about",
+    view: "home",
     theme: "light",
     search: "",
     region: "All",
@@ -364,14 +364,15 @@
     const shaktiViews = new Set(["shakti-explore", "shakti-map", "shakti-puja", "shakti-stotras", "shakti-live", "shakti-yatra"]);
     const ganapatiViews = new Set(["ganapati-explore", "ganapati-map", "ganapati-ashtavinayak", "ganapati-puja", "ganapati-stotras", "ganapati-live", "ganapati-yatra"]);
     const mahadevViews = new Set(["explore", "map", "rudra", "astro", "mahadev-stotras", "live", "yatra"]);
-    const target = view === "about" || view === "courses" || view === "account" || adhyatmaViews.has(view) || vishnuViews.has(view) || shaktiViews.has(view) || ganapatiViews.has(view) || mahadevViews.has(view) ? view : "about";
+    const target = view === "home" || view === "about" || view === "courses" || view === "account" || adhyatmaViews.has(view) || vishnuViews.has(view) || shaktiViews.has(view) || ganapatiViews.has(view) || mahadevViews.has(view) ? view : "home";
     const prevView = state.view;
     state.view = target;
     document.querySelectorAll(".view-panel").forEach((p) => p.classList.remove("active"));
     const panel = document.getElementById(`view-${target}`);
     if (panel) panel.classList.add("active");
 
-    // Top-level nav: About Us | Ganapati | Mahadev | Mahavishnu | Shakti | Adhyatma | Courses | Account
+    // Top-level nav: Home | Temples (dropdown) | Adhyatma | Courses | About Us | Login
+    const isHome = target === "home";
     const isAbout = target === "about";
     const isCourses = target === "courses";
     const isAccount = target === "account";
@@ -381,6 +382,7 @@
     const isGanapati = ganapatiViews.has(target);
     const isMahadev = mahadevViews.has(target);
 
+    const topHome = document.getElementById("topNavHome");
     const topAbout = document.getElementById("topNavAbout");
     const topCourses = document.getElementById("topNavCourses");
     const topAccount = document.getElementById("topNavAccount");
@@ -390,6 +392,7 @@
     const topVishnu = document.getElementById("topNavMahavishnu");
     const topShakti = document.getElementById("topNavShakti");
     const topGanapati = document.getElementById("topNavGanapati");
+    if (topHome) topHome.classList.toggle("active", isHome);
     if (topAbout) topAbout.classList.toggle("active", isAbout);
     if (topCourses) topCourses.classList.toggle("active", isCourses);
     if (topAccount) topAccount.classList.toggle("active", isAccount);
@@ -4785,7 +4788,7 @@
     let lastHidden = null;
 
     function tick() {
-      const isAbout = state.view === "about";
+      const isAbout = state.view === "home";
       if (lastHidden !== !isAbout) {
         lastHidden = !isAbout;
         canvas.classList.toggle("is-hidden", lastHidden);
@@ -5924,7 +5927,7 @@
   }
   const initialHash = (window.location && window.location.hash ? window.location.hash.replace("#", "").trim() : "");
   if ([
-    "about", "courses", "account", "adhyatma-overview", "adhyatma-bhakti", "adhyatma-astrology",
+    "home", "about", "courses", "account", "adhyatma-overview", "adhyatma-bhakti", "adhyatma-astrology",
     "explore", "map", "rudra", "astro", "mahadev-stotras", "live", "yatra",
     "vishnu-explore", "vishnu-map", "vishnu-seva", "vishnu-stotras", "vishnu-live", "vishnu-yatra",
     "shakti-explore", "shakti-map", "shakti-puja", "shakti-stotras", "shakti-live", "shakti-yatra",

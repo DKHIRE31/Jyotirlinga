@@ -28,6 +28,7 @@
     hi: {
       // Brand & Primary Navigation
       "journey seeking Lord": "प्रभु की खोज की यात्रा",
+      "Home": "होम",
       "About Us": "हमारे बारे में",
       "Temples": "मंदिर",
       "Ashtavinayak & 25 Vinayaka Shrines": "अष्टविनायक व 25 विनायक तीर्थ",
@@ -292,6 +293,7 @@
     mr: {
       // Brand & Primary Navigation
       "journey seeking Lord": "प्रभूंच्या शोधाचा प्रवास",
+      "Home": "मुख्यपृष्ठ",
       "About Us": "आमच्याबद्दल",
       "Temples": "मंदिरे",
       "Ashtavinayak & 25 Vinayaka Shrines": "अष्टविनायक व 25 विनायक तीर्थ",
