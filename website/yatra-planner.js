@@ -102,6 +102,147 @@
     ["bhadrachalam", "BDCR"], ["kothagudem", "BDCR"], ["yadadri", "YT"], ["raichur", "RC"],
   ];
 
+  // Curated well-known Indian Railways trains operating on major pilgrimage corridors (verify live schedule on ixigo/IRCTC)
+  const POPULAR_TRAINS = {
+    "PUNE-BSB": ["Gyan Ganga SF (22131)", "Pune–Danapur SF (12149)", "Pune–Gorakhpur Exp (15017)"],
+    "BSB-PUNE": ["Gyan Ganga SF (22132)", "Danapur–Pune SF (12150)"],
+    "PUNE-UJN": ["Pune–Indore SF (22943)", "Narmada / Indore links via BRC"],
+    "UJN-PUNE": ["Indore–Pune SF (22944)"],
+    "PUNE-AY": ["Saket / Varanasi-Ayodhya connect", "Pune–Lucknow SF (12103)"],
+    "PUNE-SVDK": ["Jhelum Express (11077) to JAT"],
+    "PUNE-INDB": ["Pune–Indore SF (22943)", "Daund–Indore Exp (22943)"],
+    "PUNE-SMNH": ["Veraval Express (16334) / via ADI"],
+    "CSMT-BSB": ["Kashi Express (15017)", "Mahanagari SF (22177)", "Kamayani Express (11071)"],
+    "BSB-CSMT": ["Kashi Express (15018)", "Mahanagari SF (22178)", "Kamayani Express (11072)"],
+    "CSMT-UJN": ["Avantika SF (12961) to INDB", "Narmada / Malwa connections"],
+    "CSMT-VRL": ["Saurashtra Mail (22945)", "Veraval Express (11464)"],
+    "CSMT-SMNH": ["Saurashtra Mail (22945) to VRL", "Jabalpur–Somnath via ADI"],
+    "CSMT-DWK": ["Saurashtra Mail (22945)", "Okha Express (16338)"],
+    "NDLS-BSB": ["Vande Bharat Exp (22436 / 22416)", "Shiv Ganga SF (12560)", "Kashi Vishwanath Exp (15128)"],
+    "BSB-NDLS": ["Vande Bharat Exp (22435 / 22415)", "Shiv Ganga SF (12559)"],
+    "NDLS-AY": ["Vande Bharat Exp (22426)", "Ayodhya Express (14206)", "Kaifiyat SF (12226)"],
+    "AY-NDLS": ["Vande Bharat Exp (22425)", "Ayodhya Express (14205)"],
+    "NDLS-SVDK": ["Vande Bharat Exp (22439 / 22477)", "Shri Shakti SF (22461)", "Uttar Sampark Kranti (12445)"],
+    "SVDK-NDLS": ["Vande Bharat Exp (22440 / 22478)", "Shri Shakti SF (22462)"],
+    "NDLS-RKSH": ["Yog Nagari Rishikesh Express (18477)", "Dehradun Jan Shatabdi (12055) to HW"],
+    "NDLS-UJN": ["Malwa SF Express (12920)", "Dehradun–Indore Exp (14318)"],
+    "NDLS-TPTY": ["Andhra Pradesh SF (20806) / Kerala Exp (12626)"],
+    "BSB-AY": ["Vande Bharat / Intercity (14213)", "Doon / Saryu Yamuna Express"],
+    "AY-BSB": ["Doon Express (13010)", "Saryu Yamuna Express (14650)"],
+    "UJN-BSB": ["Mahakal SF Express (20414 / 20416)", "Sabarmati Express (19167)"],
+    "BSB-UJN": ["Mahakal SF Express (20413 / 20415)", "Sabarmati Express (19168)"],
+    "ADI-SMNH": ["Somnath Superfast (19221)", "Vande Bharat / Intercity to VRL"],
+    "ADI-VRL": ["Saurashtra Mail (22945)", "Somnath Intercity (19119)"],
+    "ADI-DWK": ["Saurashtra Mail (22945)", "Okha Express (16733)"],
+    "ADI-UJN": ["Sabarmati Express (19167)", "Shanti Express (19309)"],
+    "ADI-BSB": ["Sabarmati Express (19167)", "Ahmedabad–Varanasi SF"],
+    "SBC-TPTY": ["Seshadri Express (17209)", "Kacheguda–Mysuru / Vande Bharat"],
+    "MAS-TPTY": ["Saptagiri Express (16057)", "Garudadri Express (16203)"],
+    "TPTY-MAS": ["Saptagiri Express (16054)", "Garudadri Express (16204)"],
+    "MAS-RMM": ["Sethu SF Express (22661)", "Rameswaram Express (16751)"],
+    "MAS-MDU": ["Vaigai SF (12635)", "Pandian SF (12637)", "Tejas Express (22671)"],
+    "HWH-PURI": ["Vande Bharat Exp (22895)", "Puri Shatabdi (12277)", "Jagannath Express (18409)"],
+    "PURI-HWH": ["Vande Bharat Exp (22896)", "Puri Shatabdi (12278)", "Jagannath Express (18410)"],
+    "HWH-GHY": ["Saraighat SF Express (12345)", "Vande Bharat Exp (22227)", "Kamrup Express (15959)"],
+    "HWH-KYQ": ["Saraighat SF Express (12345)", "Kamrup Express (15959)"],
+    "GHY-HWH": ["Saraighat SF Express (12346)", "Vande Bharat Exp (22228)"],
+    "SC-TPTY": ["Narayanadri SF (12734)", "Padmavati SF (12764)", "Vande Bharat (20701)"],
+    "SC-UJN": ["Jaipur SF Express (12975) / Kacheguda–Indore"],
+    "SC-BSB": ["Secunderabad–Danapur SF (12791)", "Kashi links"],
+    "PUNE-NGP": ["Vande Bharat / Azad Hind (12129)", "Maharashtra Express (11039)"],
+    "NGP-BSB": ["Ganga Kaveri SF (12669)", "Sanghamitra (12295)"],
+    "RMM-BSB": ["Kashi Tamil / Rameswaram–Banaras SF (22535)"],
+    "BSB-RMM": ["Banaras–Rameswaram SF (22536)"],
+    "PUNE-KOP": ["Koyna Express (11029)", "Vande Bharat Exp (20673)"],
+    "CSMT-KOP": ["Mahalaxmi Express (17411)", "Koyna Express (11029)"],
+    "PUNE-PVR": ["Pune–Solapur links via KWV"],
+  };
+
+  function lookupPopularTrains(fromCode, toCode) {
+    if (!fromCode || !toCode) return [];
+    const norm = (c) => (c === "SMNH" ? "VRL" : c);
+    return (
+      POPULAR_TRAINS[`${fromCode}-${toCode}`] ||
+      POPULAR_TRAINS[`${norm(fromCode)}-${norm(toCode)}`] ||
+      []
+    );
+  }
+
+  function formatIxigoDate(d) {
+    const dd = String(d.getDate()).padStart(2, "0");
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const yyyy = d.getFullYear();
+    return `${dd}${mm}${yyyy}`;
+  }
+  function formatHyphenDate(d) {
+    const dd = String(d.getDate()).padStart(2, "0");
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const yyyy = d.getFullYear();
+    return `${dd}-${mm}-${yyyy}`;
+  }
+  function formatSkyscannerDate(d) {
+    const yy = String(d.getFullYear()).slice(-2);
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const dd = String(d.getDate()).padStart(2, "0");
+    return `${yy}${mm}${dd}`;
+  }
+  function formatIsoDate(d) {
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const dd = String(d.getDate()).padStart(2, "0");
+    return `${yyyy}-${mm}-${dd}`;
+  }
+
+  function estimateRailFares(km) {
+    const d = Math.max(50, km);
+    const r = (n) => Math.round(n / 10) * 10;
+    const sl = r(150 + d * 0.62);
+    const ac3 = r(480 + d * 1.48);
+    const ac2 = r(720 + d * 2.12);
+    const cc = d <= 700 ? r(420 + d * 1.38) : null;
+    return { sl, ac3, ac2, cc, min: sl, max: ac3 };
+  }
+
+  function estimateAirFareRange(km, depDate) {
+    const d = Math.max(150, km);
+    const now = new Date();
+    const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const daysOut = Math.round((depDate.getTime() - todayMid.getTime()) / 86400000);
+    // Advance-purchase factor
+    let leadMult = 1.0;
+    let leadLabel = "Standard booking window";
+    if (daysOut < 0) { leadMult = 1.0; leadLabel = "Date in past (showing standard est.)"; }
+    else if (daysOut <= 5) { leadMult = 1.45; leadLabel = "Last-minute surge (<5 days)"; }
+    else if (daysOut <= 14) { leadMult = 1.22; leadLabel = "Short notice (6–14 days)"; }
+    else if (daysOut <= 45) { leadMult = 0.94; leadLabel = "Best advance fare window"; }
+    // Peak Indian pilgrimage/holiday months
+    const m = depDate.getMonth(); // 0=Jan..11=Dec
+    const isPeak = [4, 5, 7, 9, 10, 11].includes(m);
+    const seasonMult = isPeak ? 1.15 : 1.0;
+
+    const r = (n) => Math.round(n / 100) * 100;
+    const baseLow = 2600 + d * 2.65;
+    const baseHigh = 4100 + d * 4.55;
+    return {
+      low: Math.max(2400, r(baseLow * leadMult * seasonMult)),
+      high: Math.max(3800, r(baseHigh * leadMult * seasonMult)),
+      leadLabel: isPeak ? `${leadLabel} • Peak season` : leadLabel,
+    };
+  }
+
+  function estimateRoadFuel(km) {
+    const d = Math.max(10, km);
+    const r = (n) => Math.round(n / 50) * 50;
+    return {
+      sedan: r((d / 16) * 105),
+      suv: r((d / 11) * 105),
+    };
+  }
+
+  function formatInr(n) {
+    try { return `₹${Number(n).toLocaleString("en-IN")}`; } catch { return `₹${n}`; }
+  }
+
   // Cross-tradition curated circuits using verified IDs across all 4 tabs
   const CROSS_PRESETS = [
     {
@@ -345,18 +486,51 @@
     return url;
   }
 
-  function buildSingleLegUrl(fromPt, toPt, mode) {
+  function buildSingleLegUrl(fromPt, toPt, mode, depDate) {
     const f = fromPt.lat && fromPt.lon ? `${fromPt.lat.toFixed(5)},${fromPt.lon.toFixed(5)}` : encodeURIComponent(fromPt.label || fromPt.name);
     const t = toPt.lat && toPt.lon ? `${toPt.lat.toFixed(5)},${toPt.lon.toFixed(5)}` : encodeURIComponent(toPt.label || toPt.name);
+    const d = depDate instanceof Date && !Number.isNaN(depDate.getTime()) ? depDate : null;
     if (mode === "air") {
-      const q = `flights from ${fromPt.airportCode || fromPt.name} to ${toPt.airportCode || toPt.name}`;
+      const fCode = (fromPt.airportCode || "").toUpperCase();
+      const tCode = (toPt.airportCode || "").toUpperCase();
+      if (fCode && tCode && d) {
+        return `https://www.ixigo.com/search/result/flight?from=${fCode}&to=${tCode}&date=${formatIxigoDate(d)}&adults=1&children=0&infants=0&class=e&source=Search%20Form`;
+      }
+      const q = `flights from ${fCode || fromPt.name} to ${tCode || toPt.name}${d ? ` on ${formatDateShort(d)}` : ""}`;
       return `https://www.google.com/search?q=${encodeURIComponent(q)}`;
     }
     if (mode === "rail") {
-      const q = `trains from ${fromPt.stationCode || fromPt.name} to ${toPt.stationCode || toPt.name}`;
+      const fCode = (fromPt.stationCode || "").toUpperCase();
+      const tCode = (toPt.stationCode || "").toUpperCase();
+      if (fCode && tCode && d) {
+        return `https://www.ixigo.com/search/result/train/${fCode}/${tCode}/${formatIxigoDate(d)}//1/0/0/0/ALL`;
+      }
+      const q = `trains from ${fCode || fromPt.name} to ${tCode || toPt.name}${d ? ` on ${formatDateShort(d)}` : ""}`;
       return `https://www.google.com/search?q=${encodeURIComponent(q)}`;
     }
     return `https://www.google.com/maps/dir/?api=1&origin=${f}&destination=${t}&travelmode=driving`;
+  }
+
+  function buildLegAlternateLinks(fromPt, toPt, mode, depDate) {
+    const links = [];
+    const d = depDate instanceof Date && !Number.isNaN(depDate.getTime()) ? depDate : null;
+    if (mode === "rail") {
+      const fCode = (fromPt.stationCode || "").toUpperCase();
+      const tCode = (toPt.stationCode || "").toUpperCase();
+      if (fCode && tCode && d) {
+        links.push({ label: "ConfirmTkt →", url: `https://www.confirmtkt.com/rbooking/trains/from/${fCode}/to/${tCode}/${formatHyphenDate(d)}` });
+      }
+      links.push({ label: "IRCTC Portal ↗", url: "https://www.irctc.co.in/nget/train-search" });
+      links.push({ label: "Google Trains →", url: `https://www.google.com/search?q=${encodeURIComponent(`trains from ${fCode || fromPt.name} to ${tCode || toPt.name}${d ? ` on ${formatDateShort(d)}` : ""}`)}` });
+    } else if (mode === "air") {
+      const fCode = (fromPt.airportCode || "").toUpperCase();
+      const tCode = (toPt.airportCode || "").toUpperCase();
+      if (fCode && tCode && d) {
+        links.push({ label: "Skyscanner →", url: `https://www.skyscanner.co.in/transport/flights/${fCode.toLowerCase()}/${tCode.toLowerCase()}/${formatSkyscannerDate(d)}/` });
+      }
+      links.push({ label: "Google Flights →", url: `https://www.google.com/travel/flights?q=${encodeURIComponent(`Flights from ${fCode || fromPt.name} to ${tCode || toPt.name}${d ? ` on ${formatIsoDate(d)}` : ""}`)}` });
+    }
+    return links;
   }
 
   function optimizeStopOrder(origin, stopIds, byId) {
@@ -431,9 +605,32 @@
       points.push(Object.assign({}, points[0], { isReturn: true }));
     }
 
+    // Establish departure base date (user Start Date or default +14 day preview date for live-search links)
+    const parsedBase = draft.startDate ? new Date(`${draft.startDate}T00:00:00`) : null;
+    const validBase = Boolean(parsedBase && !Number.isNaN(parsedBase.getTime()));
+    const nowRef = new Date();
+    const effectiveBase = validBase
+      ? parsedBase
+      : new Date(nowRef.getFullYear(), nowRef.getMonth(), nowRef.getDate() + 14);
+    const usingPreviewDate = !validBase;
+
     const legs = [];
+    const dossiers = [];
     let totalKm = 0;
     let totalHours = 0;
+    let dayCursor = 1;
+    const tripBudget = {
+      railSl: 0,
+      rail3a: 0,
+      rail2a: 0,
+      airLow: 0,
+      airHigh: 0,
+      roadSedan: 0,
+      roadSuv: 0,
+      hasRailLegs: false,
+      hasAirLegs: false,
+      hasLocalLegs: false,
+    };
 
     for (let i = 0; i < points.length - 1; i++) {
       const fromPt = points[i];
@@ -441,15 +638,25 @@
       const airDist = Math.max(1, haversineKm(fromPt, toPt));
       const hill = isHillShrine(fromPt.shrine) || isHillShrine(toPt.shrine);
 
+      const legDepDate = new Date(effectiveBase);
+      legDepDate.setDate(legDepDate.getDate() + Math.max(0, dayCursor - 1));
+      const depDateIso = formatIsoDate(legDepDate);
+      const depDateShort = formatDateShort(legDepDate);
+
       let legType = mode;
       let distKm = 0;
       let hours = 0;
       let fromLabel = "";
       let toLabel = "";
+      let fromCode = "";
+      let toCode = "";
       let transferNote = "";
       let routeDetail = "";
       let linkLabel = "";
       let actionUrl = "";
+      let altLinks = [];
+      let popularTrains = [];
+      let fareEst = null;
 
       if (mode === "road") {
         const factor = hill ? 1.42 : 1.28;
@@ -459,31 +666,52 @@
         fromLabel = fromPt.isOrigin ? `${fromPt.name} (Start)` : `${fromPt.name}, ${fromPt.city}`;
         toLabel = toPt.isReturn ? `${toPt.name} (Return Home)` : `${toPt.name}, ${toPt.city}`;
         routeDetail = toPt.shrine && toPt.shrine.travelGuide ? (toPt.shrine.travelGuide.roadAccess || "") : `Direct highway drive back to ${toPt.name}`;
+        const fuel = estimateRoadFuel(distKm);
+        fareEst = { kind: "road", sedan: fuel.sedan, suv: fuel.suv };
+        tripBudget.roadSedan += fuel.sedan;
+        tripBudget.roadSuv += fuel.suv;
         linkLabel = "Google Maps Directions →";
-        actionUrl = buildSingleLegUrl({ lat: fromPt.lat, lon: fromPt.lon, name: fromLabel }, { lat: toPt.lat, lon: toPt.lon, name: toLabel }, "road");
+        actionUrl = buildSingleLegUrl({ lat: fromPt.lat, lon: fromPt.lon, name: fromLabel }, { lat: toPt.lat, lon: toPt.lon, name: toLabel }, "road", legDepDate);
       } else if (mode === "rail") {
         const sameStation =
           (fromPt.station.code && toPt.station.code && fromPt.station.code === toPt.station.code) ||
           fromPt.station.name.toLowerCase() === toPt.station.name.toLowerCase();
         if (sameStation) {
           legType = "local";
+          tripBudget.hasLocalLegs = true;
           distKm = Math.round(airDist * (hill ? 1.4 : 1.28));
           hours = distKm / (hill ? 35 : 46);
           fromLabel = `${fromPt.name}`;
           toLabel = `${toPt.name}`;
           transferNote = `Shared railway hub: ${toPt.station.label} — take local taxi/bus directly between shrines.`;
           routeDetail = toPt.shrine && toPt.shrine.travelGuide ? toPt.shrine.travelGuide.roadAccess : "";
+          const fuel = estimateRoadFuel(distKm);
+          fareEst = { kind: "road", sedan: fuel.sedan, suv: fuel.suv };
+          tripBudget.roadSedan += fuel.sedan;
+          tripBudget.roadSuv += fuel.suv;
           linkLabel = "Local Road Route →";
-          actionUrl = buildSingleLegUrl({ lat: fromPt.lat, lon: fromPt.lon, name: fromPt.name }, { lat: toPt.lat, lon: toPt.lon, name: toPt.name }, "road");
+          actionUrl = buildSingleLegUrl({ lat: fromPt.lat, lon: fromPt.lon, name: fromPt.name }, { lat: toPt.lat, lon: toPt.lon, name: toPt.name }, "road", legDepDate);
         } else {
+          tripBudget.hasRailLegs = true;
           distKm = Math.round(airDist * 1.22);
           hours = Math.max(0.75, distKm / 55);
           fromLabel = fromPt.station.label;
           toLabel = toPt.station.label;
+          fromCode = fromPt.station.code || "";
+          toCode = toPt.station.code || "";
           transferNote = toPt.station.transferNote ? `Last-mile: ${toPt.station.transferNote}` : "";
           routeDetail = toPt.shrine && toPt.shrine.travelGuide ? `Shrine railway info: ${toPt.shrine.travelGuide.nearestRailway}` : `Return rail terminal: ${toPt.station.label}`;
-          linkLabel = "Check Trains →";
-          actionUrl = buildSingleLegUrl({ stationCode: fromPt.station.code, name: fromPt.station.name }, { stationCode: toPt.station.code, name: toPt.station.name }, "rail");
+          popularTrains = lookupPopularTrains(fromCode, toCode);
+          const rf = estimateRailFares(distKm);
+          fareEst = { kind: "rail", ...rf };
+          tripBudget.railSl += rf.sl;
+          tripBudget.rail3a += rf.ac3;
+          tripBudget.rail2a += rf.ac2;
+          const fRef = { stationCode: fromCode, name: fromPt.station.name, label: fromLabel };
+          const tRef = { stationCode: toCode, name: toPt.station.name, label: toLabel };
+          linkLabel = "Check Live on ixigo →";
+          actionUrl = buildSingleLegUrl(fRef, tRef, "rail", legDepDate);
+          altLinks = buildLegAlternateLinks(fRef, tRef, "rail", legDepDate);
         }
       } else if (mode === "air") {
         const sameAirport =
@@ -492,6 +720,7 @@
           airDist < 120;
         if (sameAirport) {
           legType = "local";
+          tripBudget.hasLocalLegs = true;
           distKm = Math.round(airDist * (hill ? 1.42 : 1.28));
           hours = distKm / (hill ? 35 : 48);
           fromLabel = `${fromPt.name}`;
@@ -501,93 +730,124 @@
               ? `Shared airport hub (${toPt.airport.code}) — direct cab/road transfer recommended.`
               : `Short distance (~${Math.round(airDist)} km) — direct cab/road transfer faster than flying.`;
           routeDetail = toPt.shrine && toPt.shrine.travelGuide ? toPt.shrine.travelGuide.roadAccess : "";
+          const fuel = estimateRoadFuel(distKm);
+          fareEst = { kind: "road", sedan: fuel.sedan, suv: fuel.suv };
+          tripBudget.roadSedan += fuel.sedan;
+          tripBudget.roadSuv += fuel.suv;
           linkLabel = "Cab Route →";
-          actionUrl = buildSingleLegUrl({ lat: fromPt.lat, lon: fromPt.lon, name: fromPt.name }, { lat: toPt.lat, lon: toPt.lon, name: toPt.name }, "road");
+          actionUrl = buildSingleLegUrl({ lat: fromPt.lat, lon: fromPt.lon, name: fromPt.name }, { lat: toPt.lat, lon: toPt.lon, name: toPt.name }, "road", legDepDate);
         } else {
+          tripBudget.hasAirLegs = true;
           distKm = Math.round(airDist);
           hours = distKm / 710 + 0.85; // cruise + taxi/takeoff
           fromLabel = fromPt.airport.label;
           toLabel = toPt.airport.label;
+          fromCode = fromPt.airport.code || "";
+          toCode = toPt.airport.code || "";
           transferNote = toPt.airport.transferNote ? `Airport transfer: ${toPt.airport.transferNote} to ${toPt.name}` : "";
           routeDetail = toPt.shrine && toPt.shrine.travelGuide ? `Airport access: ${toPt.shrine.travelGuide.nearestAirport}` : `Arrival back at ${toPt.airport.label}`;
-          linkLabel = "Search Flights →";
-          actionUrl = buildSingleLegUrl({ airportCode: fromPt.airport.code, name: fromPt.airport.name }, { airportCode: toPt.airport.code, name: toPt.airport.name }, "air");
+          const af = estimateAirFareRange(distKm, legDepDate);
+          fareEst = { kind: "air", ...af };
+          tripBudget.airLow += af.low;
+          tripBudget.airHigh += af.high;
+          const fRef = { airportCode: fromCode, name: fromPt.airport.name, label: fromLabel };
+          const tRef = { airportCode: toCode, name: toPt.airport.name, label: toLabel };
+          linkLabel = "Check Live on ixigo →";
+          actionUrl = buildSingleLegUrl(fRef, tRef, "air", legDepDate);
+          altLinks = buildLegAlternateLinks(fRef, tRef, "air", legDepDate);
         }
       }
 
       totalKm += distKm;
       totalHours += hours;
-      legs.push({
+      const legObj = {
         index: i + 1,
         legType,
         fromLabel,
         toLabel,
-        fromEntity: fromPt.isOrigin ? fromPt.name : fromPt.name,
+        fromCode,
+        toCode,
+        fromEntity: fromPt.name,
         toEntity: toPt.isReturn ? `${toPt.name} (Return)` : toPt.name,
         distKm,
         hours,
         durationLabel: formatDurationHours(hours),
+        depDateIso,
+        depDateShort,
+        isPreviewDate: usingPreviewDate,
         transferNote,
         routeDetail,
+        popularTrains,
+        fareEst,
         linkLabel,
         actionUrl,
+        altLinks,
         isReturn: Boolean(toPt.isReturn),
-      });
+      };
+      legs.push(legObj);
+
+      // Build stop dossier aligned with exact dayCursor
+      if (toPt.shrine && !toPt.isReturn) {
+        const t = toPt.shrine;
+        const stayDays = parseStayDays(t.travelGuide && t.travelGuide.recommendedStayDays);
+        const travelDayAdd = hours >= 7 ? 1 : 0;
+        const startDay = dayCursor + travelDayAdd;
+        const endDay = Math.max(startDay, startDay + Math.ceil(stayDays) - 1);
+        dayCursor = endDay + (stayDays < 1 ? 0 : 1);
+
+        let dateRange = startDay === endDay ? `Day ${startDay}` : `Day ${startDay}–${endDay}`;
+        if (validBase) {
+          const d1 = new Date(effectiveBase);
+          d1.setDate(d1.getDate() + (startDay - 1));
+          const d2 = new Date(effectiveBase);
+          d2.setDate(d2.getDate() + (endDay - 1));
+          dateRange += startDay === endDay ? ` (${formatDateShort(d1)})` : ` (${formatDateShort(d1)} – ${formatDateShort(d2)})`;
+        }
+
+        const tg = t.travelGuide || {};
+        const bn = t.bhaktanivas || {};
+        dossiers.push({
+          order: dossiers.length + 1,
+          shrine: t,
+          dateRange,
+          incomingLeg: legObj,
+          darshanTimings: tg.darshanTimings || "Check official trust portal",
+          aartiSchedule: tg.aartiSchedule || "—",
+          recommendedStayDays: tg.recommendedStayDays || "1 Day",
+          bestSeason: tg.bestSeason || "—",
+          dressCode: tg.dressCode || "Modest traditional attire recommended",
+          roadAccess: tg.roadAccess || "",
+          nearestRailway: tg.nearestRailway || "",
+          nearestAirport: tg.nearestAirport || "",
+          nearbyPlaces: Array.isArray(tg.nearbyPlaces) ? tg.nearbyPlaces : [],
+          pilgrimTips: Array.isArray(tg.pilgrimTips) ? tg.pilgrimTips : [],
+          bhaktaSummary: bn.summary || "",
+          bhaktaProperties: Array.isArray(bn.properties) ? bn.properties : [],
+          bhaktaTariff: bn.approxTariff || "",
+          bhaktaCheckIn: bn.checkInTips || "",
+          bhaktaUrl: bn.bookingPortalUrl || "",
+          bhaktaLabel: bn.bookingLabel || "Official Stay Info",
+          rituals: Array.isArray(t.abhishekRituals) ? t.abhishekRituals : [],
+          ritualLabel: t.abhishekAvailabilityLabel || "",
+          ritualUrl: t.abhishekBookingUrl || "",
+          ritualNotice: t.abhishekNotice || "",
+          extraPortals: Array.isArray(t.extraPortals) ? t.extraPortals : [],
+          personalNote: notesFor(t),
+        });
+      }
     }
 
-    // Build day-by-day schedule & full shrine dossier
-    let dayCursor = 1;
-    const baseDate = draft.startDate ? new Date(`${draft.startDate}T00:00:00`) : null;
-    const validBase = baseDate && !Number.isNaN(baseDate.getTime());
-
-    const dossiers = stops.map((t, idx) => {
-      const incoming = legs[idx] || null;
-      const stayDays = parseStayDays(t.travelGuide && t.travelGuide.recommendedStayDays);
-      const travelDayAdd = incoming && incoming.hours >= 7 ? 1 : 0;
-      const startDay = dayCursor + travelDayAdd;
-      const endDay = Math.max(startDay, startDay + Math.ceil(stayDays) - 1);
-      dayCursor = endDay + (stayDays < 1 ? 0 : 1);
-
-      let dateRange = startDay === endDay ? `Day ${startDay}` : `Day ${startDay}–${endDay}`;
-      if (validBase) {
-        const d1 = new Date(baseDate);
-        d1.setDate(d1.getDate() + (startDay - 1));
-        const d2 = new Date(baseDate);
-        d2.setDate(d2.getDate() + (endDay - 1));
-        dateRange += startDay === endDay ? ` (${formatDateShort(d1)})` : ` (${formatDateShort(d1)} – ${formatDateShort(d2)})`;
-      }
-
-      const tg = t.travelGuide || {};
-      const bn = t.bhaktanivas || {};
-      return {
-        order: idx + 1,
-        shrine: t,
-        dateRange,
-        incomingLeg: incoming,
-        darshanTimings: tg.darshanTimings || "Check official trust portal",
-        aartiSchedule: tg.aartiSchedule || "—",
-        recommendedStayDays: tg.recommendedStayDays || "1 Day",
-        bestSeason: tg.bestSeason || "—",
-        dressCode: tg.dressCode || "Modest traditional attire recommended",
-        roadAccess: tg.roadAccess || "",
-        nearestRailway: tg.nearestRailway || "",
-        nearestAirport: tg.nearestAirport || "",
-        nearbyPlaces: Array.isArray(tg.nearbyPlaces) ? tg.nearbyPlaces : [],
-        pilgrimTips: Array.isArray(tg.pilgrimTips) ? tg.pilgrimTips : [],
-        bhaktaSummary: bn.summary || "",
-        bhaktaProperties: Array.isArray(bn.properties) ? bn.properties : [],
-        bhaktaTariff: bn.approxTariff || "",
-        bhaktaCheckIn: bn.checkInTips || "",
-        bhaktaUrl: bn.bookingPortalUrl || "",
-        bhaktaLabel: bn.bookingLabel || "Official Stay Info",
-        rituals: Array.isArray(t.abhishekRituals) ? t.abhishekRituals : [],
-        ritualLabel: t.abhishekAvailabilityLabel || "",
-        ritualUrl: t.abhishekBookingUrl || "",
-        ritualNotice: t.abhishekNotice || "",
-        extraPortals: Array.isArray(t.extraPortals) ? t.extraPortals : [],
-        personalNote: notesFor(t),
-      };
-    });
+    // Build honest summary string for total trip budget
+    if (mode === "rail" && tripBudget.hasRailLegs) {
+      tripBudget.summaryValue = `${formatInr(tripBudget.railSl)}–${formatInr(tripBudget.rail3a)}`;
+      tripBudget.summarySub = `Est. rail SL–3A/person${tripBudget.hasLocalLegs ? " (+ local cab)" : ""}`;
+    } else if (mode === "air" && tripBudget.hasAirLegs) {
+      tripBudget.summaryValue = `${formatInr(tripBudget.airLow)}–${formatInr(tripBudget.airHigh)}`;
+      tripBudget.summarySub = `Est. airfare/person${tripBudget.hasLocalLegs ? " (+ local cab)" : ""}`;
+    } else {
+      tripBudget.summaryValue = `${formatInr(tripBudget.roadSedan)}–${formatInr(tripBudget.roadSuv)}`;
+      tripBudget.summarySub = "Est. fuel (sedan–SUV)";
+    }
 
     const estTotalDays = Math.max(1, dayCursor - (stops.length ? 0 : 1));
     const overallMapsUrl = buildGoogleMapsRouteUrl(origin, stops, roundTrip, mode === "air" ? "road" : mode);
@@ -598,12 +858,15 @@
       mode,
       roundTrip,
       startDate: draft.startDate || "",
+      usingPreviewDate,
+      previewDateShort: formatDateShort(effectiveBase),
       stops,
       legs,
       dossiers,
       totalKm,
       totalHours,
       totalDurationLabel: formatDurationHours(totalHours),
+      tripBudget,
       estTotalDays,
       overallMapsUrl,
       generatedAt: new Date(),
@@ -704,14 +967,31 @@
     const legRows = plan.legs
       .map((l) => {
         const tag = l.legType === "air" ? "AIR" : l.legType === "rail" ? "RAIL" : l.legType === "local" ? "TRANSFER" : "ROAD";
+        let fareSummary = "—";
+        if (l.fareEst && l.fareEst.kind === "rail") {
+          fareSummary = `SL ${formatInr(l.fareEst.sl)} • 3A ${formatInr(l.fareEst.ac3)} • 2A ${formatInr(l.fareEst.ac2)}${l.fareEst.cc ? ` • CC ${formatInr(l.fareEst.cc)}` : ""}`;
+        } else if (l.fareEst && l.fareEst.kind === "air") {
+          fareSummary = `${formatInr(l.fareEst.low)}–${formatInr(l.fareEst.high)} (${l.fareEst.leadLabel})`;
+        } else if (l.fareEst && l.fareEst.kind === "road") {
+          fareSummary = `Fuel est. ${formatInr(l.fareEst.sedan)}–${formatInr(l.fareEst.suv)}`;
+        }
+        const notes = [];
+        if (l.transferNote) notes.push(`<div>${escapeHtml(l.transferNote)}</div>`);
+        if (l.popularTrains && l.popularTrains.length) {
+          notes.push(`<div><strong>Commonly Operated Trains:</strong> ${escapeHtml(l.popularTrains.join(" • "))} <em>(verify live schedule for ${escapeHtml(l.depDateShort)})</em></div>`);
+        }
+        if (l.legType === "rail" || l.legType === "air") {
+          const allLinks = [{ label: l.linkLabel.replace(" →", ""), url: l.actionUrl }, ...(l.altLinks || []).map((a) => ({ label: a.label.replace(/[ →↗]/g, ""), url: a.url }))];
+          notes.push(`<div><strong>Live Check:</strong> ${allLinks.map((x) => `<a href="${escapeHtml(x.url)}" style="color:#9a4f00;">${escapeHtml(x.label)}</a>`).join(" | ")}</div>`);
+        }
         return `<tr>
           <td><strong>${l.index}</strong></td>
-          <td><span class="badge">${escapeHtml(tag)}</span></td>
+          <td><span class="badge">${escapeHtml(tag)}</span><div class="sub">${escapeHtml(l.depDateShort)}${l.isPreviewDate ? " *" : ""}</div></td>
           <td><strong>${escapeHtml(l.fromLabel)}</strong><div class="sub">${escapeHtml(l.fromEntity)}</div></td>
           <td><strong>${escapeHtml(l.toLabel)}</strong><div class="sub">${escapeHtml(l.toEntity)}</div></td>
-          <td class="num">~${l.distKm.toLocaleString("en-IN")} km</td>
-          <td class="num">${escapeHtml(l.durationLabel)}</td>
-        </tr>${l.transferNote ? `<tr class="note-row"><td colspan="6">${escapeHtml(l.transferNote)}</td></tr>` : ""}`;
+          <td class="num">~${l.distKm.toLocaleString("en-IN")} km<div class="sub">${escapeHtml(l.durationLabel)}</div></td>
+          <td>${escapeHtml(fareSummary)}</td>
+        </tr>${notes.length ? `<tr class="note-row"><td colspan="6">${notes.join("")}</td></tr>` : ""}`;
       })
       .join("");
 
@@ -804,17 +1084,17 @@
   .print-bar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 12px; }
   .print-bar button { padding: 8px 16px; border-radius: 8px; border: 1px solid #9a4f00; background: #9a4f00; color: #fff; font-weight: 700; cursor: pointer; font-size: 12px; }
   .print-bar button.sec { background: #fff; color: #1a1738; border-color: #cfc6b9; }
-  .summary-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+  .summary-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 16px; }
   .stat { border: 1px solid #e2d4c2; border-top: 3px solid #9a4f00; border-radius: 8px; padding: 8px 10px; background: #fcf8f2; }
   .stat .k { font-size: 9px; text-transform: uppercase; color: #5b5570; font-weight: 700; letter-spacing: 0.06em; }
-  .stat .v { font-size: 13.5px; font-weight: 700; color: #1a1738; margin-top: 2px; }
+  .stat .v { font-size: 13px; font-weight: 700; color: #1a1738; margin-top: 2px; }
   h2 { font-size: 14px; color: #1a1738; margin: 16px 0 8px; border-left: 4px solid #9a4f00; padding-left: 8px; }
   table { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 10px; }
   th { background: #1a1738; color: #fffdf9; text-align: left; padding: 6px 8px; font-weight: 700; }
   td { border-bottom: 1px solid #e6ddd0; padding: 6px 8px; vertical-align: top; }
   td.num, th.num { text-align: right; white-space: nowrap; }
   .sub { font-size: 9px; color: #5b5570; }
-  .note-row td { background: #faf4ea; color: #5c3a14; font-size: 9.5px; padding: 4px 8px 5px; }
+  .note-row td { background: #faf4ea; color: #5c3a14; font-size: 9.2px; padding: 4px 8px 5px; line-height: 1.45; }
   .badge { display: inline-block; background: #f9ead7; color: #7d4000; border: 1px solid #e4caa4; border-radius: 99px; padding: 1px 7px; font-size: 8.5px; font-weight: 700; }
   .stop-card { border: 1px solid #dfd3c3; border-top: 3px solid #1a1738; border-radius: 10px; padding: 11px 13px; margin-bottom: 12px; page-break-inside: avoid; background: #fffdf9; }
   .stop-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; border-bottom: 1px solid #ede4d6; padding-bottom: 6px; margin-bottom: 8px; }
@@ -858,18 +1138,20 @@
     <div class="stat"><div class="k">Sacred Stops</div><div class="v">${plan.stops.length} Shrines${plan.roundTrip ? " (Round Trip)" : ""}</div></div>
     <div class="stat"><div class="k">Est. Distance / Transit</div><div class="v">~${plan.totalKm.toLocaleString("en-IN")} km • ${escapeHtml(plan.totalDurationLabel)}</div></div>
     <div class="stat"><div class="k">Suggested Duration</div><div class="v">~${plan.estTotalDays} Days</div></div>
+    <div class="stat"><div class="k">Tentative Budget</div><div class="v">${escapeHtml(plan.tripBudget.summaryValue)}</div><div class="sub">${escapeHtml(plan.tripBudget.summarySub)}</div></div>
   </div>
 
-  <h2>${escapeHtml(modeTitle(plan.mode))} — Route Breakdown</h2>
+  <h2>${escapeHtml(modeTitle(plan.mode))} — Route Breakdown &amp; Date-Adjusted Fares</h2>
+  ${plan.usingPreviewDate ? `<p class="muted">* No Start Date selected — preview dates starting <strong>${escapeHtml(plan.previewDateShort)}</strong> were used for search links and fare-window estimates.</p>` : ""}
   <table>
     <thead>
       <tr>
         <th>#</th>
-        <th>Mode</th>
+        <th>Mode / Date</th>
         <th>${plan.mode === "air" ? "Departure Airport" : plan.mode === "rail" ? "Departure Station" : "From"}</th>
         <th>${plan.mode === "air" ? "Arrival Airport" : plan.mode === "rail" ? "Arrival Station" : "To"}</th>
-        <th class="num">Est. Dist.</th>
-        <th class="num">Est. Time</th>
+        <th class="num">Dist. / Time</th>
+        <th>Tentative Fare Est.</th>
       </tr>
     </thead>
     <tbody>${legRows}</tbody>
@@ -890,7 +1172,7 @@
   </div>
 
   <div class="footer">
-    <strong>अध्यात्म — journey seeking Lord</strong> • Always verify live darshan timings, festival closures, and room tariffs directly on the official temple trust portals listed above. We do not charge booking fees.
+    <strong>अध्यात्म — journey seeking Lord</strong> • Rail/air fares and fuel figures are tentative planning estimates (not live quotes). Verify live train schedules, seat availability, and airfare prices via the pre-filled ixigo, ConfirmTkt, IRCTC, Skyscanner, and Google Flights links above. Always verify temple timings on official trust portals.
   </div>
 </body>
 </html>`;
@@ -936,11 +1218,28 @@
       `YATRA PLAN: ${plan.title}`,
       `Origin: ${plan.origin.name}${plan.origin.state ? `, ${plan.origin.state}` : ""}`,
       `Travel Mode: ${modeTitle(plan.mode)}${plan.roundTrip ? " (Round Trip)" : ""}`,
+      `Start Date: ${plan.startDate || `Flexible (preview date ${plan.previewDateShort} used for search links)`}`,
       `Total Distance: ~${plan.totalKm} km | Transit: ~${plan.totalDurationLabel} | Est. Duration: ~${plan.estTotalDays} Days`,
+      `Tentative Budget: ${plan.tripBudget.summaryValue} (${plan.tripBudget.summarySub} — verify live fares)`,
       plan.overallMapsUrl ? `Route Map: ${plan.overallMapsUrl}` : "",
       "",
       "=== ROUTE LEGS ===",
-      ...plan.legs.map((l) => `${l.index}. [${l.legType.toUpperCase()}] ${l.fromLabel} -> ${l.toLabel} (~${l.distKm} km, ${l.durationLabel})${l.transferNote ? `\n   Note: ${l.transferNote}` : ""}`),
+      ...plan.legs.map((l) => {
+        const extra = [];
+        if (l.transferNote) extra.push(`   Note: ${l.transferNote}`);
+        if (l.fareEst && l.fareEst.kind === "rail") {
+          extra.push(`   Tentative Fare: SL ${formatInr(l.fareEst.sl)} | 3A ${formatInr(l.fareEst.ac3)} | 2A ${formatInr(l.fareEst.ac2)}${l.fareEst.cc ? ` | CC ${formatInr(l.fareEst.cc)}` : ""}`);
+        } else if (l.fareEst && l.fareEst.kind === "air") {
+          extra.push(`   Tentative Airfare: ${formatInr(l.fareEst.low)}-${formatInr(l.fareEst.high)} (${l.fareEst.leadLabel})`);
+        } else if (l.fareEst && l.fareEst.kind === "road") {
+          extra.push(`   Tentative Fuel Est.: ${formatInr(l.fareEst.sedan)}-${formatInr(l.fareEst.suv)} (sedan-SUV)`);
+        }
+        if (l.popularTrains && l.popularTrains.length) {
+          extra.push(`   Commonly Operated Trains: ${l.popularTrains.join(" | ")}`);
+        }
+        if (l.actionUrl) extra.push(`   Live Check: ${l.actionUrl}`);
+        return `${l.index}. [${l.legType.toUpperCase()} • ${l.depDateShort}] ${l.fromLabel} -> ${l.toLabel} (~${l.distKm} km, ${l.durationLabel})${extra.length ? "\n" + extra.join("\n") : ""}`;
+      }),
       "",
       "=== TEMPLE TIMINGS, BHAKTA NIVAS & DETAILS ===",
     ];
@@ -1150,7 +1449,7 @@
       el("div", { class: "mp-form-grid" }, [
         el("div", { class: "mp-field" }, [el("label", { text: "Tour Name" }), titleInput]),
         el("div", { class: "mp-field" }, [el("label", { text: "Starting City (Origin)" }), originSelect]),
-        el("div", { class: "mp-field" }, [el("label", { text: "Start Date (Optional)" }), dateInput]),
+        el("div", { class: "mp-field" }, [el("label", { text: "Start Date (For Dates & Fares)" }), dateInput]),
       ]),
       el("div", { class: "mp-mode-row" }, [modeTabs, roundTripToggle]),
     ]);
@@ -1471,10 +1770,29 @@
               el("strong", { text: `~${plan.estTotalDays} Days` }),
               el("small", { text: "Includes darshan stay" }),
             ]),
+            el("div", { class: "mp-stat-card is-budget" }, [
+              el("span", { class: "mp-stat-k", text: "Tentative Budget" }),
+              el("strong", { text: plan.tripBudget.summaryValue }),
+              el("small", { text: `${plan.tripBudget.summarySub} • verify live` }),
+            ]),
           ]),
 
           el("div", { class: "mp-route-panel" }, [
-            el("h4", { text: `${modeTitle(plan.mode)} — Step-by-Step Route` }),
+            el("h4", { text: `${modeTitle(plan.mode)} — Step-by-Step Route & Schedules` }),
+            plan.usingPreviewDate && (plan.mode === "rail" || plan.mode === "air")
+              ? el("p", {
+                  class: "mp-preview-note",
+                  text: `No Start Date selected — links & tentative airfare windows use a preview date starting ${plan.previewDateShort}. Pick your Start Date above to adjust every leg automatically.`,
+                })
+              : null,
+            plan.mode === "rail" || plan.mode === "air"
+              ? el("p", {
+                  class: "mp-honest-note",
+                  text: plan.mode === "rail"
+                    ? "Note: Direct IRCTC/ixigo live API scraping is unavailable in a static browser app. Below are commonly operated real trains & tentative distance-based fare estimates — tap ixigo, ConfirmTkt, or IRCTC for live seat availability and exact prices on your chosen date."
+                    : "Note: Live airline GDS pricing cannot be scraped directly from a static browser site. Below are tentative Economy fare ranges adjusted for your booking lead window & season — tap ixigo, Skyscanner, or Google Flights for live prices on your chosen date.",
+                })
+              : null,
             el("div", { class: "mp-legs-list" }, plan.legs.map((l) =>
               el("div", { class: `mp-leg-card is-${l.legType}` }, [
                 el("div", { class: "mp-leg-top" }, [
@@ -1482,6 +1800,10 @@
                   el("span", {
                     class: "mp-mode-chip",
                     text: l.legType === "air" ? "Flight" : l.legType === "rail" ? "Train" : l.legType === "local" ? "Local Transfer" : "Highway",
+                  }),
+                  el("span", {
+                    class: `mp-leg-date${l.isPreviewDate ? " is-preview" : ""}`,
+                    text: l.isPreviewDate ? `Preview: ${l.depDateShort}` : `Dep: ${l.depDateShort}`,
                   }),
                   el("span", { class: "mp-leg-metric", text: `~${l.distKm.toLocaleString("en-IN")} km • ${l.durationLabel}` }),
                 ]),
@@ -1498,8 +1820,41 @@
                 ]),
                 l.transferNote ? el("p", { class: "mp-leg-note", text: l.transferNote }) : null,
                 l.routeDetail ? el("p", { class: "mp-leg-detail", text: l.routeDetail }) : null,
+                l.legType === "rail"
+                  ? el("div", { class: "mp-trains-box" }, [
+                      el("strong", { text: l.popularTrains && l.popularTrains.length ? "Commonly Operated Trains: " : "Train Options: " }),
+                      l.popularTrains && l.popularTrains.length
+                        ? el("span", { text: `${l.popularTrains.join(" • ")} — verify live running days & seats for ${l.depDateShort}.` })
+                        : el("span", { text: `Check direct & connecting trains between ${l.fromCode || l.fromLabel} and ${l.toCode || l.toLabel} for ${l.depDateShort}.` }),
+                    ])
+                  : null,
+                l.fareEst
+                  ? el("div", { class: "mp-fare-strip" }, [
+                      el("span", { class: "mp-fare-tag", text: "Tentative Est." }),
+                      ...(l.fareEst.kind === "rail"
+                        ? [
+                            el("span", { text: `SL ${formatInr(l.fareEst.sl)}` }),
+                            el("span", { text: `3A ${formatInr(l.fareEst.ac3)}` }),
+                            el("span", { text: `2A ${formatInr(l.fareEst.ac2)}` }),
+                            l.fareEst.cc ? el("span", { text: `CC ${formatInr(l.fareEst.cc)}` }) : null,
+                          ]
+                        : l.fareEst.kind === "air"
+                        ? [
+                            el("span", { text: `Economy ${formatInr(l.fareEst.low)} – ${formatInr(l.fareEst.high)} / person` }),
+                            el("span", { class: "mp-fare-window", text: l.fareEst.leadLabel }),
+                          ]
+                        : [
+                            el("span", { text: `Fuel Est. ${formatInr(l.fareEst.sedan)} (Sedan) – ${formatInr(l.fareEst.suv)} (SUV)` }),
+                          ]),
+                    ])
+                  : null,
                 el("div", { class: "mp-leg-links" }, [
-                  el("a", { href: l.actionUrl, target: "_blank", rel: "noopener noreferrer", text: l.linkLabel }),
+                  el("a", { class: "mp-primary-leg-link", href: l.actionUrl, target: "_blank", rel: "noopener noreferrer", text: l.linkLabel }),
+                  l.altLinks && l.altLinks.length
+                    ? el("div", { class: "mp-alt-links" }, l.altLinks.map((a) =>
+                        el("a", { href: a.url, target: "_blank", rel: "noopener noreferrer", text: a.label })
+                      ))
+                    : null,
                 ]),
               ])
             )),

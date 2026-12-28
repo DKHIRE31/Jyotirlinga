@@ -304,27 +304,43 @@
       await withTimeout(acState.dbMod.setDoc(ref, payload), CLOUD_OP_TIMEOUT_MS, "Cloud save");
       acState.syncStatus = "synced";
       acState.lastSyncedAt = payload.updatedAt;
-      if (document.getElementById("view-account")?.classList.contains("active")) {
-        renderAccountView();
-      }
+      updateSyncBadge();
       return true;
     } catch (err) {
       acState.syncStatus = "error";
       acState.syncError = formatFirestoreError(err, "save");
-      if (document.getElementById("view-account")?.classList.contains("active")) {
+      updateSyncBadge();
+      const activeTag = (document.activeElement && document.activeElement.tagName) || "";
+      const isTyping = activeTag === "INPUT" || activeTag === "TEXTAREA" || activeTag === "SELECT";
+      if (!isTyping && document.getElementById("view-account")?.classList.contains("active")) {
         renderAccountView();
       }
       return false;
     }
   }
 
+  function updateSyncBadge() {
+    const badge = document.getElementById("accountSyncBadge");
+    if (!badge) return;
+    const text = acState.syncStatus === "loading"
+      ? "Loading..."
+      : acState.syncStatus === "saving"
+        ? "Saving..."
+        : acState.syncStatus === "error"
+          ? "Sync Error"
+          : "Auto-saved ✓";
+    badge.textContent = text;
+    badge.className = `account-mode-pill${acState.syncStatus === "error" ? " is-local" : " is-cloud"}`;
+  }
+
   function scheduleCloudSync() {
     if (!acState.fbDb || !acState.fbUser || !acState.cloudReadyForWrite) return;
     if (acState.syncTimer) clearTimeout(acState.syncTimer);
     acState.syncStatus = "saving";
+    updateSyncBadge();
     acState.syncTimer = setTimeout(() => {
       pushToCloudNow();
-    }, 250);
+    }, 650);
   }
 
   async function handleGoogleSignIn() {
@@ -872,6 +888,7 @@
           })
         ]),
         el("span", {
+          id: "accountSyncBadge",
           class: `account-mode-pill${acState.syncStatus === "error" ? " is-local" : " is-cloud"}`,
           text: badgeText
         })
