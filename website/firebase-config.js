@@ -14,5 +14,6 @@ window.ADHYATMA_FIREBASE_CONFIG = {
   storageBucket: "adhyatma-aaadf.firebasestorage.app",
   messagingSenderId: "106035096885",
   appId: "1:106035096885:web:70a4848dcda342ff26b07c",
-  measurementId: "G-57B3E0ZMKS"
+  measurementId: "G-57B3E0ZMKS",
+  databaseId: "default"
 };

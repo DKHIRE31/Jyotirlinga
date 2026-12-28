@@ -3,6 +3,7 @@
 
   const EMAIL_LINK_STORAGE = "adhyatma_email_link_pending_v1";
   const FIREBASE_CDN_VERSION = "10.14.1";
+  const CLOUD_OP_TIMEOUT_MS = 9000;
 
   const REMINDER_ITEMS = [
     { id: "mahashivaratri", label: "Maha Shivaratri", sub: "Fasting, night vigil & Rudrabhishek guide" },
@@ -23,11 +24,14 @@
     cloudConfigured: false,
     sdkLoading: false,
     sdkReady: false,
+    fbApp: null,
     fbAuth: null,
     fbDb: null,
+    authMod: null,
+    dbMod: null,
     fbUser: null,
     cloudReadyForWrite: false,
-    syncStatus: "local", // local | syncing | synced | error
+    syncStatus: "idle", // idle | loading | saving | synced | error
     syncError: "",
     lastSyncedAt: null,
     authMessage: "",
@@ -67,6 +71,20 @@
     return window.ADHYATMA_APP_BRIDGE || null;
   }
 
+  function withTimeout(promise, ms, label) {
+    let timer;
+    return Promise.race([
+      promise,
+      new Promise((_, reject) => {
+        timer = setTimeout(() => {
+          const e = new Error(`${label} timed out after ${Math.round(ms / 1000)}s`);
+          e.code = "timeout";
+          reject(e);
+        }, ms);
+      })
+    ]).finally(() => clearTimeout(timer));
+  }
+
   function setAuthMsg(text, tone = "info") {
     acState.authMessage = text;
     acState.authMessageTone = tone;
@@ -79,15 +97,10 @@
     const b = bridge();
     const prof = b ? b.getSnapshot().profile : null;
     if (acState.fbUser) {
-      const display = (prof && prof.name) || acState.fbUser.displayName || acState.fbUser.email || acState.fbUser.phoneNumber || "Account";
+      const display = (prof && prof.name) || acState.fbUser.displayName || acState.fbUser.email || "Account";
       const first = String(display).trim().split(/\s+/)[0];
       btn.textContent = first.length > 12 ? "Account" : first;
-      btn.setAttribute("title", `Signed in as ${display} (Cloud Sync active)`);
-      btn.classList.add("is-signed-in");
-    } else if (prof && prof.localActive && prof.name) {
-      const first = String(prof.name).trim().split(/\s+/)[0];
-      btn.textContent = first.length > 12 ? "Profile" : first;
-      btn.setAttribute("title", `On-Device Profile: ${prof.name}`);
+      btn.setAttribute("title", `Signed in as ${display}`);
       btn.classList.add("is-signed-in");
     } else {
       btn.textContent = "Login";
@@ -96,19 +109,21 @@
     }
   }
 
-  function loadScriptOnce(src) {
-    return new Promise((resolve, reject) => {
-      if (document.querySelector(`script[src="${src}"]`)) {
-        resolve();
-        return;
-      }
-      const s = document.createElement("script");
-      s.src = src;
-      s.async = true;
-      s.onload = () => resolve();
-      s.onerror = () => reject(new Error(`Failed to load ${src}`));
-      document.head.appendChild(s);
-    });
+  function formatFirestoreError(err, action) {
+    const code = err && err.code ? String(err.code) : "";
+    if (code === "permission-denied") {
+      return `Cloud ${action} blocked by Firestore Security Rules. Open Firebase Console → Firestore → Security → Rules and allow signed-in users to read/write their own users/{uid} document.`;
+    }
+    if (code === "not-found") {
+      return `Firestore database not found. Please check databaseId in website/firebase-config.js.`;
+    }
+    if (code === "timeout") {
+      return `Cloud ${action} took too long — please check your connection and Firestore Rules, then tap Retry.`;
+    }
+    if (code === "unavailable") {
+      return `Network offline or Firestore temporarily unreachable during ${action}.`;
+    }
+    return `Cloud ${action} error: ${err && err.message ? err.message : (code || "Unknown error")}`;
   }
 
   async function initFirebaseIfConfigured() {
@@ -117,25 +132,35 @@
     acState.sdkLoading = true;
     try {
       const base = `https://www.gstatic.com/firebasejs/${FIREBASE_CDN_VERSION}`;
-      await loadScriptOnce(`${base}/firebase-app-compat.js`);
-      await loadScriptOnce(`${base}/firebase-auth-compat.js`);
-      await loadScriptOnce(`${base}/firebase-firestore-compat.js`);
-      if (!window.firebase.apps.length) {
-        window.firebase.initializeApp(window.ADHYATMA_FIREBASE_CONFIG);
-      }
-      acState.fbAuth = window.firebase.auth();
-      acState.fbDb = window.firebase.firestore();
+      const [appMod, authMod, dbMod] = await Promise.all([
+        import(`${base}/firebase-app.js`),
+        import(`${base}/firebase-auth.js`),
+        import(`${base}/firebase-firestore.js`)
+      ]);
+
+      const cfg = window.ADHYATMA_FIREBASE_CONFIG;
+      const app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(cfg);
+      const auth = authMod.getAuth(app);
+      // Connect to the exact named Firestore database ("default" without parentheses)
+      const dbId = typeof cfg.databaseId === "string" && cfg.databaseId.trim() ? cfg.databaseId.trim() : undefined;
+      const db = dbId ? dbMod.getFirestore(app, dbId) : dbMod.getFirestore(app);
+
+      acState.fbApp = app;
+      acState.fbAuth = auth;
+      acState.fbDb = db;
+      acState.authMod = authMod;
+      acState.dbMod = dbMod;
       acState.sdkReady = true;
 
       // Complete passwordless email link if returning from inbox
-      if (acState.fbAuth.isSignInWithEmailLink(window.location.href)) {
+      if (authMod.isSignInWithEmailLink(auth, window.location.href)) {
         let email = "";
         try { email = localStorage.getItem(EMAIL_LINK_STORAGE) || ""; } catch {}
         if (!email) {
           email = window.prompt("Please confirm the email address used for your sign-in link:") || "";
         }
         if (email) {
-          await acState.fbAuth.signInWithEmailLink(email.trim(), window.location.href);
+          await authMod.signInWithEmailLink(auth, email.trim(), window.location.href);
           try { localStorage.removeItem(EMAIL_LINK_STORAGE); } catch {}
           if (window.history && window.history.replaceState) {
             window.history.replaceState({}, document.title, window.location.pathname + "#account");
@@ -144,7 +169,7 @@
         }
       }
 
-      acState.fbAuth.onAuthStateChanged(async (user) => {
+      authMod.onAuthStateChanged(auth, async (user) => {
         acState.fbUser = user || null;
         acState.cloudReadyForWrite = false;
         acState.syncError = "";
@@ -153,22 +178,22 @@
           acState.syncTimer = null;
         }
         if (user) {
+          // Automatically populate profile from Google/Email sign-in — no profile form step
           const b = bridge();
           if (b) {
-            const snap = b.getSnapshot();
-            // Do NOT notify cloud sync before pulling existing cloud data!
+            const autoName = user.displayName || (user.email ? user.email.split("@")[0] : "Devotee");
             b.updateProfile({
-              name: snap.profile.name || user.displayName || "",
-              email: user.email || snap.profile.email || "",
-              phone: user.phoneNumber || snap.profile.phone || "",
+              name: autoName,
+              email: user.email || "",
+              phone: user.phoneNumber || "",
               localActive: false
             }, true);
           }
           await pullFromCloud();
         } else {
-          acState.syncStatus = "local";
+          acState.syncStatus = "idle";
           const b = bridge();
-          if (b && !(b.isLocalProfileActive && b.isLocalProfileActive()) && b.resetToLoggedOutState) {
+          if (b && b.resetToLoggedOutState) {
             b.resetToLoggedOutState();
           }
         }
@@ -184,54 +209,49 @@
     }
   }
 
-  function formatFirestoreError(err, action) {
-    const code = err && err.code ? String(err.code) : "";
-    if (code === "permission-denied") {
-      return `Cloud ${action} blocked by Firestore Security Rules. Open Firebase Console → Firestore → Security → Rules and allow signed-in users to read/write their own users/{uid} document.`;
-    }
-    if (code === "unavailable") {
-      return `Network offline or Firestore temporarily unreachable during ${action}. Please try again.`;
-    }
-    return `Cloud ${action} error: ${err && err.message ? err.message : (code || "Unknown error")}`;
-  }
-
   async function pullFromCloud() {
-    if (!acState.fbDb || !acState.fbUser) return;
-    acState.syncStatus = "syncing";
+    if (!acState.fbDb || !acState.fbUser || !acState.dbMod) return;
+    acState.syncStatus = "loading";
     acState.syncError = "";
     acState.cloudReadyForWrite = false;
     renderAccountView();
     try {
-      const ref = acState.fbDb.collection("users").doc(acState.fbUser.uid);
-      let doc;
+      const ref = acState.dbMod.doc(acState.fbDb, "users", acState.fbUser.uid);
+      let snap;
       try {
-        doc = await ref.get({ source: "server" });
-      } catch {
-        doc = await ref.get();
+        snap = await withTimeout(acState.dbMod.getDocFromServer(ref), CLOUD_OP_TIMEOUT_MS, "Cloud load");
+      } catch (serverErr) {
+        // Fallback to standard getDoc only for offline/network issues, not permission-denied
+        if (serverErr && (serverErr.code === "permission-denied" || serverErr.code === "not-found")) {
+          throw serverErr;
+        }
+        snap = await withTimeout(acState.dbMod.getDoc(ref), CLOUD_OP_TIMEOUT_MS, "Cloud load");
       }
       const b = bridge();
-      if (doc.exists && b) {
-        const cloudData = doc.data() || {};
-        // Ensure signed-in auth profile fields are preserved if missing in doc
+      const autoName = acState.fbUser.displayName || (acState.fbUser.email ? acState.fbUser.email.split("@")[0] : "Devotee");
+      if (snap.exists() && b) {
+        const cloudData = snap.data() || {};
         cloudData.profile = Object.assign({
-          name: acState.fbUser.displayName || "",
+          name: autoName,
           email: acState.fbUser.email || "",
           phone: acState.fbUser.phoneNumber || "",
           homeCity: "",
           reminders: {}
         }, cloudData.profile || {}, { localActive: false });
+        if (!cloudData.profile.name) cloudData.profile.name = autoName;
+        if (!cloudData.profile.email) cloudData.profile.email = acState.fbUser.email || "";
         b.applyCloudSnapshot(cloudData);
         acState.cloudReadyForWrite = true;
         acState.syncStatus = "synced";
         acState.lastSyncedAt = cloudData.updatedAt || new Date().toISOString();
       } else if (b) {
-        // Brand-new account: safe to create initial cloud doc now
+        // First-time user: automatically create their cloud profile doc immediately
         acState.cloudReadyForWrite = true;
-        await pushToCloudNow();
-        if (b.refreshAllPersonalViews) b.refreshAllPersonalViews();
+        const ok = await pushToCloudNow();
+        if (ok && b.refreshAllPersonalViews) b.refreshAllPersonalViews();
       }
     } catch (err) {
-      // Keep cloudReadyForWrite = false so we never overwrite real cloud data on a failed read
+      // Keep cloudReadyForWrite = false so we never overwrite real cloud data after a failed read
       acState.cloudReadyForWrite = false;
       acState.syncStatus = "error";
       acState.syncError = formatFirestoreError(err, "load");
@@ -241,23 +261,26 @@
   }
 
   async function pushToCloudNow() {
-    if (!acState.fbDb || !acState.fbUser || !acState.cloudReadyForWrite) return false;
+    if (!acState.fbDb || !acState.fbUser || !acState.dbMod || !acState.cloudReadyForWrite) return false;
     if (acState.syncTimer) {
       clearTimeout(acState.syncTimer);
       acState.syncTimer = null;
     }
     const b = bridge();
     if (!b) return false;
-    acState.syncStatus = "syncing";
+    acState.syncStatus = "saving";
     acState.syncError = "";
     try {
       const payload = b.getSnapshot();
+      const autoName = acState.fbUser.displayName || (acState.fbUser.email ? acState.fbUser.email.split("@")[0] : "Devotee");
       payload.profile = Object.assign({}, payload.profile || {}, {
+        name: (payload.profile && payload.profile.name) || autoName,
         email: (payload.profile && payload.profile.email) || acState.fbUser.email || "",
         localActive: false
       });
       payload.updatedAt = new Date().toISOString();
-      await acState.fbDb.collection("users").doc(acState.fbUser.uid).set(payload);
+      const ref = acState.dbMod.doc(acState.fbDb, "users", acState.fbUser.uid);
+      await withTimeout(acState.dbMod.setDoc(ref, payload), CLOUD_OP_TIMEOUT_MS, "Cloud save");
       acState.syncStatus = "synced";
       acState.lastSyncedAt = payload.updatedAt;
       if (document.getElementById("view-account")?.classList.contains("active")) {
@@ -277,7 +300,7 @@
   function scheduleCloudSync() {
     if (!acState.fbDb || !acState.fbUser || !acState.cloudReadyForWrite) return;
     if (acState.syncTimer) clearTimeout(acState.syncTimer);
-    acState.syncStatus = "syncing";
+    acState.syncStatus = "saving";
     acState.syncTimer = setTimeout(() => {
       pushToCloudNow();
     }, 250);
@@ -285,15 +308,15 @@
 
   async function handleGoogleSignIn() {
     if (!acState.cloudConfigured) {
-      setAuthMsg("To enable real Google Login, paste your free Firebase Web config into website/firebase-config.js.", "info");
+      setAuthMsg("To enable Google Login, configure website/firebase-config.js.", "info");
       return;
     }
     if (!acState.sdkReady) await initFirebaseIfConfigured();
-    if (!acState.fbAuth) return;
+    if (!acState.fbAuth || !acState.authMod) return;
     try {
-      const provider = new window.firebase.auth.GoogleAuthProvider();
-      await acState.fbAuth.signInWithPopup(provider);
-      setAuthMsg("Signed in with Google! Cloud sync is now active.", "success");
+      const provider = new acState.authMod.GoogleAuthProvider();
+      await acState.authMod.signInWithPopup(acState.fbAuth, provider);
+      setAuthMsg("", "info");
     } catch (err) {
       setAuthMsg(err && err.message ? err.message : "Google sign-in was cancelled.", "error");
     }
@@ -306,14 +329,14 @@
       return;
     }
     if (!acState.cloudConfigured) {
-      setAuthMsg("To send real passwordless email sign-in links, configure Firebase in website/firebase-config.js.", "info");
+      setAuthMsg("To send email sign-in links, configure website/firebase-config.js.", "info");
       return;
     }
     if (!acState.sdkReady) await initFirebaseIfConfigured();
-    if (!acState.fbAuth) return;
+    if (!acState.fbAuth || !acState.authMod) return;
     try {
       const actionUrl = `${window.location.origin}${window.location.pathname}#account`;
-      await acState.fbAuth.sendSignInLinkToEmail(email, { url: actionUrl, handleCodeInApp: true });
+      await acState.authMod.sendSignInLinkToEmail(acState.fbAuth, email, { url: actionUrl, handleCodeInApp: true });
       try { localStorage.setItem(EMAIL_LINK_STORAGE, email); } catch {}
       setAuthMsg(`Sign-in link sent to ${email}. Open your inbox on this device to finish signing in.`, "success");
     } catch (err) {
@@ -322,9 +345,8 @@
   }
 
   async function handleSignOut() {
-    const wasCloud = Boolean(acState.fbUser);
-    // Flush any pending auto-save to Firestore BEFORE signing out & clearing screen
-    if (wasCloud && acState.cloudReadyForWrite && acState.syncTimer) {
+    // Flush any pending auto-save BEFORE signing out & clearing screen
+    if (acState.fbUser && acState.cloudReadyForWrite && acState.syncTimer) {
       try {
         await pushToCloudNow();
       } catch {}
@@ -334,28 +356,21 @@
       acState.syncTimer = null;
     }
     acState.cloudReadyForWrite = false;
-    if (acState.fbAuth && acState.fbUser) {
+    if (acState.fbAuth && acState.fbUser && acState.authMod) {
       try {
-        await acState.fbAuth.signOut();
+        await acState.authMod.signOut(acState.fbAuth);
       } catch {}
     }
     acState.fbUser = null;
-    acState.syncStatus = "local";
+    acState.syncStatus = "idle";
     acState.syncError = "";
     acState.lastSyncedAt = null;
     acState.deleteConfirmStep = false;
     const b = bridge();
     if (b && b.resetToLoggedOutState) {
       b.resetToLoggedOutState();
-    } else if (b) {
-      b.updateProfile({ localActive: false }, true);
     }
-    setAuthMsg(
-      wasCloud
-        ? "You have signed out. Your visited shrines and yatra planner are now cleared on screen — sign in again anytime to view your saved cloud data."
-        : "You have signed out. Your view has been reset to plain with no entries.",
-      "info"
-    );
+    setAuthMsg("You have signed out. Sign in again anytime to view your saved shrines and yatra planner.", "info");
     updateHeaderAccountButton();
   }
 
@@ -381,38 +396,35 @@
       setAuthMsg("Please enter a valid new email address.", "error");
       return;
     }
-    const b = bridge();
-    if (acState.fbUser && typeof acState.fbUser.verifyBeforeUpdateEmail === "function") {
+    if (acState.fbUser && acState.authMod && typeof acState.authMod.verifyBeforeUpdateEmail === "function") {
       try {
-        await acState.fbUser.verifyBeforeUpdateEmail(email);
+        await acState.authMod.verifyBeforeUpdateEmail(acState.fbUser, email);
         setAuthMsg(`Verification sent to ${email}. Confirm the link to update your sign-in email.`, "success");
       } catch (err) {
         setAuthMsg(err && err.message ? err.message : "Please sign out and sign in again before changing email.", "error");
       }
-    } else if (b) {
-      b.updateProfile({ email });
-      b.showToast("Profile email updated on this device.");
-      renderAccountView();
     }
   }
 
   async function handleDeleteAccount() {
     const b = bridge();
-    if (acState.fbUser) {
+    if (acState.fbUser && acState.authMod && acState.dbMod) {
       try {
         if (acState.fbDb) {
-          await acState.fbDb.collection("users").doc(acState.fbUser.uid).delete();
+          const ref = acState.dbMod.doc(acState.fbDb, "users", acState.fbUser.uid);
+          await acState.dbMod.deleteDoc(ref);
         }
-        await acState.fbUser.delete();
+        await acState.authMod.deleteUser(acState.fbUser);
         acState.fbUser = null;
       } catch (err) {
         setAuthMsg(err && err.message ? err.message : "Re-authentication required before deleting your cloud account.", "error");
         return;
       }
     }
+    acState.cloudReadyForWrite = false;
     if (b) b.clearAllUserData();
     acState.deleteConfirmStep = false;
-    setAuthMsg("Your profile and saved browser data have been permanently deleted.", "info");
+    setAuthMsg("Your account and saved data have been permanently deleted.", "info");
     updateHeaderAccountButton();
   }
 
@@ -450,38 +462,25 @@
       );
       if (stateOrCityMatch) return stateOrCityMatch;
     }
-    // Prefer a bookmarked unvisited shrine first
     const bm = unvisited.find((s) => s.bookmarked);
     if (bm) return bm;
     return unvisited[0];
   }
 
-  function renderSignedOutPanel(b) {
-    const snap = b.getSnapshot();
-    const prof = snap.profile || {};
-
+  function renderSignedOutPanel() {
     const card = el("section", { class: "account-card account-auth-card" }, [
       el("div", { class: "account-card-head" }, [
-        el("h3", { text: "Sign In or Create Your Account" }),
+        el("h3", { text: "Sign In" }),
         el("span", {
           class: `account-mode-pill${acState.cloudConfigured ? " is-cloud" : " is-local"}`,
-          text: acState.cloudConfigured ? "Cloud Sync Ready" : "Setup Needed for Cloud"
+          text: acState.cloudConfigured ? "Cloud Sync Ready" : "Setup Needed"
         })
       ]),
       el("p", {
         class: "account-card-sub",
-        text: "No passwords to remember. Keep your visited shrines, bookmarks, saved road trips, stotra favorites, audio resume point, and course access across devices."
+        text: "Sign in with Google or an email link — your profile is created automatically and all visited shrines, bookmarks, road trips, and favorites save automatically to your account."
       })
     ]);
-
-    if (!acState.cloudConfigured) {
-      card.appendChild(el("div", { class: "account-setup-notice" }, [
-        el("strong", { text: "Honest status: " }),
-        el("span", {
-          text: "Google Login, Email Link & cross-device cloud sync activate automatically once you paste your free Firebase Web config into website/firebase-config.js. Until then, you can create a free On-Device Profile below and use the entire Personal Yatra Dashboard right away."
-        })
-      ]));
-    }
 
     const tabs = el("div", { class: "account-auth-tabs", role: "tablist" }, [
       { id: "google", label: "Google Login" },
@@ -496,7 +495,7 @@
 
     if (acState.authTab === "google") {
       card.appendChild(el("div", { class: "account-auth-pane" }, [
-        el("p", { class: "account-helper", text: "One-tap passwordless sign-in with your Google account to sync all 88 shrines across phone and laptop." }),
+        el("p", { class: "account-helper", text: "One-tap passwordless sign-in with your Google account to automatically save and restore your yatra across devices." }),
         el("button", {
           type: "button",
           class: "account-primary-btn",
@@ -508,11 +507,10 @@
       const emailInput = el("input", {
         type: "email",
         class: "account-input",
-        placeholder: "you@example.com",
-        value: prof.email || ""
+        placeholder: "you@example.com"
       });
       card.appendChild(el("div", { class: "account-auth-pane" }, [
-        el("p", { class: "account-helper", text: "We send a passwordless one-time sign-in link to your email — zero password friction." }),
+        el("p", { class: "account-helper", text: "We send a one-time sign-in link to your email — no password needed." }),
         el("div", { class: "account-inline-form" }, [
           emailInput,
           el("button", {
@@ -533,62 +531,58 @@
       }));
     }
 
-    // Immediate On-Device Profile card (honest local-browser mode)
-    const nameIn = el("input", { type: "text", class: "account-input", placeholder: "Your name (e.g., Rohan Kulkarni)", value: prof.name || "" });
-    const cityIn = el("input", { type: "text", class: "account-input", placeholder: "Home city (e.g., Pune)", value: prof.homeCity || "" });
-    const langSel = el("select", { class: "account-input" }, LANG_OPTIONS.map((o) =>
-      el("option", { value: o.id, text: o.label, selected: snap.audioLang === o.id })
-    ));
-
-    const localCard = el("section", { class: "account-card" }, [
-      el("div", { class: "account-card-head" }, [
-        el("h3", { text: "Quick On-Device Profile" }),
-        el("span", { class: "account-mode-pill is-local", text: "Saved in This Browser" })
-      ]),
-      el("p", {
-        class: "account-card-sub",
-        text: "Start tracking your yatra, preferred language, stotra favorites, audio resume, course interests, and festival reminders immediately — no account server required."
-      }),
-      el("div", { class: "account-form-grid" }, [
-        el("label", { class: "account-field" }, [el("span", { text: "Your Name" }), nameIn]),
-        el("label", { class: "account-field" }, [el("span", { text: "Home City" }), cityIn]),
-        el("label", { class: "account-field" }, [el("span", { text: "Preferred Language" }), langSel])
-      ]),
-      el("div", { class: "account-btn-row" }, [
-        el("button", {
-          type: "button",
-          class: "account-primary-btn",
-          text: "Open My Yatra Dashboard →",
-          onclick: () => {
-            b.updateProfile({
-              name: nameIn.value.trim() || "Devotee",
-              homeCity: cityIn.value.trim(),
-              localActive: true
-            });
-            b.setAudioLang(langSel.value);
-            b.showToast("On-device profile saved!");
-            updateHeaderAccountButton();
-            renderAccountView();
-          }
-        })
-      ])
-    ]);
-
-    return el("div", { class: "account-stack" }, [card, localCard]);
+    return el("div", { class: "account-stack" }, [card]);
   }
 
   function renderProfileAndSyncCard(b, snap) {
     const prof = snap.profile || {};
-    const isCloud = Boolean(acState.fbUser);
-    const nameIn = el("input", { type: "text", class: "account-input", value: prof.name || "", placeholder: "Your name" });
-    const cityIn = el("input", { type: "text", class: "account-input", value: prof.homeCity || "", placeholder: "Home city (e.g., Pune, Mumbai)" });
-    const langSel = el("select", { class: "account-input" }, LANG_OPTIONS.map((o) =>
+    const nameIn = el("input", {
+      type: "text",
+      class: "account-input",
+      value: prof.name || "",
+      placeholder: "Your name",
+      onchange: () => {
+        b.updateProfile({ name: nameIn.value.trim() });
+        updateHeaderAccountButton();
+      }
+    });
+    const cityIn = el("input", {
+      type: "text",
+      class: "account-input",
+      value: prof.homeCity || "",
+      placeholder: "Home city (e.g., Pune, Mumbai)",
+      onchange: () => {
+        b.updateProfile({ homeCity: cityIn.value.trim() });
+      }
+    });
+    const langSel = el("select", {
+      class: "account-input",
+      onchange: () => {
+        b.setAudioLang(langSel.value);
+      }
+    }, LANG_OPTIONS.map((o) =>
       el("option", { value: o.id, text: o.label, selected: snap.audioLang === o.id })
     ));
 
-    const badgeText = isCloud
-      ? (acState.syncStatus === "syncing" ? "Saving to Cloud..." : acState.syncStatus === "error" ? "Sync Error" : "Cloud Synced • Auto-save")
-      : "On-Device Browser Storage";
+    const badgeText = acState.syncStatus === "loading"
+      ? "Loading..."
+      : acState.syncStatus === "saving"
+        ? "Saving..."
+        : acState.syncStatus === "error"
+          ? "Sync Error"
+          : "Auto-saved ✓";
+
+    const errorBanner = acState.syncError
+      ? el("div", { class: "account-msg is-error", role: "alert" }, [
+          el("span", { text: acState.syncError + " " }),
+          el("button", {
+            type: "button",
+            class: "account-link-btn",
+            text: "Retry",
+            onclick: () => (acState.cloudReadyForWrite ? pushToCloudNow() : pullFromCloud())
+          })
+        ])
+      : null;
 
     return el("section", { class: "account-card" }, [
       el("div", { class: "account-card-head" }, [
@@ -597,12 +591,15 @@
           el("p", {
             class: "account-card-sub",
             style: "margin:2px 0 0;",
-            text: prof.email || prof.phone || "On-device profile — sign in with Google or Email Link to sync across devices."
+            text: prof.email || acState.fbUser?.email || ""
           })
         ]),
-        el("span", { class: `account-mode-pill${isCloud ? (acState.syncStatus === "error" ? " is-local" : " is-cloud") : " is-local"}`, text: badgeText })
+        el("span", {
+          class: `account-mode-pill${acState.syncStatus === "error" ? " is-local" : " is-cloud"}`,
+          text: badgeText
+        })
       ]),
-      acState.syncError ? el("div", { class: "account-msg is-error", role: "alert", text: acState.syncError }) : null,
+      errorBanner,
       el("div", { class: "account-form-grid" }, [
         el("label", { class: "account-field" }, [el("span", { text: "Name" }), nameIn]),
         el("label", { class: "account-field" }, [el("span", { text: "Home City" }), cityIn]),
@@ -611,27 +608,8 @@
       el("div", { class: "account-btn-row" }, [
         el("button", {
           type: "button",
-          class: "account-primary-btn",
-          text: "Save Profile",
-          onclick: () => {
-            b.updateProfile({ name: nameIn.value.trim(), homeCity: cityIn.value.trim() });
-            b.setAudioLang(langSel.value);
-            if (isCloud && acState.cloudReadyForWrite) pushToCloudNow();
-            b.showToast("Profile updated.");
-            updateHeaderAccountButton();
-            renderAccountView();
-          }
-        }),
-        isCloud ? el("button", {
-          type: "button",
-          class: "account-secondary-btn",
-          text: acState.syncStatus === "error" ? "Retry Sync" : "Sync Now",
-          onclick: () => (acState.cloudReadyForWrite ? pushToCloudNow() : pullFromCloud())
-        }) : null,
-        el("button", {
-          type: "button",
           class: "account-ghost-btn",
-          text: isCloud ? "Sign Out" : "Switch / Sign In with Cloud",
+          text: "Sign Out",
           onclick: handleSignOut
         })
       ])
@@ -744,7 +722,6 @@
                 text: "Remove",
                 onclick: () => {
                   b.toggleFavoriteStotra(f.deityKey, f.stotraId);
-                  scheduleCloudSync();
                   renderAccountView();
                 }
               })
@@ -797,7 +774,7 @@
       el("h3", { text: "Festival Reminder Preferences", style: "margin:0 0 6px;" }),
       el("p", {
         class: "account-card-sub",
-        text: "Choose which sacred observances matter most to you. Preferences are saved with your profile (email/push alerts activate when cloud notifications are connected)."
+        text: "Choose which sacred observances matter most to you. Preferences auto-save to your account."
       }),
       el("div", { class: "account-reminder-list" }, REMINDER_ITEMS.map((item) => {
         const cb = el("input", {
@@ -806,7 +783,6 @@
           onchange: () => {
             const next = Object.assign({}, reminders, { [item.id]: cb.checked });
             b.updateProfile({ reminders: next });
-            scheduleCloudSync();
           }
         });
         return el("label", { class: "account-reminder-row" }, [
@@ -832,7 +808,7 @@
 
     const deleteControls = acState.deleteConfirmStep
       ? el("div", { class: "account-danger-confirm" }, [
-          el("span", { text: "Permanently delete your profile, visited shrines, bookmarks, trips, favorites, and saved data?" }),
+          el("span", { text: "Permanently delete your account, visited shrines, bookmarks, trips, favorites, and saved data?" }),
           el("div", { class: "account-btn-row" }, [
             el("button", { type: "button", class: "account-danger-btn", text: "Yes, Delete Everything", onclick: handleDeleteAccount }),
             el("button", { type: "button", class: "account-ghost-btn", text: "Cancel", onclick: () => { acState.deleteConfirmStep = false; renderAccountView(); } })
@@ -872,20 +848,19 @@
     if (!host || !b) return;
     acState.cloudConfigured = hasValidFirebaseConfig();
     const snap = b.getSnapshot();
-    const prof = snap.profile || {};
-    const isSignedIn = Boolean(acState.fbUser || prof.localActive);
+    const isSignedIn = Boolean(acState.fbUser);
 
     const header = el("div", { class: "account-header" }, [
       el("span", { class: "courses-eyebrow", text: "Personal Yatra Account" }),
       el("h2", { text: isSignedIn ? "My Spiritual Dashboard" : "Account & Yatra Sync" }),
       el("p", {
         class: "courses-intro",
-        text: "Track visited shrines across all 4 traditions, save stotra favorites, resume audio guides, manage festival reminders, and keep full control of your data."
+        text: "Track visited shrines across all 4 traditions, save stotra favorites, resume audio guides, manage festival reminders, and keep everything automatically saved to your account."
       })
     ]);
 
     if (!isSignedIn) {
-      host.replaceChildren(header, renderSignedOutPanel(b));
+      host.replaceChildren(header, renderSignedOutPanel());
       return;
     }
 
@@ -916,10 +891,7 @@
 
   window.ADHYATMA_ACCOUNT = {
     render: renderAccountView,
-    isLoggedIn: () => {
-      const b = bridge();
-      return Boolean(acState.fbUser || (b && b.isLocalProfileActive && b.isLocalProfileActive()));
-    },
+    isLoggedIn: () => Boolean(acState.fbUser),
     init: () => {
       updateHeaderAccountButton();
       initFirebaseIfConfigured();
