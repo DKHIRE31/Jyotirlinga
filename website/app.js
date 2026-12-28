@@ -359,7 +359,7 @@
   }
 
   function switchView(view) {
-    const adhyatmaViews = new Set(["adhyatma-overview", "adhyatma-bhakti"]);
+    const adhyatmaViews = new Set(["adhyatma-overview", "adhyatma-bhakti", "adhyatma-astrology"]);
     const vishnuViews = new Set(["vishnu-explore", "vishnu-map", "vishnu-seva", "vishnu-stotras", "vishnu-live", "vishnu-yatra"]);
     const shaktiViews = new Set(["shakti-explore", "shakti-map", "shakti-puja", "shakti-stotras", "shakti-live", "shakti-yatra"]);
     const ganapatiViews = new Set(["ganapati-explore", "ganapati-map", "ganapati-ashtavinayak", "ganapati-puja", "ganapati-stotras", "ganapati-live", "ganapati-yatra"]);
@@ -440,6 +440,7 @@
     if (target === "account" && window.ADHYATMA_ACCOUNT) window.ADHYATMA_ACCOUNT.render();
     if (target === "adhyatma-overview") renderAdhyatmaOverview();
     if (target === "adhyatma-bhakti") renderAdhyatmaBhakti();
+    if (target === "adhyatma-astrology" && window.ADHYATMA_ASTROLOGY) window.ADHYATMA_ASTROLOGY.render();
     if (target === "explore") renderExplore();
     if (target === "map") renderMap();
     if (target === "rudra") renderRudrabhishek();
@@ -5597,13 +5598,23 @@
       ])
     ));
 
+    const ctaRow = el("div", { class: "adhyatma-cta-row" }, [
+      el("button", {
+        type: "button",
+        class: "btn btn-primary",
+        text: "Explore Astrology & Horoscope Guide →",
+        onclick: () => switchView("adhyatma-astrology")
+      })
+    ]);
+
     host.replaceChildren(
       header,
       buildAdhyatmaQuoteCard(data.sanskritQuote),
       buildAdhyatmaQaGrid(data.questions),
       navaHead,
       buildAdhyatmaQuoteCard(data.navaVerse),
-      navaGrid
+      navaGrid,
+      ctaRow
     );
   }
 
@@ -5837,6 +5848,7 @@
       state.courseInterests = [];
       state.lastAudio = null;
       state.profile = { name: "", email: "", phone: "", homeCity: "", localActive: false, reminders: {} };
+      if (window.ADHYATMA_ASTROLOGY && window.ADHYATMA_ASTROLOGY.resetSession) window.ADHYATMA_ASTROLOGY.resetSession();
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           theme: state.theme,
@@ -5855,6 +5867,7 @@
       state.courseInterests = [];
       state.lastAudio = null;
       state.profile = { name: "", email: "", phone: "", homeCity: "", localActive: false, reminders: {} };
+      if (window.ADHYATMA_ASTROLOGY && window.ADHYATMA_ASTROLOGY.resetSession) window.ADHYATMA_ASTROLOGY.resetSession();
       try { localStorage.removeItem(STORAGE_KEY); } catch {}
       refreshAllPersonalViews();
     },
@@ -5876,7 +5889,7 @@
   }
   const initialHash = (window.location && window.location.hash ? window.location.hash.replace("#", "").trim() : "");
   if ([
-    "about", "courses", "account", "adhyatma-overview", "adhyatma-bhakti",
+    "about", "courses", "account", "adhyatma-overview", "adhyatma-bhakti", "adhyatma-astrology",
     "explore", "map", "rudra", "astro", "mahadev-stotras", "live", "yatra",
     "vishnu-explore", "vishnu-map", "vishnu-seva", "vishnu-stotras", "vishnu-live", "vishnu-yatra",
     "shakti-explore", "shakti-map", "shakti-puja", "shakti-stotras", "shakti-live", "shakti-yatra",

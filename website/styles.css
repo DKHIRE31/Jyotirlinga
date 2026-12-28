@@ -5497,3 +5497,454 @@ body { top: 0 !important; }
   }
 }
 
+/* =========================================================
+   ADHYATMA -> ASTROLOGY SUB-TAB & HOROSCOPE GENERATOR
+   ========================================================= */
+.adhyatma-stage.adhyatma-theme-astrology {
+  --adh-accent: #e9b25a;
+  --adh-accent-soft: rgba(233, 178, 90, 0.22);
+  --adh-accent-border: rgba(246, 210, 146, 0.44);
+  --adh-top: #373761;
+  --adh-bottom: #23223d;
+}
+
+.jyotish-elem-bhakti {
+  margin-top: 8px !important;
+  font-size: 0.82rem !important;
+  font-weight: 700;
+  color: #8c3f16 !important;
+}
+
+.jyotish-card {
+  margin-top: 26px;
+  padding: 24px 26px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(255, 252, 246, 0.98) 0%, rgba(250, 241, 226, 0.97) 100%);
+  border: 1px solid #e4c599;
+  border-top: 5px solid #c98324;
+  color: #21140c;
+  box-shadow: 0 14px 36px rgba(16, 14, 30, 0.24);
+}
+.jyotish-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.jyotish-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9b3d17;
+  margin-bottom: 4px;
+}
+.jyotish-card h3 {
+  margin: 0 0 6px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+  font-weight: 700;
+  color: #1f120a;
+}
+.jyotish-sub {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.56;
+  color: #543e30;
+  max-width: 720px;
+}
+
+.jyotish-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.jyotish-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.jyotish-place-row {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+}
+.jyotish-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.jyotish-field span {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #4f311d;
+}
+.jyotish-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 13px;
+  border-radius: 11px;
+  border: 1px solid #d9be98;
+  background: #ffffff;
+  color: #21140c;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.92rem;
+}
+.jyotish-input:focus {
+  outline: none;
+  border-color: #b94a1c;
+  box-shadow: 0 0 0 3px rgba(185, 74, 28, 0.16);
+}
+.jyotish-inline-lookup {
+  display: flex;
+  gap: 8px;
+}
+.jyotish-inline-lookup .jyotish-input {
+  flex: 1 1 auto;
+}
+
+.jyotish-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.jyotish-primary-btn {
+  border: 1px solid #8f3112;
+  background: linear-gradient(135deg, #c95826 0%, #9b3814 100%);
+  color: #ffffff;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 11px 20px;
+  min-height: 44px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.jyotish-primary-btn:hover { filter: brightness(1.06); }
+.jyotish-secondary-btn {
+  border: 1px solid #d2ab77;
+  background: #faeeda;
+  color: #5b2e10;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 10px 15px;
+  min-height: 44px;
+  border-radius: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.jyotish-secondary-btn:hover:not(:disabled) { background: #f3e0c2; }
+.jyotish-secondary-btn:disabled { opacity: 0.6; cursor: wait; }
+.jyotish-ghost-btn {
+  border: 1px solid #d8bfa0;
+  background: #fffaf2;
+  color: #4f311d;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 10px 15px;
+  min-height: 44px;
+  border-radius: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.jyotish-ghost-btn:hover { background: #f7ead7; }
+
+/* Generated Chart Output */
+.jyotish-result-card {
+  border-top-color: #a6261d;
+}
+.jyotish-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0 20px;
+}
+.jyotish-kpi {
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: #fffaf1;
+  border: 1px solid #e7cfb0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.jyotish-kpi span {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #9e3d18;
+}
+.jyotish-kpi strong {
+  font-size: 0.98rem;
+  color: #21120a;
+}
+.jyotish-kpi small {
+  font-size: 0.78rem;
+  color: #63493a;
+}
+
+.jyotish-chart-split {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  margin-bottom: 20px;
+}
+.jyotish-diamond-panel h4,
+.jyotish-table-panel h4,
+.jyotish-dasha-box h4,
+.jyotish-guidance-box h4 {
+  margin: 0 0 10px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.38rem;
+  font-weight: 700;
+  color: #21120a;
+}
+.kundali-svg {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(74, 38, 16, 0.12);
+}
+.jyotish-chart-legend {
+  margin: 8px 0 0;
+  font-size: 0.75rem;
+  color: #654c3d;
+  line-height: 1.45;
+}
+
+.jyotish-table-wrap {
+  overflow-x: auto;
+  border-radius: 13px;
+  border: 1px solid #e6ceb0;
+  background: #ffffff;
+}
+.jyotish-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.jyotish-table th {
+  text-align: left;
+  padding: 10px 11px;
+  background: #f5e6cf;
+  color: #4f2c15;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.jyotish-table td {
+  padding: 9px 11px;
+  border-top: 1px solid #efe0cc;
+  color: #2c1c12;
+  white-space: nowrap;
+}
+.jyotish-badge {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 800;
+}
+.jyotish-badge.is-retro { background: #fde9e7; color: #a6261d; }
+.jyotish-badge.is-ak { background: #fef1cf; color: #945d05; border: 1px solid #e3c16c; }
+
+.jyotish-dasha-box {
+  margin-bottom: 20px;
+}
+.jyotish-dasha-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.jyotish-dasha-pill {
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: #ffffff;
+  border: 1px solid #e7d1b5;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.jyotish-dasha-pill.is-current {
+  background: #fff3dd;
+  border: 2px solid #d4831a;
+}
+.jyotish-dasha-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.jyotish-dasha-top strong {
+  font-size: 0.9rem;
+  color: #21120a;
+}
+.jyotish-dasha-top span {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #6b4b38;
+}
+.jyotish-now-tag {
+  background: #b94a1c;
+  color: #ffffff !important;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.66rem !important;
+}
+.jyotish-dasha-dates {
+  font-size: 0.78rem;
+  color: #5c4335;
+}
+
+.jyotish-guidance-box {
+  padding: 18px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #fff9ee 0%, #f9ecd8 100%);
+  border: 1px solid #e2c191;
+  margin-bottom: 16px;
+}
+.jyotish-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+.jyotish-guide-item {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #e9d4b5;
+}
+.jyotish-guide-item strong {
+  display: block;
+  font-size: 0.84rem;
+  color: #8c3814;
+  margin-bottom: 4px;
+}
+.jyotish-guide-item p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.52;
+  color: #3f2b1e;
+}
+.jyotish-export-row {
+  padding-top: 12px;
+  border-top: 1px solid #e9d5bb;
+}
+.jyotish-footnote {
+  margin: 12px 0 0;
+  font-size: 0.77rem;
+  line-height: 1.48;
+  color: #654c3d;
+}
+
+/* Coming Soon — Expert Guidance Banner */
+.jyotish-coming-soon {
+  margin-top: 28px;
+  padding: 28px 26px;
+  border-radius: 22px;
+  text-align: center;
+  background: linear-gradient(145deg, rgba(255, 249, 236, 0.96) 0%, rgba(246, 232, 206, 0.96) 100%);
+  border: 1.5px solid #e2bc7d;
+  box-shadow: 0 14px 36px rgba(18, 16, 32, 0.24);
+  color: #21140c;
+}
+.jyotish-soon-badge {
+  display: inline-block;
+  padding: 5px 15px;
+  border-radius: 999px;
+  background: #a6261d;
+  color: #fff9f2;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.jyotish-coming-soon h3 {
+  margin: 0 0 8px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.7rem, 2.8vw, 2.25rem);
+  font-weight: 700;
+  color: #20120a;
+}
+.jyotish-soon-sub {
+  margin: 0 auto 20px;
+  max-width: 720px;
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: #4f3a2c;
+}
+.jyotish-soon-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+.jyotish-soon-item {
+  padding: 16px;
+  border-radius: 15px;
+  background: #ffffff;
+  border: 1px solid #e8d2b4;
+}
+.jyotish-soon-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  color: #9e3d18;
+  background: #faead0;
+  margin-bottom: 10px;
+}
+.jyotish-soon-item h4 {
+  margin: 0 0 5px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.3rem;
+  color: #21120a;
+}
+.jyotish-soon-item p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #523d30;
+}
+.jyotish-soon-cta {
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 960px) {
+  .jyotish-chart-split { grid-template-columns: 1fr; }
+  .kundali-svg { margin: 0 auto; }
+  .jyotish-kpi-grid,
+  .jyotish-dasha-grid,
+  .jyotish-soon-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .jyotish-card,
+  .jyotish-coming-soon { padding: 20px 16px; }
+  .jyotish-form-grid,
+  .jyotish-place-row,
+  .jyotish-guide-grid,
+  .jyotish-kpi-grid,
+  .jyotish-dasha-grid,
+  .jyotish-soon-grid { grid-template-columns: 1fr; }
+  .jyotish-inline-lookup { flex-direction: column; }
+}
+
+
