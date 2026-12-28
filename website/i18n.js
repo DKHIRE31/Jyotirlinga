@@ -29,6 +29,11 @@
       // Brand & Primary Navigation
       "journey seeking Lord": "प्रभु की खोज की यात्रा",
       "About Us": "हमारे बारे में",
+      "Temples": "मंदिर",
+      "Ashtavinayak & 25 Vinayaka Shrines": "अष्टविनायक व 25 विनायक तीर्थ",
+      "12 Dwadasha Jyotirlingas": "12 द्वादश ज्योतिर्लिंग",
+      "26 Vaishnava Sanctuaries": "26 वैष्णव तीर्थ",
+      "25 Shakti Pīṭhas & Devi Temples": "25 शक्तिपीठ व देवी मंदिर",
       "Ganapati": "गणपति",
       "Mahadev": "महादेव",
       "Mahavishnu": "महाविष्णु",
@@ -288,6 +293,11 @@
       // Brand & Primary Navigation
       "journey seeking Lord": "प्रभूंच्या शोधाचा प्रवास",
       "About Us": "आमच्याबद्दल",
+      "Temples": "मंदिरे",
+      "Ashtavinayak & 25 Vinayaka Shrines": "अष्टविनायक व 25 विनायक तीर्थ",
+      "12 Dwadasha Jyotirlingas": "12 द्वादश ज्योतिर्लिंगे",
+      "26 Vaishnava Sanctuaries": "26 वैष्णव तीर्थे",
+      "25 Shakti Pīṭhas & Devi Temples": "25 शक्तिपीठे व देवी मंदिरे",
       "Ganapati": "गणपती",
       "Mahadev": "महादेव",
       "Mahavishnu": "महाविष्णू",

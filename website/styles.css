@@ -277,6 +277,94 @@ img { max-width: 100%; display: block; }
 }
 .nav-btn:hover { background: rgba(255, 236, 204, 0.14); color: #fff8ef; }
 .nav-btn.active { background: #d45d2a; color: #fffaf3; border-color: rgba(255, 214, 153, 0.4); box-shadow: 0 4px 16px rgba(212, 93, 42, 0.4); }
+
+/* Combined Temples Dropdown Menu */
+.nav-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.nav-dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.nav-dropdown-caret {
+  font-size: 0.72rem;
+  line-height: 1;
+  opacity: 0.9;
+  transition: transform 0.18s ease;
+}
+.nav-dropdown.is-open .nav-dropdown-caret {
+  transform: rotate(180deg);
+}
+.nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: 268px;
+  padding: 8px;
+  border-radius: 16px;
+  background: rgba(34, 27, 46, 0.97);
+  border: 1px solid rgba(255, 222, 168, 0.34);
+  box-shadow: 0 18px 42px rgba(8, 6, 16, 0.56);
+  backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 60;
+}
+.nav-dropdown-menu[hidden] {
+  display: none !important;
+}
+.nav-dropdown-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 13px;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  border-left: 3px solid transparent;
+  background: transparent;
+  color: #fff6ea;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+.nav-dropdown-item.is-ganapati { border-left-color: #ea9c32; }
+.nav-dropdown-item.is-mahadev  { border-left-color: #d96432; }
+.nav-dropdown-item.is-vishnu   { border-left-color: #3a9ea8; }
+.nav-dropdown-item.is-shakti   { border-left-color: #d84b72; }
+.nav-dropdown-item:hover {
+  background: rgba(255, 232, 194, 0.13);
+}
+.nav-dropdown-item.active {
+  background: rgba(212, 93, 42, 0.28);
+  border-color: rgba(255, 214, 153, 0.38);
+}
+.nav-dd-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #fff9f0;
+  line-height: 1.2;
+}
+.nav-dd-sub {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: rgba(255, 234, 204, 0.76);
+  line-height: 1.3;
+}
+@media (max-width: 640px) {
+  .nav-dropdown-menu {
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 244px;
+    max-width: calc(100vw - 24px);
+  }
+}
+
 .nav-account-btn {
   border: 1px solid rgba(255, 218, 152, 0.55);
   background: rgba(255, 232, 188, 0.14);

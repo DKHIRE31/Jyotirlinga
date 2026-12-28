@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Serif+Devanagari:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261251" />
+  <link rel="stylesheet" href="styles.css?v=20261252" />
   <!-- Google Analytics 4 (anonymous traffic & page views only; no PII) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-57B3E0ZMKS"></script>
   <script>
@@ -41,10 +41,30 @@
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
         <button class="nav-btn active" data-nav="about" id="topNavAbout">About Us</button>
-        <button class="nav-btn" data-nav="ganapati-explore" id="topNavGanapati">Ganapati</button>
-        <button class="nav-btn" data-nav="explore" id="topNavMahadev">Mahadev</button>
-        <button class="nav-btn" data-nav="vishnu-explore" id="topNavMahavishnu">Mahavishnu</button>
-        <button class="nav-btn" data-nav="shakti-explore" id="topNavShakti">Shakti</button>
+        <div class="nav-dropdown" id="topTemplesDropdown">
+          <button type="button" class="nav-btn nav-dropdown-toggle" id="topNavTemples" aria-haspopup="menu" aria-expanded="false" aria-controls="topTemplesMenu">
+            <span class="nav-dropdown-label">Temples</span>
+            <span class="nav-dropdown-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-dropdown-menu" id="topTemplesMenu" role="menu" hidden>
+            <button type="button" class="nav-dropdown-item is-ganapati" role="menuitem" data-nav="ganapati-explore" id="topNavGanapati">
+              <span class="nav-dd-title">Ganapati</span>
+              <span class="nav-dd-sub">Ashtavinayak &amp; 25 Vinayaka Shrines</span>
+            </button>
+            <button type="button" class="nav-dropdown-item is-mahadev" role="menuitem" data-nav="explore" id="topNavMahadev">
+              <span class="nav-dd-title">Mahadev</span>
+              <span class="nav-dd-sub">12 Dwadasha Jyotirlingas</span>
+            </button>
+            <button type="button" class="nav-dropdown-item is-vishnu" role="menuitem" data-nav="vishnu-explore" id="topNavMahavishnu">
+              <span class="nav-dd-title">Mahavishnu</span>
+              <span class="nav-dd-sub">26 Vaishnava Sanctuaries</span>
+            </button>
+            <button type="button" class="nav-dropdown-item is-shakti" role="menuitem" data-nav="shakti-explore" id="topNavShakti">
+              <span class="nav-dd-title">Shakti</span>
+              <span class="nav-dd-sub">25 Shakti Pīṭhas &amp; Devi Temples</span>
+            </button>
+          </div>
+        </div>
         <button class="nav-btn" data-nav="adhyatma-overview" id="topNavAdhyatma">Adhyatma</button>
         <button class="nav-btn" data-nav="courses" id="topNavCourses">Courses</button>
         <button class="nav-btn nav-account-btn" data-nav="account" id="topNavAccount">Login</button>
@@ -1179,7 +1199,7 @@
   <script src="account.js?v=20261250"></script>
   <script src="jyotish-engine.js?v=20261251"></script>
   <script src="adhyatma-astrology.js?v=20261251"></script>
-  <script src="i18n.js?v=20261244"></script>
-  <script src="app.js?v=20261251"></script>
+  <script src="i18n.js?v=20261252"></script>
+  <script src="app.js?v=20261252"></script>
 </body>
 </html>

@@ -385,6 +385,7 @@
     const topCourses = document.getElementById("topNavCourses");
     const topAccount = document.getElementById("topNavAccount");
     const topAdhyatma = document.getElementById("topNavAdhyatma");
+    const topTemples = document.getElementById("topNavTemples");
     const topMahadev = document.getElementById("topNavMahadev");
     const topVishnu = document.getElementById("topNavMahavishnu");
     const topShakti = document.getElementById("topNavShakti");
@@ -393,10 +394,12 @@
     if (topCourses) topCourses.classList.toggle("active", isCourses);
     if (topAccount) topAccount.classList.toggle("active", isAccount);
     if (topAdhyatma) topAdhyatma.classList.toggle("active", isAdhyatma);
+    if (topTemples) topTemples.classList.toggle("active", isMahadev || isVishnu || isShakti || isGanapati);
     if (topMahadev) topMahadev.classList.toggle("active", isMahadev);
     if (topVishnu) topVishnu.classList.toggle("active", isVishnu);
     if (topShakti) topShakti.classList.toggle("active", isShakti);
     if (topGanapati) topGanapati.classList.toggle("active", isGanapati);
+    closeTemplesDropdown();
 
     const aSub = document.getElementById("adhyatmaSubnav");
     const mSub = document.getElementById("mahadevSubnav");
@@ -4912,9 +4915,41 @@
   }
 
   // Bind UI Events
+  function closeTemplesDropdown() {
+    const wrap = document.getElementById("topTemplesDropdown");
+    const toggle = document.getElementById("topNavTemples");
+    const menu = document.getElementById("topTemplesMenu");
+    if (wrap) wrap.classList.remove("is-open");
+    if (toggle) toggle.setAttribute("aria-expanded", "false");
+    if (menu) menu.setAttribute("hidden", "hidden");
+  }
+  const templesToggleBtn = document.getElementById("topNavTemples");
+  const templesMenuEl = document.getElementById("topTemplesMenu");
+  const templesWrapEl = document.getElementById("topTemplesDropdown");
+  if (templesToggleBtn && templesMenuEl && templesWrapEl) {
+    templesToggleBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = templesMenuEl.hasAttribute("hidden");
+      if (willOpen) {
+        templesMenuEl.removeAttribute("hidden");
+        templesWrapEl.classList.add("is-open");
+        templesToggleBtn.setAttribute("aria-expanded", "true");
+      } else {
+        closeTemplesDropdown();
+      }
+    });
+    document.addEventListener("click", (e) => {
+      if (!templesWrapEl.contains(e.target)) closeTemplesDropdown();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeTemplesDropdown();
+    });
+  }
+
   document.querySelectorAll("[data-nav]").forEach((btn) => {
     btn.addEventListener("click", (e) => {
       e.preventDefault();
+      closeTemplesDropdown();
       switchView(btn.dataset.nav);
     });
   });
