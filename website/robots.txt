@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dkhire31.github.io/adhyatma/sitemap.xml
