@@ -5,13 +5,29 @@
   const FIREBASE_CDN_VERSION = "10.14.1";
   const CLOUD_OP_TIMEOUT_MS = 9000;
 
+  const NOTIF_DEDUP_KEY = "adhyatma_notif_sent_v1";
+
   const REMINDER_ITEMS = [
     { id: "mahashivaratri", label: "Maha Shivaratri", sub: "Fasting, night vigil & Rudrabhishek guide" },
     { id: "navratri", label: "Navratri (Chaitra & Sharad)", sub: "Nine nights of Devi worship & Shakti Pīṭha stories" },
     { id: "ganeshChaturthi", label: "Ganesh Chaturthi", sub: "Sankashti & Atharvashirsha daily chanting reminders" },
     { id: "ekadashi", label: "Ekadashi", sub: "Twice-monthly Vaishnava vrata & Vishnu Sahasranama" },
-    { id: "shravan", label: "Shravan Mondays", sub: "Weekly Shiva stotra & Jyotirlinga pilgrimage notes" }
+    { id: "shravan", label: "Shravan Mondays", sub: "Weekly Shiva stotra & Jyotirlinga pilgrimage notes" },
+    { id: "marathiMajor", label: "Major Marathi Festivals", sub: "Gudi Padwa, Makar Sankranti, Holi, Ram Navami, Akshaya Tritiya, Dasara & Diwali" }
   ];
+
+  const CAL_MONTH_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const WEEKDAY_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const WEEKDAY_LONG = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+  const CATEGORY_META = {
+    marathiMajor: { label: "Marathi Festival", cls: "cat-marathi" },
+    ekadashi: { label: "Ekadashi", cls: "cat-ekadashi" },
+    ganeshChaturthi: { label: "Ganesh / Sankashti", cls: "cat-ganesh" },
+    shravan: { label: "Shravan", cls: "cat-shravan" },
+    navratri: { label: "Navratri", cls: "cat-navratri" },
+    mahashivaratri: { label: "Shivaratri", cls: "cat-shiva" }
+  };
 
   const LANG_OPTIONS = [
     { id: "en", label: "English" },
@@ -37,7 +53,11 @@
     authMessage: "",
     authMessageTone: "info", // info | success | error
     deleteConfirmStep: false,
-    syncTimer: null
+    syncTimer: null,
+    calMonth: (new Date().getFullYear() === 2027 ? new Date().getMonth() : 0),
+    calSelectedDate: null,
+    notifMessage: "",
+    notifMessageTone: "info"
   };
 
   function el(tag, attrs = {}, children = []) {
@@ -244,6 +264,7 @@
         acState.cloudReadyForWrite = true;
         acState.syncStatus = "synced";
         acState.lastSyncedAt = cloudData.updatedAt || new Date().toISOString();
+        checkAndNotifyUpcomingFestivals(cloudData.profile.reminders || {}, Boolean(cloudData.profile.pushEnabled));
       } else if (b) {
         // First-time user: automatically create their cloud profile doc immediately
         acState.cloudReadyForWrite = true;
@@ -426,6 +447,262 @@
     acState.deleteConfirmStep = false;
     setAuthMsg("Your account and saved data have been permanently deleted.", "info");
     updateHeaderAccountButton();
+  }
+
+  // ---- Push Notifications & 2027 Marathi Calendar (Kalnirnay) Helpers ----
+  function getNotifPermission() {
+    if (typeof window === "undefined" || typeof window.Notification === "undefined") {
+      return "unsupported";
+    }
+    return window.Notification.permission || "default";
+  }
+
+  function formatLocalIsoDate(d) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function parseIsoDateLocal(iso) {
+    const parts = String(iso || "").split("-").map(Number);
+    if (parts.length !== 3 || parts.some(isNaN)) return null;
+    return new Date(parts[0], parts[1] - 1, parts[2]);
+  }
+
+  function sendBrowserNotification(title, body) {
+    if (getNotifPermission() !== "granted") return false;
+    try {
+      new window.Notification(title, {
+        body,
+        icon: "assets/om_logo.svg"
+      });
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function readSentNotifMap() {
+    try {
+      const raw = localStorage.getItem(NOTIF_DEDUP_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function writeSentNotifMap(map) {
+    try {
+      localStorage.setItem(NOTIF_DEDUP_KEY, JSON.stringify(map));
+    } catch {}
+  }
+
+  function getCalendarData() {
+    return window.MARATHI_CALENDAR_2027 || null;
+  }
+
+  function checkAndNotifyUpcomingFestivals(reminders, pushEnabled) {
+    if (!pushEnabled || getNotifPermission() !== "granted") return;
+    const cal = getCalendarData();
+    if (!cal || !Array.isArray(cal.events)) return;
+    const rem = reminders || {};
+    const now = new Date();
+    const todayIso = formatLocalIsoDate(now);
+    const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    const tomorrowIso = formatLocalIsoDate(tomorrow);
+
+    const sent = readSentNotifMap();
+    let sentCount = 0;
+
+    cal.events.forEach((ev) => {
+      if (ev.date !== todayIso && ev.date !== tomorrowIso) return;
+      if (!rem[ev.category]) return;
+      const key = `${ev.date}:${ev.title}`;
+      if (sent[key]) return;
+      const whenLabel = ev.date === todayIso ? "Today" : "Tomorrow";
+      const ok = sendBrowserNotification(
+        `${whenLabel}: ${ev.titleMr} (${ev.title})`,
+        `${ev.tithi} — ${ev.desc}`
+      );
+      if (ok) {
+        sent[key] = new Date().toISOString();
+        sentCount += 1;
+      }
+    });
+
+    if (sentCount > 0) writeSentNotifMap(sent);
+  }
+
+  async function handleTogglePushNotifications(b, snap) {
+    const prof = (snap && snap.profile) || {};
+    const perm = getNotifPermission();
+    const currentlyActive = Boolean(prof.pushEnabled) && perm === "granted";
+
+    if (currentlyActive) {
+      b.updateProfile({ pushEnabled: false });
+      acState.notifMessage = "Festival push alerts turned off.";
+      acState.notifMessageTone = "info";
+      renderAccountView();
+      return;
+    }
+
+    if (perm === "unsupported") {
+      acState.notifMessage = "This browser does not support desktop/push notifications. Use “Add 2027 Dates to Calendar (.ics)” below for guaranteed phone reminders.";
+      acState.notifMessageTone = "error";
+      renderAccountView();
+      return;
+    }
+
+    if (perm === "denied") {
+      acState.notifMessage = "Notifications are blocked by your browser. Allow notifications for this site in browser settings, or use the .ics calendar download below.";
+      acState.notifMessageTone = "error";
+      renderAccountView();
+      return;
+    }
+
+    let result = perm;
+    if (result === "default") {
+      try {
+        result = await window.Notification.requestPermission();
+      } catch {
+        result = "denied";
+      }
+    }
+
+    if (result === "granted") {
+      b.updateProfile({ pushEnabled: true });
+      acState.notifMessage = "Push alerts enabled and auto-saved! You'll be notified for checked festivals when you visit the site.";
+      acState.notifMessageTone = "success";
+      sendBrowserNotification(
+        "अध्यात्म Festival Alerts Active",
+        "Your 2027 Marathi calendar (Kalnirnay) alerts are now enabled."
+      );
+      checkAndNotifyUpcomingFestivals(prof.reminders || {}, true);
+    } else {
+      acState.notifMessage = "Permission was not granted. You can still download all 2027 festival dates as an .ics file for phone alarms.";
+      acState.notifMessageTone = "error";
+    }
+    renderAccountView();
+  }
+
+  function handleTestNotification(snap) {
+    const cal = getCalendarData();
+    const reminders = (snap && snap.profile && snap.profile.reminders) || {};
+    let sample = null;
+    if (cal && Array.isArray(cal.events)) {
+      const todayIso = formatLocalIsoDate(new Date());
+      sample = cal.events.find((e) => e.date >= todayIso && reminders[e.category])
+        || cal.events.find((e) => e.category === "marathiMajor")
+        || cal.events[0];
+    }
+    const title = sample ? `Test Alert: ${sample.titleMr} (${sample.title})` : "Test Alert: अध्यात्म Festival Guide";
+    const body = sample ? `${sample.date} • ${sample.tithi} — ${sample.desc}` : "Browser alerts are working properly.";
+    const ok = sendBrowserNotification(title, body);
+    acState.notifMessage = ok
+      ? "Test alert sent! Check your device notification center."
+      : "Could not display alert. Make sure browser notifications are allowed.";
+    acState.notifMessageTone = ok ? "success" : "error";
+    renderAccountView();
+  }
+
+  function nextDayCompactIcs(isoDate) {
+    const d = parseIsoDateLocal(isoDate);
+    if (!d) return String(isoDate || "").replace(/-/g, "");
+    const next = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+    return formatLocalIsoDate(next).replace(/-/g, "");
+  }
+
+  function escapeIcsText(str) {
+    return String(str || "")
+      .replace(/\\/g, "\\\\")
+      .replace(/\r?\n/g, "\\n")
+      .replace(/,/g, "\\,")
+      .replace(/;/g, "\\;");
+  }
+
+  function buildFestivalIcsContent(events) {
+    const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+    const lines = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Adhyatma//Marathi Calendar 2027//EN",
+      "CALSCALE:GREGORIAN",
+      "METHOD:PUBLISH",
+      "X-WR-CALNAME:Adhyatma Marathi Calendar 2027"
+    ];
+
+    events.forEach((ev, idx) => {
+      const start = String(ev.date || "").replace(/-/g, "");
+      const end = nextDayCompactIcs(ev.date);
+      const summary = escapeIcsText(`${ev.titleMr} — ${ev.title}`);
+      const desc = escapeIcsText(`${ev.tithi}. ${ev.desc} (Adhyatma 2027 Kalnirnay Panchang)`);
+      const uid = `adhyatma-2027-${start}-${idx}@adhyatma`;
+      lines.push(
+        "BEGIN:VEVENT",
+        `UID:${uid}`,
+        `DTSTAMP:${stamp}`,
+        `DTSTART;VALUE=DATE:${start}`,
+        `DTEND;VALUE=DATE:${end}`,
+        `SUMMARY:${summary}`,
+        `DESCRIPTION:${desc}`,
+        "STATUS:CONFIRMED",
+        "TRANSP:TRANSPARENT",
+        "BEGIN:VALARM",
+        "ACTION:DISPLAY",
+        `DESCRIPTION:Tomorrow: ${summary}`,
+        "TRIGGER:-P1D",
+        "END:VALARM",
+        "BEGIN:VALARM",
+        "ACTION:DISPLAY",
+        `DESCRIPTION:Today: ${summary}`,
+        "TRIGGER:PT7H",
+        "END:VALARM",
+        "END:VEVENT"
+      );
+    });
+
+    lines.push("END:VCALENDAR");
+    return lines.join("\r\n");
+  }
+
+  function handleExportFestivalIcs(b, reminders) {
+    const cal = getCalendarData();
+    if (!cal || !Array.isArray(cal.events) || !cal.events.length) {
+      acState.notifMessage = "2027 Marathi calendar data is not loaded yet.";
+      acState.notifMessageTone = "error";
+      renderAccountView();
+      return;
+    }
+    const rem = reminders || {};
+    const selectedCats = Object.keys(rem).filter((k) => Boolean(rem[k]));
+    const events = selectedCats.length
+      ? cal.events.filter((ev) => Boolean(rem[ev.category]))
+      : cal.events.filter((ev) => ev.importance === "major" || ev.importance === "sankashti");
+
+    if (!events.length) {
+      acState.notifMessage = "Select at least one festival checkbox to export matching dates.";
+      acState.notifMessageTone = "info";
+      renderAccountView();
+      return;
+    }
+
+    const ics = buildFestivalIcsContent(events);
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "adhyatma-marathi-calendar-2027.ics";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+
+    acState.notifMessage = `Downloaded ${events.length} festival dates (with 1-day-prior & 7 AM alarms) as adhyatma-marathi-calendar-2027.ics.`;
+    acState.notifMessageTone = "success";
+    if (b && b.showToast) b.showToast(`Exported ${events.length} 2027 festival alerts (.ics).`);
+    renderAccountView();
   }
 
   function findStotraDetails(key) {
@@ -769,12 +1046,66 @@
           })
     ]);
 
-    const reminders = (snap.profile && snap.profile.reminders) || {};
+    const prof = snap.profile || {};
+    const reminders = prof.reminders || {};
+    const perm = getNotifPermission();
+    const pushActive = Boolean(prof.pushEnabled) && perm === "granted";
+
+    const notifStatusText = perm === "unsupported"
+      ? "Not Supported"
+      : perm === "denied"
+        ? "Blocked"
+        : pushActive
+          ? "Alerts On ✓"
+          : "Alerts Off";
+
+    const notifStatusCls = pushActive
+      ? "account-mode-pill is-cloud"
+      : (perm === "denied" || perm === "unsupported")
+        ? "account-mode-pill is-local"
+        : "account-mode-pill is-gold";
+
+    const notifActions = [
+      el("button", {
+        type: "button",
+        class: pushActive ? "account-ghost-btn" : "account-primary-btn",
+        text: pushActive ? "Turn Off Alerts" : "Enable Push Alerts",
+        onclick: () => handleTogglePushNotifications(b, snap)
+      }),
+      perm === "granted" ? el("button", {
+        type: "button",
+        class: "account-secondary-btn",
+        text: "Test Alert",
+        onclick: () => handleTestNotification(snap)
+      }) : null,
+      el("button", {
+        type: "button",
+        class: "account-secondary-btn",
+        text: "Add 2027 Dates to Calendar (.ics)",
+        onclick: () => handleExportFestivalIcs(b, reminders)
+      })
+    ];
+
+    const notifBox = el("div", { class: "notif-box" }, [
+      el("div", { class: "notif-head" }, [
+        el("strong", { text: "Push Notifications & Calendar Sync" }),
+        el("span", { class: notifStatusCls, text: notifStatusText })
+      ]),
+      el("div", { class: "notif-actions" }, notifActions),
+      acState.notifMessage
+        ? el("div", { class: `account-msg is-${acState.notifMessageTone}`, role: "status", text: acState.notifMessage })
+        : null,
+      el("p", {
+        class: "notif-note",
+        text: "Browser alerts work while this site is open or permitted. Tap “Add 2027 Dates to Calendar (.ics)” for guaranteed phone alarms even when closed."
+      })
+    ]);
+
     const remCard = el("section", { class: "account-card" }, [
       el("h3", { text: "Festival Reminder Preferences", style: "margin:0 0 6px;" }),
       el("p", {
         class: "account-card-sub",
-        text: "Choose which sacred observances matter most to you. Preferences auto-save to your account."
+        text: "Choose which sacred observances matter most to you. Preferences auto-save and highlight dates on the 2027 Marathi calendar below."
       }),
       el("div", { class: "account-reminder-list" }, REMINDER_ITEMS.map((item) => {
         const cb = el("input", {
@@ -783,6 +1114,7 @@
           onchange: () => {
             const next = Object.assign({}, reminders, { [item.id]: cb.checked });
             b.updateProfile({ reminders: next });
+            renderAccountView();
           }
         });
         return el("label", { class: "account-reminder-row" }, [
@@ -792,10 +1124,235 @@
             el("span", { text: item.sub })
           ])
         ]);
-      }))
+      })),
+      notifBox
     ]);
 
     return el("div", { class: "account-two-col" }, [courseCard, remCard]);
+  }
+
+  function renderMarathiCalendar2027Card(b, snap) {
+    const cal = getCalendarData();
+    if (!cal || !Array.isArray(cal.months) || !Array.isArray(cal.events)) {
+      return null;
+    }
+
+    const monthIdx = Math.max(0, Math.min(11, acState.calMonth));
+    const monthMeta = cal.months[monthIdx];
+    const reminders = (snap.profile && snap.profile.reminders) || {};
+    const monthPrefix = `2027-${String(monthIdx + 1).padStart(2, "0")}-`;
+
+    const monthEvents = cal.events
+      .filter((ev) => String(ev.date || "").startsWith(monthPrefix))
+      .sort((a, z) => String(a.date).localeCompare(String(z.date)));
+
+    const eventsByDate = {};
+    monthEvents.forEach((ev) => {
+      if (!eventsByDate[ev.date]) eventsByDate[ev.date] = [];
+      eventsByDate[ev.date].push(ev);
+    });
+
+    const todayIso = formatLocalIsoDate(new Date());
+    const firstDayOfMonth = new Date(2027, monthIdx, 1).getDay();
+    const daysInMonth = new Date(2027, monthIdx + 1, 0).getDate();
+
+    const selectMonth = (idx) => {
+      acState.calMonth = Math.max(0, Math.min(11, idx));
+      const nextPrefix = `2027-${String(acState.calMonth + 1).padStart(2, "0")}-`;
+      if (!acState.calSelectedDate || !acState.calSelectedDate.startsWith(nextPrefix)) {
+        const firstEv = cal.events.find((ev) => String(ev.date || "").startsWith(nextPrefix));
+        acState.calSelectedDate = firstEv ? firstEv.date : `${nextPrefix}01`;
+      }
+      renderAccountView();
+    };
+
+    const head = el("div", { class: "kalnirnay-header" }, [
+      el("div", { class: "kalnirnay-title-wrap" }, [
+        el("span", { class: "kalnirnay-eyebrow", text: "2027 Marathi Calendar • Kalnirnay-Style Panchang" }),
+        el("h3", { class: "kalnirnay-month-heading" }, [
+          el("span", { text: `${monthMeta.en} 2027` }),
+          el("span", { class: "kalnirnay-month-mr notranslate", translate: "no", text: `${monthMeta.mr} • ${monthMeta.panchangMr}` })
+        ])
+      ]),
+      el("div", { class: "kalnirnay-nav-wrap" }, [
+        el("span", { class: "kalnirnay-shaka notranslate", translate: "no", text: monthMeta.shaka }),
+        el("div", { class: "kalnirnay-nav-btns" }, [
+          el("button", {
+            type: "button",
+            class: "kalnirnay-nav-btn",
+            disabled: monthIdx === 0,
+            text: "← Prev",
+            onclick: () => selectMonth(monthIdx - 1)
+          }),
+          el("button", {
+            type: "button",
+            class: "kalnirnay-nav-btn",
+            disabled: monthIdx === 11,
+            text: "Next →",
+            onclick: () => selectMonth(monthIdx + 1)
+          })
+        ])
+      ])
+    ]);
+
+    const monthPills = el("div", { class: "kalnirnay-month-pills", role: "tablist", "aria-label": "Jump to month" },
+      CAL_MONTH_SHORT.map((lbl, idx) => el("button", {
+        type: "button",
+        class: `kalnirnay-month-pill${idx === monthIdx ? " active" : ""}`,
+        text: lbl,
+        onclick: () => selectMonth(idx)
+      }))
+    );
+
+    const legend = el("div", { class: "kalnirnay-legend" }, [
+      el("span", { class: "kalnirnay-leg-item" }, [el("span", { class: "kalnirnay-dot cat-marathi" }), "Major Marathi"]),
+      el("span", { class: "kalnirnay-leg-item" }, [el("span", { class: "kalnirnay-dot cat-ekadashi" }), "Ekadashi"]),
+      el("span", { class: "kalnirnay-leg-item" }, [el("span", { class: "kalnirnay-dot cat-ganesh" }), "Sankashti"]),
+      el("span", { class: "kalnirnay-leg-item" }, [el("span", { class: "kalnirnay-dot cat-shravan" }), "Shravan"]),
+      el("span", { class: "kalnirnay-leg-item" }, [el("span", { class: "kalnirnay-dot cat-navratri" }), "Navratri"]),
+      el("span", { class: "kalnirnay-leg-item" }, [el("span", { class: "kalnirnay-dot cat-shiva" }), "Shivaratri"]),
+      el("span", { class: "kalnirnay-leg-item is-star" }, ["★ Subscribed"])
+    ]);
+
+    const weekdayRow = WEEKDAY_SHORT.map((wd, i) =>
+      el("div", { class: `kalnirnay-weekday${i === 0 ? " is-sun" : ""}`, text: wd })
+    );
+
+    const cells = [];
+    for (let blank = 0; blank < firstDayOfMonth; blank += 1) {
+      cells.push(el("div", { class: "kalnirnay-cell is-empty", "aria-hidden": "true" }));
+    }
+
+    const activeSelected = (acState.calSelectedDate && acState.calSelectedDate.startsWith(monthPrefix))
+      ? acState.calSelectedDate
+      : (monthEvents[0] ? monthEvents[0].date : `${monthPrefix}01`);
+
+    for (let day = 1; day <= daysInMonth; day += 1) {
+      const iso = `${monthPrefix}${String(day).padStart(2, "0")}`;
+      const dow = (firstDayOfMonth + day - 1) % 7;
+      const dayEvents = eventsByDate[iso] || [];
+      const hasMajor = dayEvents.some((ev) => ev.importance === "major");
+      const hasSubscribed = dayEvents.some((ev) => Boolean(reminders[ev.category]));
+      const isSelected = iso === activeSelected;
+      const isToday = iso === todayIso;
+
+      const cls = [
+        "kalnirnay-cell",
+        dow === 0 ? "is-sun" : "",
+        dayEvents.length ? "has-event" : "",
+        hasMajor ? "is-major" : "",
+        hasSubscribed ? "is-subscribed" : "",
+        isSelected ? "is-selected" : "",
+        isToday ? "is-today" : ""
+      ].filter(Boolean).join(" ");
+
+      const dots = dayEvents.length
+        ? el("div", { class: "kalnirnay-dots" }, dayEvents.slice(0, 3).map((ev) => {
+            const meta = CATEGORY_META[ev.category] || { cls: "cat-marathi" };
+            return el("span", { class: `kalnirnay-dot ${meta.cls}` });
+          }))
+        : null;
+
+      const shortTag = dayEvents.length
+        ? el("span", {
+            class: "kalnirnay-cell-tag notranslate",
+            translate: "no",
+            text: dayEvents[0].titleMr.replace(/\s*\(.*?\)\s*/g, "").slice(0, 14)
+          })
+        : null;
+
+      cells.push(el("button", {
+        type: "button",
+        class: cls,
+        title: dayEvents.length ? dayEvents.map((e) => e.title).join(" • ") : `${monthMeta.en} ${day}, 2027`,
+        onclick: () => {
+          acState.calSelectedDate = iso;
+          renderAccountView();
+        }
+      }, [
+        el("div", { class: "kalnirnay-cell-top" }, [
+          el("span", { class: "kalnirnay-day-num", text: String(day) }),
+          hasSubscribed ? el("span", { class: "kalnirnay-star", text: "★", title: "Matches your reminder" }) : null
+        ]),
+        dots,
+        shortTag
+      ]));
+    }
+
+    const grid = el("div", { class: "kalnirnay-grid" }, [...weekdayRow, ...cells]);
+
+    const selDateObj = parseIsoDateLocal(activeSelected);
+    const selEvents = eventsByDate[activeSelected] || [];
+    const selHeading = selDateObj
+      ? `${WEEKDAY_LONG[selDateObj.getDay()]}, ${selDateObj.getDate()} ${monthMeta.en} 2027`
+      : activeSelected;
+
+    const detailStrip = el("div", { class: "kalnirnay-detail" }, [
+      el("div", { class: "kalnirnay-detail-date", text: selHeading }),
+      selEvents.length
+        ? el("div", { class: "kalnirnay-detail-list" }, selEvents.map((ev) => {
+            const meta = CATEGORY_META[ev.category] || { label: "Festival", cls: "cat-marathi" };
+            const isSub = Boolean(reminders[ev.category]);
+            return el("div", { class: "kalnirnay-detail-item" }, [
+              el("div", { class: "kalnirnay-detail-top" }, [
+                el("strong", { class: "notranslate", translate: "no", text: ev.titleMr }),
+                el("span", { class: `kalnirnay-cat-badge ${meta.cls}`, text: `${isSub ? "★ " : ""}${meta.label}` })
+              ]),
+              el("div", { class: "kalnirnay-detail-en", text: `${ev.title} • ${ev.tithi}` }),
+              el("p", { class: "kalnirnay-detail-desc", text: ev.desc })
+            ]);
+          }))
+        : el("p", { class: "kalnirnay-detail-empty", text: "No major festival or vrat listed on this date. Click any highlighted day to inspect details." })
+    ]);
+
+    const eventList = el("div", { class: "kalnirnay-event-section" }, [
+      el("div", { class: "account-mini-label", style: "margin:16px 0 8px;", text: `Highlighted Festivals in ${monthMeta.en} 2027 (${monthEvents.length})` }),
+      monthEvents.length
+        ? el("div", { class: "kalnirnay-event-list" }, monthEvents.map((ev) => {
+            const dObj = parseIsoDateLocal(ev.date);
+            const dayNum = dObj ? String(dObj.getDate()) : ev.date.slice(8);
+            const wd = dObj ? WEEKDAY_SHORT[dObj.getDay()] : "";
+            const meta = CATEGORY_META[ev.category] || { label: "Festival", cls: "cat-marathi" };
+            const isSub = Boolean(reminders[ev.category]);
+            const isActive = ev.date === activeSelected;
+
+            return el("button", {
+              type: "button",
+              class: `kalnirnay-ev-row${isActive ? " is-selected" : ""}${isSub ? " is-subscribed" : ""}`,
+              onclick: () => {
+                acState.calSelectedDate = ev.date;
+                renderAccountView();
+              }
+            }, [
+              el("div", { class: `kalnirnay-ev-date${ev.importance === "major" ? " is-major" : ""}` }, [
+                el("strong", { text: dayNum }),
+                el("span", { text: wd })
+              ]),
+              el("div", { class: "kalnirnay-ev-info" }, [
+                el("div", { class: "kalnirnay-ev-titles" }, [
+                  el("strong", { class: "notranslate", translate: "no", text: ev.titleMr }),
+                  el("span", { text: ev.title })
+                ]),
+                el("div", { class: "kalnirnay-ev-tithi", text: ev.tithi })
+              ]),
+              el("span", { class: `kalnirnay-cat-badge ${meta.cls}`, text: `${isSub ? "★ " : ""}${meta.label}` })
+            ]);
+          }))
+        : el("p", { class: "kalnirnay-detail-empty", text: "No festivals listed this month." })
+    ]);
+
+    return el("section", { class: "account-card kalnirnay-card" }, [
+      head,
+      monthPills,
+      legend,
+      grid,
+      detailStrip,
+      eventList,
+      el("p", {
+        class: "kalnirnay-footnote",
+        text: "Based on Maharashtra Amanta Panchang (Kalnirnay-style). Exact sunrise/moonrise timings vary slightly by city — please confirm fast-breaking times with your local Panchang."
+      })
+    ]);
   }
 
   function renderSettingsCard(b, snap) {
@@ -872,6 +1429,7 @@
         renderDashboardCard(b, dash),
         renderAudioAndStotrasCard(b, snap),
         renderCoursesAndRemindersRow(b, snap),
+        renderMarathiCalendar2027Card(b, snap),
         renderSettingsCard(b, snap)
       ])
     );
