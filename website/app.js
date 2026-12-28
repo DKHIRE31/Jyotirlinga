@@ -155,6 +155,8 @@
     favoriteStotras: new Set(Array.isArray(savedBase.favoriteStotras) ? savedBase.favoriteStotras : []),
     courseInterests: Array.isArray(savedBase.courseInterests) ? savedBase.courseInterests : [],
     lastAudio: savedBase.lastAudio || null,
+    customTours: Array.isArray(savedBase.customTours) ? savedBase.customTours : [],
+    tourDrafts: savedBase.tourDrafts && typeof savedBase.tourDrafts === "object" ? savedBase.tourDrafts : {},
   };
 
   const AUDIO_LANGS = {
@@ -208,6 +210,8 @@
       favoriteStotras: [...state.favoriteStotras],
       courseInterests: state.courseInterests,
       lastAudio: state.lastAudio,
+      customTours: Array.isArray(state.customTours) ? state.customTours : [],
+      tourDrafts: state.tourDrafts && typeof state.tourDrafts === "object" ? state.tourDrafts : {},
     };
   }
 
@@ -234,6 +238,9 @@
     try { renderVishnuPlanner(); } catch {}
     try { renderShaktiPlanner(); } catch {}
     try { renderGanapatiPlanner(); } catch {}
+    if (window.ADHYATMA_YATRA_PLANNER && window.ADHYATMA_YATRA_PLANNER.refreshAll) {
+      try { window.ADHYATMA_YATRA_PLANNER.refreshAll(); } catch {}
+    }
     if (state.view === "map") try { renderMap(); } catch {}
     if (state.view === "vishnu-map") try { renderVishnuMap(); } catch {}
     if (state.view === "shakti-map") try { renderShaktiMap(); } catch {}
@@ -1366,6 +1373,7 @@
 
   // Render Yatra Planner
   function renderPlanner() {
+    if (window.ADHYATMA_YATRA_PLANNER) window.ADHYATMA_YATRA_PLANNER.renderScope("mahadev", "mpHostMahadev");
     const pct = Math.round((state.visited.size / 12) * 100);
     document.getElementById("progressTitle").textContent = `${state.visited.size} of 12 Jyotirlingas Visited`;
     document.getElementById("progressSub").textContent = `${state.bookmarked.size} bookmarked for future yatras`;
@@ -2998,6 +3006,7 @@
   }
 
   function renderVishnuPlanner() {
+    if (window.ADHYATMA_YATRA_PLANNER) window.ADHYATMA_YATRA_PLANNER.renderScope("vishnu", "mpHostVishnu");
     const pct = Math.round((state.vishnu.visited.size / Math.max(1, V_TEMPLES.length)) * 100);
     document.getElementById("vishnuProgressTitle").textContent = `${state.vishnu.visited.size} of ${V_TEMPLES.length} Mahavishnu Shrines Visited`;
     document.getElementById("vishnuProgressSub").textContent = `${state.vishnu.bookmarked.size} bookmarked for future yatras`;
@@ -3647,6 +3656,7 @@
   }
 
   function renderShaktiPlanner() {
+    if (window.ADHYATMA_YATRA_PLANNER) window.ADHYATMA_YATRA_PLANNER.renderScope("shakti", "mpHostShakti");
     const pct = Math.round((state.shakti.visited.size / Math.max(1, S_TEMPLES.length)) * 100);
     document.getElementById("shaktiProgressTitle").textContent = `${state.shakti.visited.size} of ${S_TEMPLES.length} Shakti Shrines Visited`;
     document.getElementById("shaktiProgressSub").textContent = `${state.shakti.bookmarked.size} bookmarked for future yatras`;
@@ -4476,6 +4486,7 @@
   }
 
   function renderGanapatiPlanner() {
+    if (window.ADHYATMA_YATRA_PLANNER) window.ADHYATMA_YATRA_PLANNER.renderScope("ganapati", "mpHostGanapati");
     const pct = Math.round((state.ganapati.visited.size / Math.max(1, G_TEMPLES.length)) * 100);
     document.getElementById("ganapatiProgressTitle").textContent = `${state.ganapati.visited.size} of ${G_TEMPLES.length} Ganapati Shrines Visited`;
     document.getElementById("ganapatiProgressSub").textContent = `${state.ganapati.bookmarked.size} bookmarked for future yatras`;
@@ -5800,6 +5811,8 @@
       state.favoriteStotras = new Set(Array.isArray(cloudData.favoriteStotras) ? cloudData.favoriteStotras : []);
       state.courseInterests = Array.isArray(cloudData.courseInterests) ? cloudData.courseInterests : [];
       state.lastAudio = cloudData.lastAudio && cloudData.lastAudio.templeId ? cloudData.lastAudio : null;
+      state.customTours = Array.isArray(cloudData.customTours) ? cloudData.customTours : [];
+      state.tourDrafts = cloudData.tourDrafts && typeof cloudData.tourDrafts === "object" ? Object.assign({}, cloudData.tourDrafts) : {};
       if (cloudData.profile) state.profile = Object.assign({}, state.profile, cloudData.profile, { localActive: false });
       if (cloudData.audioLang && AUDIO_LANGS[cloudData.audioLang]) {
         state.audio.lang = cloudData.audioLang;
@@ -5807,6 +5820,16 @@
       }
       persist(true);
       refreshAllPersonalViews();
+    },
+    getTourData: () => ({
+      customTours: Array.isArray(state.customTours) ? state.customTours : [],
+      tourDrafts: state.tourDrafts && typeof state.tourDrafts === "object" ? state.tourDrafts : {},
+    }),
+    saveTourData: (patch) => {
+      if (!patch || typeof patch !== "object") return;
+      if (Array.isArray(patch.customTours)) state.customTours = patch.customTours;
+      if (patch.tourDrafts && typeof patch.tourDrafts === "object") state.tourDrafts = patch.tourDrafts;
+      persist();
     },
     updateProfile: (patch, skipNotify = false) => {
       state.profile = Object.assign({}, state.profile, patch || {});
@@ -5868,7 +5891,8 @@
           state.savedTrips.length +
           state.vishnu.savedTrips.length +
           state.shakti.savedTrips.length +
-          state.ganapati.savedTrips.length,
+          state.ganapati.savedTrips.length +
+          (Array.isArray(state.customTours) ? state.customTours.length : 0),
         allShrines: [
           ...TEMPLES.map((t) => mapShrine(t, state, "Mahadev", "mahadev")),
           ...G_TEMPLES.map((t) => mapShrine(t, state.ganapati, "Ganapati", "ganapati")),
@@ -5885,8 +5909,11 @@
       state.favoriteStotras.clear();
       state.courseInterests = [];
       state.lastAudio = null;
+      state.customTours = [];
+      state.tourDrafts = {};
       state.profile = { name: "", email: "", phone: "", homeCity: "", localActive: false, reminders: {} };
       if (window.ADHYATMA_ASTROLOGY && window.ADHYATMA_ASTROLOGY.resetSession) window.ADHYATMA_ASTROLOGY.resetSession();
+      if (window.ADHYATMA_YATRA_PLANNER && window.ADHYATMA_YATRA_PLANNER.refreshAll) window.ADHYATMA_YATRA_PLANNER.refreshAll();
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           theme: state.theme,

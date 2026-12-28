@@ -1422,17 +1422,22 @@
     }
 
     const dash = b.getDashboardStats();
+    const multiPlannerHost = el("div", { id: "mpHostAccount", class: "mp-host" });
     host.replaceChildren(
       header,
       el("div", { class: "account-stack" }, [
         renderProfileAndSyncCard(b, snap),
         renderDashboardCard(b, dash),
+        multiPlannerHost,
         renderAudioAndStotrasCard(b, snap),
         renderCoursesAndRemindersRow(b, snap),
         renderMarathiCalendar2027Card(b, snap),
         renderSettingsCard(b, snap)
       ])
     );
+    if (window.ADHYATMA_YATRA_PLANNER && window.ADHYATMA_YATRA_PLANNER.renderScope) {
+      window.ADHYATMA_YATRA_PLANNER.renderScope("all", multiPlannerHost);
+    }
   }
 
   // Flush pending cloud auto-save if user switches tab or closes window
