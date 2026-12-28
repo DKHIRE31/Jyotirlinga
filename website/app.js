@@ -5759,9 +5759,9 @@
       persist(true);
       refreshAllPersonalViews();
     },
-    updateProfile: (patch) => {
+    updateProfile: (patch, skipNotify = false) => {
       state.profile = Object.assign({}, state.profile, patch || {});
-      persist();
+      persist(Boolean(skipNotify));
     },
     setAudioLang: (lang) => setAudioLang(lang),
     switchView: (view) => switchView(view),

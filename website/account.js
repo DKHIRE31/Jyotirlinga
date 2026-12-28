@@ -26,7 +26,9 @@
     fbAuth: null,
     fbDb: null,
     fbUser: null,
+    cloudReadyForWrite: false,
     syncStatus: "local", // local | syncing | synced | error
+    syncError: "",
     lastSyncedAt: null,
     authMessage: "",
     authMessageTone: "info", // info | success | error
@@ -144,16 +146,23 @@
 
       acState.fbAuth.onAuthStateChanged(async (user) => {
         acState.fbUser = user || null;
+        acState.cloudReadyForWrite = false;
+        acState.syncError = "";
+        if (acState.syncTimer) {
+          clearTimeout(acState.syncTimer);
+          acState.syncTimer = null;
+        }
         if (user) {
           const b = bridge();
           if (b) {
             const snap = b.getSnapshot();
+            // Do NOT notify cloud sync before pulling existing cloud data!
             b.updateProfile({
               name: snap.profile.name || user.displayName || "",
               email: user.email || snap.profile.email || "",
               phone: user.phoneNumber || snap.profile.phone || "",
               localActive: false
-            });
+            }, true);
           }
           await pullFromCloud();
         } else {
@@ -175,54 +184,103 @@
     }
   }
 
+  function formatFirestoreError(err, action) {
+    const code = err && err.code ? String(err.code) : "";
+    if (code === "permission-denied") {
+      return `Cloud ${action} blocked by Firestore Security Rules. Open Firebase Console → Firestore → Security → Rules and allow signed-in users to read/write their own users/{uid} document.`;
+    }
+    if (code === "unavailable") {
+      return `Network offline or Firestore temporarily unreachable during ${action}. Please try again.`;
+    }
+    return `Cloud ${action} error: ${err && err.message ? err.message : (code || "Unknown error")}`;
+  }
+
   async function pullFromCloud() {
     if (!acState.fbDb || !acState.fbUser) return;
     acState.syncStatus = "syncing";
+    acState.syncError = "";
+    acState.cloudReadyForWrite = false;
     renderAccountView();
     try {
       const ref = acState.fbDb.collection("users").doc(acState.fbUser.uid);
-      const doc = await ref.get();
+      let doc;
+      try {
+        doc = await ref.get({ source: "server" });
+      } catch {
+        doc = await ref.get();
+      }
       const b = bridge();
       if (doc.exists && b) {
-        b.applyCloudSnapshot(doc.data() || {});
+        const cloudData = doc.data() || {};
+        // Ensure signed-in auth profile fields are preserved if missing in doc
+        cloudData.profile = Object.assign({
+          name: acState.fbUser.displayName || "",
+          email: acState.fbUser.email || "",
+          phone: acState.fbUser.phoneNumber || "",
+          homeCity: "",
+          reminders: {}
+        }, cloudData.profile || {}, { localActive: false });
+        b.applyCloudSnapshot(cloudData);
+        acState.cloudReadyForWrite = true;
+        acState.syncStatus = "synced";
+        acState.lastSyncedAt = cloudData.updatedAt || new Date().toISOString();
       } else if (b) {
+        // Brand-new account: safe to create initial cloud doc now
+        acState.cloudReadyForWrite = true;
         await pushToCloudNow();
         if (b.refreshAllPersonalViews) b.refreshAllPersonalViews();
       }
-      acState.syncStatus = "synced";
-      acState.lastSyncedAt = new Date().toISOString();
-    } catch {
+    } catch (err) {
+      // Keep cloudReadyForWrite = false so we never overwrite real cloud data on a failed read
+      acState.cloudReadyForWrite = false;
       acState.syncStatus = "error";
+      acState.syncError = formatFirestoreError(err, "load");
     }
     updateHeaderAccountButton();
     renderAccountView();
   }
 
   async function pushToCloudNow() {
-    if (!acState.fbDb || !acState.fbUser) return;
+    if (!acState.fbDb || !acState.fbUser || !acState.cloudReadyForWrite) return false;
+    if (acState.syncTimer) {
+      clearTimeout(acState.syncTimer);
+      acState.syncTimer = null;
+    }
     const b = bridge();
-    if (!b) return;
+    if (!b) return false;
     acState.syncStatus = "syncing";
+    acState.syncError = "";
     try {
       const payload = b.getSnapshot();
+      payload.profile = Object.assign({}, payload.profile || {}, {
+        email: (payload.profile && payload.profile.email) || acState.fbUser.email || "",
+        localActive: false
+      });
       payload.updatedAt = new Date().toISOString();
-      await acState.fbDb.collection("users").doc(acState.fbUser.uid).set(payload, { merge: true });
+      await acState.fbDb.collection("users").doc(acState.fbUser.uid).set(payload);
       acState.syncStatus = "synced";
       acState.lastSyncedAt = payload.updatedAt;
-    } catch {
+      if (document.getElementById("view-account")?.classList.contains("active")) {
+        renderAccountView();
+      }
+      return true;
+    } catch (err) {
       acState.syncStatus = "error";
-    }
-    if (document.getElementById("view-account")?.classList.contains("active")) {
-      renderAccountView();
+      acState.syncError = formatFirestoreError(err, "save");
+      if (document.getElementById("view-account")?.classList.contains("active")) {
+        renderAccountView();
+      }
+      return false;
     }
   }
 
   function scheduleCloudSync() {
-    if (!acState.fbDb || !acState.fbUser) return;
+    if (!acState.fbDb || !acState.fbUser || !acState.cloudReadyForWrite) return;
     if (acState.syncTimer) clearTimeout(acState.syncTimer);
+    acState.syncStatus = "syncing";
     acState.syncTimer = setTimeout(() => {
       pushToCloudNow();
-    }, 900);
+    }, 250);
   }
 
   async function handleGoogleSignIn() {
@@ -264,11 +322,18 @@
   }
 
   async function handleSignOut() {
+    const wasCloud = Boolean(acState.fbUser);
+    // Flush any pending auto-save to Firestore BEFORE signing out & clearing screen
+    if (wasCloud && acState.cloudReadyForWrite && acState.syncTimer) {
+      try {
+        await pushToCloudNow();
+      } catch {}
+    }
     if (acState.syncTimer) {
       clearTimeout(acState.syncTimer);
       acState.syncTimer = null;
     }
-    const wasCloud = Boolean(acState.fbUser);
+    acState.cloudReadyForWrite = false;
     if (acState.fbAuth && acState.fbUser) {
       try {
         await acState.fbAuth.signOut();
@@ -276,13 +341,14 @@
     }
     acState.fbUser = null;
     acState.syncStatus = "local";
+    acState.syncError = "";
     acState.lastSyncedAt = null;
     acState.deleteConfirmStep = false;
     const b = bridge();
     if (b && b.resetToLoggedOutState) {
       b.resetToLoggedOutState();
     } else if (b) {
-      b.updateProfile({ localActive: false });
+      b.updateProfile({ localActive: false }, true);
     }
     setAuthMsg(
       wasCloud
@@ -521,7 +587,7 @@
     ));
 
     const badgeText = isCloud
-      ? (acState.syncStatus === "syncing" ? "Syncing..." : acState.syncStatus === "error" ? "Sync Retry Needed" : "Cloud Synced")
+      ? (acState.syncStatus === "syncing" ? "Saving to Cloud..." : acState.syncStatus === "error" ? "Sync Error" : "Cloud Synced • Auto-save")
       : "On-Device Browser Storage";
 
     return el("section", { class: "account-card" }, [
@@ -531,11 +597,12 @@
           el("p", {
             class: "account-card-sub",
             style: "margin:2px 0 0;",
-            text: prof.email || prof.phone || "On-device profile — enable Firebase in firebase-config.js for cross-device sync."
+            text: prof.email || prof.phone || "On-device profile — sign in with Google or Email Link to sync across devices."
           })
         ]),
-        el("span", { class: `account-mode-pill${isCloud ? " is-cloud" : " is-local"}`, text: badgeText })
+        el("span", { class: `account-mode-pill${isCloud ? (acState.syncStatus === "error" ? " is-local" : " is-cloud") : " is-local"}`, text: badgeText })
       ]),
+      acState.syncError ? el("div", { class: "account-msg is-error", role: "alert", text: acState.syncError }) : null,
       el("div", { class: "account-form-grid" }, [
         el("label", { class: "account-field" }, [el("span", { text: "Name" }), nameIn]),
         el("label", { class: "account-field" }, [el("span", { text: "Home City" }), cityIn]),
@@ -549,7 +616,7 @@
           onclick: () => {
             b.updateProfile({ name: nameIn.value.trim(), homeCity: cityIn.value.trim() });
             b.setAudioLang(langSel.value);
-            scheduleCloudSync();
+            if (isCloud && acState.cloudReadyForWrite) pushToCloudNow();
             b.showToast("Profile updated.");
             updateHeaderAccountButton();
             renderAccountView();
@@ -558,8 +625,8 @@
         isCloud ? el("button", {
           type: "button",
           class: "account-secondary-btn",
-          text: "Sync Now",
-          onclick: () => pushToCloudNow()
+          text: acState.syncStatus === "error" ? "Retry Sync" : "Sync Now",
+          onclick: () => (acState.cloudReadyForWrite ? pushToCloudNow() : pullFromCloud())
         }) : null,
         el("button", {
           type: "button",
@@ -834,6 +901,18 @@
       ])
     );
   }
+
+  // Flush pending cloud auto-save if user switches tab or closes window
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden" && acState.syncTimer && acState.cloudReadyForWrite) {
+      pushToCloudNow();
+    }
+  });
+  window.addEventListener("beforeunload", () => {
+    if (acState.syncTimer && acState.cloudReadyForWrite) {
+      pushToCloudNow();
+    }
+  });
 
   window.ADHYATMA_ACCOUNT = {
     render: renderAccountView,
