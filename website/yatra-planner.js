@@ -1789,8 +1789,8 @@
               ? el("p", {
                   class: "mp-honest-note",
                   text: plan.mode === "rail"
-                    ? "Note: Direct IRCTC/ixigo live API scraping is unavailable in a static browser app. Below are commonly operated real trains & tentative distance-based fare estimates — tap ixigo, ConfirmTkt, or IRCTC for live seat availability and exact prices on your chosen date."
-                    : "Note: Live airline GDS pricing cannot be scraped directly from a static browser site. Below are tentative Economy fare ranges adjusted for your booking lead window & season — tap ixigo, Skyscanner, or Google Flights for live prices on your chosen date.",
+                    ? "Note: Below are commonly operated real trains & tentative distance-based fare estimates — tap ixigo, ConfirmTkt, or IRCTC for live seat availability and exact prices on your chosen date."
+                    : "Note: Below are tentative Economy fare ranges adjusted for your booking lead window & season — tap ixigo, Skyscanner, or Google Flights for live prices on your chosen date.",
                 })
               : null,
             el("div", { class: "mp-legs-list" }, plan.legs.map((l) =>
