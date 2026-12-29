@@ -368,6 +368,10 @@ img { max-width: 100%; display: block; }
 .nav-dropdown-item.is-mahadev  { border-left-color: #d96432; }
 .nav-dropdown-item.is-vishnu   { border-left-color: #3a9ea8; }
 .nav-dropdown-item.is-shakti   { border-left-color: #d84b72; }
+.nav-dropdown-item.is-adh-overview  { border-left-color: #e6ab58; }
+.nav-dropdown-item.is-adh-bhakti    { border-left-color: #ea8aa0; }
+.nav-dropdown-item.is-adh-astrology { border-left-color: #8b82e6; }
+.nav-dropdown-item.is-adh-sanskaras { border-left-color: #c97a2b; }
 .nav-dropdown-item:hover {
   background: rgba(255, 232, 194, 0.13);
 }
