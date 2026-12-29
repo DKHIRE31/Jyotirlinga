@@ -366,7 +366,7 @@
   }
 
   function switchView(view) {
-    const adhyatmaViews = new Set(["adhyatma-overview", "adhyatma-bhakti", "adhyatma-astrology"]);
+    const adhyatmaViews = new Set(["adhyatma-overview", "adhyatma-bhakti", "adhyatma-astrology", "adhyatma-sanskaras"]);
     const vishnuViews = new Set(["vishnu-explore", "vishnu-map", "vishnu-seva", "vishnu-stotras", "vishnu-live", "vishnu-yatra"]);
     const shaktiViews = new Set(["shakti-explore", "shakti-map", "shakti-puja", "shakti-stotras", "shakti-live", "shakti-yatra"]);
     const ganapatiViews = new Set(["ganapati-explore", "ganapati-map", "ganapati-ashtavinayak", "ganapati-puja", "ganapati-stotras", "ganapati-live", "ganapati-yatra"]);
@@ -454,6 +454,7 @@
     if (target === "adhyatma-overview") renderAdhyatmaOverview();
     if (target === "adhyatma-bhakti") renderAdhyatmaBhakti();
     if (target === "adhyatma-astrology" && window.ADHYATMA_ASTROLOGY) window.ADHYATMA_ASTROLOGY.render();
+    if (target === "adhyatma-sanskaras" && window.ADHYATMA_SANSKARAS) window.ADHYATMA_SANSKARAS.render();
     if (target === "explore") renderExplore();
     if (target === "map") renderMap();
     if (target === "rudra") renderRudrabhishek();
@@ -5954,7 +5955,7 @@
   }
   const initialHash = (window.location && window.location.hash ? window.location.hash.replace("#", "").trim() : "");
   if ([
-    "home", "about", "courses", "account", "adhyatma-overview", "adhyatma-bhakti", "adhyatma-astrology",
+    "home", "about", "courses", "account", "adhyatma-overview", "adhyatma-bhakti", "adhyatma-astrology", "adhyatma-sanskaras",
     "explore", "map", "rudra", "astro", "mahadev-stotras", "live", "yatra",
     "vishnu-explore", "vishnu-map", "vishnu-seva", "vishnu-stotras", "vishnu-live", "vishnu-yatra",
     "shakti-explore", "shakti-map", "shakti-puja", "shakti-stotras", "shakti-live", "shakti-yatra",
