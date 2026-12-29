@@ -644,7 +644,7 @@
         el("article", { class: "adhyatma-qa-card" }, [
           el("div", { class: "adhyatma-qa-top" }, [
             el("span", { class: "adhyatma-qa-pill", text: p.tag }),
-            el("span", { class: "adhyatma-qa-sk", text: p.sanskrit }),
+            el("span", { class: "adhyatma-qa-sanskrit notranslate", translate: "no", text: p.sanskrit }),
           ]),
           el("h4", { text: p.heading }),
           el("p", { class: "adhyatma-qa-summary", text: p.summary }),
