@@ -824,6 +824,12 @@
       }));
     }
 
+    card.appendChild(el("p", { class: "account-privacy-note" }, [
+      "By signing in, you agree to how we store and sync your personal dashboard (no ads, no data selling, export or delete anytime). Read our ",
+      el("a", { href: "privacy.html", text: "Privacy Policy" }),
+      "."
+    ]));
+
     return el("div", { class: "account-stack" }, [card]);
   }
 
@@ -1412,6 +1418,11 @@
         ])
       ]),
       acState.authMessage ? el("div", { class: `account-msg is-${acState.authMessageTone}`, text: acState.authMessage }) : null,
+      el("p", { class: "account-privacy-note" }, [
+        "Learn how your profile, yatra plans, reminders, and optional birth chart details are protected in our ",
+        el("a", { href: "privacy.html", text: "Privacy Policy" }),
+        "."
+      ]),
       el("div", { class: "account-danger-zone" }, [deleteControls])
     ]);
   }
