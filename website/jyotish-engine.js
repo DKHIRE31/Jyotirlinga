@@ -1,7 +1,8 @@
 // Real deterministic Sidereal Vedic (Lahiri Ayanamsa) Horoscope Engine
-// Based on Jean Meeus "Astronomical Algorithms" orbital elements & spherical astronomy.
-// Computes Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, Rahu, Ketu, Lagna (Ascendant),
-// 27 Nakshatras & Padas, Tithi, Vara, Atmakaraka, Whole-Sign Houses, and Vimshottari Mahadasha.
+// Based on Jean Meeus "Astronomical Algorithms" & JPL/Standish J2000 orbital elements.
+// Computes Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, Rahu, Ketu, Uranus (Harshal),
+// Neptune (Varun), Pluto (Yam), Lagna (Ascendant), 27 Nakshatras & Padas, Yoni, Gana,
+// Tithi, Vara, Atmakaraka, Whole-Sign Houses, and Vimshottari Mahadasha.
 
 (function () {
   "use strict";
@@ -43,34 +44,35 @@
     { index: 11, en: "Pisces", sa: "Meena", mr: "मीन", lord: "Jupiter", lordCode: "Ju", element: "Water", tattva: "Jala", guna: "Dual", deity: "Maha Vishnu / Shiva / Dattatreya", jyotirlinga: "Trimbakeshwar" }
   ];
 
+  // All 27 Nakshatras with classical ruler, Gana (Deva/Manushya/Rakshasa), and Yoni (14 archetypes)
   const NAKSHATRAS = [
-    { name: "Ashwini", mr: "अश्विनी", lord: "Ketu" },
-    { name: "Bharani", mr: "भरणी", lord: "Venus" },
-    { name: "Krittika", mr: "कृत्तिका", lord: "Sun" },
-    { name: "Rohini", mr: "रोहिणी", lord: "Moon" },
-    { name: "Mrigashira", mr: "मृगशीर्ष", lord: "Mars" },
-    { name: "Ardra", mr: "आर्द्रा", lord: "Rahu" },
-    { name: "Punarvasu", mr: "पुनर्वसु", lord: "Jupiter" },
-    { name: "Pushya", mr: "पुष्य", lord: "Saturn" },
-    { name: "Ashlesha", mr: "आश्लेषा", lord: "Mercury" },
-    { name: "Magha", mr: "मघा", lord: "Ketu" },
-    { name: "Purva Phalguni", mr: "पूर्वा फाल्गुनी", lord: "Venus" },
-    { name: "Uttara Phalguni", mr: "उत्तरा फाल्गुनी", lord: "Sun" },
-    { name: "Hasta", mr: "हस्त", lord: "Moon" },
-    { name: "Chitra", mr: "चित्रा", lord: "Mars" },
-    { name: "Swati", mr: "स्वाती", lord: "Rahu" },
-    { name: "Vishakha", mr: "विशाखा", lord: "Jupiter" },
-    { name: "Anuradha", mr: "अनुराधा", lord: "Saturn" },
-    { name: "Jyeshtha", mr: "ज्येष्ठा", lord: "Mercury" },
-    { name: "Mula", mr: "मूळ", lord: "Ketu" },
-    { name: "Purva Ashadha", mr: "पूर्वाषाढा", lord: "Venus" },
-    { name: "Uttara Ashadha", mr: "उत्तराषाढा", lord: "Sun" },
-    { name: "Shravana", mr: "श्रवण", lord: "Moon" },
-    { name: "Dhanishta", mr: "धनिष्ठा", lord: "Mars" },
-    { name: "Shatabhisha", mr: "शततारका", lord: "Rahu" },
-    { name: "Purva Bhadrapada", mr: "पूर्वा भाद्रपदा", lord: "Jupiter" },
-    { name: "Uttara Bhadrapada", mr: "उत्तरा भाद्रपदा", lord: "Saturn" },
-    { name: "Revati", mr: "रेवती", lord: "Mercury" }
+    { name: "Ashwini", mr: "अश्विनी", lord: "Ketu", gana: "Deva", ganaMr: "देव", yoni: "Ashwa (Horse)", yoniMr: "अश्व", yoniGender: "Male", yoniGenderMr: "पुं" },
+    { name: "Bharani", mr: "भरणी", lord: "Venus", gana: "Manushya", ganaMr: "मनुष्य", yoni: "Gaja (Elephant)", yoniMr: "गज", yoniGender: "Male", yoniGenderMr: "पुं" },
+    { name: "Krittika", mr: "कृत्तिका", lord: "Sun", gana: "Rakshasa", ganaMr: "राक्षस", yoni: "Mesha (Sheep)", yoniMr: "मेष", yoniGender: "Female", yoniGenderMr: "स्त्री" },
+    { name: "Rohini", mr: "रोहिणी", lord: "Moon", gana: "Manushya", ganaMr: "मनुष्य", yoni: "Sarpa (Serpent)", yoniMr: "सर्प", yoniGender: "Male", yoniGenderMr: "पुं" },
+    { name: "Mrigashira", mr: "मृगशीर्ष", lord: "Mars", gana: "Deva", ganaMr: "देव", yoni: "Sarpa (Serpent)", yoniMr: "सर्प", yoniGender: "Female", yoniGenderMr: "स्त्री" },
+    { name: "Ardra", mr: "आर्द्रा", lord: "Rahu", gana: "Manushya", ganaMr: "मनुष्य", yoni: "Shwana (Dog)", yoniMr: "श्वान", yoniGender: "Female", yoniGenderMr: "स्त्री" },
+    { name: "Punarvasu", mr: "पुनर्वसु", lord: "Jupiter", gana: "Deva", ganaMr: "देव", yoni: "Marjara (Cat)", yoniMr: "मार्जार", yoniGender: "Female", yoniGenderMr: "स्त्री" },
+    { name: "Pushya", mr: "पुष्य", lord: "Saturn", gana: "Deva", ganaMr: "देव", yoni: "Mesha (Sheep)", yoniMr: "मेष", yoniGender: "Male", yoniGenderMr: "पुं" },
+    { name: "Ashlesha", mr: "आश्लेषा", lord: "Mercury", gana: "Rakshasa", ganaMr: "राक्षस", yoni: "Marjara (Cat)", yoniMr: "मार्जार", yoniGender: "Male", yoniGenderMr: "पुं" },
+    { name: "Magha", mr: "मघा", lord: "Ketu", gana: "Rakshasa", ganaMr: "राक्षस", yoni: "Mushaka (Rat)", yoniMr: "मूषक", yoniGender: "Male", yoniGenderMr: "पुं" },
+    { name: "Purva Phalguni", mr: "पूर्वा फाल्गुनी", lord: "Venus", gana: "Manushya", ganaMr: "मनुष्य", yoni: "Mushaka (Rat)", yoniMr: "मूषक", yoniGender: "Female", yoniGenderMr: "स्त्री" },
+    { name: "Uttara Phalguni", mr: "उत्तरा फाल्गुनी", lord: "Sun", gana: "Manushya", ganaMr: "मनुष्य", yoni: "Gau (Cow)", yoniMr: "गौ", yoniGender: "Male", yoniGenderMr: "पुं" },
+    { name: "Hasta", mr: "हस्त", lord: "Moon", gana: "Deva", ganaMr: "देव", yoni: "Mahisha (Buffalo)", yoniMr: "महिष", yoniGender: "Female", yoniGenderMr: "स्त्री" },
+    { name: "Chitra", mr: "चित्रा", lord: "Mars", gana: "Rakshasa", ganaMr: "राक्षस", yoni: "Vyaghra (Tiger)", yoniMr: "व्याघ्र", yoniGender: "Female", yoniGenderMr: "स्त्री" },
+    { name: "Swati", mr: "स्वाती", lord: "Rahu", gana: "Deva", ganaMr: "देव", yoni: "Mahisha (Buffalo)", yoniMr: "महिष", yoniGender: "Male", yoniGenderMr: "पुं" },
+    { name: "Vishakha", mr: "विशाखा", lord: "Jupiter", gana: "Rakshasa", ganaMr: "राक्षस", yoni: "Vyaghra (Tiger)", yoniMr: "व्याघ्र", yoniGender: "Male", yoniGenderMr: "पुं" },
+    { name: "Anuradha", mr: "अनुराधा", lord: "Saturn", gana: "Deva", ganaMr: "देव", yoni: "Mriga (Deer)", yoniMr: "मृग", yoniGender: "Female", yoniGenderMr: "स्त्री" },
+    { name: "Jyeshtha", mr: "ज्येष्ठा", lord: "Mercury", gana: "Rakshasa", ganaMr: "राक्षस", yoni: "Mriga (Deer)", yoniMr: "मृग", yoniGender: "Male", yoniGenderMr: "पुं" },
+    { name: "Mula", mr: "मूळ", lord: "Ketu", gana: "Rakshasa", ganaMr: "राक्षस", yoni: "Shwana (Dog)", yoniMr: "श्वान", yoniGender: "Male", yoniGenderMr: "पुं" },
+    { name: "Purva Ashadha", mr: "पूर्वाषाढा", lord: "Venus", gana: "Manushya", ganaMr: "मनुष्य", yoni: "Vanara (Monkey)", yoniMr: "वानर", yoniGender: "Male", yoniGenderMr: "पुं" },
+    { name: "Uttara Ashadha", mr: "उत्तराषाढा", lord: "Sun", gana: "Manushya", ganaMr: "मनुष्य", yoni: "Nakula (Mongoose)", yoniMr: "नकुल", yoniGender: "Male", yoniGenderMr: "पुं" },
+    { name: "Shravana", mr: "श्रवण", lord: "Moon", gana: "Deva", ganaMr: "देव", yoni: "Vanara (Monkey)", yoniMr: "वानर", yoniGender: "Female", yoniGenderMr: "स्त्री" },
+    { name: "Dhanishta", mr: "धनिष्ठा", lord: "Mars", gana: "Rakshasa", ganaMr: "राक्षस", yoni: "Simha (Lion)", yoniMr: "सिंह", yoniGender: "Female", yoniGenderMr: "स्त्री" },
+    { name: "Shatabhisha", mr: "शततारका", lord: "Rahu", gana: "Rakshasa", ganaMr: "राक्षस", yoni: "Ashwa (Horse)", yoniMr: "अश्व", yoniGender: "Female", yoniGenderMr: "स्त्री" },
+    { name: "Purva Bhadrapada", mr: "पूर्वा भाद्रपदा", lord: "Jupiter", gana: "Manushya", ganaMr: "मनुष्य", yoni: "Simha (Lion)", yoniMr: "सिंह", yoniGender: "Male", yoniGenderMr: "पुं" },
+    { name: "Uttara Bhadrapada", mr: "उत्तरा भाद्रपदा", lord: "Saturn", gana: "Manushya", ganaMr: "मनुष्य", yoni: "Gau (Cow)", yoniMr: "गौ", yoniGender: "Female", yoniGenderMr: "स्त्री" },
+    { name: "Revati", mr: "रेवती", lord: "Mercury", gana: "Deva", ganaMr: "देव", yoni: "Gaja (Elephant)", yoniMr: "गज", yoniGender: "Female", yoniGenderMr: "स्त्री" }
   ];
 
   const TITHIS = [
@@ -89,58 +91,170 @@
     Ketu: 7, Venus: 20, Sun: 6, Moon: 10, Mars: 7, Rahu: 18, Jupiter: 16, Saturn: 19, Mercury: 17
   };
 
-  // Curated Indian & global cities with exact coordinates & standard UTC offset hours
+  // Curated Indian & global cities with exact coordinates, standard UTC offset & IANA timezone
+  // (Plus live search across ALL cities worldwide via Open-Meteo / OpenStreetMap Nominatim!)
   const CITIES = [
-    { name: "Pune, Maharashtra, India", lat: 18.5204, lon: 73.8567, tz: 5.5 },
-    { name: "Mumbai, Maharashtra, India", lat: 19.0760, lon: 72.8777, tz: 5.5 },
-    { name: "New Delhi, India", lat: 28.6139, lon: 77.2090, tz: 5.5 },
-    { name: "Bengaluru, Karnataka, India", lat: 12.9716, lon: 77.5946, tz: 5.5 },
-    { name: "Hyderabad, Telangana, India", lat: 17.3850, lon: 78.4867, tz: 5.5 },
-    { name: "Chennai, Tamil Nadu, India", lat: 13.0827, lon: 80.2707, tz: 5.5 },
-    { name: "Kolkata, West Bengal, India", lat: 22.5726, lon: 88.3639, tz: 5.5 },
-    { name: "Ahmedabad, Gujarat, India", lat: 23.0225, lon: 72.5714, tz: 5.5 },
-    { name: "Nagpur, Maharashtra, India", lat: 21.1458, lon: 79.0882, tz: 5.5 },
-    { name: "Nashik, Maharashtra, India", lat: 19.9975, lon: 73.7898, tz: 5.5 },
-    { name: "Kolhapur, Maharashtra, India", lat: 16.7050, lon: 74.2433, tz: 5.5 },
-    { name: "Chhatrapati Sambhajinagar, Maharashtra, India", lat: 19.8762, lon: 75.3433, tz: 5.5 },
-    { name: "Solapur, Maharashtra, India", lat: 17.6599, lon: 75.9064, tz: 5.5 },
-    { name: "Satara, Maharashtra, India", lat: 17.6805, lon: 74.0183, tz: 5.5 },
-    { name: "Thane, Maharashtra, India", lat: 19.2183, lon: 72.9781, tz: 5.5 },
-    { name: "Jaipur, Rajasthan, India", lat: 26.9124, lon: 75.7873, tz: 5.5 },
-    { name: "Varanasi, Uttar Pradesh, India", lat: 25.3176, lon: 82.9739, tz: 5.5 },
-    { name: "Ayodhya, Uttar Pradesh, India", lat: 26.7922, lon: 82.1998, tz: 5.5 },
-    { name: "Prayagraj, Uttar Pradesh, India", lat: 25.4358, lon: 81.8463, tz: 5.5 },
-    { name: "Lucknow, Uttar Pradesh, India", lat: 26.8467, lon: 80.9462, tz: 5.5 },
-    { name: "Ujjain, Madhya Pradesh, India", lat: 23.1765, lon: 75.7885, tz: 5.5 },
-    { name: "Indore, Madhya Pradesh, India", lat: 22.7196, lon: 75.8577, tz: 5.5 },
-    { name: "Bhopal, Madhya Pradesh, India", lat: 23.2599, lon: 77.4126, tz: 5.5 },
-    { name: "Surat, Gujarat, India", lat: 21.1702, lon: 72.8311, tz: 5.5 },
-    { name: "Vadodara, Gujarat, India", lat: 22.3072, lon: 73.1812, tz: 5.5 },
-    { name: "Rajkot, Gujarat, India", lat: 22.3039, lon: 70.8022, tz: 5.5 },
-    { name: "Haridwar, Uttarakhand, India", lat: 29.9457, lon: 78.1642, tz: 5.5 },
-    { name: "Dehradun, Uttarakhand, India", lat: 30.3165, lon: 78.0322, tz: 5.5 },
-    { name: "Panaji, Goa, India", lat: 15.4909, lon: 73.8278, tz: 5.5 },
-    { name: "Kochi, Kerala, India", lat: 9.9312, lon: 76.2673, tz: 5.5 },
-    { name: "Thiruvananthapuram, Kerala, India", lat: 8.5241, lon: 76.9366, tz: 5.5 },
-    { name: "Madurai, Tamil Nadu, India", lat: 9.9252, lon: 78.1198, tz: 5.5 },
-    { name: "Tirupati, Andhra Pradesh, India", lat: 13.6288, lon: 79.4192, tz: 5.5 },
-    { name: "Visakhapatnam, Andhra Pradesh, India", lat: 17.6868, lon: 83.2185, tz: 5.5 },
-    { name: "Bhubaneswar, Odisha, India", lat: 20.2961, lon: 85.8245, tz: 5.5 },
-    { name: "Puri, Odisha, India", lat: 19.8135, lon: 85.8312, tz: 5.5 },
-    { name: "Patna, Bihar, India", lat: 25.5941, lon: 85.1376, tz: 5.5 },
-    { name: "Guwahati, Assam, India", lat: 26.1445, lon: 91.7362, tz: 5.5 },
-    { name: "Amritsar, Punjab, India", lat: 31.6340, lon: 74.8723, tz: 5.5 },
-    { name: "Chandigarh, India", lat: 30.7333, lon: 76.7794, tz: 5.5 },
-    { name: "Shimla, Himachal Pradesh, India", lat: 31.1048, lon: 77.1734, tz: 5.5 },
-    { name: "Srinagar, Jammu & Kashmir, India", lat: 34.0837, lon: 74.7973, tz: 5.5 },
-    { name: "London, UK", lat: 51.5072, lon: -0.1276, tz: 0 },
-    { name: "New York, USA", lat: 40.7128, lon: -74.0060, tz: -5 },
-    { name: "San Francisco, USA", lat: 37.7749, lon: -122.4194, tz: -8 },
-    { name: "Toronto, Canada", lat: 43.6532, lon: -79.3832, tz: -5 },
-    { name: "Dubai, UAE", lat: 25.2048, lon: 55.2708, tz: 4 },
-    { name: "Singapore", lat: 1.3521, lon: 103.8198, tz: 8 },
-    { name: "Sydney, Australia", lat: -33.8688, lon: 151.2093, tz: 10 }
+    // India
+    { name: "Pune, Maharashtra, India", lat: 18.5204, lon: 73.8567, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Mumbai, Maharashtra, India", lat: 19.0760, lon: 72.8777, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "New Delhi, India", lat: 28.6139, lon: 77.2090, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Bengaluru, Karnataka, India", lat: 12.9716, lon: 77.5946, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Hyderabad, Telangana, India", lat: 17.3850, lon: 78.4867, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Chennai, Tamil Nadu, India", lat: 13.0827, lon: 80.2707, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Kolkata, West Bengal, India", lat: 22.5726, lon: 88.3639, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Ahmedabad, Gujarat, India", lat: 23.0225, lon: 72.5714, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Nagpur, Maharashtra, India", lat: 21.1458, lon: 79.0882, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Nashik, Maharashtra, India", lat: 19.9975, lon: 73.7898, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Kolhapur, Maharashtra, India", lat: 16.7050, lon: 74.2433, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Chhatrapati Sambhajinagar, Maharashtra, India", lat: 19.8762, lon: 75.3433, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Solapur, Maharashtra, India", lat: 17.6599, lon: 75.9064, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Satara, Maharashtra, India", lat: 17.6805, lon: 74.0183, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Thane, Maharashtra, India", lat: 19.2183, lon: 72.9781, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Jaipur, Rajasthan, India", lat: 26.9124, lon: 75.7873, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Varanasi, Uttar Pradesh, India", lat: 25.3176, lon: 82.9739, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Ayodhya, Uttar Pradesh, India", lat: 26.7922, lon: 82.1998, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Prayagraj, Uttar Pradesh, India", lat: 25.4358, lon: 81.8463, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Lucknow, Uttar Pradesh, India", lat: 26.8467, lon: 80.9462, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Ujjain, Madhya Pradesh, India", lat: 23.1765, lon: 75.7885, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Indore, Madhya Pradesh, India", lat: 22.7196, lon: 75.8577, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Bhopal, Madhya Pradesh, India", lat: 23.2599, lon: 77.4126, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Surat, Gujarat, India", lat: 21.1702, lon: 72.8311, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Vadodara, Gujarat, India", lat: 22.3072, lon: 73.1812, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Rajkot, Gujarat, India", lat: 22.3039, lon: 70.8022, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Haridwar, Uttarakhand, India", lat: 29.9457, lon: 78.1642, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Dehradun, Uttarakhand, India", lat: 30.3165, lon: 78.0322, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Panaji, Goa, India", lat: 15.4909, lon: 73.8278, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Kochi, Kerala, India", lat: 9.9312, lon: 76.2673, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Thiruvananthapuram, Kerala, India", lat: 8.5241, lon: 76.9366, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Madurai, Tamil Nadu, India", lat: 9.9252, lon: 78.1198, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Tirupati, Andhra Pradesh, India", lat: 13.6288, lon: 79.4192, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Visakhapatnam, Andhra Pradesh, India", lat: 17.6868, lon: 83.2185, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Bhubaneswar, Odisha, India", lat: 20.2961, lon: 85.8245, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Puri, Odisha, India", lat: 19.8135, lon: 85.8312, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Patna, Bihar, India", lat: 25.5941, lon: 85.1376, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Guwahati, Assam, India", lat: 26.1445, lon: 91.7362, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Amritsar, Punjab, India", lat: 31.6340, lon: 74.8723, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Chandigarh, India", lat: 30.7333, lon: 76.7794, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Shimla, Himachal Pradesh, India", lat: 31.1048, lon: 77.1734, tz: 5.5, tzName: "Asia/Kolkata" },
+    { name: "Srinagar, Jammu & Kashmir, India", lat: 34.0837, lon: 74.7973, tz: 5.5, tzName: "Asia/Kolkata" },
+    // South Asia & Middle East
+    { name: "Kathmandu, Nepal", lat: 27.7172, lon: 85.3240, tz: 5.75, tzName: "Asia/Kathmandu" },
+    { name: "Colombo, Sri Lanka", lat: 6.9271, lon: 79.8612, tz: 5.5, tzName: "Asia/Colombo" },
+    { name: "Dhaka, Bangladesh", lat: 23.8103, lon: 90.4125, tz: 6, tzName: "Asia/Dhaka" },
+    { name: "Dubai, UAE", lat: 25.2048, lon: 55.2708, tz: 4, tzName: "Asia/Dubai" },
+    { name: "Abu Dhabi, UAE", lat: 24.4539, lon: 54.3773, tz: 4, tzName: "Asia/Dubai" },
+    { name: "Doha, Qatar", lat: 25.2854, lon: 51.5310, tz: 3, tzName: "Asia/Qatar" },
+    { name: "Muscat, Oman", lat: 23.5880, lon: 58.3829, tz: 4, tzName: "Asia/Muscat" },
+    { name: "Riyadh, Saudi Arabia", lat: 24.7136, lon: 46.6753, tz: 3, tzName: "Asia/Riyadh" },
+    { name: "Istanbul, Turkey", lat: 41.0082, lon: 28.9784, tz: 3, tzName: "Europe/Istanbul" },
+    // East & Southeast Asia
+    { name: "Singapore", lat: 1.3521, lon: 103.8198, tz: 8, tzName: "Asia/Singapore" },
+    { name: "Kuala Lumpur, Malaysia", lat: 3.1390, lon: 101.6869, tz: 8, tzName: "Asia/Kuala_Lumpur" },
+    { name: "Bangkok, Thailand", lat: 13.7563, lon: 100.5018, tz: 7, tzName: "Asia/Bangkok" },
+    { name: "Jakarta, Indonesia", lat: -6.2088, lon: 106.8456, tz: 7, tzName: "Asia/Jakarta" },
+    { name: "Denpasar (Bali), Indonesia", lat: -8.6705, lon: 115.2126, tz: 8, tzName: "Asia/Makassar" },
+    { name: "Manila, Philippines", lat: 14.5995, lon: 120.9842, tz: 8, tzName: "Asia/Manila" },
+    { name: "Hong Kong", lat: 22.3193, lon: 114.1694, tz: 8, tzName: "Asia/Hong_Kong" },
+    { name: "Beijing, China", lat: 39.9042, lon: 116.4074, tz: 8, tzName: "Asia/Shanghai" },
+    { name: "Shanghai, China", lat: 31.2304, lon: 121.4737, tz: 8, tzName: "Asia/Shanghai" },
+    { name: "Taipei, Taiwan", lat: 25.0330, lon: 121.5654, tz: 8, tzName: "Asia/Taipei" },
+    { name: "Seoul, South Korea", lat: 37.5665, lon: 126.9780, tz: 9, tzName: "Asia/Seoul" },
+    { name: "Tokyo, Japan", lat: 35.6762, lon: 139.6503, tz: 9, tzName: "Asia/Tokyo" },
+    // Europe
+    { name: "London, United Kingdom", lat: 51.5072, lon: -0.1276, tz: 0, tzName: "Europe/London" },
+    { name: "Dublin, Ireland", lat: 53.3498, lon: -6.2603, tz: 0, tzName: "Europe/Dublin" },
+    { name: "Paris, France", lat: 48.8566, lon: 2.3522, tz: 1, tzName: "Europe/Paris" },
+    { name: "Amsterdam, Netherlands", lat: 52.3676, lon: 4.9041, tz: 1, tzName: "Europe/Amsterdam" },
+    { name: "Brussels, Belgium", lat: 50.8503, lon: 4.3517, tz: 1, tzName: "Europe/Brussels" },
+    { name: "Zurich, Switzerland", lat: 47.3769, lon: 8.5417, tz: 1, tzName: "Europe/Zurich" },
+    { name: "Berlin, Germany", lat: 52.5200, lon: 13.4050, tz: 1, tzName: "Europe/Berlin" },
+    { name: "Munich, Germany", lat: 48.1351, lon: 11.5820, tz: 1, tzName: "Europe/Munich" },
+    { name: "Frankfurt, Germany", lat: 50.1109, lon: 8.6821, tz: 1, tzName: "Europe/Berlin" },
+    { name: "Madrid, Spain", lat: 40.4168, lon: -3.7038, tz: 1, tzName: "Europe/Madrid" },
+    { name: "Barcelona, Spain", lat: 41.3874, lon: 2.1686, tz: 1, tzName: "Europe/Madrid" },
+    { name: "Lisbon, Portugal", lat: 38.7223, lon: -9.1393, tz: 0, tzName: "Europe/Lisbon" },
+    { name: "Rome, Italy", lat: 41.9028, lon: 12.4964, tz: 1, tzName: "Europe/Rome" },
+    { name: "Milan, Italy", lat: 45.4642, lon: 9.1900, tz: 1, tzName: "Europe/Rome" },
+    { name: "Vienna, Austria", lat: 48.2082, lon: 16.3738, tz: 1, tzName: "Europe/Vienna" },
+    { name: "Prague, Czechia", lat: 50.0755, lon: 14.4378, tz: 1, tzName: "Europe/Prague" },
+    { name: "Stockholm, Sweden", lat: 59.3293, lon: 18.0686, tz: 1, tzName: "Europe/Stockholm" },
+    { name: "Athens, Greece", lat: 37.9838, lon: 23.7275, tz: 2, tzName: "Europe/Athens" },
+    { name: "Moscow, Russia", lat: 55.7558, lon: 37.6173, tz: 3, tzName: "Europe/Moscow" },
+    // North & South America
+    { name: "New York, USA", lat: 40.7128, lon: -74.0060, tz: -5, tzName: "America/New_York" },
+    { name: "Boston, USA", lat: 42.3601, lon: -71.0589, tz: -5, tzName: "America/New_York" },
+    { name: "Washington, D.C., USA", lat: 38.9072, lon: -77.0369, tz: -5, tzName: "America/New_York" },
+    { name: "Miami, USA", lat: 25.7617, lon: -80.1918, tz: -5, tzName: "America/New_York" },
+    { name: "Atlanta, USA", lat: 33.7490, lon: -84.3880, tz: -5, tzName: "America/New_York" },
+    { name: "Chicago, USA", lat: 41.8781, lon: -87.6298, tz: -6, tzName: "America/Chicago" },
+    { name: "Dallas, USA", lat: 32.7767, lon: -96.7970, tz: -6, tzName: "America/Chicago" },
+    { name: "Houston, USA", lat: 29.7604, lon: -95.3698, tz: -6, tzName: "America/Chicago" },
+    { name: "Denver, USA", lat: 39.7392, lon: -104.9903, tz: -7, tzName: "America/Denver" },
+    { name: "Phoenix, USA", lat: 33.4484, lon: -112.0740, tz: -7, tzName: "America/Phoenix" },
+    { name: "Los Angeles, USA", lat: 34.0522, lon: -118.2437, tz: -8, tzName: "America/Los_Angeles" },
+    { name: "San Francisco, USA", lat: 37.7749, lon: -122.4194, tz: -8, tzName: "America/Los_Angeles" },
+    { name: "Seattle, USA", lat: 47.6062, lon: -122.3321, tz: -8, tzName: "America/Los_Angeles" },
+    { name: "Honolulu, USA", lat: 21.3069, lon: -157.8583, tz: -10, tzName: "Pacific/Honolulu" },
+    { name: "Toronto, Canada", lat: 43.6532, lon: -79.3832, tz: -5, tzName: "America/Toronto" },
+    { name: "Montreal, Canada", lat: 45.5017, lon: -73.5673, tz: -5, tzName: "America/Toronto" },
+    { name: "Vancouver, Canada", lat: 49.2827, lon: -123.1207, tz: -8, tzName: "America/Vancouver" },
+    { name: "Mexico City, Mexico", lat: 19.4326, lon: -99.1332, tz: -6, tzName: "America/Mexico_City" },
+    { name: "São Paulo, Brazil", lat: -23.5505, lon: -46.6333, tz: -3, tzName: "America/Sao_Paulo" },
+    { name: "Rio de Janeiro, Brazil", lat: -22.9068, lon: -43.1729, tz: -3, tzName: "America/Sao_Paulo" },
+    { name: "Buenos Aires, Argentina", lat: -34.6037, lon: -58.3816, tz: -3, tzName: "America/Argentina/Buenos_Aires" },
+    // Oceania & Africa
+    { name: "Sydney, Australia", lat: -33.8688, lon: 151.2093, tz: 10, tzName: "Australia/Sydney" },
+    { name: "Melbourne, Australia", lat: -37.8136, lon: 144.9631, tz: 10, tzName: "Australia/Melbourne" },
+    { name: "Brisbane, Australia", lat: -27.4705, lon: 153.0260, tz: 10, tzName: "Australia/Brisbane" },
+    { name: "Perth, Australia", lat: -31.9505, lon: 115.8605, tz: 8, tzName: "Australia/Perth" },
+    { name: "Auckland, New Zealand", lat: -36.8485, lon: 174.7633, tz: 12, tzName: "Pacific/Auckland" },
+    { name: "Port Louis, Mauritius", lat: -20.1609, lon: 57.5012, tz: 4, tzName: "Indian/Mauritius" },
+    { name: "Johannesburg, South Africa", lat: -26.2041, lon: 28.0473, tz: 2, tzName: "Africa/Johannesburg" },
+    { name: "Cape Town, South Africa", lat: -33.9249, lon: 18.4241, tz: 2, tzName: "Africa/Johannesburg" },
+    { name: "Nairobi, Kenya", lat: -1.2921, lon: 36.8219, tz: 3, tzName: "Africa/Nairobi" },
+    { name: "Cairo, Egypt", lat: 30.0444, lon: 31.2357, tz: 2, tzName: "Africa/Cairo" },
+    { name: "Lagos, Nigeria", lat: 6.5244, lon: 3.3792, tz: 1, tzName: "Africa/Lagos" }
   ];
+
+  // Fix Munich's IANA timezone name cleanly via Europe/Berlin (same zone) — handled in helper too
+  function computeTzOffsetForDate(tzName, dateStr, timeStr, fallbackOffset) {
+    const fb = Number(fallbackOffset);
+    if (!tzName || typeof Intl === "undefined" || !Intl.DateTimeFormat) {
+      return isNaN(fb) ? 5.5 : fb;
+    }
+    try {
+      const zone = tzName === "Europe/Munich" ? "Europe/Berlin" : tzName;
+      const dParts = dateStr ? String(dateStr).split("-").map(Number) : null;
+      const tParts = timeStr ? String(timeStr).split(":").map(Number) : [12, 0];
+      const y = dParts && dParts.length === 3 && !isNaN(dParts[0]) ? dParts[0] : new Date().getUTCFullYear();
+      const m = dParts && dParts.length === 3 && !isNaN(dParts[1]) ? dParts[1] : (new Date().getUTCMonth() + 1);
+      const d = dParts && dParts.length === 3 && !isNaN(dParts[2]) ? dParts[2] : new Date().getUTCDate();
+      const hh = !isNaN(tParts[0]) ? tParts[0] : 12;
+      const mm = !isNaN(tParts[1]) ? tParts[1] : 0;
+
+      // Approximate UTC timestamp for local wall time, then read exact zone wall clock offset
+      const utcGuess = Date.UTC(y, m - 1, d, hh, mm, 0);
+      const fmt = new Intl.DateTimeFormat("en-US", {
+        timeZone: zone,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hourCycle: "h23"
+      });
+      const parts = {};
+      fmt.formatToParts(new Date(utcGuess)).forEach((p) => {
+        if (p.type !== "literal") parts[p.type] = Number(p.value);
+      });
+      const asUtc = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour % 24, parts.minute, parts.second || 0);
+      const diffHours = (asUtc - utcGuess) / 3600000;
+      return Math.round(diffHours * 4) / 4; // handles :00, :15, :30, :45 offsets (e.g., 5.5, 5.75, 12.75)
+    } catch {
+      return isNaN(fb) ? 5.5 : fb;
+    }
+  }
 
   // Julian Day (UT) from UTC calendar date & decimal hours
   function toJulianDay(year, month, day, utcHours) {
@@ -311,6 +425,30 @@
       L: [49.95424423, 1222.49362201],
       wb: [92.59887831, -0.41897216],
       om: [113.66242448, -0.28867794]
+    },
+    Uranus: {
+      a: [19.18916464, -0.00196176],
+      e: [0.04725744, -0.00004397],
+      i: [0.77263783, -0.00242939],
+      L: [313.23810451, 428.48202785],
+      wb: [170.95427630, 0.40805281],
+      om: [74.01692503, 0.04240589]
+    },
+    Neptune: {
+      a: [30.06992276, 0.00026291],
+      e: [0.00859048, 0.00005105],
+      i: [1.77004347, 0.00035372],
+      L: [-55.12002969, 218.45945325],
+      wb: [44.96476227, -0.32241464],
+      om: [131.78422574, -0.00508664]
+    },
+    Pluto: {
+      a: [39.48211675, -0.00031596],
+      e: [0.24882730, 0.00005170],
+      i: [17.14001206, 0.00004818],
+      L: [238.92903833, 145.20780515],
+      wb: [224.06891629, -0.04062942],
+      om: [110.30393684, -0.01183482]
     }
   };
 
@@ -439,6 +577,7 @@
     const tattvaCounts = { Fire: 0, Earth: 0, Air: 0, Water: 0 };
     tattvaCounts[chart.lagna.rashi.element] += 2;
     chart.planets.forEach((p) => {
+      if (p.isOuter) return; // keep classical 9-graha balance for personal sadhana guidance
       if (p.code === "Mo") tattvaCounts[p.rashi.element] += 2;
       else if (p.code === "Su") tattvaCounts[p.rashi.element] += 1.5;
       else if (p.code === "Ra" || p.code === "Ke") tattvaCounts[p.rashi.element] += 0.5;
@@ -564,31 +703,41 @@
     ];
 
     const planetNames = [
-      { name: "Mars", mr: "मंगळ", code: "Ma" },
-      { name: "Mercury", mr: "बुध", code: "Me" },
-      { name: "Jupiter", mr: "गुरु", code: "Ju" },
-      { name: "Venus", mr: "शुक्र", code: "Ve" },
-      { name: "Saturn", mr: "शनी", code: "Sa" }
+      { name: "Mars", mr: "मंगळ", code: "Ma", isOuter: false },
+      { name: "Mercury", mr: "बुध", code: "Me", isOuter: false },
+      { name: "Jupiter", mr: "गुरु", code: "Ju", isOuter: false },
+      { name: "Venus", mr: "शुक्र", code: "Ve", isOuter: false },
+      { name: "Saturn", mr: "शनी", code: "Sa", isOuter: false },
+      { name: "Uranus", mr: "हर्षल", code: "Ur", isOuter: true },
+      { name: "Neptune", mr: "वरुण", code: "Ne", isOuter: true },
+      { name: "Pluto", mr: "यम", code: "Pl", isOuter: true }
     ];
 
+    const classicalMid = [];
+    const outerMid = [];
     planetNames.forEach((pm) => {
       const lonNow = planetTropicalLon(pm.name, T, sunNow);
       const lonPrev = planetTropicalLon(pm.name, Tprev, earthPrev);
       const lonNext = planetTropicalLon(pm.name, Tnext, earthNext);
       const speed = norm180(lonNext - lonPrev);
-      rawBodies.push({
+      const entry = {
         name: pm.name,
         mr: pm.mr,
         code: pm.code,
         trop: lonNow,
-        retro: speed < 0
-      });
+        retro: speed < 0,
+        isOuter: pm.isOuter
+      };
+      if (pm.isOuter) outerMid.push(entry);
+      else classicalMid.push(entry);
     });
 
+    rawBodies.push(...classicalMid);
     rawBodies.push(
-      { name: "Rahu", mr: "राहू", code: "Ra", trop: rahuTrop, retro: true },
-      { name: "Ketu", mr: "केतू", code: "Ke", trop: norm360(rahuTrop + 180), retro: true }
+      { name: "Rahu", mr: "राहू", code: "Ra", trop: rahuTrop, retro: true, isOuter: false },
+      { name: "Ketu", mr: "केतू", code: "Ke", trop: norm360(rahuTrop + 180), retro: true, isOuter: false }
     );
+    rawBodies.push(...outerMid);
 
     const planets = rawBodies.map((b) => {
       const d = zodiacDetails(b.trop - ayan);
@@ -635,6 +784,7 @@
         lat,
         lon,
         tzOffset,
+        tzName: input.tzName ? String(input.tzName).trim() : "",
         generatedAt: new Date().toISOString()
       },
       jd,
@@ -647,6 +797,10 @@
       moonSign: moonObj.rashi,
       janmaNakshatra: `${moonObj.nakshatra.name} (Pada ${moonObj.pada})`,
       janmaNakshatraMr: moonObj.nakshatra.mr,
+      yoni: `${moonObj.nakshatra.yoni} (${moonObj.nakshatra.yoniGender})`,
+      yoniMr: `${moonObj.nakshatra.yoniMr} (${moonObj.nakshatra.yoniGenderMr})`,
+      gana: moonObj.nakshatra.gana,
+      ganaMr: moonObj.nakshatra.ganaMr,
       atmakaraka: ak,
       planets,
       houses,
@@ -657,37 +811,117 @@
     return chart;
   }
 
-  async function geocodePlace(query) {
-    const q = String(query || "").trim();
-    if (q.length < 2) throw new Error("Enter a city or town name first.");
-    const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(q)}`;
+  function fetchJsonWithTimeout(url, timeoutMs = 7000) {
     const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-    const timer = controller ? setTimeout(() => controller.abort(), 7000) : null;
-    try {
-      const res = await fetch(url, {
-        headers: { Accept: "application/json" },
-        signal: controller ? controller.signal : undefined
-      });
-      if (!res.ok) throw new Error("Place lookup service unavailable.");
-      const data = await res.json();
-      if (!Array.isArray(data) || !data.length) {
-        throw new Error("Place not found. Try adding the state/country or enter Latitude & Longitude manually.");
-      }
-      const item = data[0];
-      const lat = Number(Number(item.lat).toFixed(4));
-      const lon = Number(Number(item.lon).toFixed(4));
-      // Estimate standard timezone offset if Indian subcontinent vs generic longitude
-      const isIndia = String(item.display_name || "").toLowerCase().includes("india");
-      const tz = isIndia ? 5.5 : Math.round((lon / 15) * 2) / 2;
-      return {
-        name: item.display_name.split(",").slice(0, 3).join(",").trim(),
-        lat,
-        lon,
-        tz
-      };
-    } finally {
+    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+    return fetch(url, {
+      headers: { Accept: "application/json" },
+      signal: controller ? controller.signal : undefined
+    }).then(async (res) => {
+      if (!res.ok) throw new Error("Location search service unavailable.");
+      return res.json();
+    }).finally(() => {
       if (timer) clearTimeout(timer);
+    });
+  }
+
+  // Search ANY city, town, or village worldwide with exact IANA timezone & DST-aware offset
+  async function searchPlacesWorldwide(query, dateStr, timeStr) {
+    const q = String(query || "").trim();
+    if (q.length < 2) throw new Error("Enter at least 2 letters of a city or town name.");
+
+    const results = [];
+    const seen = new Set();
+
+    const pushUnique = (item) => {
+      const key = `${item.name.toLowerCase()}|${item.lat.toFixed(2)}|${item.lon.toFixed(2)}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+      results.push(item);
+    };
+
+    // Primary: Open-Meteo worldwide geocoding (fast, CORS-friendly, no key, includes exact IANA timezone!)
+    try {
+      const omUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=8&language=en&format=json`;
+      const data = await fetchJsonWithTimeout(omUrl, 6500);
+      if (data && Array.isArray(data.results)) {
+        data.results.forEach((it) => {
+          const lat = Number(Number(it.latitude).toFixed(4));
+          const lon = Number(Number(it.longitude).toFixed(4));
+          const parts = [it.name, it.admin1, it.country].filter(Boolean);
+          const tzName = it.timezone || "";
+          const tz = computeTzOffsetForDate(tzName, dateStr, timeStr, Math.round((lon / 15) * 2) / 2);
+          pushUnique({
+            name: parts.join(", "),
+            lat,
+            lon,
+            tz,
+            tzName,
+            source: "open-meteo"
+          });
+        });
+      }
+    } catch {
+      // Fallback to OpenStreetMap Nominatim below
     }
+
+    // Secondary / Fallback: OpenStreetMap Nominatim (great for small villages, districts, & exact spellings)
+    if (results.length < 3) {
+      try {
+        const nomUrl = `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=8&q=${encodeURIComponent(q)}`;
+        const data = await fetchJsonWithTimeout(nomUrl, 7000);
+        if (Array.isArray(data)) {
+          data.forEach((item) => {
+            const lat = Number(Number(item.lat).toFixed(4));
+            const lon = Number(Number(item.lon).toFixed(4));
+            const disp = String(item.display_name || "");
+            const isIndia = disp.toLowerCase().includes("india");
+            const tzName = isIndia ? "Asia/Kolkata" : "";
+            const fallbackTz = isIndia ? 5.5 : Math.round((lon / 15) * 2) / 2;
+            const tz = tzName ? computeTzOffsetForDate(tzName, dateStr, timeStr, fallbackTz) : fallbackTz;
+            const shortName = disp.split(",").slice(0, 3).map((s) => s.trim()).filter(Boolean).join(", ");
+            if (shortName) {
+              pushUnique({
+                name: shortName,
+                lat,
+                lon,
+                tz,
+                tzName,
+                source: "nominatim"
+              });
+            }
+          });
+        }
+      } catch {
+        // Also check offline curated world list below
+      }
+    }
+
+    // Always append any offline curated matches if online returned very few
+    const ql = q.toLowerCase();
+    CITIES.forEach((c) => {
+      if (c.name.toLowerCase().includes(ql)) {
+        const tz = computeTzOffsetForDate(c.tzName, dateStr, timeStr, c.tz);
+        pushUnique({
+          name: c.name,
+          lat: c.lat,
+          lon: c.lon,
+          tz,
+          tzName: c.tzName,
+          source: "preset"
+        });
+      }
+    });
+
+    if (!results.length) {
+      throw new Error("City not found. Try adding the country name (e.g., 'Paris, France') or enter Latitude & Longitude manually.");
+    }
+    return results.slice(0, 8);
+  }
+
+  async function geocodePlace(query, dateStr, timeStr) {
+    const list = await searchPlacesWorldwide(query, dateStr, timeStr);
+    return list[0];
   }
 
   function formatReportText(chart) {
@@ -706,13 +940,15 @@
       `Chandra Rashi:     ${chart.moonSign.sa} (${chart.moonSign.en})`,
       `Surya Rashi:       ${chart.sunSign.sa} (${chart.sunSign.en})`,
       `Janma Nakshatra:   ${chart.janmaNakshatra} — ${chart.janmaNakshatraMr}`,
+      `Yoni:              ${chart.yoni} — ${chart.yoniMr}`,
+      `Gana:              ${chart.gana} — ${chart.ganaMr}`,
       `Vara (Weekday):    ${chart.vara}`,
       `Tithi:             ${chart.tithi}`,
       `Atmakaraka:        ${chart.atmakaraka.name} (${chart.atmakaraka.rashi.sa} ${chart.atmakaraka.degLabel})`,
       "",
-      "--- Planetary Positions (Graha Sthiti) ---",
+      "--- Planetary Positions (Graha Sthiti + Outer Planets) ---",
       ...chart.planets.map((p) =>
-        `${p.name.padEnd(8)} ${p.rashi.sa.padEnd(11)} ${p.degLabel}  H${String(p.house).padEnd(2)}  ${p.nakshatra.name} P${p.pada}${p.retro ? " [R]" : ""}${p.isAtmakaraka ? " [AK]" : ""}`
+        `${p.name.padEnd(8)} (${p.mr}) ${p.rashi.sa.padEnd(11)} ${p.degLabel}  H${String(p.house).padEnd(2)}  ${p.nakshatra.name} P${p.pada}${p.retro ? " [R]" : ""}${p.isAtmakaraka ? " [AK]" : ""}${p.isOuter ? " [Outer]" : ""}`
       ),
       "",
       "--- Vimshottari Mahadasha ---",
@@ -742,6 +978,8 @@
     RASHIS,
     NAKSHATRAS,
     computeChart,
+    computeTzOffsetForDate,
+    searchPlacesWorldwide,
     geocodePlace,
     formatReportText,
     lahiriAyanamsa,

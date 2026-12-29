@@ -184,12 +184,18 @@
       place: "Pune, Maharashtra, India",
       lat: "18.5204",
       lon: "73.8567",
-      tzOffset: "5.5"
+      tzOffset: "5.5",
+      tzName: "Asia/Kolkata"
     },
     chart: null,
     statusMsg: "",
     statusTone: "info", // info | success | error
     lookingUp: false,
+    placeResults: [],
+    placeDropdownOpen: false,
+    placeSearchMsg: "",
+    placeTimer: null,
+    placeReqSeq: 0,
     hydratedFromProfile: false
   };
 
@@ -236,7 +242,8 @@
         place: saved.place || "Pune, Maharashtra, India",
         lat: String(saved.lat !== undefined ? saved.lat : "18.5204"),
         lon: String(saved.lon !== undefined ? saved.lon : "73.8567"),
-        tzOffset: String(saved.tzOffset !== undefined ? saved.tzOffset : "5.5")
+        tzOffset: String(saved.tzOffset !== undefined ? saved.tzOffset : "5.5"),
+        tzName: saved.tzName || ""
       };
       try {
         if (window.JYOTISH_ENGINE) {
@@ -247,7 +254,8 @@
             place: astroUi.form.place,
             lat: Number(astroUi.form.lat),
             lon: Number(astroUi.form.lon),
-            tzOffset: Number(astroUi.form.tzOffset)
+            tzOffset: Number(astroUi.form.tzOffset),
+            tzName: astroUi.form.tzName
           });
           astroUi.statusMsg = "Loaded your saved birth details from your account.";
           astroUi.statusTone = "success";
@@ -296,12 +304,14 @@
       });
 
       if (labels.length) {
-        // Group up to 2 labels per line so planets never overlap borders
+        // Dynamically pack & scale labels so all 12 bodies (incl. Ur, Ne, Pl) + Lg fit cleanly inside each diamond/triangle
+        const perLine = labels.length >= 5 ? 3 : 2;
         const lines = [];
-        for (let i = 0; i < labels.length; i += 2) {
-          lines.push(labels.slice(i, i + 2).join(" "));
+        for (let i = 0; i < labels.length; i += perLine) {
+          lines.push(labels.slice(i, i + perLine).join(" "));
         }
-        const lineHeight = 16;
+        const fontSize = labels.length >= 6 ? 10.5 : (labels.length >= 4 ? 11.5 : 13);
+        const lineHeight = labels.length >= 6 ? 12.5 : (labels.length >= 4 ? 14 : 16);
         const startY = pos.y - ((lines.length - 1) * lineHeight) / 2;
         lines.forEach((ln, idx) => {
           svg.appendChild(svgEl("text", {
@@ -310,7 +320,7 @@
             "text-anchor": "middle",
             "dominant-baseline": "central",
             fill: h.house === 1 ? "#7a1d14" : "#261810",
-            "font-size": 13,
+            "font-size": fontSize,
             "font-weight": 700,
             "font-family": "Plus Jakarta Sans, sans-serif"
           }, ln));
@@ -359,10 +369,12 @@
         place: astroUi.form.place.trim() || "Custom Location",
         lat: Number(astroUi.form.lat),
         lon: Number(astroUi.form.lon),
-        tzOffset: Number(astroUi.form.tzOffset)
+        tzOffset: Number(astroUi.form.tzOffset),
+        tzName: astroUi.form.tzName || ""
       };
       const chart = eng.computeChart(payload);
       astroUi.chart = chart;
+      astroUi.placeDropdownOpen = false;
       const savedCloud = saveBirthDetailsIfSignedIn(payload);
       astroUi.statusMsg = savedCloud
         ? "Horoscope generated and auto-saved to your account!"
@@ -375,34 +387,143 @@
     renderAdhyatmaAstrology();
   }
 
-  async function handleLookupPlace() {
+  function formatUtcOffsetLabel(offset) {
+    const n = Number(offset);
+    if (isNaN(n)) return "";
+    const sign = n >= 0 ? "+" : "-";
+    const abs = Math.abs(n);
+    const hrs = Math.floor(abs);
+    const mins = Math.round((abs - hrs) * 60);
+    return mins ? `UTC${sign}${hrs}:${String(mins).padStart(2, "0")}` : `UTC${sign}${hrs}`;
+  }
+
+  function recomputeTzFromDateIfKnown() {
     const eng = window.JYOTISH_ENGINE;
-    if (!eng) return;
-    if (!astroUi.form.place.trim()) {
-      astroUi.statusMsg = "Enter a city or town name first, then tap Find Coordinates.";
-      astroUi.statusTone = "error";
-      renderAdhyatmaAstrology();
+    if (!eng || !eng.computeTzOffsetForDate || !astroUi.form.tzName) return;
+    const nextTz = eng.computeTzOffsetForDate(
+      astroUi.form.tzName,
+      astroUi.form.date,
+      astroUi.form.time,
+      astroUi.form.tzOffset
+    );
+    astroUi.form.tzOffset = String(nextTz);
+    const tzEl = document.getElementById("jyotishTzInput");
+    if (tzEl) tzEl.value = astroUi.form.tzOffset;
+    const hintEl = document.getElementById("jyotishTzHint");
+    if (hintEl) {
+      hintEl.textContent = `${astroUi.form.tzName} • ${formatUtcOffsetLabel(nextTz)} (DST auto-adjusted for birth date)`;
+    }
+  }
+
+  function selectPlaceResult(found) {
+    const eng = window.JYOTISH_ENGINE;
+    const computedTz = (eng && eng.computeTzOffsetForDate && found.tzName)
+      ? eng.computeTzOffsetForDate(found.tzName, astroUi.form.date, astroUi.form.time, found.tz)
+      : found.tz;
+    astroUi.form.place = found.name;
+    astroUi.form.lat = String(found.lat);
+    astroUi.form.lon = String(found.lon);
+    astroUi.form.tzOffset = String(computedTz);
+    astroUi.form.tzName = found.tzName || "";
+    astroUi.placeResults = [];
+    astroUi.placeDropdownOpen = false;
+    astroUi.placeSearchMsg = "";
+    astroUi.statusMsg = `Selected ${found.name} (${found.lat}, ${found.lon} • ${formatUtcOffsetLabel(computedTz)}${found.tzName ? ` • ${found.tzName}` : ""}).`;
+    astroUi.statusTone = "success";
+    renderAdhyatmaAstrology();
+  }
+
+  function updatePlaceDropdownDom() {
+    const box = document.getElementById("jyotishPlaceResults");
+    if (!box) return;
+    if (!astroUi.placeDropdownOpen) {
+      box.setAttribute("hidden", "hidden");
+      box.replaceChildren();
       return;
     }
-    astroUi.lookingUp = true;
-    astroUi.statusMsg = "Looking up latitude & longitude...";
-    astroUi.statusTone = "info";
-    renderAdhyatmaAstrology();
-    try {
-      const found = await eng.geocodePlace(astroUi.form.place);
-      astroUi.form.place = found.name;
-      astroUi.form.lat = String(found.lat);
-      astroUi.form.lon = String(found.lon);
-      astroUi.form.tzOffset = String(found.tz);
-      astroUi.statusMsg = `Coordinates found: ${found.lat}, ${found.lon} (UTC${found.tz >= 0 ? "+" : ""}${found.tz}). Confirm timezone if daylight saving applied.`;
-      astroUi.statusTone = "success";
-    } catch (err) {
-      astroUi.statusMsg = err && err.message ? err.message : "Place lookup failed. You can select a nearby city or enter Lat/Lon manually.";
-      astroUi.statusTone = "error";
-    } finally {
-      astroUi.lookingUp = false;
-      renderAdhyatmaAstrology();
+    box.removeAttribute("hidden");
+    const items = [];
+    if (astroUi.lookingUp) {
+      items.push(el("div", { class: "jyotish-place-empty", text: "Searching cities worldwide..." }));
+    } else if (astroUi.placeResults.length) {
+      astroUi.placeResults.forEach((it) => {
+        const sub = `${it.lat}, ${it.lon} • ${formatUtcOffsetLabel(it.tz)}${it.tzName ? ` • ${it.tzName}` : ""}`;
+        items.push(el("button", {
+          type: "button",
+          class: "jyotish-place-opt",
+          onmousedown: (e) => {
+            e.preventDefault();
+            selectPlaceResult(it);
+          }
+        }, [
+          el("strong", { text: it.name }),
+          el("small", { text: sub })
+        ]));
+      });
+    } else if (astroUi.placeSearchMsg) {
+      items.push(el("div", { class: "jyotish-place-empty", text: astroUi.placeSearchMsg }));
     }
+    box.replaceChildren(...items);
+  }
+
+  async function runWorldwidePlaceSearch(openMenuOnly = false) {
+    const eng = window.JYOTISH_ENGINE;
+    if (!eng || !eng.searchPlacesWorldwide) return;
+    const q = astroUi.form.place.trim();
+    if (q.length < 2) {
+      if (!openMenuOnly) {
+        astroUi.statusMsg = "Enter at least 2 letters of any city or town worldwide, then tap Find City.";
+        astroUi.statusTone = "error";
+        renderAdhyatmaAstrology();
+      } else {
+        astroUi.placeResults = [];
+        astroUi.placeDropdownOpen = false;
+        updatePlaceDropdownDom();
+      }
+      return;
+    }
+
+    const reqId = ++astroUi.placeReqSeq;
+    astroUi.lookingUp = true;
+    astroUi.placeDropdownOpen = true;
+    astroUi.placeSearchMsg = "";
+    updatePlaceDropdownDom();
+    const btn = document.getElementById("jyotishFindCityBtn");
+    if (btn && !openMenuOnly) {
+      btn.disabled = true;
+      btn.textContent = "Searching...";
+    }
+
+    try {
+      const list = await eng.searchPlacesWorldwide(q, astroUi.form.date, astroUi.form.time);
+      if (reqId !== astroUi.placeReqSeq) return;
+      astroUi.placeResults = list;
+      astroUi.placeSearchMsg = list.length ? "" : "No matching cities found.";
+      astroUi.placeDropdownOpen = true;
+      if (!openMenuOnly && list.length === 1) {
+        astroUi.lookingUp = false;
+        selectPlaceResult(list[0]);
+        return;
+      }
+    } catch (err) {
+      if (reqId !== astroUi.placeReqSeq) return;
+      astroUi.placeResults = [];
+      astroUi.placeSearchMsg = err && err.message ? err.message : "Could not search cities right now. Enter Latitude & Longitude manually.";
+      astroUi.placeDropdownOpen = true;
+    } finally {
+      if (reqId === astroUi.placeReqSeq) {
+        astroUi.lookingUp = false;
+        updatePlaceDropdownDom();
+        if (btn && !openMenuOnly) {
+          btn.disabled = false;
+          btn.textContent = "Find City";
+        }
+      }
+    }
+  }
+
+  function handleLookupPlace() {
+    runWorldwidePlaceSearch(false);
   }
 
   function handleUploadJson(file) {
@@ -422,7 +543,8 @@
           place: String(src.place || "Custom Location"),
           lat: String(src.lat !== undefined ? src.lat : "18.5204"),
           lon: String(src.lon !== undefined ? src.lon : "73.8567"),
-          tzOffset: String(src.tzOffset !== undefined ? src.tzOffset : "5.5")
+          tzOffset: String(src.tzOffset !== undefined ? src.tzOffset : "5.5"),
+          tzName: String(src.tzName || "")
         };
         handleGenerate();
       } catch (err) {
@@ -468,14 +590,20 @@
       class: "jyotish-input",
       required: true,
       value: astroUi.form.date,
-      onchange: (e) => { astroUi.form.date = e.target.value; }
+      onchange: (e) => {
+        astroUi.form.date = e.target.value;
+        recomputeTzFromDateIfKnown();
+      }
     });
     const timeIn = el("input", {
       type: "time",
       class: "jyotish-input",
       required: true,
       value: astroUi.form.time,
-      onchange: (e) => { astroUi.form.time = e.target.value; }
+      onchange: (e) => {
+        astroUi.form.time = e.target.value;
+        recomputeTzFromDateIfKnown();
+      }
     });
 
     const presetSel = el("select", {
@@ -484,15 +612,17 @@
         const idx = Number(e.target.value);
         if (!isNaN(idx) && cities[idx]) {
           const c = cities[idx];
-          astroUi.form.place = c.name;
-          astroUi.form.lat = String(c.lat);
-          astroUi.form.lon = String(c.lon);
-          astroUi.form.tzOffset = String(c.tz);
-          renderAdhyatmaAstrology();
+          selectPlaceResult({
+            name: c.name,
+            lat: c.lat,
+            lon: c.lon,
+            tz: c.tz,
+            tzName: c.tzName || ""
+          });
         }
       }
     }, [
-      el("option", { value: "", text: "Choose a preset city..." }),
+      el("option", { value: "", text: "Choose a major world city..." }),
       ...cities.map((c, idx) => el("option", {
         value: String(idx),
         text: c.name,
@@ -503,9 +633,40 @@
     const placeIn = el("input", {
       type: "text",
       class: "jyotish-input",
-      placeholder: "City, State, Country",
+      autocomplete: "off",
+      placeholder: "Search ANY city, town or village worldwide...",
       value: astroUi.form.place,
-      oninput: (e) => { astroUi.form.place = e.target.value; }
+      oninput: (e) => {
+        astroUi.form.place = e.target.value;
+        astroUi.form.tzName = "";
+        if (astroUi.placeTimer) clearTimeout(astroUi.placeTimer);
+        astroUi.placeTimer = setTimeout(() => {
+          runWorldwidePlaceSearch(true);
+        }, 360);
+      },
+      onkeydown: (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          if (astroUi.placeTimer) clearTimeout(astroUi.placeTimer);
+          runWorldwidePlaceSearch(false);
+        } else if (e.key === "Escape") {
+          astroUi.placeDropdownOpen = false;
+          updatePlaceDropdownDom();
+        }
+      },
+      onblur: () => {
+        setTimeout(() => {
+          astroUi.placeDropdownOpen = false;
+          updatePlaceDropdownDom();
+        }, 160);
+      }
+    });
+
+    const placeResultsBox = el("div", {
+      id: "jyotishPlaceResults",
+      class: "jyotish-place-results",
+      role: "listbox",
+      hidden: !astroUi.placeDropdownOpen
     });
 
     const latIn = el("input", {
@@ -527,14 +688,23 @@
       onchange: (e) => { astroUi.form.lon = e.target.value; }
     });
     const tzIn = el("input", {
+      id: "jyotishTzInput",
       type: "number",
-      step: "0.5",
+      step: "0.25",
       min: "-12",
       max: "14",
       class: "jyotish-input",
       value: astroUi.form.tzOffset,
-      onchange: (e) => { astroUi.form.tzOffset = e.target.value; }
+      onchange: (e) => {
+        astroUi.form.tzOffset = e.target.value;
+        const hintEl = document.getElementById("jyotishTzHint");
+        if (hintEl) hintEl.textContent = `Custom offset: ${formatUtcOffsetLabel(e.target.value)}`;
+      }
     });
+
+    const tzHintText = astroUi.form.tzName
+      ? `${astroUi.form.tzName} • ${formatUtcOffsetLabel(astroUi.form.tzOffset)} (DST auto-adjusted for birth date)`
+      : `India = +5.5 • Nepal = +5.75 • USA EST = -5 • UK = 0`;
 
     const fileInput = el("input", {
       type: "file",
@@ -548,11 +718,11 @@
     return el("section", { class: "jyotish-card", id: "kundaliGeneratorCard" }, [
       el("div", { class: "jyotish-card-head" }, [
         el("div", {}, [
-          el("span", { class: "jyotish-eyebrow", text: "Interactive Janma Kundali Backend Engine" }),
-          el("h3", { text: "Upload Birth Details & Generate Your Horoscope" }),
+          el("span", { class: "jyotish-eyebrow", text: "Interactive Janma Kundali Engine" }),
+          el("h3", { text: "Enter Birth Details & Generate Your Horoscope" }),
           el("p", {
             class: "jyotish-sub",
-            text: "Enter your birth date, time, and place — or upload a saved birth-details .json file — to compute your Sidereal (Lahiri Ayanamsa) Janma Kundali, Nakshatra, Vimshottari Mahadasha, and personalized Sadhana & Bhakti guidance instantly."
+            text: "Search ANY city, town, or village worldwide — or upload a saved .json file — to compute your Sidereal (Lahiri Ayanamsa) Janma Kundali with all 9 Navagrahas plus Uranus, Neptune & Pluto, Yoni, Gana, Vimshottari Mahadasha, and personalized Sadhana guidance."
           })
         ]),
         el("div", { class: "jyotish-upload-wrap" }, [
@@ -573,25 +743,31 @@
           el("label", { class: "jyotish-field" }, [el("span", { text: "Time of Birth (24h) *" }), timeIn])
         ]),
         el("div", { class: "jyotish-form-grid jyotish-place-row" }, [
-          el("label", { class: "jyotish-field" }, [el("span", { text: "Quick City Selector" }), presetSel]),
-          el("label", { class: "jyotish-field" }, [
-            el("span", { text: "Or Enter Place of Birth" }),
+          el("label", { class: "jyotish-field" }, [el("span", { text: "Quick Major World City" }), presetSel]),
+          el("div", { class: "jyotish-field jyotish-place-wrap" }, [
+            el("span", { text: "Or Search ANY City Worldwide (auto-fills timezone)" }),
             el("div", { class: "jyotish-inline-lookup" }, [
               placeIn,
               el("button", {
+                id: "jyotishFindCityBtn",
                 type: "button",
                 class: "jyotish-secondary-btn",
                 disabled: astroUi.lookingUp,
-                text: astroUi.lookingUp ? "Finding..." : "Find Coords",
+                text: astroUi.lookingUp ? "Searching..." : "Find City",
                 onclick: handleLookupPlace
               })
-            ])
+            ]),
+            placeResultsBox
           ])
         ]),
         el("div", { class: "jyotish-form-grid jyotish-coords-row" }, [
           el("label", { class: "jyotish-field" }, [el("span", { text: "Latitude (°N positive)" }), latIn]),
           el("label", { class: "jyotish-field" }, [el("span", { text: "Longitude (°E positive)" }), lonIn]),
-          el("label", { class: "jyotish-field" }, [el("span", { text: "UTC Offset (India = 5.5)" }), tzIn])
+          el("label", { class: "jyotish-field" }, [
+            el("span", { text: "UTC Offset (hrs)" }),
+            tzIn,
+            el("small", { id: "jyotishTzHint", class: "jyotish-tz-hint", text: tzHintText })
+          ])
         ]),
         el("div", { class: "jyotish-btn-row" }, [
           el("button", { type: "submit", class: "jyotish-primary-btn", text: "Generate My Horoscope ✦" }),
@@ -624,6 +800,8 @@
       el("div", { class: "jyotish-kpi" }, [el("span", { text: "Chandra Rashi (Moon)" }), el("strong", { text: `${chart.moonSign.sa} (${chart.moonSign.en})` }), el("small", { class: "notranslate", translate: "no", text: chart.moonSign.mr })]),
       el("div", { class: "jyotish-kpi" }, [el("span", { text: "Surya Rashi (Sun)" }), el("strong", { text: `${chart.sunSign.sa} (${chart.sunSign.en})` }), el("small", { class: "notranslate", translate: "no", text: chart.sunSign.mr })]),
       el("div", { class: "jyotish-kpi" }, [el("span", { text: "Janma Nakshatra" }), el("strong", { text: chart.janmaNakshatra }), el("small", { class: "notranslate", translate: "no", text: chart.janmaNakshatraMr })]),
+      el("div", { class: "jyotish-kpi" }, [el("span", { text: "Yoni (योनी)" }), el("strong", { text: chart.yoni || "—" }), el("small", { class: "notranslate", translate: "no", text: chart.yoniMr || "" })]),
+      el("div", { class: "jyotish-kpi" }, [el("span", { text: "Gana (गण)" }), el("strong", { text: chart.gana || "—" }), el("small", { class: "notranslate", translate: "no", text: chart.ganaMr || "" })]),
       el("div", { class: "jyotish-kpi" }, [el("span", { text: "Tithi & Vara" }), el("strong", { text: chart.tithi }), el("small", { text: chart.vara })]),
       el("div", { class: "jyotish-kpi" }, [el("span", { text: "Atmakaraka (Soul Planet)" }), el("strong", { text: chart.atmakaraka.name }), el("small", { text: `${chart.atmakaraka.rashi.sa} ${chart.atmakaraka.degLabel}` })])
     ]);
@@ -634,11 +812,11 @@
         buildNorthIndianChartSvg(chart),
         el("p", {
           class: "jyotish-chart-legend",
-          text: `Lg = Lagna • ® = Retrograde • * = Atmakaraka • Lahiri Ayanamsa ${chart.ayanamsaLabel}`
+          text: `Lg = Lagna • ® = Retrograde • * = Atmakaraka • Ur/Ne/Pl = Uranus/Neptune/Pluto • Lahiri Ayanamsa ${chart.ayanamsaLabel}`
         })
       ]),
       el("div", { class: "jyotish-table-panel" }, [
-        el("h4", { text: "Planetary Positions (Graha Sthiti)" }),
+        el("h4", { text: "Planetary Positions (Graha Sthiti + Outer Planets)" }),
         el("div", { class: "jyotish-table-wrap" }, [
           el("table", { class: "jyotish-table" }, [
             el("thead", {}, [
@@ -651,11 +829,13 @@
               ])
             ]),
             el("tbody", {}, chart.planets.map((p) =>
-              el("tr", {}, [
+              el("tr", { class: p.isOuter ? "jyotish-row-outer" : "" }, [
                 el("td", {}, [
                   el("strong", { text: p.name }),
+                  el("span", { class: "jyotish-planet-mr notranslate", translate: "no", text: p.mr }),
                   p.retro ? el("span", { class: "jyotish-badge is-retro", text: "R" }) : null,
-                  p.isAtmakaraka ? el("span", { class: "jyotish-badge is-ak", text: "AK" }) : null
+                  p.isAtmakaraka ? el("span", { class: "jyotish-badge is-ak", text: "AK" }) : null,
+                  p.isOuter ? el("span", { class: "jyotish-badge is-outer", text: "Outer" }) : null
                 ]),
                 el("td", { text: `${p.rashi.sa} (${p.rashi.en})` }),
                 el("td", { text: p.degLabel }),
@@ -860,6 +1040,7 @@
     ].filter(Boolean);
 
     host.replaceChildren(...nodes);
+    updatePlaceDropdownDom();
   }
 
   window.ADHYATMA_ASTROLOGY = {
