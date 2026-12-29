@@ -4958,23 +4958,56 @@
     const menuEl = document.getElementById(menuId);
     const wrapEl = document.getElementById(wrapId);
     if (!toggleBtn || !menuEl || !wrapEl) return;
+    let closeTimer = null;
+    let openedByHoverAt = 0;
+    const clearClose = () => {
+      if (closeTimer) {
+        clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+    };
+    const openMenu = (viaHover) => {
+      clearClose();
+      if (closeOthers) closeOthers();
+      const wasHidden = menuEl.hasAttribute("hidden");
+      menuEl.removeAttribute("hidden");
+      wrapEl.classList.add("is-open");
+      toggleBtn.setAttribute("aria-expanded", "true");
+      if (viaHover && wasHidden) openedByHoverAt = Date.now();
+    };
+    const closeMenu = () => {
+      clearClose();
+      closeNavDropdown(wrapId, toggleId, menuId);
+    };
+    // Hover-to-open for mouse/trackpad pointers (touch keeps tap-to-toggle)
+    wrapEl.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "touch") return;
+      openMenu(true);
+    });
+    wrapEl.addEventListener("pointerleave", (e) => {
+      if (e.pointerType === "touch") return;
+      clearClose();
+      closeTimer = setTimeout(() => {
+        closeNavDropdown(wrapId, toggleId, menuId);
+        closeTimer = null;
+      }, 180);
+    });
     toggleBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      const willOpen = menuEl.hasAttribute("hidden");
-      if (willOpen) {
-        if (closeOthers) closeOthers();
-        menuEl.removeAttribute("hidden");
-        wrapEl.classList.add("is-open");
-        toggleBtn.setAttribute("aria-expanded", "true");
+      if (menuEl.hasAttribute("hidden")) {
+        openMenu(false);
+      } else if (Date.now() - openedByHoverAt < 400) {
+        // Ignore click right after hover-open so the menu doesn't flicker shut
+        clearClose();
       } else {
-        closeNavDropdown(wrapId, toggleId, menuId);
+        closeMenu();
       }
     });
     document.addEventListener("click", (e) => {
-      if (!wrapEl.contains(e.target)) closeNavDropdown(wrapId, toggleId, menuId);
+      if (!wrapEl.contains(e.target)) closeMenu();
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeNavDropdown(wrapId, toggleId, menuId);
+      if (e.key === "Escape") closeMenu();
     });
   }
   bindNavDropdown("topTemplesDropdown", "topNavTemples", "topTemplesMenu", closeAdhyatmaDropdown);

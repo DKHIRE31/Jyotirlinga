@@ -345,6 +345,14 @@ img { max-width: 100%; display: block; }
   gap: 4px;
   z-index: 60;
 }
+.nav-dropdown-menu::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 0;
+  right: 0;
+  height: 14px;
+}
 .nav-dropdown-menu[hidden] {
   display: none !important;
 }
